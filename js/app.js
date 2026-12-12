@@ -1,0 +1,842 @@
+import {
+  CLASSES,
+  getClassById,
+  getSubjectById,
+  getChapterById,
+  getDatasetStats,
+  buildSearchIndex,
+  getFeaturedChapters
+} from './data/index.js';
+
+const STORAGE_KEYS = {
+  theme: 'sl_theme_v1',
+  completed: 'sl_completed_chapters_v1',
+  bookmarks: 'sl_bookmarked_questions_v1'
+};
+
+const searchIndex = buildSearchIndex();
+
+const state = {
+  theme: loadJSON(STORAGE_KEYS.theme, 'light'),
+  completedChapters: new Set(loadJSON(STORAGE_KEYS.completed, [])),
+  bookmarkedQuestions: loadJSON(STORAGE_KEYS.bookmarks, []),
+  activeTab: 'solutions',
+  openSolutions: new Set(),
+  searchFilterClass: 'all',
+  quizAnswers: {}
+};
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function chapterKey(classId, subjectId, chapterId) {
+  return `${classId}/${subjectId}/${chapterId}`;
+}
+
+function applyTheme(theme) {
+  state.theme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  saveJSON(STORAGE_KEYS.theme, state.theme);
+}
+
+function updateBookmarkBadge() {
+  const el = document.getElementById('bookmarkCount');
+  if (el) el.textContent = String(state.bookmarkedQuestions.length);
+}
+
+function updateHeaderNavActive(activeClassId) {
+  document.querySelectorAll('.header-nav .nav-pill').forEach((link) => {
+    link.classList.toggle('active', link.dataset.class === activeClassId);
+  });
+}
+
+function parseRoute() {
+  const hash = (window.location.hash || '#home').replace(/^#/, '');
+  if (!hash || hash === 'home') return { view: 'home' };
+
+  const parts = hash.split('/').filter(Boolean);
+  if (parts[0] === 'class' && parts[1]) {
+    const classId = parts[1];
+    const subjectId = parts[2] || null;
+    const chapterId = parts[3] || null;
+    if (chapterId) return { view: 'chapter', classId, subjectId, chapterId };
+    if (subjectId) return { view: 'subject', classId, subjectId };
+    return { view: 'class', classId };
+  }
+  return { view: 'home' };
+}
+
+function render() {
+  const route = parseRoute();
+  const app = document.getElementById('app');
+  if (!app) return;
+
+  updateHeaderNavActive(route.classId || null);
+
+  if (route.view === 'home') {
+    document.title = 'School Learner — NCERT Solutions for Class 6 to 10';
+    app.innerHTML = renderHome();
+    attachHomeEvents();
+    return;
+  }
+
+  if (route.view === 'class') {
+    const cls = getClassById(route.classId);
+    if (!cls) return redirectHome();
+    document.title = `${cls.name} NCERT Solutions — School Learner`;
+    app.innerHTML = renderClassView(cls);
+    return;
+  }
+
+  if (route.view === 'subject') {
+    const cls = getClassById(route.classId);
+    const subj = getSubjectById(route.classId, route.subjectId);
+    if (!cls || !subj) return redirectHome();
+    document.title = `${cls.name} ${subj.name} NCERT Solutions — School Learner`;
+    app.innerHTML = renderSubjectView(cls, subj);
+    return;
+  }
+
+  if (route.view === 'chapter') {
+    const cls = getClassById(route.classId);
+    const subj = getSubjectById(route.classId, route.subjectId);
+    const ch = getChapterById(route.classId, route.subjectId, route.chapterId);
+    if (!cls || !subj || !ch) return redirectHome();
+    document.title = `${ch.title} (${cls.name} ${subj.name}) — School Learner`;
+    app.innerHTML = renderChapterView(cls, subj, ch);
+    attachChapterEvents(cls, subj, ch);
+  }
+}
+
+function redirectHome() {
+  window.location.hash = '#home';
+}
+
+function renderHome() {
+  const stats = getDatasetStats();
+  const completedCount = state.completedChapters.size;
+  const pct = stats.chaptersCount ? Math.round((completedCount / stats.chaptersCount) * 100) : 0;
+  const featured = getFeaturedChapters();
+
+  return `
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">📚 Free CBSE & NCERT Study Portal • Class 6 to 10</span>
+          <h1>Master Every Chapter with <span class="highlight">School Learner</span></h1>
+          <p class="hero-sub">
+            Clear, step-by-step NCERT Solutions, quick formula sheets, chapter summaries, and interactive practice quizzes for Classes 6, 7, 8, 9, and 10.
+          </p>
+          <form class="hero-search-bar" id="heroSearchForm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="heroSearchInput" placeholder="Search topic, formula or chapter (e.g. Trigonometry, Integers, Motion)..." autocomplete="off" />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+
+        <aside class="hero-stats-card" aria-label="Study Overview">
+          <div class="stats-card-title">
+            <span>Curriculum Snapshot</span>
+            <span class="pill-tag primary">Class 6–10</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-value">${stats.classesCount}</div>
+              <div class="stat-label">Classes Covered (6–10)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${stats.subjectsCount}</div>
+              <div class="stat-label">Subject Modules</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${stats.chaptersCount}</div>
+              <div class="stat-label">Solved Chapters</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${stats.questionsCount}+</div>
+              <div class="stat-label">Step-by-Step Solutions</div>
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-row">
+              <span>Your Study Progress</span>
+              <span>${completedCount} / ${stats.chaptersCount} chapters (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block container">
+      <div class="section-header">
+        <div>
+          <h2>Choose Your Class</h2>
+          <p>Select your NCERT class to browse Mathematics, Science, Social Science, English & Hindi solutions.</p>
+        </div>
+      </div>
+      <div class="classes-grid">
+        ${CLASSES.map((cls) => {
+          const chCount = cls.subjects.reduce((acc, s) => acc + s.chapters.length, 0);
+          return `
+            <a href="#class/${cls.id}" class="class-card" style="--card-accent: ${cls.accent}; --card-soft: ${cls.soft}">
+              <span class="class-badge">${cls.id}th</span>
+              <h3>${escapeHtml(cls.name)}</h3>
+              <p>${escapeHtml(cls.tagline)}</p>
+              <div class="class-meta">
+                <span>${cls.subjects.length} Subjects • ${chCount} Chapters</span>
+                <span>Open →</span>
+              </div>
+            </a>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="section-block container">
+      <div class="section-header">
+        <div>
+          <h2>Popular NCERT Chapters</h2>
+          <p>Jump straight into high-weightage chapters with step-by-step solved exercises & quizzes.</p>
+        </div>
+      </div>
+      <div class="quick-chapters-grid">
+        ${featured
+          .map(({ cls, subj, ch }) => {
+            const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
+            return `
+              <a href="#class/${cls.id}/${subj.id}/${ch.id}" class="chapter-preview-card">
+                <div class="tag-row">
+                  <span class="pill-tag primary">${escapeHtml(cls.name)}</span>
+                  <span class="pill-tag">${escapeHtml(subj.name)}</span>
+                  ${done ? '<span class="pill-tag success">✓ Completed</span>' : ''}
+                </div>
+                <h3>Ch ${ch.number}: ${escapeHtml(ch.title)}</h3>
+                <p>${escapeHtml(ch.summary)}</p>
+              </a>
+            `;
+          })
+          .join('')}
+      </div>
+    </section>
+  `;
+}
+
+function attachHomeEvents() {
+  const form = document.getElementById('heroSearchForm');
+  const input = document.getElementById('heroSearchInput');
+  if (form && input) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      openSearchModal(input.value.trim());
+    });
+  }
+}
+
+function renderClassView(cls) {
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home">Home</a>
+        <span>/</span>
+        <span class="crumb-current">${escapeHtml(cls.name)}</span>
+      </nav>
+
+      <section class="class-hero-banner" style="border-top: 4px solid ${cls.accent}">
+        <div>
+          <span class="pill-tag primary">${escapeHtml(cls.name)} NCERT Curriculum</span>
+          <h1>${escapeHtml(cls.name)} NCERT Solutions</h1>
+          <p>${escapeHtml(cls.tagline)}</p>
+        </div>
+        <a href="#home" class="btn">← All Classes</a>
+      </section>
+
+      <div class="subjects-grid">
+        ${cls.subjects
+          .map((subj) => {
+            const doneCount = subj.chapters.filter((ch) =>
+              state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id))
+            ).length;
+            return `
+              <a href="#class/${cls.id}/${subj.id}" class="subject-card">
+                <div class="tag-row" style="justify-content: space-between; width: 100%;">
+                  <span class="subject-icon" aria-hidden="true">${subj.icon}</span>
+                  <span class="pill-tag">${subj.chapters.length} ${subj.chapters.length === 1 ? 'Chapter' : 'Chapters'}${doneCount ? ` • ${doneCount} Done` : ''}</span>
+                </div>
+                <h3>${escapeHtml(subj.name)}</h3>
+                <div class="subject-book-name">${escapeHtml(subj.book)}</div>
+                <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">${escapeHtml(subj.description)}</p>
+                <ul class="subject-chapters-preview">
+                  ${subj.chapters
+                    .slice(0, 3)
+                    .map((ch) => `<li>• Ch ${ch.number}: ${escapeHtml(ch.title)}</li>`)
+                    .join('')}
+                </ul>
+              </a>
+            `;
+          })
+          .join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderSubjectView(cls, subj) {
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home">Home</a>
+        <span>/</span>
+        <a href="#class/${cls.id}">${escapeHtml(cls.name)}</a>
+        <span>/</span>
+        <span class="crumb-current">${escapeHtml(subj.name)}</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">${escapeHtml(cls.name)} • ${escapeHtml(subj.book)}</span>
+          <h1>${subj.icon} ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</h1>
+          <p>${escapeHtml(subj.description)}</p>
+        </div>
+        <a href="#class/${cls.id}" class="btn">← Back to ${escapeHtml(cls.name)}</a>
+      </section>
+
+      <div class="quick-chapters-grid">
+        ${subj.chapters
+          .map((ch) => {
+            const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
+            return `
+              <a href="#class/${cls.id}/${subj.id}/${ch.id}" class="chapter-preview-card">
+                <div class="tag-row">
+                  <span class="pill-tag primary">Chapter ${ch.number}</span>
+                  <span class="pill-tag">${ch.questions.length} Q&As</span>
+                  ${done ? '<span class="pill-tag success">✓ Completed</span>' : ''}
+                </div>
+                <h3>${escapeHtml(ch.title)}</h3>
+                <p>${escapeHtml(ch.summary)}</p>
+              </a>
+            `;
+          })
+          .join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderChapterView(cls, subj, ch) {
+  const key = chapterKey(cls.id, subj.id, ch.id);
+  const isCompleted = state.completedChapters.has(key);
+  const idx = subj.chapters.findIndex((c) => c.id === ch.id);
+  const prevCh = idx > 0 ? subj.chapters[idx - 1] : null;
+  const nextCh = idx < subj.chapters.length - 1 ? subj.chapters[idx + 1] : null;
+
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home">Home</a>
+        <span>/</span>
+        <a href="#class/${cls.id}">${escapeHtml(cls.name)}</a>
+        <span>/</span>
+        <a href="#class/${cls.id}/${subj.id}">${escapeHtml(subj.name)}</a>
+        <span>/</span>
+        <span class="crumb-current">Chapter ${ch.number}: ${escapeHtml(ch.title)}</span>
+      </nav>
+
+      <div class="chapter-layout">
+        <aside class="chapter-sidebar" aria-label="Chapter List">
+          <h2 class="sidebar-heading">${escapeHtml(cls.name)} • ${escapeHtml(subj.name)}</h2>
+          <div class="sidebar-chapter-list">
+            ${subj.chapters
+              .map((item) => {
+                const active = item.id === ch.id;
+                const done = state.completedChapters.has(chapterKey(cls.id, subj.id, item.id));
+                return `
+                  <a href="#class/${cls.id}/${subj.id}/${item.id}" class="sidebar-chapter-link ${active ? 'active' : ''}">
+                    <span>Ch ${item.number}: ${escapeHtml(item.title)}</span>
+                    ${done ? '<span class="done-dot" title="Completed"></span>' : ''}
+                  </a>
+                `;
+              })
+              .join('')}
+          </div>
+        </aside>
+
+        <article class="chapter-content-card">
+          <div class="chapter-header">
+            <div>
+              <div class="tag-row">
+                <span class="pill-tag primary">${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</span>
+                <span class="pill-tag">Chapter ${ch.number}</span>
+                ${isCompleted ? '<span class="pill-tag success">✓ Completed</span>' : ''}
+              </div>
+              <h1>${escapeHtml(ch.title)}</h1>
+              <p class="chapter-subtitle">${escapeHtml(ch.summary)}</p>
+            </div>
+
+            <div class="chapter-actions">
+              <button type="button" class="btn ${isCompleted ? 'btn-success' : ''}" id="toggleCompleteBtn">
+                ${isCompleted ? '✓ Completed' : 'Mark Complete'}
+              </button>
+              <button type="button" class="btn" id="printChapterBtn" title="Print or Save as PDF">
+                🖨️ Print / PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="tabs-bar">
+            <div class="tab-group" role="tablist">
+              <button type="button" class="tab-btn ${state.activeTab === 'solutions' ? 'active' : ''}" data-tab="solutions" role="tab">
+                NCERT Solutions (${ch.questions.length})
+              </button>
+              <button type="button" class="tab-btn ${state.activeTab === 'notes' ? 'active' : ''}" data-tab="notes" role="tab">
+                Notes & Formulas
+              </button>
+              <button type="button" class="tab-btn ${state.activeTab === 'quiz' ? 'active' : ''}" data-tab="quiz" role="tab">
+                Practice Quiz (${(ch.quiz || []).length})
+              </button>
+            </div>
+
+            ${
+              state.activeTab === 'solutions'
+                ? `<button type="button" class="btn" id="expandAllBtn">Expand / Collapse All</button>`
+                : ''
+            }
+          </div>
+
+          <div id="chapterTabPanel">
+            ${
+              state.activeTab === 'solutions'
+                ? renderSolutionsTab(cls, subj, ch)
+                : state.activeTab === 'notes'
+                ? renderNotesTab(ch)
+                : renderQuizTab(cls, subj, ch)
+            }
+          </div>
+
+          <div class="chapter-pager">
+            ${
+              prevCh
+                ? `<a href="#class/${cls.id}/${subj.id}/${prevCh.id}" class="btn">← Ch ${prevCh.number}: ${escapeHtml(prevCh.title)}</a>`
+                : `<span></span>`
+            }
+            ${
+              nextCh
+                ? `<a href="#class/${cls.id}/${subj.id}/${nextCh.id}" class="btn btn-primary">Ch ${nextCh.number}: ${escapeHtml(nextCh.title)} →</a>`
+                : `<a href="#class/${cls.id}/${subj.id}" class="btn">All ${escapeHtml(subj.name)} Chapters</a>`
+            }
+          </div>
+        </article>
+      </div>
+    </div>
+  `;
+}
+
+function renderSolutionsTab(cls, subj, ch) {
+  return `
+    <div class="questions-list">
+      ${ch.questions
+        .map((q, index) => {
+          const isOpen = state.openSolutions.has(q.id) || index === 0;
+          const isSaved = state.bookmarkedQuestions.some((b) => b.id === q.id);
+          return `
+            <section class="qa-card ${isOpen ? 'open' : ''}" data-qid="${escapeHtml(q.id)}">
+              <div class="qa-question-head">
+                <div class="qa-top-row">
+                  <span class="qa-exercise-badge">${escapeHtml(q.exercise)}</span>
+                  <button type="button" class="bookmark-q-btn ${isSaved ? 'saved' : ''}" data-bookmark-qid="${escapeHtml(q.id)}">
+                    ${isSaved ? '★ Saved' : '☆ Save'}
+                  </button>
+                </div>
+                <h3 class="qa-question-text">Q${index + 1}. ${escapeHtml(q.question)}</h3>
+                <div class="qa-toggle-row">
+                  <button type="button" class="toggle-solution-btn" data-toggle-qid="${escapeHtml(q.id)}" aria-expanded="${isOpen}">
+                    ${isOpen ? 'Hide Step-by-Step Solution ▲' : 'View Step-by-Step Solution ▼'}
+                  </button>
+                </div>
+              </div>
+              <div class="qa-solution-body" ${isOpen ? '' : 'hidden'}>
+                <ol class="solution-steps">
+                  ${q.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
+                </ol>
+                <div class="final-answer-box">
+                  <strong>Answer:</strong> ${escapeHtml(q.answer)}
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+function renderNotesTab(ch) {
+  return `
+    <div class="notes-grid">
+      <div class="note-box">
+        <h3>Chapter Overview</h3>
+        <p style="margin:0;">${escapeHtml(ch.summary)}</p>
+      </div>
+      <div class="note-box">
+        <h3>Key Formulas, Concepts & Facts</h3>
+        <ul class="formula-list">
+          ${(ch.formulas || [])
+            .map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`)
+            .join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderQuizTab(cls, subj, ch) {
+  const quiz = ch.quiz || [];
+  if (!quiz.length) {
+    return `<div class="empty-state">Practice quiz questions for this chapter are coming soon.</div>`;
+  }
+
+  return `
+    <div class="quiz-container">
+      ${quiz
+        .map((item, qIdx) => {
+          const quizKey = `${cls.id}/${subj.id}/${ch.id}#${qIdx}`;
+          const chosen = state.quizAnswers[quizKey];
+          const answered = chosen !== undefined;
+          return `
+            <div class="quiz-card">
+              <p class="quiz-q">${qIdx + 1}. ${escapeHtml(item.q)}</p>
+              <div class="quiz-options">
+                ${item.options
+                  .map((opt, optIdx) => {
+                    let clsName = 'quiz-option';
+                    if (answered) {
+                      if (optIdx === item.correct) clsName += ' correct';
+                      else if (optIdx === chosen) clsName += ' wrong';
+                    }
+                    return `
+                      <button type="button" class="${clsName}" data-quiz-key="${escapeHtml(quizKey)}" data-opt="${optIdx}" ${answered ? 'disabled' : ''}>
+                        ${String.fromCharCode(65 + optIdx)}. ${escapeHtml(opt)}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+              ${
+                answered
+                  ? `<div class="quiz-explanation">
+                      <strong>${chosen === item.correct ? '✓ Correct!' : '✗ Not quite.'}</strong>
+                      ${escapeHtml(item.explanation)}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+function attachChapterEvents(cls, subj, ch) {
+  // Default open the first question so users immediately see an example solution
+  if (ch.questions.length > 0 && !state.openSolutions.has(ch.questions[0].id)) {
+    state.openSolutions.add(ch.questions[0].id);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.tab;
+      render();
+    });
+  });
+
+  const completeBtn = document.getElementById('toggleCompleteBtn');
+  if (completeBtn) {
+    completeBtn.addEventListener('click', () => {
+      const key = chapterKey(cls.id, subj.id, ch.id);
+      if (state.completedChapters.has(key)) state.completedChapters.delete(key);
+      else state.completedChapters.add(key);
+      saveJSON(STORAGE_KEYS.completed, [...state.completedChapters]);
+      render();
+    });
+  }
+
+  const printBtn = document.getElementById('printChapterBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      ch.questions.forEach((q) => state.openSolutions.add(q.id));
+      state.activeTab = 'solutions';
+      render();
+      setTimeout(() => window.print(), 50);
+    });
+  }
+
+  const expandAllBtn = document.getElementById('expandAllBtn');
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener('click', () => {
+      const allOpen = ch.questions.every((q) => state.openSolutions.has(q.id));
+      if (allOpen) {
+        ch.questions.forEach((q) => state.openSolutions.delete(q.id));
+      } else {
+        ch.questions.forEach((q) => state.openSolutions.add(q.id));
+      }
+      render();
+    });
+  }
+
+  document.querySelectorAll('[data-toggle-qid]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.toggleQid;
+      const card = btn.closest('.qa-card');
+      const body = card?.querySelector('.qa-solution-body');
+      if (!card || !body) return;
+      const nowOpen = body.hasAttribute('hidden');
+      if (nowOpen) {
+        state.openSolutions.add(qid);
+        body.removeAttribute('hidden');
+        card.classList.add('open');
+        btn.textContent = 'Hide Step-by-Step Solution ▲';
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        state.openSolutions.delete(qid);
+        body.setAttribute('hidden', '');
+        card.classList.remove('open');
+        btn.textContent = 'View Step-by-Step Solution ▼';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-bookmark-qid]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.bookmarkQid;
+      const q = ch.questions.find((item) => item.id === qid);
+      if (!q) return;
+
+      const exists = state.bookmarkedQuestions.findIndex((b) => b.id === qid);
+      if (exists >= 0) {
+        state.bookmarkedQuestions.splice(exists, 1);
+      } else {
+        state.bookmarkedQuestions.unshift({
+          id: q.id,
+          question: q.question,
+          exercise: q.exercise,
+          route: `#class/${cls.id}/${subj.id}/${ch.id}`,
+          meta: `${cls.name} • ${subj.name} • Ch ${ch.number}: ${ch.title}`
+        });
+      }
+      saveJSON(STORAGE_KEYS.bookmarks, state.bookmarkedQuestions);
+      updateBookmarkBadge();
+      render();
+    });
+  });
+
+  document.querySelectorAll('.quiz-option').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.quizKey;
+      const opt = Number(btn.dataset.opt);
+      state.quizAnswers[key] = opt;
+      render();
+    });
+  });
+}
+
+/* Search Modal Logic */
+function openSearchModal(initialQuery = '') {
+  const modal = document.getElementById('searchModal');
+  const input = document.getElementById('globalSearchInput');
+  if (!modal || !input) return;
+
+  modal.hidden = false;
+  modal.setAttribute('aria-hidden', 'false');
+  input.value = initialQuery;
+  renderSearchResults(initialQuery);
+  setTimeout(() => input.focus(), 20);
+}
+
+function closeSearchModal() {
+  const modal = document.getElementById('searchModal');
+  if (!modal) return;
+  modal.hidden = true;
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function renderSearchResults(query) {
+  const container = document.getElementById('searchResults');
+  if (!container) return;
+
+  const q = query.trim().toLowerCase();
+  const matches = searchIndex
+    .filter((entry) => {
+      if (state.searchFilterClass !== 'all' && entry.classId !== state.searchFilterClass) {
+        return false;
+      }
+      if (!q) return entry.type === 'chapter';
+      return entry.searchText.includes(q);
+    })
+    .slice(0, 20);
+
+  if (!matches.length) {
+    container.innerHTML = `<div class="empty-state">No NCERT chapters or solutions matched "<strong>${escapeHtml(query)}</strong>". Try searching "Triangles", "Electricity", "Fractions", or "Mazzini".</div>`;
+    return;
+  }
+
+  container.innerHTML = matches
+    .map(
+      (item) => `
+      <a href="${item.route}" class="search-result-item" data-search-link>
+        <div class="tag-row">
+          <span class="pill-tag primary">${escapeHtml(item.className)}</span>
+          <span class="pill-tag">${escapeHtml(item.subjectName)}</span>
+          <span class="pill-tag">${item.type === 'chapter' ? 'Chapter' : 'Question'}</span>
+        </div>
+        <strong style="font-size:0.95rem;">${escapeHtml(item.title)}</strong>
+        <span style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(item.subtitle)}</span>
+      </a>
+    `
+    )
+    .join('');
+
+  container.querySelectorAll('[data-search-link]').forEach((el) => {
+    el.addEventListener('click', () => closeSearchModal());
+  });
+}
+
+/* Bookmarks Modal Logic */
+function openBookmarksModal() {
+  const modal = document.getElementById('bookmarksModal');
+  const body = document.getElementById('bookmarksBody');
+  if (!modal || !body) return;
+
+  const stats = getDatasetStats();
+  const completedCount = state.completedChapters.size;
+
+  body.innerHTML = `
+    <div class="note-box">
+      <h3>Study Progress</h3>
+      <p style="margin:0; font-size:0.9rem;">You have completed <strong>${completedCount}</strong> out of <strong>${stats.chaptersCount}</strong> chapters across Classes 6–10.</p>
+    </div>
+    <h3 style="margin: 8px 0 4px; font-size: 0.95rem;">Saved Questions (${state.bookmarkedQuestions.length})</h3>
+    ${
+      state.bookmarkedQuestions.length
+        ? state.bookmarkedQuestions
+            .map(
+              (b) => `
+            <div class="search-result-item">
+              <div class="tag-row" style="justify-content:space-between;">
+                <span class="pill-tag primary">${escapeHtml(b.meta)}</span>
+                <button type="button" class="close-modal-btn" data-remove-bookmark="${escapeHtml(b.id)}">Remove</button>
+              </div>
+              <a href="${b.route}" data-bookmark-nav style="font-weight:600; font-size:0.93rem;">${escapeHtml(b.question)}</a>
+            </div>
+          `
+            )
+            .join('')
+        : `<div class="empty-state">No saved questions yet. Click "☆ Save" on any NCERT solution to revise it here later!</div>`
+    }
+  `;
+
+  body.querySelectorAll('[data-bookmark-nav]').forEach((a) => {
+    a.addEventListener('click', () => closeBookmarksModal());
+  });
+
+  body.querySelectorAll('[data-remove-bookmark]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.removeBookmark;
+      state.bookmarkedQuestions = state.bookmarkedQuestions.filter((b) => b.id !== id);
+      saveJSON(STORAGE_KEYS.bookmarks, state.bookmarkedQuestions);
+      updateBookmarkBadge();
+      openBookmarksModal();
+      render();
+    });
+  });
+
+  modal.hidden = false;
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeBookmarksModal() {
+  const modal = document.getElementById('bookmarksModal');
+  if (!modal) return;
+  modal.hidden = true;
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function init() {
+  applyTheme(state.theme);
+  updateBookmarkBadge();
+
+  document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+    applyTheme(state.theme === 'light' ? 'dark' : 'light');
+  });
+
+  document.getElementById('openSearchBtn')?.addEventListener('click', () => openSearchModal());
+  document.getElementById('closeSearchBtn')?.addEventListener('click', closeSearchModal);
+  document.getElementById('searchModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'searchModal') closeSearchModal();
+  });
+
+  document.getElementById('globalSearchInput')?.addEventListener('input', (e) => {
+    renderSearchResults(e.target.value);
+  });
+
+  document.querySelectorAll('#searchClassFilters .filter-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.searchFilterClass = chip.dataset.filter;
+      document.querySelectorAll('#searchClassFilters .filter-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      const input = document.getElementById('globalSearchInput');
+      renderSearchResults(input ? input.value : '');
+    });
+  });
+
+  document.getElementById('bookmarksBtn')?.addEventListener('click', openBookmarksModal);
+  document.getElementById('closeBookmarksBtn')?.addEventListener('click', closeBookmarksModal);
+  document.getElementById('bookmarksModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'bookmarksModal') closeBookmarksModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearchModal();
+    } else if (e.key === 'Escape') {
+      closeSearchModal();
+      closeBookmarksModal();
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    window.scrollTo(0, 0);
+    render();
+  });
+
+  render();
+}
+
+init();

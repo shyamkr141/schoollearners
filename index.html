@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Learner — NCERT Solutions for Class 6 to 10</title>
+  <meta name="description" content="Free, step-by-step NCERT Solutions, chapter summaries, formulas, and practice quizzes for Class 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A8A'/%3E%3Cpath d='M16 20c6-3 12-3 16 0v26c-4-3-10-3-16 0V20zm32 0c-6-3-12-3-16 0v26c4-3 10-3 16 0V20z' fill='%23FFFDF9'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23F59E0B'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="School Learner Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="currentColor" class="logo-bg" />
+            <path d="M9.5 13.5C13.5 11.5 17.5 11.5 20 13.5V29.5C17.5 27.5 13.5 27.5 9.5 29.5V13.5Z" fill="white" fill-opacity="0.95" />
+            <path d="M30.5 13.5C26.5 11.5 22.5 11.5 20 13.5V29.5C22.5 27.5 26.5 27.5 30.5 29.5V13.5Z" fill="white" fill-opacity="0.82" />
+            <circle cx="29.5" cy="11.5" r="4" fill="#F59E0B" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">School Learner</span>
+          <span class="brand-tag">NCERT Solutions • Class 6–10</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Class Quick Links">
+        <a href="#class/6" class="nav-pill" data-class="6">Class 6</a>
+        <a href="#class/7" class="nav-pill" data-class="7">Class 7</a>
+        <a href="#class/8" class="nav-pill" data-class="8">Class 8</a>
+        <a href="#class/9" class="nav-pill" data-class="9">Class 9</a>
+        <a href="#class/10" class="nav-pill" data-class="10">Class 10</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn search-trigger" id="openSearchBtn" title="Search chapters & questions (Ctrl+K)" aria-label="Search NCERT Solutions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="btn-label">Search</span>
+          <kbd class="kbd-hint">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="bookmarksBtn" title="Saved Questions & Progress" aria-label="Saved Questions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span class="badge-count" id="bookmarkCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Study Mode" aria-label="Toggle Dark Mode">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic App Container -->
+  <main id="app" class="app-main" tabindex="-1">
+    <!-- Rendered dynamically by js/app.js -->
+    <div class="loading-state container">
+      <p>Loading School Learner NCERT Solutions...</p>
+    </div>
+  </main>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-dialog search-dialog">
+      <div class="search-modal-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="globalSearchInput" placeholder="Search Class 6–10 chapters, formulas, topics (e.g., Pythagoras, Photosynthesis, Ohm's Law)..." autocomplete="off" aria-label="Search NCERT Solutions" />
+        <button type="button" class="close-modal-btn" id="closeSearchBtn" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-filters" id="searchClassFilters">
+        <button type="button" class="filter-chip active" data-filter="all">All Classes</button>
+        <button type="button" class="filter-chip" data-filter="6">Class 6</button>
+        <button type="button" class="filter-chip" data-filter="7">Class 7</button>
+        <button type="button" class="filter-chip" data-filter="8">Class 8</button>
+        <button type="button" class="filter-chip" data-filter="9">Class 9</button>
+        <button type="button" class="filter-chip" data-filter="10">Class 10</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Bookmarks & Progress Drawer Modal -->
+  <div class="modal-backdrop" id="bookmarksModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookmarksModalTitle">
+    <div class="modal-dialog bookmarks-dialog">
+      <div class="modal-header-bar">
+        <h2 id="bookmarksModalTitle">My Study Corner</h2>
+        <button type="button" class="close-modal-btn" id="closeBookmarksBtn" aria-label="Close Study Corner">Close</button>
+      </div>
+      <div class="bookmarks-body" id="bookmarksBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">School Learner</div>
+        <p>Clear, step-by-step NCERT Solutions, chapter summaries, key formulas, and practice quizzes for Classes 6 to 10. Built for focused self-study and exam preparation.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Classes</h3>
+        <ul>
+          <li><a href="#class/6">Class 6 NCERT Solutions</a></li>
+          <li><a href="#class/7">Class 7 NCERT Solutions</a></li>
+          <li><a href="#class/8">Class 8 NCERT Solutions</a></li>
+          <li><a href="#class/9">Class 9 NCERT Solutions</a></li>
+          <li><a href="#class/10">Class 10 NCERT Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Core Subjects</h3>
+        <ul>
+          <li><a href="#class/10/maths">Class 10 Mathematics</a></li>
+          <li><a href="#class/10/science">Class 10 Science</a></li>
+          <li><a href="#class/9/maths">Class 9 Mathematics</a></li>
+          <li><a href="#class/8/science">Class 8 Science</a></li>
+          <li><a href="#class/6/maths">Class 6 Mathematics</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 School Learner • Educational study resource aligned with NCERT / CBSE syllabus.</span>
+      <span class="footer-shortcuts">Tip: Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anytime to search</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
