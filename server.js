@@ -30,7 +30,10 @@ const server = http.createServer((req, res) => {
       filePath = path.join(ROOT, 'index.html');
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': 'no-cache, must-revalidate'
+    });
     fs.createReadStream(filePath).pipe(res);
   });
 });
