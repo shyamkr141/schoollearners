@@ -21,6 +21,7 @@ const state = {
   completedChapters: new Set(loadJSON(STORAGE_KEYS.completed, [])),
   bookmarkedQuestions: loadJSON(STORAGE_KEYS.bookmarks, []),
   activeTab: 'solutions',
+  explorerClassId: '10',
   openSolutions: new Set(),
   searchFilterClass: 'all',
   quizAnswers: {}
@@ -97,7 +98,7 @@ function render() {
   updateHeaderNavActive(route.classId || null);
 
   if (route.view === 'home') {
-    document.title = 'School Learner — NCERT Solutions for Class 6 to 10';
+    document.title = 'School Learner — Free CBSE & NCERT Solutions (Class 6 to 10)';
     app.innerHTML = renderHome();
     attachHomeEvents();
     return;
@@ -135,41 +136,105 @@ function redirectHome() {
   window.location.hash = '#home';
 }
 
+function renderExplorerPanel(cls) {
+  return `
+    <div class="explorer-header-bar">
+      <div>
+        <h3>${escapeHtml(cls.name)} CBSE & NCERT Syllabus</h3>
+        <p>${escapeHtml(cls.tagline)}</p>
+      </div>
+      <a href="#class/${cls.id}" class="btn btn-primary">Explore All ${escapeHtml(cls.name)} Subjects →</a>
+    </div>
+    <div class="explorer-subjects-grid">
+      ${cls.subjects
+        .map(
+          (subj) => `
+          <div class="explorer-subject-card">
+            <div class="explorer-subject-head">
+              <a href="#class/${cls.id}/${subj.id}" class="explorer-subject-title">
+                <span>${subj.icon}</span>
+                <span>${escapeHtml(subj.name)}</span>
+              </a>
+              <span class="pill-tag">${subj.chapters.length} ${subj.chapters.length === 1 ? 'Ch' : 'Chs'}</span>
+            </div>
+            <div class="explorer-chapter-links">
+              ${subj.chapters
+                .map(
+                  (ch) => `
+                  <a href="#class/${cls.id}/${subj.id}/${ch.id}" class="explorer-ch-pill" title="${escapeHtml(ch.title)}">
+                    Ch ${ch.number}: ${escapeHtml(ch.title)}
+                  </a>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        )
+        .join('')}
+    </div>
+  `;
+}
+
 function renderHome() {
   const stats = getDatasetStats();
   const completedCount = state.completedChapters.size;
   const pct = stats.chaptersCount ? Math.round((completedCount / stats.chaptersCount) * 100) : 0;
   const featured = getFeaturedChapters();
+  const activeExplorerCls = getClassById(state.explorerClassId) || CLASSES[CLASSES.length - 1];
 
   return `
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="hero-eyebrow">📚 Free CBSE & NCERT Study Portal • Class 6 to 10</span>
-          <h1>Master Every Chapter with <span class="highlight">School Learner</span></h1>
+          <span class="hero-eyebrow">✨ 100% Free CBSE & NCERT Hub • Classes 6 to 10</span>
+          <h1>Learn Smarter, Score Higher in <span class="highlight">CBSE Exams</span></h1>
           <p class="hero-sub">
-            Clear, step-by-step NCERT Solutions, quick formula sheets, chapter summaries, and interactive practice quizzes for Classes 6, 7, 8, 9, and 10.
+            Step-by-step NCERT Solutions, quick revision notes, formula sheets, and chapter MCQs built exclusively for CBSE Class 6, 7, 8, 9, and 10 students.
           </p>
           <form class="hero-search-bar" id="heroSearchForm">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="heroSearchInput" placeholder="Search topic, formula or chapter (e.g. Trigonometry, Integers, Motion)..." autocomplete="off" />
+            <input type="search" id="heroSearchInput" placeholder="Search CBSE topic, chapter or formula (e.g. Trigonometry, Electricity)..." autocomplete="off" />
             <button type="submit">Search</button>
           </form>
+          <div class="trending-row">
+            <span>Popular:</span>
+            <button type="button" class="trending-chip" data-trend="Quadratic">Quadratic Equations</button>
+            <button type="button" class="trending-chip" data-trend="Ohm">Ohm's Law</button>
+            <button type="button" class="trending-chip" data-trend="Trigonometry">Trigonometry</button>
+            <button type="button" class="trending-chip" data-trend="Fractions">Fractions</button>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#class/10" class="btn btn-orange">Start Class 10 Prep →</a>
+            <a href="#cbse-classes" class="btn" id="scrollToClassesBtn">Browse Class 6–10</a>
+          </div>
         </div>
 
-        <aside class="hero-stats-card" aria-label="Study Overview">
+        <aside class="hero-stats-card" aria-label="CBSE Quick Finder and Progress">
           <div class="stats-card-title">
-            <span>Curriculum Snapshot</span>
+            <span>CBSE Quick Finder</span>
             <span class="pill-tag primary">Class 6–10</span>
           </div>
+          <form class="quick-finder-box" id="quickFinderForm">
+            <div class="quick-finder-row">
+              <select class="finder-select" id="finderClassSelect" aria-label="Select CBSE Class">
+                ${CLASSES.map((c) => `<option value="${c.id}" ${c.id === '10' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+              </select>
+              <select class="finder-select" id="finderSubjectSelect" aria-label="Select Subject">
+                <option value="maths">Mathematics</option>
+                <option value="science">Science</option>
+                <option value="social">Social Science</option>
+                <option value="english">English</option>
+                <option value="hindi">Hindi</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Open NCERT Solutions →</button>
+          </form>
+
           <div class="stats-grid">
             <div class="stat-box">
               <div class="stat-value">${stats.classesCount}</div>
-              <div class="stat-label">Classes Covered (6–10)</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-value">${stats.subjectsCount}</div>
-              <div class="stat-label">Subject Modules</div>
+              <div class="stat-label">CBSE Classes (6–10)</div>
             </div>
             <div class="stat-box">
               <div class="stat-value">${stats.chaptersCount}</div>
@@ -177,7 +242,11 @@ function renderHome() {
             </div>
             <div class="stat-box">
               <div class="stat-value">${stats.questionsCount}+</div>
-              <div class="stat-label">Step-by-Step Solutions</div>
+              <div class="stat-label">Step-by-Step Q&As</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Free & Board Focused</div>
             </div>
           </div>
           <div class="progress-bar-wrap">
@@ -196,8 +265,66 @@ function renderHome() {
     <section class="section-block container">
       <div class="section-header">
         <div>
-          <h2>Choose Your Class</h2>
-          <p>Select your NCERT class to browse Mathematics, Science, Social Science, English & Hindi solutions.</p>
+          <h2>Free CBSE Study Materials</h2>
+          <p>Everything you need for daily school homework, unit tests, and CBSE Board exams.</p>
+        </div>
+      </div>
+      <div class="resource-strip-grid">
+        <a href="#class/10/maths/ch2" class="resource-card" data-resource-tab="solutions">
+          <span class="resource-icon" aria-hidden="true">📘</span>
+          <h3>NCERT Solutions</h3>
+          <p>Clear step-by-step solved exercise & in-text questions written in CBSE marking style.</p>
+          <span class="resource-cta">View Solutions →</span>
+        </a>
+        <a href="#class/10/science/ch2" class="resource-card" data-resource-tab="notes">
+          <span class="resource-icon" aria-hidden="true">📝</span>
+          <h3>Revision Notes & Formulas</h3>
+          <p>Crisp chapter summaries, chemical equations, and math formulas for fast exam revision.</p>
+          <span class="resource-cta">Open Formula Sheets →</span>
+        </a>
+        <a href="#class/9/science/ch1" class="resource-card" data-resource-tab="quiz">
+          <span class="resource-icon" aria-hidden="true">🎯</span>
+          <h3>Practice MCQs & Quizzes</h3>
+          <p>Test your chapter clarity immediately with CBSE-pattern MCQs and instant explanations.</p>
+          <span class="resource-cta">Take a Chapter Quiz →</span>
+        </a>
+        <a href="#class/8/maths/ch3" class="resource-card" data-resource-tab="solutions">
+          <span class="resource-icon" aria-hidden="true">🖨️</span>
+          <h3>Printable Study Sheets</h3>
+          <p>Save any chapter’s complete Q&A solutions as a clean PDF using one-click Print / PDF.</p>
+          <span class="resource-cta">Try Study Print →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block container" id="cbse-explorer">
+      <div class="section-header">
+        <div>
+          <h2>Explore CBSE Syllabus by Class</h2>
+          <p>Switch between Class 6 to Class 10 to jump straight to any subject or chapter.</p>
+        </div>
+      </div>
+      <div class="explorer-shell">
+        <div class="explorer-tabs" role="tablist" aria-label="Select Class to Explore">
+          ${CLASSES.map(
+            (cls) => `
+            <button type="button" class="explorer-tab ${cls.id === activeExplorerCls.id ? 'active' : ''}" data-explorer-class="${cls.id}" role="tab" aria-selected="${cls.id === activeExplorerCls.id}">
+              ${escapeHtml(cls.name)}
+            </button>
+          `
+          ).join('')}
+        </div>
+        <div id="explorerPanel">
+          ${renderExplorerPanel(activeExplorerCls)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block container" id="cbse-classes">
+      <div class="section-header">
+        <div>
+          <h2>Choose Your CBSE Class</h2>
+          <p>Dedicated NCERT modules for Maths, Science, Social Science, English, and Hindi.</p>
         </div>
       </div>
       <div class="classes-grid">
@@ -221,8 +348,8 @@ function renderHome() {
     <section class="section-block container">
       <div class="section-header">
         <div>
-          <h2>Popular NCERT Chapters</h2>
-          <p>Jump straight into high-weightage chapters with step-by-step solved exercises & quizzes.</p>
+          <h2>Popular CBSE Chapters</h2>
+          <p>High-weightage chapters students revise most before unit tests and board exams.</p>
         </div>
       </div>
       <div class="quick-chapters-grid">
@@ -244,6 +371,64 @@ function renderHome() {
           .join('')}
       </div>
     </section>
+
+    <section class="section-block container">
+      <div class="section-header">
+        <div>
+          <h2>Why CBSE Students Prefer School Learner</h2>
+          <p>Focused purely on CBSE Class 6–10 mastery — zero distractions, zero clutter.</p>
+        </div>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">✅</span>
+          <h3>Latest NCERT Aligned</h3>
+          <p>Every chapter follows the latest CBSE & NCERT textbook structure across all 5 core subjects.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">💡</span>
+          <h3>Step-by-Step Clarity</h3>
+          <p>Solutions explain formulas, substitutions, and final answers just like full-marks board papers.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">🌙</span>
+          <h3>Night Study & Bookmarks</h3>
+          <p>Save tough questions to My Study Corner, mark finished chapters, and study comfortably in Dark Mode.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">⚡</span>
+          <h3>Fast on Any Phone</h3>
+          <p>Lightweight pages load instantly even on slow mobile networks with zero popups or sign-up walls.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block container">
+      <div class="section-header">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers for CBSE Class 6 to 10 students and parents.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is School Learner completely free for CBSE Class 6 to 10?</summary>
+          <div class="faq-answer">Yes! All NCERT solutions, chapter revision notes, formula sheets, and MCQ quizzes for Classes 6, 7, 8, 9, and 10 are 100% free with no login or subscription required.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Which subjects are covered under School Learner?</summary>
+          <div class="faq-answer">Each class (6 to 10) covers Mathematics, Science, Social Science (History, Geography, Civics/Political Science), English, and Hindi based on NCERT textbooks.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How can I revise formulas and test myself before CBSE exams?</summary>
+          <div class="faq-answer">Inside any chapter, switch between the <strong>NCERT Solutions</strong>, <strong>Notes & Formulas</strong>, and <strong>Practice Quiz</strong> tabs. You can also hide solutions first to solve questions yourself, then reveal step-by-step answers.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I save important questions or print chapter solutions as PDF?</summary>
+          <div class="faq-answer">Yes! Click <strong>☆ Save</strong> on any question to add it to your Study Corner bookmarks, or click <strong>Print / PDF</strong> inside a chapter to save a clean study sheet.</div>
+        </details>
+      </div>
+    </section>
   `;
 }
 
@@ -256,6 +441,52 @@ function attachHomeEvents() {
       openSearchModal(input.value.trim());
     });
   }
+
+  document.querySelectorAll('.trending-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      openSearchModal(chip.dataset.trend || '');
+    });
+  });
+
+  const scrollBtn = document.getElementById('scrollToClassesBtn');
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('cbse-classes')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  const finderForm = document.getElementById('quickFinderForm');
+  if (finderForm) {
+    finderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const classId = document.getElementById('finderClassSelect')?.value || '10';
+      const subjectId = document.getElementById('finderSubjectSelect')?.value || 'maths';
+      window.location.hash = `#class/${classId}/${subjectId}`;
+    });
+  }
+
+  document.querySelectorAll('[data-resource-tab]').forEach((card) => {
+    card.addEventListener('click', () => {
+      state.activeTab = card.dataset.resourceTab || 'solutions';
+    });
+  });
+
+  document.querySelectorAll('[data-explorer-class]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      state.explorerClassId = tab.dataset.explorerClass;
+      const cls = getClassById(state.explorerClassId);
+      const panel = document.getElementById('explorerPanel');
+      if (cls && panel) {
+        document.querySelectorAll('[data-explorer-class]').forEach((t) => {
+          const active = t.dataset.explorerClass === state.explorerClassId;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panel.innerHTML = renderExplorerPanel(cls);
+      }
+    });
+  });
 }
 
 function renderClassView(cls) {
