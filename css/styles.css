@@ -1170,6 +1170,97 @@ button {
   flex-shrink: 0;
 }
 
+.sidebar-exercises-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-ex-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-ex-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.sidebar-ex-link:hover {
+  border-color: var(--brand-orange);
+  color: var(--brand-orange);
+  background: var(--brand-orange-soft);
+}
+
+.sidebar-q-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-left: 4px;
+}
+
+.sidebar-q-link {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.sidebar-q-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.sidebar-q-link.active {
+  background: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .sidebar-q-link.active {
+  color: #0b1120;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+.exercise-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand-orange);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  scroll-margin-top: 96px;
+}
+
 /* Chapter Main Content */
 .chapter-content-card {
   background: var(--surface);
@@ -1376,11 +1467,17 @@ button {
   border-radius: var(--radius-md);
   background: var(--surface);
   overflow: hidden;
-  transition: border-color 0.15s ease;
+  scroll-margin-top: 96px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .qa-card.open {
   border-color: var(--primary);
+}
+
+.qa-card.active-target {
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px var(--brand-orange-soft);
 }
 
 .qa-question-head {

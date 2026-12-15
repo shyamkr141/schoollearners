@@ -24,27 +24,122 @@ export const class10Data = {
           ],
           questions: [
             {
-              id: 'c10-m-1-q1',
-              exercise: 'Exercise 1.1 • Q2(i)',
-              question: 'Find the LCM and HCF of 26 and 91 and verify that LCM × HCF = product of the two numbers.',
+              id: 'c10-m-1-ex11-q1',
+              exercise: 'Exercise 1.1 • Q1',
+              question: 'Express each number as a product of its prime factors: (i) 140  (ii) 156  (iii) 3825  (iv) 5005  (v) 7429.',
               steps: [
-                'Prime factorise: 26 = 2 × 13 and 91 = 7 × 13.',
-                'HCF(26, 91) = 13; LCM(26, 91) = 2 × 7 × 13 = 182.',
-                'HCF × LCM = 13 × 182 = 2366, and 26 × 91 = 2366. Verified.'
+                '(i) 140 = 2 × 70 = 2 × 2 × 35 = 2 × 2 × 5 × 7 = 2² × 5 × 7.',
+                '(ii) 156 = 2 × 78 = 2 × 2 × 39 = 2 × 2 × 3 × 13 = 2² × 3 × 13.',
+                '(iii) 3825 = 3 × 1275 = 3 × 3 × 425 = 3 × 3 × 5 × 85 = 3 × 3 × 5 × 5 × 17 = 3² × 5² × 17.',
+                '(iv) 5005 = 5 × 1001 = 5 × 7 × 143 = 5 × 7 × 11 × 13.',
+                '(v) 7429 = 17 × 437 = 17 × 19 × 23.'
               ],
-              answer: 'HCF = 13, LCM = 182; Verified: 13 × 182 = 26 × 91 = 2366.'
+              answer: '(i) 2² × 5 × 7,  (ii) 2² × 3 × 13,  (iii) 3² × 5² × 17,  (iv) 5 × 7 × 11 × 13,  (v) 17 × 19 × 23'
             },
             {
-              id: 'c10-m-1-q2',
+              id: 'c10-m-1-ex11-q2',
+              exercise: 'Exercise 1.1 • Q2',
+              question: 'Find the LCM and HCF of the following pairs of integers and verify that LCM × HCF = product of the two numbers: (i) 26 and 91  (ii) 510 and 92  (iii) 336 and 54.',
+              steps: [
+                '(i) 26 = 2 × 13 and 91 = 7 × 13. HCF = 13, LCM = 2 × 7 × 13 = 182. Check: LCM × HCF = 182 × 13 = 2366; Product = 26 × 91 = 2366 (Verified).',
+                '(ii) 510 = 2 × 3 × 5 × 17 and 92 = 2² × 23. HCF = 2, LCM = 2² × 3 × 5 × 17 × 23 = 23460. Check: LCM × HCF = 23460 × 2 = 46920; Product = 510 × 92 = 46920 (Verified).',
+                '(iii) 336 = 2⁴ × 3 × 7 and 54 = 2 × 3³. HCF = 2 × 3 = 6, LCM = 2⁴ × 3³ × 7 = 3024. Check: LCM × HCF = 3024 × 6 = 18144; Product = 336 × 54 = 18144 (Verified).'
+              ],
+              answer: '(i) HCF = 13, LCM = 182;  (ii) HCF = 2, LCM = 23460;  (iii) HCF = 6, LCM = 3024 (all verified)'
+            },
+            {
+              id: 'c10-m-1-ex11-q3',
+              exercise: 'Exercise 1.1 • Q3',
+              question: 'Find the LCM and HCF of the following integers by applying the prime factorisation method: (i) 12, 15 and 21  (ii) 17, 23 and 29  (iii) 8, 9 and 25.',
+              steps: [
+                '(i) 12 = 2² × 3,  15 = 3 × 5,  21 = 3 × 7. Common prime factor = 3 ⇒ HCF = 3. Greatest powers: LCM = 2² × 3 × 5 × 7 = 420.',
+                '(ii) 17 = 17,  23 = 23,  29 = 29 (all are prime numbers with no common factor other than 1) ⇒ HCF = 1. LCM = 17 × 23 × 29 = 11339.',
+                '(iii) 8 = 2³,  9 = 3²,  25 = 5² (no common prime factor) ⇒ HCF = 1. LCM = 2³ × 3² × 5² = 8 × 9 × 25 = 1800.'
+              ],
+              answer: '(i) HCF = 3, LCM = 420;  (ii) HCF = 1, LCM = 11339;  (iii) HCF = 1, LCM = 1800'
+            },
+            {
+              id: 'c10-m-1-ex11-q4',
+              exercise: 'Exercise 1.1 • Q4',
+              question: 'Given that HCF(306, 657) = 9, find LCM(306, 657).',
+              steps: [
+                'We know that for two positive integers a and b: HCF(a, b) × LCM(a, b) = a × b.',
+                'Substitute a = 306, b = 657, and HCF = 9: 9 × LCM(306, 657) = 306 × 657.',
+                'LCM(306, 657) = (306 × 657) / 9 = 34 × 657 = 22338.'
+              ],
+              answer: 'LCM(306, 657) = 22338'
+            },
+            {
+              id: 'c10-m-1-ex11-q5',
+              exercise: 'Exercise 1.1 • Q5',
+              question: 'Check whether 6ⁿ can end with the digit 0 for any natural number n.',
+              steps: [
+                'If a number ends with the digit 0, it must be divisible by 10, i.e., its prime factorisation must contain both 2 and 5.',
+                'Write the prime factorisation of 6ⁿ: 6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ.',
+                'The only primes in the factorisation of 6ⁿ are 2 and 3; 5 does not occur.',
+                'By the uniqueness of the Fundamental Theorem of Arithmetic, no other prime factor exists in 6ⁿ. Hence, 6ⁿ cannot end with the digit 0 for any natural number n.'
+              ],
+              answer: 'No, 6ⁿ cannot end with the digit 0 for any natural number n.'
+            },
+            {
+              id: 'c10-m-1-ex11-q6',
+              exercise: 'Exercise 1.1 • Q6',
+              question: 'Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.',
+              steps: [
+                'Recall that a composite number has at least one factor other than 1 and itself.',
+                'Part 1: Take 13 common in 7 × 11 × 13 + 13 = 13 × (7 × 11 + 1) = 13 × (77 + 1) = 13 × 78 = 13 × 2 × 3 × 13. Since it has prime factors 2, 3, and 13, it is composite.',
+                'Part 2: Take 5 common in 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 = 5 × (7 × 6 × 4 × 3 × 2 × 1 + 1) = 5 × (1008 + 1) = 5 × 1009. Since it is a product of two integers greater than 1 (5 and 1009), it is composite.'
+              ],
+              answer: 'Both expressions factor into products of integers greater than 1 (13 × 78 and 5 × 1009), so both are composite numbers.'
+            },
+            {
+              id: 'c10-m-1-ex11-q7',
+              exercise: 'Exercise 1.1 • Q7',
+              question: 'There is a circular path around a sports field. Sonia takes 18 minutes to drive one round of the field, while Ravi takes 12 minutes for the same. Suppose they both start at the same point and at the same time, and go in the same direction. After how many minutes will they meet again at the starting point?',
+              steps: [
+                'They will meet again at the starting point after a time equal to the LCM of 18 minutes and 12 minutes.',
+                'Prime factorise both times: 18 = 2 × 3² and 12 = 2² × 3.',
+                'Take the highest power of each prime factor: LCM(18, 12) = 2² × 3² = 4 × 9 = 36.'
+              ],
+              answer: 'They will meet again at the starting point after 36 minutes.'
+            },
+            {
+              id: 'c10-m-1-ex12-q1',
               exercise: 'Exercise 1.2 • Q1',
               question: 'Prove that √5 is irrational.',
               steps: [
-                'Assume √5 = a/b where a, b are coprime integers (b ≠ 0).',
-                'Squaring both sides: 5b² = a², so 5 divides a², hence 5 divides a. Let a = 5c.',
-                'Substituting: 5b² = 25c² ⇒ b² = 5c², so 5 divides b as well.',
-                'This contradicts that a and b are coprime. Hence √5 is irrational.'
+                'Assume to the contrary that √5 is rational. Then √5 = a/b where a and b are coprime integers (b ≠ 0).',
+                'Squaring both sides: 5 = a²/b² ⇒ a² = 5b².',
+                'Thus 5 divides a², which implies 5 divides a (by Theorem 1.2). Let a = 5c for some integer c.',
+                'Substitute a = 5c into a² = 5b²: (5c)² = 5b² ⇒ 25c² = 5b² ⇒ b² = 5c².',
+                'Thus 5 divides b², so 5 divides b. Hence a and b share 5 as a common factor, contradicting that a and b are coprime.',
+                'Therefore, our assumption is false and √5 is irrational.'
               ],
               answer: 'Proved by contradiction that √5 is irrational.'
+            },
+            {
+              id: 'c10-m-1-ex12-q2',
+              exercise: 'Exercise 1.2 • Q2',
+              question: 'Prove that 3 + 2√5 is irrational.',
+              steps: [
+                'Assume to the contrary that 3 + 2√5 is rational. Then 3 + 2√5 = a/b where a and b are coprime integers (b ≠ 0).',
+                'Rearrange to isolate √5: 2√5 = (a/b) − 3 = (a − 3b) / b.',
+                'Divide by 2: √5 = (a − 3b) / (2b).',
+                'Since a and b are integers, (a − 3b)/(2b) is a rational number, which implies √5 is rational.',
+                'This contradicts the fact that √5 is irrational. Hence, 3 + 2√5 is irrational.'
+              ],
+              answer: 'Proved by contradiction that 3 + 2√5 is irrational.'
+            },
+            {
+              id: 'c10-m-1-ex12-q3',
+              exercise: 'Exercise 1.2 • Q3',
+              question: 'Prove that the following are irrationals: (i) 1/√2  (ii) 7√5  (iii) 6 + √2.',
+              steps: [
+                '(i) Let 1/√2 = a/b (a, b coprime integers, a ≠ 0, b ≠ 0). Taking reciprocals: √2 = b/a. Since b/a is rational, √2 would be rational—contradicting that √2 is irrational. Thus 1/√2 is irrational.',
+                '(ii) Let 7√5 = a/b (a, b coprime integers, b ≠ 0). Rearranging: √5 = a/(7b). Since a/(7b) is rational, √5 would be rational—contradicting that √5 is irrational. Thus 7√5 is irrational.',
+                '(iii) Let 6 + √2 = a/b (a, b coprime integers, b ≠ 0). Rearranging: √2 = (a/b) − 6 = (a − 6b)/b. Since (a − 6b)/b is rational, √2 would be rational—contradicting that √2 is irrational. Thus 6 + √2 is irrational.'
+              ],
+              answer: 'All three — (i) 1/√2, (ii) 7√5, and (iii) 6 + √2 — are proved irrational by contradiction.'
             }
           ],
           quiz: [
@@ -53,6 +148,12 @@ export const class10Data = {
               options: ['22338', '11169', '20104', '24560'],
               correct: 0,
               explanation: 'LCM = (306 × 657) / 9 = 34 × 657 = 22338.'
+            },
+            {
+              q: 'For any natural number n, 6ⁿ always ends with which digit?',
+              options: ['0', '2', '6', '8'],
+              correct: 2,
+              explanation: '6¹ = 6, 6² = 36, 6³ = 216 — any natural power of 6 ends with 6, never 0.'
             }
           ]
         },

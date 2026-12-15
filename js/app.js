@@ -56,6 +56,7 @@ const state = {
   completedChapters: new Set(loadJSON(STORAGE_KEYS.completed, [])),
   bookmarkedQuestions: loadJSON(STORAGE_KEYS.bookmarks, []),
   activeTab: 'solutions',
+  activeQuestionId: null,
   explorerClassId: '10',
   openSolutions: new Set(),
   searchFilterClass: 'all',
@@ -721,12 +722,39 @@ function renderSubjectView(cls, subj) {
   `;
 }
 
+function groupChapterQuestions(questions) {
+  const groups = [];
+  const byTitle = new Map();
+
+  questions.forEach((q, idx) => {
+    const raw = q.exercise || 'Practice';
+    const parts = raw.split('•').map((p) => p.trim());
+    const exTitle = parts[0] || raw;
+    const qLabel = parts[1] || `Q${idx + 1}`;
+
+    let group = byTitle.get(exTitle);
+    if (!group) {
+      group = {
+        id: `ex-${groups.length}`,
+        title: exTitle,
+        items: []
+      };
+      byTitle.set(exTitle, group);
+      groups.push(group);
+    }
+    group.items.push({ q, label: qLabel, globalIndex: idx });
+  });
+
+  return groups;
+}
+
 function renderChapterView(cls, subj, ch) {
   const key = chapterKey(cls.id, subj.id, ch.id);
   const isCompleted = state.completedChapters.has(key);
   const idx = subj.chapters.findIndex((c) => c.id === ch.id);
   const prevCh = idx > 0 ? subj.chapters[idx - 1] : null;
   const nextCh = idx < subj.chapters.length - 1 ? subj.chapters[idx + 1] : null;
+  const exerciseGroups = groupChapterQuestions(ch.questions || []);
 
   return `
     <div class="container">
@@ -741,7 +769,40 @@ function renderChapterView(cls, subj, ch) {
       </nav>
 
       <div class="chapter-layout">
-        <aside class="chapter-sidebar" aria-label="Chapter List">
+        <aside class="chapter-sidebar" aria-label="Exercises, Questions and Chapters">
+          ${
+            exerciseGroups.length
+              ? `
+            <div class="sidebar-exercises-wrap">
+              <h2 class="sidebar-heading">Exercises &amp; Questions</h2>
+              ${exerciseGroups
+                .map(
+                  (grp) => `
+                  <div class="sidebar-ex-group">
+                    <button type="button" class="sidebar-ex-link" data-jump-ex="${escapeHtml(grp.id)}">
+                      <span>${escapeHtml(grp.title)}</span>
+                      <span class="pill-tag">${grp.items.length} Q</span>
+                    </button>
+                    <div class="sidebar-q-grid">
+                      ${grp.items
+                        .map(
+                          (item) => `
+                          <button type="button" class="sidebar-q-link ${state.activeQuestionId === item.q.id ? 'active' : ''}" data-jump-qid="${escapeHtml(item.q.id)}" title="${escapeHtml(item.q.question)}">
+                            ${escapeHtml(item.label)}
+                          </button>
+                        `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+            <div class="sidebar-divider"></div>
+          `
+              : ''
+          }
           <h2 class="sidebar-heading">${escapeHtml(cls.name)} • ${escapeHtml(subj.name)}</h2>
           <div class="sidebar-chapter-list">
             ${subj.chapters
@@ -830,39 +891,52 @@ function renderChapterView(cls, subj, ch) {
 }
 
 function renderSolutionsTab(cls, subj, ch) {
+  const exerciseGroups = groupChapterQuestions(ch.questions || []);
+
   return `
     <div class="questions-list">
-      ${ch.questions
-        .map((q, index) => {
-          const isOpen = state.openSolutions.has(q.id) || index === 0;
-          const isSaved = state.bookmarkedQuestions.some((b) => b.id === q.id);
-          return `
-            <section class="qa-card ${isOpen ? 'open' : ''}" data-qid="${escapeHtml(q.id)}">
-              <div class="qa-question-head">
-                <div class="qa-top-row">
-                  <span class="qa-exercise-badge">${escapeHtml(q.exercise)}</span>
-                  <button type="button" class="bookmark-q-btn ${isSaved ? 'saved' : ''}" data-bookmark-qid="${escapeHtml(q.id)}">
-                    ${isSaved ? '★ Saved' : '☆ Save'}
-                  </button>
-                </div>
-                <h3 class="qa-question-text">Q${index + 1}. ${escapeHtml(q.question)}</h3>
-                <div class="qa-toggle-row">
-                  <button type="button" class="toggle-solution-btn" data-toggle-qid="${escapeHtml(q.id)}" aria-expanded="${isOpen}">
-                    ${isOpen ? 'Hide Step-by-Step Solution ▲' : 'View Step-by-Step Solution ▼'}
-                  </button>
-                </div>
-              </div>
-              <div class="qa-solution-body" ${isOpen ? '' : 'hidden'}>
-                <ol class="solution-steps">
-                  ${q.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
-                </ol>
-                <div class="final-answer-box">
-                  <strong>Answer:</strong> ${escapeHtml(q.answer)}
-                </div>
-              </div>
-            </section>
-          `;
-        })
+      ${exerciseGroups
+        .map(
+          (grp) => `
+          <div class="exercise-group-heading" id="${escapeHtml(grp.id)}">
+            <span>${escapeHtml(grp.title)}</span>
+            <span class="pill-tag primary">${grp.items.length} ${grp.items.length === 1 ? 'Question' : 'Questions'}</span>
+          </div>
+          ${grp.items
+            .map(({ q, label, globalIndex }) => {
+              const isOpen = state.openSolutions.has(q.id) || globalIndex === 0;
+              const isSaved = state.bookmarkedQuestions.some((b) => b.id === q.id);
+              const isTargeted = state.activeQuestionId === q.id;
+              return `
+                <section class="qa-card ${isOpen ? 'open' : ''} ${isTargeted ? 'active-target' : ''}" data-qid="${escapeHtml(q.id)}">
+                  <div class="qa-question-head">
+                    <div class="qa-top-row">
+                      <span class="qa-exercise-badge">${escapeHtml(q.exercise)}</span>
+                      <button type="button" class="bookmark-q-btn ${isSaved ? 'saved' : ''}" data-bookmark-qid="${escapeHtml(q.id)}">
+                        ${isSaved ? '★ Saved' : '☆ Save'}
+                      </button>
+                    </div>
+                    <h3 class="qa-question-text">${escapeHtml(label)}. ${escapeHtml(q.question)}</h3>
+                    <div class="qa-toggle-row">
+                      <button type="button" class="toggle-solution-btn" data-toggle-qid="${escapeHtml(q.id)}" aria-expanded="${isOpen}">
+                        ${isOpen ? 'Hide Step-by-Step Solution ▲' : 'View Step-by-Step Solution ▼'}
+                      </button>
+                    </div>
+                  </div>
+                  <div class="qa-solution-body" ${isOpen ? '' : 'hidden'}>
+                    <ol class="solution-steps">
+                      ${q.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
+                    </ol>
+                    <div class="final-answer-box">
+                      <strong>Answer:</strong> ${escapeHtml(q.answer)}
+                    </div>
+                  </div>
+                </section>
+              `;
+            })
+            .join('')}
+        `
+        )
         .join('')}
     </div>
   `;
@@ -945,6 +1019,31 @@ function attachChapterEvents(cls, subj, ch) {
     btn.addEventListener('click', () => {
       state.activeTab = btn.dataset.tab;
       render();
+    });
+  });
+
+  document.querySelectorAll('[data-jump-ex]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const exId = btn.dataset.jumpEx;
+      state.activeTab = 'solutions';
+      state.activeQuestionId = null;
+      render();
+      setTimeout(() => {
+        document.getElementById(exId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 20);
+    });
+  });
+
+  document.querySelectorAll('[data-jump-qid]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.jumpQid;
+      state.activeTab = 'solutions';
+      state.activeQuestionId = qid;
+      state.openSolutions.add(qid);
+      render();
+      setTimeout(() => {
+        document.querySelector(`.qa-card[data-qid="${qid}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 20);
     });
   });
 
@@ -1205,6 +1304,7 @@ function init() {
   });
 
   window.addEventListener('hashchange', () => {
+    state.activeQuestionId = null;
     window.scrollTo(0, 0);
     render();
   });
