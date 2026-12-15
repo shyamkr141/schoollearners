@@ -14,6 +14,41 @@ const STORAGE_KEYS = {
   bookmarks: 'sl_bookmarked_questions_v1'
 };
 
+const RESOURCE_TOPICS = {
+  solutions: {
+    id: 'solutions',
+    title: 'NCERT Solutions',
+    icon: '📘',
+    tab: 'solutions',
+    buttonSuffix: 'NCERT Solutions',
+    subtitle: 'Select your class (Class 10 to 6) and choose any subject to read step-by-step NCERT exercise & in-text solutions.'
+  },
+  notes: {
+    id: 'notes',
+    title: 'Revision Notes & Formulas',
+    icon: '📝',
+    tab: 'notes',
+    buttonSuffix: 'Notes & Formulas',
+    subtitle: 'Select your class (Class 10 to 6) and choose any subject for chapter summaries, key concepts, and formula sheets.'
+  },
+  quiz: {
+    id: 'quiz',
+    title: 'Practice MCQs & Quizzes',
+    icon: '🎯',
+    tab: 'quiz',
+    buttonSuffix: 'Practice Quiz',
+    subtitle: 'Select your class (Class 10 to 6) and choose any subject to test yourself with CBSE-pattern MCQs and instant answers.'
+  },
+  print: {
+    id: 'print',
+    title: 'Printable Study Sheets',
+    icon: '🖨️',
+    tab: 'solutions',
+    buttonSuffix: 'Study Sheets',
+    subtitle: 'Select your class (Class 10 to 6) and open any subject chapter to save or print clean step-by-step PDF study sheets.'
+  }
+};
+
 const searchIndex = buildSearchIndex();
 
 const state = {
@@ -79,6 +114,9 @@ function parseRoute() {
   if (!hash || hash === 'home') return { view: 'home' };
 
   const parts = hash.split('/').filter(Boolean);
+  if (parts[0] === 'resource' && parts[1]) {
+    return { view: 'resource', topicId: parts[1] };
+  }
   if (parts[0] === 'class' && parts[1]) {
     const classId = parts[1];
     const subjectId = parts[2] || null;
@@ -101,6 +139,15 @@ function render() {
     document.title = 'School Learner — Free CBSE & NCERT Solutions (Class 6 to 10)';
     app.innerHTML = renderHome();
     attachHomeEvents();
+    return;
+  }
+
+  if (route.view === 'resource') {
+    const topic = RESOURCE_TOPICS[route.topicId];
+    if (!topic) return redirectHome();
+    document.title = `${topic.title} (Class 10 to 6) — School Learner`;
+    app.innerHTML = renderResourceView(topic);
+    attachResourceEvents(topic);
     return;
   }
 
@@ -270,25 +317,25 @@ function renderHome() {
         </div>
       </div>
       <div class="resource-strip-grid">
-        <a href="#class/10/maths/ch2" class="resource-card" data-resource-tab="solutions">
+        <a href="#resource/solutions" class="resource-card">
           <span class="resource-icon" aria-hidden="true">📘</span>
           <h3>NCERT Solutions</h3>
           <p>Clear step-by-step solved exercise & in-text questions written in CBSE marking style.</p>
           <span class="resource-cta">View Solutions →</span>
         </a>
-        <a href="#class/10/science/ch2" class="resource-card" data-resource-tab="notes">
+        <a href="#resource/notes" class="resource-card">
           <span class="resource-icon" aria-hidden="true">📝</span>
           <h3>Revision Notes & Formulas</h3>
           <p>Crisp chapter summaries, chemical equations, and math formulas for fast exam revision.</p>
           <span class="resource-cta">Open Formula Sheets →</span>
         </a>
-        <a href="#class/9/science/ch1" class="resource-card" data-resource-tab="quiz">
+        <a href="#resource/quiz" class="resource-card">
           <span class="resource-icon" aria-hidden="true">🎯</span>
           <h3>Practice MCQs & Quizzes</h3>
           <p>Test your chapter clarity immediately with CBSE-pattern MCQs and instant explanations.</p>
           <span class="resource-cta">Take a Chapter Quiz →</span>
         </a>
-        <a href="#class/8/maths/ch3" class="resource-card" data-resource-tab="solutions">
+        <a href="#resource/print" class="resource-card">
           <span class="resource-icon" aria-hidden="true">🖨️</span>
           <h3>Printable Study Sheets</h3>
           <p>Save any chapter’s complete Q&A solutions as a clean PDF using one-click Print / PDF.</p>
@@ -485,6 +532,87 @@ function attachHomeEvents() {
         });
         panel.innerHTML = renderExplorerPanel(cls);
       }
+    });
+  });
+}
+
+function renderResourceView(topic) {
+  const classes10To6 = [...CLASSES].reverse();
+
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home">Home</a>
+        <span>/</span>
+        <span class="crumb-current">${escapeHtml(topic.title)}</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">CBSE • Class 10 to Class 6</span>
+          <h1>${topic.icon} ${escapeHtml(topic.title)}</h1>
+          <p>${escapeHtml(topic.subtitle)}</p>
+        </div>
+        <a href="#home" class="btn">← Back to Home</a>
+      </section>
+
+      <div class="resource-topic-tabs" role="navigation" aria-label="Study Material Categories">
+        ${Object.values(RESOURCE_TOPICS)
+          .map(
+            (t) => `
+            <a href="#resource/${t.id}" class="explorer-tab ${t.id === topic.id ? 'active' : ''}">
+              ${t.icon} ${escapeHtml(t.title)}
+            </a>
+          `
+          )
+          .join('')}
+      </div>
+
+      <div class="resource-classes-grid">
+        ${classes10To6
+          .map((cls) => {
+            const chCount = cls.subjects.reduce((acc, s) => acc + s.chapters.length, 0);
+            return `
+              <section class="resource-class-card" style="--card-accent: ${cls.accent}; --card-soft: ${cls.soft}">
+                <div class="resource-class-head">
+                  <div class="resource-class-title-wrap">
+                    <span class="class-badge">${cls.id}th</span>
+                    <div>
+                      <h2>${escapeHtml(cls.name)} ${escapeHtml(topic.title)}</h2>
+                      <p>${escapeHtml(cls.tagline)}</p>
+                    </div>
+                  </div>
+                  <span class="pill-tag">${cls.subjects.length} Subjects • ${chCount} Chapters</span>
+                </div>
+
+                <div class="resource-subject-buttons">
+                  ${cls.subjects
+                    .map(
+                      (subj) => `
+                      <a href="#class/${cls.id}/${subj.id}" class="subject-action-btn" data-set-tab="${topic.tab}">
+                        <span class="subject-action-left">
+                          <span aria-hidden="true">${subj.icon}</span>
+                          <span>${escapeHtml(subj.name)} ${escapeHtml(topic.buttonSuffix)}</span>
+                        </span>
+                        <span class="subject-action-arrow" aria-hidden="true">→</span>
+                      </a>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </section>
+            `;
+          })
+          .join('')}
+      </div>
+    </div>
+  `;
+}
+
+function attachResourceEvents(topic) {
+  document.querySelectorAll('[data-set-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.setTab || topic.tab || 'solutions';
     });
   });
 }
