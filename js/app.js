@@ -890,6 +890,81 @@ function renderChapterView(cls, subj, ch) {
   `;
 }
 
+function renderSolutionSteps(steps = []) {
+  if (!steps.length) return '';
+  return `
+    <div class="solution-steps-rich">
+      ${steps
+        .map((step, i) => {
+          if (typeof step === 'string') {
+            return `
+              <div class="rich-step">
+                <span class="step-num-pill">${i + 1}</span>
+                <div class="rich-step-body"><span>${escapeHtml(step)}</span></div>
+              </div>
+            `;
+          }
+          const mathLines = Array.isArray(step.math) ? step.math : step.math ? [step.math] : [];
+          return `
+            <div class="rich-step">
+              <span class="step-num-pill">${i + 1}</span>
+              <div class="rich-step-body">
+                ${step.title ? `<div class="rich-step-title">${escapeHtml(step.title)}</div>` : ''}
+                ${step.text ? `<div>${escapeHtml(step.text)}</div>` : ''}
+                ${
+                  mathLines.length
+                    ? `<div class="math-box">${mathLines.map((m) => `<div class="math-line">${escapeHtml(m)}</div>`).join('')}</div>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+function renderSolutionBody(q) {
+  const conceptHtml = q.concept
+    ? `<div class="solution-concept-box"><strong>💡 Concept / Approach:</strong> ${escapeHtml(q.concept)}</div>`
+    : '';
+
+  const partsHtml =
+    Array.isArray(q.parts) && q.parts.length
+      ? `
+      <div class="solution-parts-list">
+        ${q.parts
+          .map(
+            (part) => `
+            <div class="solution-part-card">
+              <div class="solution-part-head">
+                <span class="part-badge">${escapeHtml(part.label)}</span>
+                <span>${escapeHtml(part.title)}</span>
+              </div>
+              ${renderSolutionSteps(part.steps || [])}
+              ${part.result ? `<div class="part-result"><strong>Result:</strong> ${escapeHtml(part.result)}</div>` : ''}
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    `
+      : '';
+
+  const stepsHtml = renderSolutionSteps(q.steps || []);
+  const answerLabel = q.conclusionLabel || 'Answer';
+
+  return `
+    ${conceptHtml}
+    ${stepsHtml}
+    ${partsHtml}
+    <div class="final-answer-box">
+      <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeHtml(q.answer)}
+    </div>
+  `;
+}
+
 function renderSolutionsTab(cls, subj, ch) {
   const exerciseGroups = groupChapterQuestions(ch.questions || []);
 
@@ -924,12 +999,7 @@ function renderSolutionsTab(cls, subj, ch) {
                     </div>
                   </div>
                   <div class="qa-solution-body" ${isOpen ? '' : 'hidden'}>
-                    <ol class="solution-steps">
-                      ${q.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
-                    </ol>
-                    <div class="final-answer-box">
-                      <strong>Answer:</strong> ${escapeHtml(q.answer)}
-                    </div>
+                    ${renderSolutionBody(q)}
                   </div>
                 </section>
               `;

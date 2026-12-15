@@ -57,6 +57,19 @@ export function getDatasetStats() {
   };
 }
 
+function extractStepsText(steps = []) {
+  return steps
+    .map((s) => (typeof s === 'string' ? s : [s.title, s.text, ...(s.math || [])].filter(Boolean).join(' ')))
+    .join(' ');
+}
+
+function extractQuestionSearchText(q) {
+  const partsText = (q.parts || [])
+    .map((p) => `${p.label || ''} ${p.title || ''} ${extractStepsText(p.steps)} ${p.result || ''}`)
+    .join(' ');
+  return `${q.concept || ''} ${extractStepsText(q.steps)} ${partsText}`;
+}
+
 /**
  * Build a flat searchable list of chapters and questions for instant global search.
  */
@@ -92,7 +105,7 @@ export function buildSearchIndex() {
             title: q.question,
             subtitle: `${cls.name} • ${subj.name} • Ch ${ch.number}: ${ch.title} (${q.exercise})`,
             route: chapterRoute,
-            searchText: `${cls.name} ${subj.name} ${ch.title} ${q.exercise} ${q.question} ${q.answer} ${q.steps.join(' ')}`.toLowerCase()
+            searchText: `${cls.name} ${subj.name} ${ch.title} ${q.exercise} ${q.question} ${q.answer} ${extractQuestionSearchText(q)}`.toLowerCase()
           });
         }
       }

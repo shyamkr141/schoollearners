@@ -27,45 +27,312 @@ export const class10Data = {
               id: 'c10-m-1-ex11-q1',
               exercise: 'Exercise 1.1 • Q1',
               question: 'Express each number as a product of its prime factors: (i) 140  (ii) 156  (iii) 3825  (iv) 5005  (v) 7429.',
-              steps: [
-                '(i) 140 = 2 × 70 = 2 × 2 × 35 = 2 × 2 × 5 × 7 = 2² × 5 × 7.',
-                '(ii) 156 = 2 × 78 = 2 × 2 × 39 = 2 × 2 × 3 × 13 = 2² × 3 × 13.',
-                '(iii) 3825 = 3 × 1275 = 3 × 3 × 425 = 3 × 3 × 5 × 85 = 3 × 3 × 5 × 5 × 17 = 3² × 5² × 17.',
-                '(iv) 5005 = 5 × 1001 = 5 × 7 × 143 = 5 × 7 × 11 × 13.',
-                '(v) 7429 = 17 × 437 = 17 × 19 × 23.'
+              concept: 'Fundamental Theorem of Arithmetic — Divide step-by-step by the smallest prime divisor (2, 3, 5, 7, 11, 13, 17, 19, 23...) until the quotient becomes 1.',
+              parts: [
+                {
+                  label: '(i)',
+                  title: 'Prime Factorisation of 140',
+                  steps: [
+                    {
+                      title: 'Divide successively by prime factors',
+                      math: [
+                        '140 ÷ 2 = 70',
+                        ' 70 ÷ 2 = 35',
+                        ' 35 ÷ 5 = 7',
+                        '  7 ÷ 7 = 1'
+                      ]
+                    },
+                    {
+                      title: 'Write in exponential prime form',
+                      math: ['140 = 2 × 2 × 5 × 7 = 2² × 5 × 7']
+                    }
+                  ],
+                  result: '140 = 2² × 5 × 7'
+                },
+                {
+                  label: '(ii)',
+                  title: 'Prime Factorisation of 156',
+                  steps: [
+                    {
+                      title: 'Divide successively by prime factors',
+                      math: [
+                        '156 ÷ 2 = 78',
+                        ' 78 ÷ 2 = 39',
+                        ' 39 ÷ 3 = 13',
+                        ' 13 ÷ 13 = 1'
+                      ]
+                    },
+                    {
+                      title: 'Write in exponential prime form',
+                      math: ['156 = 2 × 2 × 3 × 13 = 2² × 3 × 13']
+                    }
+                  ],
+                  result: '156 = 2² × 3 × 13'
+                },
+                {
+                  label: '(iii)',
+                  title: 'Prime Factorisation of 3825',
+                  steps: [
+                    {
+                      title: 'Divide successively by prime factors',
+                      math: [
+                        '3825 ÷ 3  = 1275',
+                        '1275 ÷ 3  = 425',
+                        ' 425 ÷ 5  = 85',
+                        '  85 ÷ 5  = 17',
+                        '  17 ÷ 17 = 1'
+                      ]
+                    },
+                    {
+                      title: 'Write in exponential prime form',
+                      math: ['3825 = 3 × 3 × 5 × 5 × 17 = 3² × 5² × 17']
+                    }
+                  ],
+                  result: '3825 = 3² × 5² × 17'
+                },
+                {
+                  label: '(iv)',
+                  title: 'Prime Factorisation of 5005',
+                  steps: [
+                    {
+                      title: 'Divide successively by prime factors',
+                      math: [
+                        '5005 ÷ 5  = 1001',
+                        '1001 ÷ 7  = 143',
+                        ' 143 ÷ 11 = 13',
+                        '  13 ÷ 13 = 1'
+                      ]
+                    },
+                    {
+                      title: 'Write as product of primes',
+                      math: ['5005 = 5 × 7 × 11 × 13']
+                    }
+                  ],
+                  result: '5005 = 5 × 7 × 11 × 13'
+                },
+                {
+                  label: '(v)',
+                  title: 'Prime Factorisation of 7429',
+                  steps: [
+                    {
+                      title: 'Divide successively by prime factors',
+                      math: [
+                        '7429 ÷ 17 = 437',
+                        ' 437 ÷ 19 = 23',
+                        '  23 ÷ 23 = 1'
+                      ]
+                    },
+                    {
+                      title: 'Write as product of primes',
+                      math: ['7429 = 17 × 19 × 23']
+                    }
+                  ],
+                  result: '7429 = 17 × 19 × 23'
+                }
               ],
-              answer: '(i) 2² × 5 × 7,  (ii) 2² × 3 × 13,  (iii) 3² × 5² × 17,  (iv) 5 × 7 × 11 × 13,  (v) 17 × 19 × 23'
+              answer: '(i) 2² × 5 × 7   (ii) 2² × 3 × 13   (iii) 3² × 5² × 17   (iv) 5 × 7 × 11 × 13   (v) 17 × 19 × 23'
             },
             {
               id: 'c10-m-1-ex11-q2',
               exercise: 'Exercise 1.1 • Q2',
               question: 'Find the LCM and HCF of the following pairs of integers and verify that LCM × HCF = product of the two numbers: (i) 26 and 91  (ii) 510 and 92  (iii) 336 and 54.',
-              steps: [
-                '(i) 26 = 2 × 13 and 91 = 7 × 13. HCF = 13, LCM = 2 × 7 × 13 = 182. Check: LCM × HCF = 182 × 13 = 2366; Product = 26 × 91 = 2366 (Verified).',
-                '(ii) 510 = 2 × 3 × 5 × 17 and 92 = 2² × 23. HCF = 2, LCM = 2² × 3 × 5 × 17 × 23 = 23460. Check: LCM × HCF = 23460 × 2 = 46920; Product = 510 × 92 = 46920 (Verified).',
-                '(iii) 336 = 2⁴ × 3 × 7 and 54 = 2 × 3³. HCF = 2 × 3 = 6, LCM = 2⁴ × 3³ × 7 = 3024. Check: LCM × HCF = 3024 × 6 = 18144; Product = 336 × 54 = 18144 (Verified).'
+              concept: 'HCF = Product of smallest powers of common prime factors; LCM = Product of greatest powers of each prime factor involved.',
+              parts: [
+                {
+                  label: '(i)',
+                  title: '26 and 91',
+                  steps: [
+                    {
+                      title: 'Prime Factorisation',
+                      math: [
+                        '26 = 2¹ × 13¹',
+                        '91 = 7¹ × 13¹'
+                      ]
+                    },
+                    {
+                      title: 'Find HCF and LCM',
+                      math: [
+                        'HCF(26, 91) = 13',
+                        'LCM(26, 91) = 2 × 7 × 13 = 182'
+                      ]
+                    },
+                    {
+                      title: 'Verification: LCM × HCF = Product of numbers',
+                      math: [
+                        'LHS = LCM × HCF = 182 × 13 = 2366',
+                        'RHS = 26 × 91 = 2366',
+                        '∴ LHS = RHS (Verified)'
+                      ]
+                    }
+                  ],
+                  result: 'HCF = 13, LCM = 182 (Verified: 2366 = 2366)'
+                },
+                {
+                  label: '(ii)',
+                  title: '510 and 92',
+                  steps: [
+                    {
+                      title: 'Prime Factorisation',
+                      math: [
+                        '510 = 2¹ × 3¹ × 5¹ × 17¹',
+                        ' 92 = 2² × 23¹'
+                      ]
+                    },
+                    {
+                      title: 'Find HCF and LCM',
+                      math: [
+                        'HCF(510, 92) = 2¹ = 2',
+                        'LCM(510, 92) = 2² × 3 × 5 × 17 × 23 = 23460'
+                      ]
+                    },
+                    {
+                      title: 'Verification: LCM × HCF = Product of numbers',
+                      math: [
+                        'LHS = LCM × HCF = 23460 × 2 = 46920',
+                        'RHS = 510 × 92 = 46920',
+                        '∴ LHS = RHS (Verified)'
+                      ]
+                    }
+                  ],
+                  result: 'HCF = 2, LCM = 23460 (Verified: 46920 = 46920)'
+                },
+                {
+                  label: '(iii)',
+                  title: '336 and 54',
+                  steps: [
+                    {
+                      title: 'Prime Factorisation',
+                      math: [
+                        '336 = 2⁴ × 3¹ × 7¹',
+                        ' 54 = 2¹ × 3³'
+                      ]
+                    },
+                    {
+                      title: 'Find HCF and LCM',
+                      math: [
+                        'HCF(336, 54) = 2¹ × 3¹ = 6',
+                        'LCM(336, 54) = 2⁴ × 3³ × 7 = 16 × 27 × 7 = 3024'
+                      ]
+                    },
+                    {
+                      title: 'Verification: LCM × HCF = Product of numbers',
+                      math: [
+                        'LHS = LCM × HCF = 3024 × 6 = 18144',
+                        'RHS = 336 × 54 = 18144',
+                        '∴ LHS = RHS (Verified)'
+                      ]
+                    }
+                  ],
+                  result: 'HCF = 6, LCM = 3024 (Verified: 18144 = 18144)'
+                }
               ],
-              answer: '(i) HCF = 13, LCM = 182;  (ii) HCF = 2, LCM = 23460;  (iii) HCF = 6, LCM = 3024 (all verified)'
+              answer: '(i) HCF = 13, LCM = 182   (ii) HCF = 2, LCM = 23460   (iii) HCF = 6, LCM = 3024 — All verified.'
             },
             {
               id: 'c10-m-1-ex11-q3',
               exercise: 'Exercise 1.1 • Q3',
               question: 'Find the LCM and HCF of the following integers by applying the prime factorisation method: (i) 12, 15 and 21  (ii) 17, 23 and 29  (iii) 8, 9 and 25.',
-              steps: [
-                '(i) 12 = 2² × 3,  15 = 3 × 5,  21 = 3 × 7. Common prime factor = 3 ⇒ HCF = 3. Greatest powers: LCM = 2² × 3 × 5 × 7 = 420.',
-                '(ii) 17 = 17,  23 = 23,  29 = 29 (all are prime numbers with no common factor other than 1) ⇒ HCF = 1. LCM = 17 × 23 × 29 = 11339.',
-                '(iii) 8 = 2³,  9 = 3²,  25 = 5² (no common prime factor) ⇒ HCF = 1. LCM = 2³ × 3² × 5² = 8 × 9 × 25 = 1800.'
+              concept: 'For 3 integers: HCF = product of smallest powers of common primes (1 if coprime); LCM = product of greatest powers of all primes present.',
+              parts: [
+                {
+                  label: '(i)',
+                  title: '12, 15 and 21',
+                  steps: [
+                    {
+                      title: 'Prime Factorisation',
+                      math: [
+                        '12 = 2² × 3¹',
+                        '15 = 3¹ × 5¹',
+                        '21 = 3¹ × 7¹'
+                      ]
+                    },
+                    {
+                      title: 'Compute HCF and LCM',
+                      math: [
+                        'Common prime factor = 3 ⇒ HCF(12, 15, 21) = 3',
+                        'LCM(12, 15, 21) = 2² × 3 × 5 × 7 = 420'
+                      ]
+                    }
+                  ],
+                  result: 'HCF = 3, LCM = 420'
+                },
+                {
+                  label: '(ii)',
+                  title: '17, 23 and 29',
+                  steps: [
+                    {
+                      title: 'Prime Factorisation',
+                      text: '17, 23, and 29 are all prime numbers with only 1 as common factor.',
+                      math: [
+                        '17 = 1 × 17',
+                        '23 = 1 × 23',
+                        '29 = 1 × 29'
+                      ]
+                    },
+                    {
+                      title: 'Compute HCF and LCM',
+                      math: [
+                        'HCF(17, 23, 29) = 1',
+                        'LCM(17, 23, 29) = 17 × 23 × 29 = 11339'
+                      ]
+                    }
+                  ],
+                  result: 'HCF = 1, LCM = 11339'
+                },
+                {
+                  label: '(iii)',
+                  title: '8, 9 and 25',
+                  steps: [
+                    {
+                      title: 'Prime Factorisation',
+                      math: [
+                        ' 8 = 2³',
+                        ' 9 = 3²',
+                        '25 = 5²'
+                      ]
+                    },
+                    {
+                      title: 'Compute HCF and LCM',
+                      text: 'Since 8, 9, and 25 share no common prime factor, their HCF is 1.',
+                      math: [
+                        'HCF(8, 9, 25) = 1',
+                        'LCM(8, 9, 25) = 2³ × 3² × 5² = 8 × 9 × 25 = 1800'
+                      ]
+                    }
+                  ],
+                  result: 'HCF = 1, LCM = 1800'
+                }
               ],
-              answer: '(i) HCF = 3, LCM = 420;  (ii) HCF = 1, LCM = 11339;  (iii) HCF = 1, LCM = 1800'
+              answer: '(i) HCF = 3, LCM = 420   (ii) HCF = 1, LCM = 11339   (iii) HCF = 1, LCM = 1800'
             },
             {
               id: 'c10-m-1-ex11-q4',
               exercise: 'Exercise 1.1 • Q4',
               question: 'Given that HCF(306, 657) = 9, find LCM(306, 657).',
+              concept: 'For any two positive integers a and b, HCF(a, b) × LCM(a, b) = a × b.',
               steps: [
-                'We know that for two positive integers a and b: HCF(a, b) × LCM(a, b) = a × b.',
-                'Substitute a = 306, b = 657, and HCF = 9: 9 × LCM(306, 657) = 306 × 657.',
-                'LCM(306, 657) = (306 × 657) / 9 = 34 × 657 = 22338.'
+                {
+                  title: 'Given',
+                  math: [
+                    'First number (a) = 306',
+                    'Second number (b) = 657',
+                    'HCF(306, 657) = 9'
+                  ]
+                },
+                {
+                  title: 'Apply the HCF–LCM Identity',
+                  math: [
+                    'HCF(a, b) × LCM(a, b) = a × b',
+                    '9 × LCM(306, 657) = 306 × 657'
+                  ]
+                },
+                {
+                  title: 'Solve for LCM',
+                  math: [
+                    'LCM(306, 657) = (306 × 657) / 9',
+                    'LCM(306, 657) = 34 × 657 = 22338'
+                  ]
+                }
               ],
               answer: 'LCM(306, 657) = 22338'
             },
@@ -73,73 +340,243 @@ export const class10Data = {
               id: 'c10-m-1-ex11-q5',
               exercise: 'Exercise 1.1 • Q5',
               question: 'Check whether 6ⁿ can end with the digit 0 for any natural number n.',
+              concept: 'Uniqueness of Fundamental Theorem of Arithmetic — A number ending with 0 must be divisible by 10 (= 2 × 5), so 5 must appear in its prime factorisation.',
               steps: [
-                'If a number ends with the digit 0, it must be divisible by 10, i.e., its prime factorisation must contain both 2 and 5.',
-                'Write the prime factorisation of 6ⁿ: 6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ.',
-                'The only primes in the factorisation of 6ⁿ are 2 and 3; 5 does not occur.',
-                'By the uniqueness of the Fundamental Theorem of Arithmetic, no other prime factor exists in 6ⁿ. Hence, 6ⁿ cannot end with the digit 0 for any natural number n.'
+                {
+                  title: 'Condition to end with digit 0',
+                  text: 'If any number ends with the digit 0, it must be divisible by 10. That means both 2 and 5 must be present in its prime factorisation.'
+                },
+                {
+                  title: 'Prime factorisation of 6ⁿ',
+                  math: ['6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ']
+                },
+                {
+                  title: 'Check prime factors',
+                  text: 'The only primes in the factorisation of 6ⁿ are 2 and 3. The prime factor 5 is missing.'
+                },
+                {
+                  title: 'Conclusion by Fundamental Theorem of Arithmetic',
+                  text: 'Because prime factorisation is unique, no other prime (such as 5) can divide 6ⁿ. Hence, 6ⁿ can never end with the digit 0 for any natural number n.'
+                }
               ],
+              conclusionLabel: 'Conclusion',
               answer: 'No, 6ⁿ cannot end with the digit 0 for any natural number n.'
             },
             {
               id: 'c10-m-1-ex11-q6',
               exercise: 'Exercise 1.1 • Q6',
               question: 'Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.',
-              steps: [
-                'Recall that a composite number has at least one factor other than 1 and itself.',
-                'Part 1: Take 13 common in 7 × 11 × 13 + 13 = 13 × (7 × 11 + 1) = 13 × (77 + 1) = 13 × 78 = 13 × 2 × 3 × 13. Since it has prime factors 2, 3, and 13, it is composite.',
-                'Part 2: Take 5 common in 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 = 5 × (7 × 6 × 4 × 3 × 2 × 1 + 1) = 5 × (1008 + 1) = 5 × 1009. Since it is a product of two integers greater than 1 (5 and 1009), it is composite.'
+              concept: 'A composite number has more than two factors (at least one factor other than 1 and itself).',
+              parts: [
+                {
+                  label: 'Part 1',
+                  title: '7 × 11 × 13 + 13',
+                  steps: [
+                    {
+                      title: 'Factor out the common number 13',
+                      math: [
+                        '7 × 11 × 13 + 13 = 13 × (7 × 11 + 1)',
+                        '                 = 13 × (77 + 1)',
+                        '                 = 13 × 78 = 13 × 2 × 3 × 13'
+                      ]
+                    },
+                    {
+                      title: 'Reason',
+                      text: 'The expression has prime factors 2, 3, and 13 (more than two factors: 1 and itself), so it is a composite number.'
+                    }
+                  ],
+                  result: 'Composite (13 × 78)'
+                },
+                {
+                  label: 'Part 2',
+                  title: '7 × 6 × 5 × 4 × 3 × 2 × 1 + 5',
+                  steps: [
+                    {
+                      title: 'Factor out the common number 5',
+                      math: [
+                        '7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 = 5 × (7 × 6 × 4 × 3 × 2 × 1 + 1)',
+                        '                              = 5 × (1008 + 1)',
+                        '                              = 5 × 1009'
+                      ]
+                    },
+                    {
+                      title: 'Reason',
+                      text: 'Since it can be written as a product of two integers greater than 1 (5 and 1009), it has more than two factors and is therefore composite.'
+                    }
+                  ],
+                  result: 'Composite (5 × 1009)'
+                }
               ],
+              conclusionLabel: 'Conclusion',
               answer: 'Both expressions factor into products of integers greater than 1 (13 × 78 and 5 × 1009), so both are composite numbers.'
             },
             {
               id: 'c10-m-1-ex11-q7',
               exercise: 'Exercise 1.1 • Q7',
               question: 'There is a circular path around a sports field. Sonia takes 18 minutes to drive one round of the field, while Ravi takes 12 minutes for the same. Suppose they both start at the same point and at the same time, and go in the same direction. After how many minutes will they meet again at the starting point?',
+              concept: 'They will meet again at the starting point after the Least Common Multiple (LCM) of their round times.',
               steps: [
-                'They will meet again at the starting point after a time equal to the LCM of 18 minutes and 12 minutes.',
-                'Prime factorise both times: 18 = 2 × 3² and 12 = 2² × 3.',
-                'Take the highest power of each prime factor: LCM(18, 12) = 2² × 3² = 4 × 9 = 36.'
+                {
+                  title: 'Given',
+                  math: [
+                    'Time taken by Sonia for 1 round = 18 minutes',
+                    'Time taken by Ravi for 1 round  = 12 minutes'
+                  ]
+                },
+                {
+                  title: 'Prime Factorisation of 18 and 12',
+                  math: [
+                    '18 = 2 × 3 × 3 = 2¹ × 3²',
+                    '12 = 2 × 2 × 3 = 2² × 3¹'
+                  ]
+                },
+                {
+                  title: 'Calculate LCM(18, 12)',
+                  text: 'Take the greatest power of each prime factor:',
+                  math: ['LCM(18, 12) = 2² × 3² = 4 × 9 = 36']
+                }
               ],
-              answer: 'They will meet again at the starting point after 36 minutes.'
+              answer: 'Sonia and Ravi will meet again at the starting point after 36 minutes.'
             },
             {
               id: 'c10-m-1-ex12-q1',
               exercise: 'Exercise 1.2 • Q1',
               question: 'Prove that √5 is irrational.',
+              concept: 'Method of Contradiction + Theorem 1.2 (If a prime p divides a², then p divides a, where a is a positive integer).',
               steps: [
-                'Assume to the contrary that √5 is rational. Then √5 = a/b where a and b are coprime integers (b ≠ 0).',
-                'Squaring both sides: 5 = a²/b² ⇒ a² = 5b².',
-                'Thus 5 divides a², which implies 5 divides a (by Theorem 1.2). Let a = 5c for some integer c.',
-                'Substitute a = 5c into a² = 5b²: (5c)² = 5b² ⇒ 25c² = 5b² ⇒ b² = 5c².',
-                'Thus 5 divides b², so 5 divides b. Hence a and b share 5 as a common factor, contradicting that a and b are coprime.',
-                'Therefore, our assumption is false and √5 is irrational.'
+                {
+                  title: 'Suppose the contrary',
+                  text: 'Let us assume that √5 is a rational number. Then we can find integers a and b (b ≠ 0) that are coprime (their HCF is 1) such that:',
+                  math: ['√5 = a / b']
+                },
+                {
+                  title: 'Square both sides',
+                  math: [
+                    '5 = a² / b²',
+                    'a² = 5b²   ... (Equation 1)'
+                  ]
+                },
+                {
+                  title: 'Apply Theorem 1.2 to a',
+                  text: 'Since 5 divides a², 5 also divides a. So we can write a = 5c for some integer c.'
+                },
+                {
+                  title: 'Substitute a = 5c in Equation (1)',
+                  math: [
+                    '(5c)² = 5b²',
+                    '25c² = 5b²',
+                    'b² = 5c²'
+                  ]
+                },
+                {
+                  title: 'Apply Theorem 1.2 to b',
+                  text: 'This means 5 divides b², so 5 also divides b.'
+                },
+                {
+                  title: 'Contradiction',
+                  text: 'Therefore, a and b have at least 5 as a common factor. This contradicts our assumption that a and b are coprime. The contradiction arose from our wrong assumption that √5 is rational.'
+                }
               ],
-              answer: 'Proved by contradiction that √5 is irrational.'
+              conclusionLabel: 'Hence Proved',
+              answer: '√5 is an irrational number. ■'
             },
             {
               id: 'c10-m-1-ex12-q2',
               exercise: 'Exercise 1.2 • Q2',
               question: 'Prove that 3 + 2√5 is irrational.',
+              concept: 'Method of Contradiction — Isolate the irrational radical √5 on LHS and show RHS is rational, creating a contradiction.',
               steps: [
-                'Assume to the contrary that 3 + 2√5 is rational. Then 3 + 2√5 = a/b where a and b are coprime integers (b ≠ 0).',
-                'Rearrange to isolate √5: 2√5 = (a/b) − 3 = (a − 3b) / b.',
-                'Divide by 2: √5 = (a − 3b) / (2b).',
-                'Since a and b are integers, (a − 3b)/(2b) is a rational number, which implies √5 is rational.',
-                'This contradicts the fact that √5 is irrational. Hence, 3 + 2√5 is irrational.'
+                {
+                  title: 'Suppose the contrary',
+                  text: 'Let us assume that 3 + 2√5 is rational. Then there exist coprime integers a and b (b ≠ 0) such that:',
+                  math: ['3 + 2√5 = a / b']
+                },
+                {
+                  title: 'Rearrange to isolate √5',
+                  math: [
+                    '2√5 = (a / b) − 3',
+                    '2√5 = (a − 3b) / b',
+                    ' √5 = (a − 3b) / (2b)'
+                  ]
+                },
+                {
+                  title: 'Analyse both sides',
+                  text: 'Since a and b are integers (and 2b ≠ 0), (a − 3b) / (2b) is a rational number. Therefore, √5 must also be rational.'
+                },
+                {
+                  title: 'Contradiction',
+                  text: 'This contradicts the established fact that √5 is irrational. This contradiction arose because of our incorrect assumption that 3 + 2√5 is rational.'
+                }
               ],
-              answer: 'Proved by contradiction that 3 + 2√5 is irrational.'
+              conclusionLabel: 'Hence Proved',
+              answer: '3 + 2√5 is an irrational number. ■'
             },
             {
               id: 'c10-m-1-ex12-q3',
               exercise: 'Exercise 1.2 • Q3',
               question: 'Prove that the following are irrationals: (i) 1/√2  (ii) 7√5  (iii) 6 + √2.',
-              steps: [
-                '(i) Let 1/√2 = a/b (a, b coprime integers, a ≠ 0, b ≠ 0). Taking reciprocals: √2 = b/a. Since b/a is rational, √2 would be rational—contradicting that √2 is irrational. Thus 1/√2 is irrational.',
-                '(ii) Let 7√5 = a/b (a, b coprime integers, b ≠ 0). Rearranging: √5 = a/(7b). Since a/(7b) is rational, √5 would be rational—contradicting that √5 is irrational. Thus 7√5 is irrational.',
-                '(iii) Let 6 + √2 = a/b (a, b coprime integers, b ≠ 0). Rearranging: √2 = (a/b) − 6 = (a − 6b)/b. Since (a − 6b)/b is rational, √2 would be rational—contradicting that √2 is irrational. Thus 6 + √2 is irrational.'
+              concept: 'Method of Contradiction — Assume each expression equals a/b (coprime integers, b ≠ 0) and isolate √2 or √5.',
+              parts: [
+                {
+                  label: '(i)',
+                  title: 'Prove that 1 / √2 is irrational',
+                  steps: [
+                    {
+                      title: 'Assume 1/√2 is rational',
+                      text: 'Let 1/√2 = a/b where a, b are coprime integers (a ≠ 0, b ≠ 0).',
+                      math: [
+                        '1 / √2 = a / b',
+                        'Taking reciprocals: √2 = b / a'
+                      ]
+                    },
+                    {
+                      title: 'Contradiction',
+                      text: 'Since a and b are integers, b/a is rational, which implies √2 is rational. This contradicts the fact that √2 is irrational.'
+                    }
+                  ],
+                  result: 'Hence, 1/√2 is irrational. ■'
+                },
+                {
+                  label: '(ii)',
+                  title: 'Prove that 7√5 is irrational',
+                  steps: [
+                    {
+                      title: 'Assume 7√5 is rational',
+                      text: 'Let 7√5 = a/b where a, b are coprime integers (b ≠ 0).',
+                      math: [
+                        '7√5 = a / b',
+                        ' √5 = a / (7b)'
+                      ]
+                    },
+                    {
+                      title: 'Contradiction',
+                      text: 'Since a and b are integers, a/(7b) is rational, which implies √5 is rational. This contradicts the fact that √5 is irrational.'
+                    }
+                  ],
+                  result: 'Hence, 7√5 is irrational. ■'
+                },
+                {
+                  label: '(iii)',
+                  title: 'Prove that 6 + √2 is irrational',
+                  steps: [
+                    {
+                      title: 'Assume 6 + √2 is rational',
+                      text: 'Let 6 + √2 = a/b where a, b are coprime integers (b ≠ 0).',
+                      math: [
+                        '6 + √2 = a / b',
+                        '   √2 = (a / b) − 6 = (a − 6b) / b'
+                      ]
+                    },
+                    {
+                      title: 'Contradiction',
+                      text: 'Since a and b are integers, (a − 6b)/b is rational, which implies √2 is rational. This contradicts the fact that √2 is irrational.'
+                    }
+                  ],
+                  result: 'Hence, 6 + √2 is irrational. ■'
+                }
               ],
-              answer: 'All three — (i) 1/√2, (ii) 7√5, and (iii) 6 + √2 — are proved irrational by contradiction.'
+              conclusionLabel: 'Hence Proved',
+              answer: 'All three — (i) 1/√2, (ii) 7√5, and (iii) 6 + √2 — are irrational numbers. ■'
             }
           ],
           quiz: [
