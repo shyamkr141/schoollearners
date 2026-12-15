@@ -1,7 +1,7 @@
 export const class10Data = {
   id: '10',
   name: 'Class 10',
-  tagline: 'Board Exam ready solutions for Quadratics, Trigonometry, Electricity & History',
+  tagline: 'Board Exam ready NCERT solutions across Maths, Science, Social Science, English & Hindi',
   accent: '#dc2626',
   soft: '#fee2e2',
   subjects: [
@@ -10,17 +10,17 @@ export const class10Data = {
       name: 'Mathematics',
       book: 'NCERT Class 10 Mathematics',
       icon: '📐',
-      description: 'Real numbers, quadratics, arithmetic progressions, triangles, trigonometry, circles, and statistics.',
+      description: 'Complete 14 rationalized NCERT chapters from Real Numbers and Quadratics to Trigonometry, Mensuration, Statistics & Probability.',
       chapters: [
         {
           id: 'ch1',
           number: 1,
           title: 'Real Numbers',
-          summary: 'Fundamental Theorem of Arithmetic, prime factorisation to compute HCF & LCM, and proving irrationality of numbers like √2, √3, √5.',
+          summary: 'Fundamental Theorem of Arithmetic, prime factorisation for HCF & LCM, and proving irrationality of √2, √3, √5.',
           formulas: [
-            'Fundamental Theorem of Arithmetic: Every composite number can be expressed uniquely as a product of primes',
-            'HCF(a, b) × LCM(a, b) = a × b  (for two positive integers)',
-            'If prime p divides a², then p divides a (where a is a positive integer)'
+            'HCF(a, b) × LCM(a, b) = a × b (for positive integers a, b)',
+            'Fundamental Theorem of Arithmetic: Unique prime factorisation of every composite number',
+            'If prime p divides a², then p divides a'
           ],
           questions: [
             {
@@ -28,11 +28,9 @@ export const class10Data = {
               exercise: 'Exercise 1.1 • Q2(i)',
               question: 'Find the LCM and HCF of 26 and 91 and verify that LCM × HCF = product of the two numbers.',
               steps: [
-                'Prime factorise both numbers: 26 = 2 × 13 and 91 = 7 × 13.',
-                'HCF(26, 91) = product of smallest power of each common prime = 13.',
-                'LCM(26, 91) = product of greatest power of each prime = 2 × 7 × 13 = 182.',
-                'Verify: HCF × LCM = 13 × 182 = 2366.',
-                'Product of the two numbers = 26 × 91 = 2366. Hence, LCM × HCF = 26 × 91 verified.'
+                'Prime factorise: 26 = 2 × 13 and 91 = 7 × 13.',
+                'HCF(26, 91) = 13; LCM(26, 91) = 2 × 7 × 13 = 182.',
+                'HCF × LCM = 13 × 182 = 2366, and 26 × 91 = 2366. Verified.'
               ],
               answer: 'HCF = 13, LCM = 182; Verified: 13 × 182 = 26 × 91 = 2366.'
             },
@@ -41,12 +39,10 @@ export const class10Data = {
               exercise: 'Exercise 1.2 • Q1',
               question: 'Prove that √5 is irrational.',
               steps: [
-                'Assume to the contrary that √5 is rational, so √5 = a/b where a, b are coprime integers (b ≠ 0).',
-                'Squaring both sides: 5 = a²/b² ⇒ a² = 5b².',
-                'Thus 5 divides a², which implies 5 divides a. Let a = 5c for some integer c.',
-                'Substitute a = 5c into a² = 5b²: (5c)² = 5b² ⇒ 25c² = 5b² ⇒ b² = 5c².',
-                'Thus 5 divides b², so 5 divides b. Therefore a and b have 5 as a common factor, contradicting that a and b are coprime.',
-                'Hence, our assumption is false and √5 is irrational.'
+                'Assume √5 = a/b where a, b are coprime integers (b ≠ 0).',
+                'Squaring both sides: 5b² = a², so 5 divides a², hence 5 divides a. Let a = 5c.',
+                'Substituting: 5b² = 25c² ⇒ b² = 5c², so 5 divides b as well.',
+                'This contradicts that a and b are coprime. Hence √5 is irrational.'
               ],
               answer: 'Proved by contradiction that √5 is irrational.'
             }
@@ -63,37 +59,98 @@ export const class10Data = {
         {
           id: 'ch2',
           number: 2,
-          title: 'Quadratic Equations',
-          summary: 'Standard form ax² + bx + c = 0, solving by factorisation and quadratic formula, and determining nature of roots using discriminant.',
+          title: 'Polynomials',
+          summary: 'Geometrical meaning of zeroes of a polynomial, and relationship between zeroes and coefficients of quadratic & cubic polynomials.',
           formulas: [
-            'Standard form: ax² + bx + c = 0 (a ≠ 0)',
-            'Quadratic Formula: x = [−b ± √(b² − 4ac)] / (2a)',
-            'Discriminant D = b² − 4ac',
-            'D > 0 ⇒ Two distinct real roots | D = 0 ⇒ Two equal real roots | D < 0 ⇒ No real roots'
+            'For ax² + bx + c: Sum of zeroes (α + β) = −b/a',
+            'Product of zeroes (αβ) = c/a',
+            'Quadratic polynomial with zeroes α, β: k[x² − (α + β)x + αβ]'
           ],
           questions: [
             {
               id: 'c10-m-2-q1',
+              exercise: 'Exercise 2.2 • Q1(i)',
+              question: 'Find the zeroes of the quadratic polynomial x² − 2x − 8 and verify the relationship between the zeroes and the coefficients.',
+              steps: [
+                'Factorise: x² − 4x + 2x − 8 = x(x − 4) + 2(x − 4) = (x − 4)(x + 2).',
+                'Zeroes are α = 4 and β = −2.',
+                'Sum = 4 + (−2) = 2 = −(−2)/1 = −b/a.',
+                'Product = 4 × (−2) = −8 = (−8)/1 = c/a. Verified.'
+              ],
+              answer: 'Zeroes are 4 and −2; sum and product relations verified.'
+            }
+          ],
+          quiz: [
+            {
+              q: 'If the sum and product of zeroes of a quadratic polynomial are 3 and −10, what is the polynomial?',
+              options: ['x² + 3x − 10', 'x² − 3x − 10', 'x² − 3x + 10', 'x² + 10x − 3'],
+              correct: 1,
+              explanation: 'Using x² − (sum)x + product gives x² − 3x − 10.'
+            }
+          ]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'Pair of Linear Equations in Two Variables',
+          summary: 'Graphical method of solution, consistency conditions, and algebraic methods (substitution and elimination).',
+          formulas: [
+            'Intersecting lines (Unique solution): a₁/a₂ ≠ b₁/b₂',
+            'Coincident lines (Infinitely many solutions): a₁/a₂ = b₁/b₂ = c₁/c₂',
+            'Parallel lines (No solution): a₁/a₂ = b₁/b₂ ≠ c₁/c₂'
+          ],
+          questions: [
+            {
+              id: 'c10-m-3-q1',
+              exercise: 'Exercise 3.2 • Q1(i)',
+              question: 'Solve the pair of linear equations by substitution: x + y = 14 and x − y = 4.',
+              steps: [
+                'From the second equation: x = y + 4.',
+                'Substitute x = y + 4 into the first equation: (y + 4) + y = 14.',
+                '2y + 4 = 14 ⇒ 2y = 10 ⇒ y = 5.',
+                'Substitute y = 5 back: x = 5 + 4 = 9.'
+              ],
+              answer: 'x = 9, y = 5'
+            }
+          ],
+          quiz: [
+            {
+              q: 'If a₁/a₂ = b₁/b₂ ≠ c₁/c₂, the pair of linear equations has:',
+              options: ['Unique solution', 'Two solutions', 'Infinitely many solutions', 'No solution'],
+              correct: 3,
+              explanation: 'The lines are parallel and never intersect, so there is no solution.'
+            }
+          ]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'Quadratic Equations',
+          summary: 'Standard form ax² + bx + c = 0, factorisation, quadratic formula, and nature of roots via discriminant.',
+          formulas: [
+            'Quadratic Formula: x = [−b ± √(b² − 4ac)] / (2a)',
+            'Discriminant D = b² − 4ac',
+            'D > 0: two distinct real roots | D = 0: two equal real roots | D < 0: no real roots'
+          ],
+          questions: [
+            {
+              id: 'c10-m-4-q1',
               exercise: 'Exercise 4.2 • Q1(iii)',
               question: 'Find the roots of √2x² + 7x + 5√2 = 0 by factorisation.',
               steps: [
-                'Product of coefficients a × c = √2 × 5√2 = 10; middle term b = 7.',
-                'Split 7x as 5x + 2x (since 5 × 2 = 10 and 5 + 2 = 7).',
-                '√2x² + 2x + 5x + 5√2 = 0.',
-                'Take √2x common from first two terms and 5 from last two: √2x(x + √2) + 5(x + √2) = 0.',
+                'Product = √2 × 5√2 = 10; split 7x into 5x + 2x.',
+                '√2x² + 2x + 5x + 5√2 = 0 ⇒ √2x(x + √2) + 5(x + √2) = 0.',
                 '(x + √2)(√2x + 5) = 0 ⇒ x = −√2 or x = −5/√2.'
               ],
-              answer: 'x = −√2 and x = −5/√2'
+              answer: 'x = −√2, −5/√2'
             },
             {
-              id: 'c10-m-2-q2',
+              id: 'c10-m-4-q2',
               exercise: 'Exercise 4.3 • Q2(i)',
               question: 'Find the value of k for 2x² + kx + 3 = 0 so that it has two equal real roots.',
               steps: [
-                'Compare with ax² + bx + c = 0: a = 2, b = k, c = 3.',
-                'For two equal real roots, Discriminant D = b² − 4ac = 0.',
-                'k² − 4(2)(3) = 0 ⇒ k² − 24 = 0 ⇒ k² = 24.',
-                'k = ±√24 = ±2√6.'
+                'Set Discriminant D = b² − 4ac = 0: k² − 4(2)(3) = 0.',
+                'k² = 24 ⇒ k = ±2√6.'
               ],
               answer: 'k = ±2√6'
             }
@@ -101,46 +158,125 @@ export const class10Data = {
           quiz: [
             {
               q: 'What is the nature of roots of x² − 4x + 4 = 0?',
-              options: ['Two distinct real roots', 'Two equal real roots', 'No real roots', 'Irrational roots'],
+              options: ['Two distinct real roots', 'Two equal real roots', 'No real roots', 'Complex roots'],
               correct: 1,
-              explanation: 'D = (−4)² − 4(1)(4) = 16 − 16 = 0, so the roots are real and equal (x = 2, 2).'
+              explanation: 'D = (−4)² − 4(1)(4) = 0, so the roots are real and equal.'
             }
           ]
         },
         {
-          id: 'ch3',
-          number: 3,
-          title: 'Introduction to Trigonometry',
-          summary: 'Trigonometric ratios of an acute angle in a right triangle, standard values (0°, 30°, 45°, 60°, 90°), and fundamental trigonometric identities.',
+          id: 'ch5',
+          number: 5,
+          title: 'Arithmetic Progressions',
+          summary: 'Definition of AP, nth term formula, and sum of first n terms of an Arithmetic Progression.',
           formulas: [
-            'sin θ = Opposite / Hypotenuse  |  cos θ = Adjacent / Hypotenuse  |  tan θ = Opposite / Adjacent',
-            'sin²θ + cos²θ = 1',
-            '1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ',
-            'sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2, tan 45° = 1'
+            'nth term: aₙ = a + (n − 1)d',
+            'Sum of n terms: Sₙ = (n/2)[2a + (n − 1)d] = (n/2)(a + l)',
+            'Common difference: d = aₖ₊₁ − aₖ'
           ],
           questions: [
             {
-              id: 'c10-m-3-q1',
+              id: 'c10-m-5-q1',
+              exercise: 'Exercise 5.2 • Q4',
+              question: 'Which term of the AP: 3, 8, 13, 18, ... is 78?',
+              steps: [
+                'Here a = 3, d = 8 − 3 = 5, and aₙ = 78.',
+                'Use aₙ = a + (n − 1)d: 78 = 3 + (n − 1)(5).',
+                '75 = 5(n − 1) ⇒ n − 1 = 15 ⇒ n = 16.'
+              ],
+              answer: '16th term is 78.'
+            }
+          ],
+          quiz: [
+            {
+              q: 'What is the 10th term of the AP: 2, 7, 12, ...?',
+              options: ['42', '47', '52', '45'],
+              correct: 1,
+              explanation: 'a₁₀ = 2 + (10 − 1)(5) = 2 + 45 = 47.'
+            }
+          ]
+        },
+        {
+          id: 'ch6',
+          number: 6,
+          title: 'Triangles',
+          summary: 'Similar figures, Basic Proportionality Theorem (Thales Theorem) and its converse, and criteria for similarity of triangles (AAA, SAS, SSS).',
+          formulas: [
+            'BPT (Thales Theorem): If DE ∥ BC in ΔABC, then AD/DB = AE/EC',
+            'Similarity criteria: AAA (AA), SAS, SSS'
+          ],
+          questions: [
+            {
+              id: 'c10-m-6-q1',
+              exercise: 'Exercise 6.2 • Q1(i)',
+              question: 'In ΔABC, DE ∥ BC. If AD = 1.5 cm, DB = 3 cm, and AE = 1 cm, find EC.',
+              steps: [
+                'Since DE ∥ BC, by Basic Proportionality Theorem: AD / DB = AE / EC.',
+                '1.5 / 3 = 1 / EC ⇒ 1 / 2 = 1 / EC.',
+                'Cross-multiply: EC = 2 cm.'
+              ],
+              answer: 'EC = 2 cm'
+            }
+          ],
+          quiz: [
+            {
+              q: 'Two triangles are similar if their corresponding angles are equal and corresponding sides are:',
+              options: ['Equal', 'In the same ratio', 'Parallel', 'Perpendicular'],
+              correct: 1,
+              explanation: 'Similarity requires equal corresponding angles and proportional corresponding sides.'
+            }
+          ]
+        },
+        {
+          id: 'ch7',
+          number: 7,
+          title: 'Coordinate Geometry',
+          summary: 'Distance formula between two points in the Cartesian plane and section formula (including midpoint formula).',
+          formulas: [
+            'Distance between (x₁, y₁) and (x₂, y₂): d = √[(x₂ − x₁)² + (y₂ − y₁)²]',
+            'Section formula (ratio m₁ : m₂): x = (m₁x₂ + m₂x₁)/(m₁ + m₂), y = (m₁y₂ + m₂y₁)/(m₁ + m₂)',
+            'Midpoint: ((x₁ + x₂)/2, (y₁ + y₂)/2)'
+          ],
+          questions: [
+            {
+              id: 'c10-m-7-q1',
+              exercise: 'Exercise 7.1 • Q1(i)',
+              question: 'Find the distance between the points (2, 3) and (4, 1).',
+              steps: [
+                'Use Distance Formula: d = √[(x₂ − x₁)² + (y₂ − y₁)²].',
+                'd = √[(4 − 2)² + (1 − 3)²] = √[2² + (−2)²] = √(4 + 4) = √8 = 2√2 units.'
+              ],
+              answer: '2√2 units'
+            }
+          ],
+          quiz: [
+            {
+              q: 'What is the distance of point P(3, 4) from the origin (0, 0)?',
+              options: ['7', '5', '1', '25'],
+              correct: 1,
+              explanation: '√(3² + 4²) = √(9 + 16) = √25 = 5.'
+            }
+          ]
+        },
+        {
+          id: 'ch8',
+          number: 8,
+          title: 'Introduction to Trigonometry',
+          summary: 'Trigonometric ratios of an acute angle, trigonometric values for 0°, 30°, 45°, 60°, 90°, and fundamental identities.',
+          formulas: [
+            'sin θ = Opposite/Hypotenuse | cos θ = Adjacent/Hypotenuse | tan θ = Opposite/Adjacent',
+            'sin²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = cosec²θ'
+          ],
+          questions: [
+            {
+              id: 'c10-m-8-q1',
               exercise: 'Exercise 8.1 • Q1',
               question: 'In ΔABC, right-angled at B, AB = 24 cm, BC = 7 cm. Determine sin A and cos A.',
               steps: [
-                'By Pythagoras Theorem: AC² = AB² + BC² = 24² + 7² = 576 + 49 = 625.',
-                'Hypotenuse AC = √625 = 25 cm.',
-                'For angle A: Opposite side = BC = 7 cm, Adjacent side = AB = 24 cm.',
-                'sin A = BC / AC = 7/25.',
-                'cos A = AB / AC = 24/25.'
+                'By Pythagoras Theorem: AC = √(24² + 7²) = √625 = 25 cm.',
+                'sin A = BC/AC = 7/25; cos A = AB/AC = 24/25.'
               ],
               answer: 'sin A = 7/25, cos A = 24/25'
-            },
-            {
-              id: 'c10-m-3-q2',
-              exercise: 'Exercise 8.2 • Q1(i)',
-              question: 'Evaluate: sin 60° cos 30° + sin 30° cos 60°.',
-              steps: [
-                'Substitute standard values: sin 60° = √3/2, cos 30° = √3/2, sin 30° = 1/2, cos 60° = 1/2.',
-                '(√3/2)(√3/2) + (1/2)(1/2) = 3/4 + 1/4 = 4/4 = 1.'
-              ],
-              answer: '1'
             }
           ],
           quiz: [
@@ -151,138 +287,472 @@ export const class10Data = {
               explanation: '9(sec²A − tan²A) = 9(1) = 9.'
             }
           ]
+        },
+        {
+          id: 'ch9',
+          number: 9,
+          title: 'Some Applications of Trigonometry',
+          summary: 'Heights and distances using line of sight, angle of elevation, and angle of depression.',
+          formulas: [
+            'Angle of elevation: Measured upwards from horizontal line of sight',
+            'Angle of depression: Measured downwards from horizontal line of sight',
+            'tan 30° = 1/√3, tan 45° = 1, tan 60° = √3'
+          ],
+          questions: [
+            {
+              id: 'c10-m-9-q1',
+              exercise: 'Exercise 9.1 • Q1',
+              question: 'A circus artist is climbing a 20 m long rope, tied from the top of a vertical pole to the ground. Find the height of the pole if the angle made by the rope with the ground is 30°.',
+              steps: [
+                'Let AB be the vertical pole and AC = 20 m be the rope with ∠ACB = 30°.',
+                'sin 30° = AB / AC ⇒ 1/2 = AB / 20.',
+                'AB = 20 / 2 = 10 m.'
+              ],
+              answer: 'Height of the pole = 10 m'
+            }
+          ],
+          quiz: [
+            {
+              q: 'If the shadow of a tower equals its height, the Sun’s angle of elevation is:',
+              options: ['30°', '45°', '60°', '90°'],
+              correct: 1,
+              explanation: 'tan θ = height / shadow = 1 ⇒ θ = 45°.'
+            }
+          ]
+        },
+        {
+          id: 'ch10',
+          number: 10,
+          title: 'Circles',
+          summary: 'Tangent to a circle, perpendicularity of radius to tangent at point of contact, and equal lengths of tangents from an external point.',
+          formulas: [
+            'Theorem 10.1: Tangent at any point is perpendicular to the radius through the point of contact',
+            'Theorem 10.2: Lengths of tangents drawn from an external point to a circle are equal'
+          ],
+          questions: [
+            {
+              id: 'c10-m-10-q1',
+              exercise: 'Exercise 10.2 • Q1',
+              question: 'From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. Find the radius.',
+              steps: [
+                'Tangent PT is perpendicular to radius OT at T, forming right ΔOTQ.',
+                'By Pythagoras theorem: OQ² = OT² + TQ² ⇒ 25² = r² + 24².',
+                'r² = 625 − 576 = 49 ⇒ r = 7 cm.'
+              ],
+              answer: 'Radius = 7 cm'
+            }
+          ],
+          quiz: [
+            {
+              q: 'How many tangents can a circle have?',
+              options: ['1', '2', '4', 'Infinitely many'],
+              correct: 3,
+              explanation: 'A circle has infinitely many points on its circumference, so infinitely many tangents can be drawn.'
+            }
+          ]
+        },
+        {
+          id: 'ch11',
+          number: 11,
+          title: 'Areas Related to Circles',
+          summary: 'Perimeter and area of a sector and segment of a circle.',
+          formulas: [
+            'Length of arc of sector (angle θ) = (θ/360°) × 2πr',
+            'Area of sector = (θ/360°) × πr²',
+            'Area of segment = Area of sector − Area of corresponding triangle'
+          ],
+          questions: [
+            {
+              id: 'c10-m-11-q1',
+              exercise: 'Exercise 11.1 • Q1',
+              question: 'Find the area of a sector of a circle with radius 6 cm if angle of the sector is 60°.',
+              steps: [
+                'Given r = 6 cm, θ = 60°.',
+                'Area of sector = (θ/360°) × πr² = (60/360) × (22/7) × 6 × 6.',
+                '= (1/6) × (22/7) × 36 = (22 × 6)/7 = 132/7 cm².'
+              ],
+              answer: '132/7 cm²'
+            }
+          ],
+          quiz: [
+            {
+              q: 'Area of a quadrant of a circle of radius r is:',
+              options: ['πr²/2', 'πr²/4', '2πr', 'πr²'],
+              correct: 1,
+              explanation: 'A quadrant has central angle 90°, so (90/360)πr² = πr²/4.'
+            }
+          ]
+        },
+        {
+          id: 'ch12',
+          number: 12,
+          title: 'Surface Areas and Volumes',
+          summary: 'Surface area and volume of combinations of solids (cubes, cuboids, cylinders, cones, spheres, and hemispheres).',
+          formulas: [
+            'Cone: CSA = πrl, Volume = (1/3)πr²h',
+            'Cylinder: CSA = 2πrh, Volume = πr²h',
+            'Sphere: SA = 4πr², Volume = (4/3)πr³ | Hemisphere CSA = 2πr²'
+          ],
+          questions: [
+            {
+              id: 'c10-m-12-q1',
+              exercise: 'Exercise 12.1 • Q1',
+              question: '2 cubes each of volume 64 cm³ are joined end to end. Find the surface area of the resulting cuboid.',
+              steps: [
+                'Volume of one cube = a³ = 64 ⇒ side a = 4 cm.',
+                'Joining two cubes end to end gives a cuboid with l = 8 cm, b = 4 cm, h = 4 cm.',
+                'Total Surface Area = 2(lb + bh + hl) = 2(32 + 16 + 32) = 2(80) = 160 cm².'
+              ],
+              answer: '160 cm²'
+            }
+          ],
+          quiz: [
+            {
+              q: 'A solid toy is a hemisphere surmounted by a cone of same radius r. Total surface area of the toy (using slant height l) is:',
+              options: ['2πr² + πrl', '3πr² + πrl', '4πr² + πrl', '2πr² + πr²h'],
+              correct: 0,
+              explanation: 'The flat circular bases are hidden inside, leaving CSA of hemisphere (2πr²) + CSA of cone (πrl).'
+            }
+          ]
+        },
+        {
+          id: 'ch13',
+          number: 13,
+          title: 'Statistics',
+          summary: 'Mean, median, and mode of grouped data using direct, assumed mean, and cumulative frequency formulas.',
+          formulas: [
+            'Mean (Direct) = Σ(fᵢxᵢ) / Σfᵢ',
+            'Mode = l + [(f₁ − f₀) / (2f₁ − f₀ − f₂)] × h',
+            'Median = l + [(n/2 − cf) / f] × h',
+            'Empirical relation: 3 Median = Mode + 2 Mean'
+          ],
+          questions: [
+            {
+              id: 'c10-m-13-q1',
+              exercise: 'Exercise 13.1 • Concept Practice',
+              question: 'Find the median if Mode = 24 and Mean = 18 using the empirical relationship.',
+              steps: [
+                'Empirical formula: 3 Median = Mode + 2 Mean.',
+                '3 Median = 24 + 2(18) = 24 + 36 = 60.',
+                'Median = 60 / 3 = 20.'
+              ],
+              answer: 'Median = 20'
+            }
+          ],
+          quiz: [
+            {
+              q: 'Which measure of central tendency is given by the modal class formula?',
+              options: ['Mean', 'Median', 'Mode', 'Range'],
+              correct: 2,
+              explanation: 'The modal class is the class interval with the maximum frequency, used to compute Mode.'
+            }
+          ]
+        },
+        {
+          id: 'ch14',
+          number: 14,
+          title: 'Probability',
+          summary: 'Theoretical (classical) probability of an event, complementary events, sure and impossible events, coins, dice, and playing cards.',
+          formulas: [
+            'P(E) = Number of outcomes favourable to E / Total possible outcomes',
+            '0 ≤ P(E) ≤ 1',
+            'P(E) + P(not E) = 1'
+          ],
+          questions: [
+            {
+              id: 'c10-m-14-q1',
+              exercise: 'Exercise 14.1 • Q5',
+              question: 'If P(E) = 0.05, what is the probability of "not E"?',
+              steps: [
+                'We know P(E) + P(not E) = 1.',
+                'P(not E) = 1 − P(E) = 1 − 0.05 = 0.95.'
+              ],
+              answer: '0.95'
+            }
+          ],
+          quiz: [
+            {
+              q: 'A single die is thrown once. What is the probability of getting a prime number?',
+              options: ['1/6', '1/3', '1/2', '2/3'],
+              correct: 2,
+              explanation: 'Primes on a die are {2, 3, 5} (3 outcomes out of 6), so P = 3/6 = 1/2.'
+            }
+          ]
         }
       ]
     },
     {
       id: 'science',
       name: 'Science',
-      book: 'NCERT Class 10 Science',
+      book: 'NCERT Class 10 Science (13 Chapters)',
       icon: '🔬',
-      description: 'Chemical reactions, acids-bases, life processes, light reflection & refraction, and electricity.',
+      description: 'Complete 13 rationalized chapters covering Chemistry, Biology, Physics, and Our Environment.',
       chapters: [
         {
           id: 'ch1',
           number: 1,
-          title: 'Chemical Reactions and Equations (Chemistry)',
-          summary: 'Balancing chemical equations, types of reactions (combination, decomposition, displacement, double displacement, redox), corrosion, and rancidity.',
-          formulas: [
-            'Law of Conservation of Mass: Atoms on LHS = Atoms on RHS',
-            'Oxidation: Gain of oxygen / loss of hydrogen | Reduction: Loss of oxygen / gain of hydrogen',
-            'Example Balanced Equation: 3Fe + 4H₂O → Fe₃O₄ + 4H₂'
-          ],
+          title: 'Chemical Reactions and Equations',
+          summary: 'Balancing chemical equations, combination, decomposition, displacement, double displacement, redox reactions, corrosion, and rancidity.',
+          formulas: ['Law of Conservation of Mass: Atoms on LHS = Atoms on RHS', '3Fe + 4H₂O → Fe₃O₄ + 4H₂'],
           questions: [
             {
               id: 'c10-s-1-q1',
               exercise: 'NCERT Intext • Q1',
               question: 'Why should a magnesium ribbon be cleaned before burning in air?',
               steps: [
-                'Magnesium is a reactive metal that slowly reacts with oxygen and moisture in air.',
-                'This forms a protective layer of basic magnesium oxide / magnesium carbonate on its surface.',
-                'Cleaning with sandpaper removes this oxide layer so that magnesium ribbon burns easily and completely in air.'
+                'Magnesium reacts slowly with oxygen to form a layer of basic magnesium oxide on its surface.',
+                'Cleaning with sandpaper removes this oxide layer so it burns cleanly in air.'
               ],
-              answer: 'To remove the protective layer of magnesium oxide formed on its surface so it burns properly.'
-            },
-            {
-              id: 'c10-s-1-q2',
-              exercise: 'NCERT Exercise • Q10',
-              question: 'Why is respiration considered an exothermic reaction? Explain.',
-              steps: [
-                'During digestion, food is broken down into simpler substances like glucose.',
-                'During cellular respiration, glucose combines with oxygen in our cells to release carbon dioxide, water, and a large amount of energy.',
-                'Reaction: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy.',
-                'Since heat/energy is released during this process, respiration is an exothermic reaction.'
-              ],
-              answer: 'Respiration releases energy when glucose reacts with oxygen in cells, making it an exothermic process.'
+              answer: 'To remove the protective magnesium oxide layer on its surface.'
             }
           ],
-          quiz: [
-            {
-              q: 'When ferrous sulphate crystals are heated, they decompose into Fe₂O₃, SO₂, and SO₃. What type of reaction is this?',
-              options: ['Combination', 'Thermal Decomposition', 'Displacement', 'Double Displacement'],
-              correct: 1,
-              explanation: 'A single reactant breaks down into multiple products on heating, which is thermal decomposition.'
-            }
-          ]
+          quiz: [{ q: 'Heating FeSO₄ crystals produces Fe₂O₃, SO₂, and SO₃. This reaction is:', options: ['Combination', 'Thermal Decomposition', 'Displacement', 'Neutralisation'], correct: 1, explanation: 'One reactant breaks into three products upon heating.' }]
         },
         {
           id: 'ch2',
           number: 2,
-          title: 'Electricity (Physics)',
-          summary: 'Electric current, potential difference, Ohm’s Law, resistance and resistivity, series & parallel resistor combinations, Joule’s law of heating, and electric power.',
-          formulas: [
-            'I = Q / t  (Current in Ampere)  |  V = W / Q  (Voltage in Volt)',
-            'Ohm’s Law: V = I × R',
-            'Series Resistance: Rₛ = R₁ + R₂ + R₃',
-            'Parallel Resistance: 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃',
-            'Power P = V × I = I²R = V²/R  |  Heat H = I²Rt'
-          ],
+          title: 'Acids, Bases and Salts',
+          summary: 'Chemical properties of acids & bases, pH scale, universal indicator, and preparation/uses of NaOH, bleaching powder, baking soda, washing soda, and Plaster of Paris.',
+          formulas: ['pH < 7: Acidic | pH = 7: Neutral | pH > 7: Basic', 'Plaster of Paris: CaSO₄·½H₂O'],
           questions: [
             {
               id: 'c10-s-2-q1',
-              exercise: 'NCERT Intext • Q2',
-              question: 'How much work is done in moving a charge of 2 C across two points having a potential difference of 12 V?',
-              steps: [
-                'Given: Charge Q = 2 C, Potential difference V = 12 V.',
-                'Formula: V = W / Q ⇒ W = V × Q.',
-                'Substitute values: W = 12 V × 2 C = 24 J.'
-              ],
-              answer: '24 Joules (24 J)'
-            },
-            {
-              id: 'c10-s-2-q2',
               exercise: 'NCERT Exercise • Q11',
-              question: 'Show how you would connect three resistors, each of resistance 6 Ω, so that the combination has a resistance of (i) 9 Ω, (ii) 4 Ω.',
+              question: 'Why does dry HCl gas not change the colour of dry litmus paper?',
               steps: [
-                '(i) To get 9 Ω: Connect two 6 Ω resistors in parallel and the third 6 Ω resistor in series with this pair.',
-                'Parallel part: 1/Rₚ = 1/6 + 1/6 = 2/6 = 1/3 ⇒ Rₚ = 3 Ω. Total R = 3 + 6 = 9 Ω.',
-                '(ii) To get 4 Ω: Connect two 6 Ω resistors in series (Rₛ = 6 + 6 = 12 Ω) and connect the third 6 Ω resistor in parallel with this series combination.',
-                'Total: 1/R = 1/12 + 1/6 = 3/12 = 1/4 ⇒ R = 4 Ω.'
+                'Acids show acidic properties only when they dissociate into H⁺ (or H₃O⁺) ions in the presence of water.',
+                'Dry HCl gas has no water to produce H⁺ ions, so dry litmus does not change colour.'
               ],
-              answer: '(i) Two in parallel + one in series = 9 Ω; (ii) Two in series in parallel with the third = 4 Ω.'
+              answer: 'Dry HCl gas does not release H⁺ ions in the absence of water.'
             }
           ],
-          quiz: [
-            {
-              q: 'What is the commercial unit of electrical energy (1 unit on electricity bills)?',
-              options: ['Watt', 'Joule', 'Kilowatt-hour (kWh)', 'Volt-ampere'],
-              correct: 2,
-              explanation: '1 unit = 1 kWh = 3.6 × 10⁶ Joules.'
-            }
-          ]
+          quiz: [{ q: 'What is the chemical formula of Baking Soda?', options: ['Na₂CO₃', 'NaHCO₃', 'CaOCl₂', 'NaOH'], correct: 1, explanation: 'Baking soda is sodium hydrogencarbonate (NaHCO₃).' }]
         },
         {
           id: 'ch3',
           number: 3,
-          title: 'Life Processes (Biology)',
-          summary: 'Autotrophic & heterotrophic nutrition, human digestive system, aerobic & anaerobic respiration, human heart & double circulation, and excretion via nephrons.',
-          formulas: [
-            'Aerobic Respiration: Glucose → Pyruvate → CO₂ + H₂O + 38 ATP (in Mitochondria)',
-            'Anaerobic (Yeast): Glucose → Ethanol + CO₂ + 2 ATP',
-            'Normal human blood pressure: 120/80 mm Hg'
-          ],
+          title: 'Metals and Non-metals',
+          summary: 'Physical & chemical properties of metals and non-metals, reactivity series, ionic bonding, metallurgy, and prevention of corrosion.',
+          formulas: ['Amphoteric oxides react with both acids & bases (Al₂O₃, ZnO)', 'Thermit reaction: Fe₂O₃ + 2Al → 2Fe + Al₂O₃ + Heat'],
           questions: [
             {
               id: 'c10-s-3-q1',
+              exercise: 'NCERT Intext • Q2',
+              question: 'Why is sodium kept immersed in kerosene oil?',
+              steps: [
+                'Sodium is an alkali metal that reacts vigorously with oxygen and moisture in air and can catch fire.',
+                'Kerosene prevents contact with air and moisture.'
+              ],
+              answer: 'Because sodium is highly reactive and catches fire on exposure to air and moisture.'
+            }
+          ],
+          quiz: [{ q: 'Which metal is liquid at room temperature?', options: ['Sodium', 'Mercury', 'Iron', 'Aluminium'], correct: 1, explanation: 'Mercury is the only metal that is liquid at room temperature.' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'Carbon and its Compounds',
+          summary: 'Covalent bonding, versatile nature of carbon, homologous series, nomenclature, ethanol, ethanoic acid, and soaps/detergents.',
+          formulas: ['Alkanes: CₙH₂ₙ₊₂ | Alkenes: CₙH₂ₙ | Alkynes: CₙH₂ₙ₋₂', 'Esterification: CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ + H₂O'],
+          questions: [
+            {
+              id: 'c10-s-4-q1',
+              exercise: 'NCERT Intext • Q2',
+              question: 'What are the two properties of carbon which lead to the huge number of carbon compounds we see around us?',
+              steps: [
+                '1. Catenation: Carbon can form strong covalent bonds with other carbon atoms to create long chains, branches, and rings.',
+                '2. Tetravalency: Carbon has valency 4, allowing it to bond with four other atoms (C, H, O, N, S, halogens).'
+              ],
+              answer: 'Catenation and Tetravalency.'
+            }
+          ],
+          quiz: [{ q: 'Which functional group is present in ethanoic acid?', options: ['−OH', '−CHO', '−COOH', '−CO−'], correct: 2, explanation: 'Ethanoic acid contains the carboxylic acid group (−COOH).' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Life Processes',
+          summary: 'Nutrition, respiration, human heart & double circulation, transportation in plants (xylem & phloem), and excretion via nephrons.',
+          formulas: ['Aerobic: Glucose → CO₂ + H₂O + Energy (38 ATP)', 'Normal Blood Pressure: 120/80 mm Hg'],
+          questions: [
+            {
+              id: 'c10-s-5-q1',
               exercise: 'NCERT Exercise • Q11',
               question: 'Describe double circulation of blood in human beings. Why is it necessary?',
               steps: [
-                'In humans, blood passes through the heart twice during one complete cycle of the body—called double circulation.',
-                '1. Pulmonary circulation: Deoxygenated blood goes from right ventricle to lungs for oxygenation and returns to left atrium.',
-                '2. Systemic circulation: Oxygenated blood is pumped from left ventricle to all body organs and returns to right atrium.',
-                'Necessity: Separating oxygenated and deoxygenated blood ensures a highly efficient oxygen supply, essential for warm-blooded animals with high energy needs.'
+                'Blood passes through the heart twice per complete body cycle (pulmonary + systemic circulation).',
+                'This separates oxygenated and deoxygenated blood, providing efficient oxygen delivery for warm-blooded humans.'
               ],
-              answer: 'Blood passes twice through the heart per cycle (pulmonary + systemic), preventing mixing of oxygenated and deoxygenated blood for high energy efficiency.'
+              answer: 'Double circulation separates oxygenated and deoxygenated blood for high energy efficiency.'
             }
           ],
-          quiz: [
+          quiz: [{ q: 'Basic filtration unit of the kidney is:', options: ['Neuron', 'Nephron', 'Alveolus', 'Villus'], correct: 1, explanation: 'Nephrons filter urea and excess water from blood.' }]
+        },
+        {
+          id: 'ch6',
+          number: 6,
+          title: 'Control and Coordination',
+          summary: 'Neurons, reflex arc, human brain parts, plant movements & phytohormones, and endocrine glands & hormones.',
+          formulas: ['Auxin: Cell elongation | Gibberellins: Stem growth | Abscisic acid: Growth inhibitor', 'Insulin regulates blood sugar level'],
+          questions: [
             {
-              q: 'Which is the basic filtration unit of the human kidney?',
-              options: ['Neuron', 'Nephron', 'Alveolus', 'Villus'],
-              correct: 1,
-              explanation: 'Each kidney contains millions of nephrons that filter nitrogenous wastes like urea from blood.'
+              id: 'c10-s-6-q1',
+              exercise: 'NCERT Intext • Q1',
+              question: 'What is the difference between a reflex action and walking?',
+              steps: [
+                'Reflex action is an automatic, rapid, involuntary response controlled by the spinal cord (e.g., pulling hand away from a hot object).',
+                'Walking is a voluntary action controlled consciously by the brain (cerebellum and motor cortex).'
+              ],
+              answer: 'Reflex action is involuntary and spinal-cord driven, whereas walking is voluntary and brain-controlled.'
             }
-          ]
+          ],
+          quiz: [{ q: 'Which part of the brain maintains posture and balance?', options: ['Medulla', 'Cerebellum', 'Pons', 'Hypothalamus'], correct: 1, explanation: 'The cerebellum in the hindbrain coordinates posture, balance, and precision of voluntary actions.' }]
+        },
+        {
+          id: 'ch7',
+          number: 7,
+          title: 'How do Organisms Reproduce?',
+          summary: 'Asexual reproduction (fission, budding, spore formation, vegetative propagation), sexual reproduction in flowering plants, and human reproductive health.',
+          formulas: ['Binary fission: Amoeba | Multiple fission: Plasmodium | Budding: Hydra & Yeast'],
+          questions: [
+            {
+              id: 'c10-s-7-q1',
+              exercise: 'NCERT Intext • Q1',
+              question: 'What is the importance of DNA copying in reproduction?',
+              steps: [
+                'DNA carries genetic information needed to build body designs and traits.',
+                'Copying DNA ensures offspring inherit the basic body design of the parent species while introducing slight variations useful for evolution.'
+              ],
+              answer: 'DNA copying transmits hereditary traits to offspring and introduces variations.'
+            }
+          ],
+          quiz: [{ q: 'Where does fertilisation normally occur in human females?', options: ['Ovary', 'Uterus', 'Oviduct (Fallopian tube)', 'Cervix'], correct: 2, explanation: 'The egg is fertilised by a sperm in the oviduct (fallopian tube).' }]
+        },
+        {
+          id: 'ch8',
+          number: 8,
+          title: 'Heredity',
+          summary: 'Mendel’s laws of inheritance, monohybrid and dihybrid crosses, dominant vs recessive traits, and sex determination in humans.',
+          formulas: ['Monohybrid Phenotypic Ratio = 3:1 | Genotypic Ratio = 1:2:1', 'Dihybrid Ratio = 9:3:3:1', 'Human Sex Chromosomes: XX (Female), XY (Male)'],
+          questions: [
+            {
+              id: 'c10-s-8-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'A Mendelian experiment consisted of breeding tall pea plants bearing violet flowers with short pea plants bearing white flowers. All progeny had violet flowers, but almost half were short. Suggest the genetic make-up of the tall parent.',
+              steps: [
+                'All progeny had violet flowers ⇒ tall parent is homozygous dominant for flower colour (WW).',
+                'Half of the progeny were short (tt) ⇒ tall parent must carry a recessive allele (Tt).',
+                'Therefore, the genotype of the tall parent is TtWW.'
+              ],
+              answer: 'TtWW'
+            }
+          ],
+          quiz: [{ q: 'Who determines the biological sex of a human child?', options: ['Mother’s X chromosome', 'Father’s X or Y chromosome', 'Both equally', 'Environmental temperature'], correct: 1, explanation: 'The mother always contributes X; the father contributes either X (girl) or Y (boy).' }]
+        },
+        {
+          id: 'ch9',
+          number: 9,
+          title: 'Light – Reflection and Refraction',
+          summary: 'Spherical mirrors (concave & convex), mirror formula, magnification, refraction, Snell’s law, spherical lenses, and power of a lens.',
+          formulas: [
+            'Mirror Formula: 1/f = 1/v + 1/u',
+            'Lens Formula: 1/f = 1/v − 1/u',
+            'Power of lens P = 1/f (in metres), SI unit: Dioptre (D)'
+          ],
+          questions: [
+            {
+              id: 'c10-s-9-q1',
+              exercise: 'NCERT Intext • Q2',
+              question: 'The radius of curvature of a spherical mirror is 20 cm. What is its focal length?',
+              steps: [
+                'Focal length f = R / 2.',
+                'f = 20 cm / 2 = 10 cm.'
+              ],
+              answer: '10 cm'
+            }
+          ],
+          quiz: [{ q: 'Which mirror is used as a rear-view mirror in vehicles?', options: ['Concave mirror', 'Plane mirror', 'Convex mirror', 'Parabolic mirror'], correct: 2, explanation: 'A convex mirror gives an erect, diminished image with a wide field of view.' }]
+        },
+        {
+          id: 'ch10',
+          number: 10,
+          title: 'The Human Eye and the Colourful World',
+          summary: 'Structure & power of accommodation of the human eye, myopia, hypermetropia, presbyopia, prism dispersion, atmospheric refraction, and scattering of light.',
+          formulas: ['Near point of normal eye = 25 cm | Far point = Infinity', 'Myopia corrected by Concave lens | Hypermetropia corrected by Convex lens'],
+          questions: [
+            {
+              id: 'c10-s-10-q1',
+              exercise: 'NCERT Exercise • Q12',
+              question: 'Why does the sky appear dark instead of blue to an astronaut?',
+              steps: [
+                'In space, there is no atmosphere containing air molecules or dust particles.',
+                'Without an atmosphere, sunlight is not scattered, so the sky appears dark/black to an astronaut.'
+              ],
+              answer: 'Because there is no atmosphere in space to scatter sunlight.'
+            }
+          ],
+          quiz: [{ q: 'Twinkling of stars is caused by:', options: ['Dispersion', 'Atmospheric refraction', 'Total internal reflection', 'Scattering'], correct: 1, explanation: 'Continuously changing refractive index of Earth’s atmosphere bends starlight.' }]
+        },
+        {
+          id: 'ch11',
+          number: 11,
+          title: 'Electricity',
+          summary: 'Current, voltage, Ohm’s Law, resistance & resistivity, series & parallel circuits, Joule’s law of heating, and electric power.',
+          formulas: [
+            'Ohm’s Law: V = I × R',
+            'Series: Rₛ = R₁ + R₂ + ... | Parallel: 1/Rₚ = 1/R₁ + 1/R₂ + ...',
+            'Power P = VI = I²R = V²/R | 1 kWh = 3.6 × 10⁶ J'
+          ],
+          questions: [
+            {
+              id: 'c10-s-11-q1',
+              exercise: 'NCERT Intext • Q2',
+              question: 'How much work is done in moving a charge of 2 C across two points having a potential difference of 12 V?',
+              steps: ['W = V × Q = 12 V × 2 C = 24 J.'],
+              answer: '24 Joules (24 J)'
+            }
+          ],
+          quiz: [{ q: 'Commercial unit of electrical energy is:', options: ['Watt', 'Joule', 'Kilowatt-hour (kWh)', 'Ampere'], correct: 2, explanation: '1 commercial unit = 1 kWh = 3.6 × 10⁶ J.' }]
+        },
+        {
+          id: 'ch12',
+          number: 12,
+          title: 'Magnetic Effects of Electric Current',
+          summary: 'Magnetic field lines, Right-Hand Thumb Rule, solenoid, Fleming’s Left-Hand Rule, and domestic electric circuits (live, neutral, earth wire, fuse).',
+          formulas: ['Right-Hand Thumb Rule gives magnetic field direction around a straight conductor', 'Domestic AC supply in India: 220 V, 50 Hz'],
+          questions: [
+            {
+              id: 'c10-s-12-q1',
+              exercise: 'NCERT Intext • Q1',
+              question: 'Why don’t two magnetic field lines intersect each other?',
+              steps: [
+                'At any point, a compass needle points in the direction of the magnetic field.',
+                'If two field lines intersected, the compass needle would have to point in two directions at once, which is impossible.'
+              ],
+              answer: 'Because if they intersected, there would be two directions of magnetic field at one point, which is impossible.'
+            }
+          ],
+          quiz: [{ q: 'Safety device used to protect circuits from overloading and short-circuiting is:', options: ['Voltmeter', 'Electric fuse', 'Rheostat', 'Galvanometer'], correct: 1, explanation: 'A fuse wire melts and breaks the circuit when excessive current flows.' }]
+        },
+        {
+          id: 'ch13',
+          number: 13,
+          title: 'Our Environment',
+          summary: 'Ecosystem components, food chains & food webs, 10% energy transfer law, biological magnification, ozone layer depletion, and waste management.',
+          formulas: ['10% Law (Lindeman): Only 10% of energy passes to the next trophic level', 'CFCs deplete stratospheric ozone (O₃)'],
+          questions: [
+            {
+              id: 'c10-s-13-q1',
+              exercise: 'NCERT Exercise • Q7',
+              question: 'What is biological magnification? Will the levels of this magnification be different at different levels of the ecosystem?',
+              steps: [
+                'Non-biodegradable toxic chemicals (like pesticides/DDT) enter the food chain from soil/water and accumulate progressively at each higher trophic level.',
+                'Yes, concentration increases at each successive level and is highest in top consumers like humans.'
+              ],
+              answer: 'Progressive increase in concentration of non-biodegradable toxins up a food chain; yes, it is highest at top trophic levels.'
+            }
+          ],
+          quiz: [{ q: 'If producers have 10,000 J of energy, how much reaches the secondary consumer (3rd trophic level)?', options: ['1000 J', '100 J', '10 J', '1 J'], correct: 1, explanation: 'Producer (10,000 J) → Primary consumer (1,000 J) → Secondary consumer (100 J).' }]
         }
       ]
     },
@@ -291,109 +761,214 @@ export const class10Data = {
       name: 'Social Science',
       book: 'History, Geography, Political Science & Economics (Class 10)',
       icon: '🌍',
-      description: 'Rise of Nationalism in Europe, Nationalism in India, Resources, Power-sharing, and Development.',
+      description: 'All NCERT Class 10 History, Geography, Civics, and Economics chapters.',
       chapters: [
         {
           id: 'ch1',
           number: 1,
           title: 'The Rise of Nationalism in Europe (History)',
-          summary: 'Frederic Sorrieu’s vision, Napoleonic Code (1804), Congress of Vienna (1815), Giuseppe Mazzini, Unification of Germany (Bismarck) and Italy (Cavour & Garibaldi).',
-          formulas: [
-            'Civil Code of 1804 (Napoleonic Code): Abolished feudal privileges, established equality before law',
-            'Treaty of Vienna (1815): Hosted by Austrian Chancellor Duke Metternich',
-            'Unification of Germany (1871): Led by Otto von Bismarck; Kaiser William I proclaimed Emperor'
-          ],
-          questions: [
-            {
-              id: 'c10-ss-1-q1',
-              exercise: 'NCERT Exercise • Q1(a)',
-              question: 'Write a note on Giuseppe Mazzini.',
-              steps: [
-                'Giuseppe Mazzini was an Italian revolutionary born in Genoa in 1805.',
-                'He became a member of the secret society of the Carbonari and later founded two underground societies: Young Italy (Marseilles) and Young Europe (Berne).',
-                'Mazzini believed God had intended nations to be the natural units of mankind, so Italy had to be forged into a single unified republic.'
-              ],
-              answer: 'Italian revolutionary who founded Young Italy and Young Europe to champion a unified Italian republic.'
-            }
-          ],
-          quiz: [
-            {
-              q: 'Who remarked "When France sneezes, the rest of Europe catches cold"?',
-              options: ['Giuseppe Garibaldi', 'Duke Metternich', 'Otto von Bismarck', 'Napoleon Bonaparte'],
-              correct: 1,
-              explanation: 'Austrian Chancellor Duke Metternich made this famous remark regarding the July 1830 upheaval in France.'
-            }
-          ]
+          summary: 'Napoleonic Code (1804), Treaty of Vienna (1815), Mazzini, and Unification of Germany & Italy.',
+          formulas: ['1804: Civil Code (Napoleonic Code)', '1871: Unification of Germany under Bismarck'],
+          questions: [{ id: 'c10-ss-1-q1', exercise: 'NCERT Exercise • Q1(a)', question: 'Write a note on Giuseppe Mazzini.', steps: ['Born in Genoa (1805), Mazzini founded Young Italy and Young Europe to fight for a unified Italian republic.'], answer: 'Italian revolutionary who founded Young Italy and Young Europe.' }],
+          quiz: [{ q: 'Who hosted the Congress of Vienna (1815)?', options: ['Bismarck', 'Duke Metternich', 'Mazzini', 'Garibaldi'], correct: 1, explanation: 'Austrian Chancellor Duke Metternich hosted the Congress of Vienna.' }]
         },
         {
           id: 'ch2',
           number: 2,
-          title: 'Power-sharing (Political Science)',
-          summary: 'Case studies of Belgium and Sri Lanka, why power-sharing is desirable (prudential & moral reasons), and forms of power-sharing.',
-          formulas: [
-            'Horizontal power-sharing: Legislature, Executive, Judiciary (checks and balances)',
-            'Vertical power-sharing: Central, State, and Local Governments (Federalism)'
-          ],
-          questions: [
-            {
-              id: 'c10-ss-2-q1',
-              exercise: 'NCERT Exercise • Q2',
-              question: 'State one prudential reason and one moral reason for power-sharing with an example from the Indian context.',
-              steps: [
-                'Prudential Reason: Power-sharing reduces the possibility of conflict between social groups and ensures political stability. Example: Reserved constituencies for SCs and STs in India’s Parliament and State Assemblies.',
-                'Moral Reason: Power-sharing is the very spirit of democracy because citizens have a right to be consulted on how they are governed. Example: Decentralisation of power to Panchayati Raj institutions and Municipalities.'
-              ],
-              answer: 'Prudential: Prevents social conflict (e.g., reserved constituencies). Moral: Core spirit of democracy (e.g., Panchayati Raj).'
-            }
-          ],
-          quiz: [
-            {
-              q: 'Power shared among Legislature, Executive, and Judiciary is called:',
-              options: ['Vertical distribution', 'Horizontal distribution', 'Community government', 'Coalition power'],
-              correct: 1,
-              explanation: 'Since all three organs are at the same level, it is horizontal power-sharing.'
-            }
-          ]
+          title: 'Nationalism in India (History)',
+          summary: 'First World War impact, Satyagraha, Rowlatt Act, Jallianwala Bagh, Non-Cooperation Movement, and Civil Disobedience (Dandi March).',
+          formulas: ['1919: Rowlatt Act & Jallianwala Bagh', '12 March 1930: Dandi Salt March started'],
+          questions: [{ id: 'c10-ss-2-q1', exercise: 'NCERT Exercise • Q1(b)', question: 'Why were Indians outraged by the Rowlatt Act?', steps: ['It gave the British government enormous powers to repress political activities and detain political prisoners without trial for two years.'], answer: 'Because it allowed detention of political prisoners without trial for up to two years.' }],
+          quiz: [{ q: 'In which year was the Non-Cooperation Movement launched?', options: ['1915', '1920–21', '1930', '1942'], correct: 1, explanation: 'Adopted at the Nagpur Congress session (Dec 1920) and launched in Jan 1921.' }]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'The Making of a Global World (History)',
+          summary: 'Pre-modern Silk Routes, global exchange of food & disease, and interconnected trade.',
+          formulas: ['Silk Routes connected Asia with Europe and Northern Africa'],
+          questions: [{ id: 'c10-ss-3-q1', exercise: 'NCERT Exercise • Q1', question: 'Give two examples of different types of global exchanges which took place before the 17th century.', steps: ['1. Asian silk, spices, and textiles traded via Silk Routes for European gold and silver.', '2. Food crops like potatoes, tomatoes, and maize spread from the Americas to Europe and Asia.'], answer: 'Silk/spices traded for precious metals, and American crops spread across Asia & Europe.' }],
+          quiz: [{ q: 'Which routes linked Asia with Europe and North Africa before modern times?', options: ['Spice Canal', 'Silk Routes', 'Grand Trunk Road', 'Cape Route'], correct: 1, explanation: 'The Silk Routes carried silk, spices, pottery, and cultural exchange.' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'Print Culture and the Modern World (History)',
+          summary: 'Print in China & Japan, Gutenberg’s printing press, Print Revolution, and rise of print & reform in India.',
+          formulas: ['Johann Gutenberg developed the movable-type printing press in 1430s', 'Vernacular Press Act passed in 1878'],
+          questions: [{ id: 'c10-ss-4-q1', exercise: 'NCERT Exercise • Q1(a)', question: 'Why did Martin Luther welcome print and speak out in praise of it?', steps: ['Luther’s Ninety-Five Theses were reproduced rapidly and read widely, triggering the Protestant Reformation.'], answer: 'Print spread his reform ideas rapidly across Europe, leading him to call printing "the ultimate gift of God".' }],
+          quiz: [{ q: 'Who wrote "Gulamgiri" in 1871 against caste injustice?', options: ['Raja Rammohun Roy', 'Jyotiba Phule', 'B.R. Ambedkar', 'Bal Gangadhar Tilak'], correct: 1, explanation: 'Jyotiba Phule wrote Gulamgiri.' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Resources and Development (Geography)',
+          summary: 'Classification of resources, sustainable development, Agenda 21, land degradation, and major soil types of India.',
+          formulas: ['Alluvial soil: Most widespread & fertile | Black (Regur) soil: Ideal for cotton'],
+          questions: [{ id: 'c10-ss-5-q1', exercise: 'NCERT Exercise • Q2(i)', question: 'Name three states having black soil and the crop which is mainly grown in it.', steps: ['States: Maharashtra, Madhya Pradesh, and Gujarat.', 'Main crop grown: Cotton.'], answer: 'Maharashtra, Madhya Pradesh, Gujarat; Cotton.' }],
+          quiz: [{ q: 'Which soil is also known as Regur soil?', options: ['Alluvial', 'Laterite', 'Black soil', 'Red soil'], correct: 2, explanation: 'Black cotton soil is locally called Regur soil.' }]
+        },
+        {
+          id: 'ch6',
+          number: 6,
+          title: 'Forest and Wildlife Resources (Geography)',
+          summary: 'Conservation of biodiversity, Project Tiger (1973), Reserved/Protected/Unclassed forests, and community conservation (Chipko, Joint Forest Management).',
+          formulas: ['Project Tiger launched in 1973', 'Indian Wildlife (Protection) Act enacted in 1972'],
+          questions: [{ id: 'c10-ss-6-q1', exercise: 'NCERT Exercise • Q5', question: 'Describe how communities have conserved and protected forests and wildlife in India.', steps: ['Villagers in Sariska fought mining using the Wildlife Protection Act.', 'Chipko Movement resisted deforestation in the Himalayas; Beej Bachao Andolan promoted diverse traditional crops.'], answer: 'Through sacred groves, Chipko Movement, Joint Forest Management, and community resistance against mining.' }],
+          quiz: [{ q: 'In which year was the Indian Wildlife (Protection) Act implemented?', options: ['1952', '1972', '1986', '1992'], correct: 1, explanation: 'The Wildlife (Protection) Act was enacted in 1972.' }]
+        },
+        {
+          id: 'ch7',
+          number: 7,
+          title: 'Water Resources & Agriculture (Geography)',
+          summary: 'Multi-purpose river valley projects, rainwater harvesting (tankas, bamboo drip irrigation), and Rabi/Kharif/Zaid cropping seasons.',
+          formulas: ['Kharif (monsoon): Rice, Maize, Cotton | Rabi (winter): Wheat, Mustard, Gram'],
+          questions: [{ id: 'c10-ss-7-q1', exercise: 'NCERT Exercise • Agriculture Q2(i)', question: 'Name one important beverage crop and specify the geographical conditions required for its growth.', steps: ['Tea is a major beverage crop.', 'Requires warm, moist, frost-free climate, frequent evenly distributed showers, and deep well-drained fertile soil.'], answer: 'Tea; needs warm frost-free climate, well-drained slopes, and frequent showers.' }],
+          quiz: [{ q: 'Which crop is a Kharif crop in India?', options: ['Wheat', 'Gram', 'Paddy (Rice)', 'Mustard'], correct: 2, explanation: 'Paddy (rice) is sown with the onset of monsoon as a Kharif crop.' }]
+        },
+        {
+          id: 'ch8',
+          number: 8,
+          title: 'Minerals, Energy & Manufacturing (Geography)',
+          summary: 'Ferrous & non-ferrous minerals, conventional vs non-conventional energy, and classification & importance of manufacturing industries.',
+          formulas: ['Solar, Wind, Tidal, Biogas = Non-conventional renewable energy', 'Manufacturing is the backbone of economic development'],
+          questions: [{ id: 'c10-ss-8-q1', exercise: 'NCERT Exercise • Minerals Q3(i)', question: 'Why do we need to conserve mineral resources?', steps: ['Minerals take millions of years to form and are finite, non-renewable resources.', 'Rapid extraction raises costs and lowers ore quality.'], answer: 'Minerals are finite and non-renewable, requiring sustainable conservation.' }],
+          quiz: [{ q: 'Which mineral is extracted from Bauxite ore?', options: ['Iron', 'Copper', 'Aluminium', 'Mica'], correct: 2, explanation: 'Bauxite is the chief ore of Aluminium.' }]
+        },
+        {
+          id: 'ch9',
+          number: 9,
+          title: 'Power-sharing & Federalism (Political Science)',
+          summary: 'Belgium vs Sri Lanka, prudential & moral reasons for power-sharing, three-tier Indian federalism, and 1992 decentralisation.',
+          formulas: ['Horizontal: Legislature, Executive, Judiciary | Vertical: Union, State, Local', '3 Lists: Union, State, Concurrent'],
+          questions: [{ id: 'c10-ss-9-q1', exercise: 'NCERT Exercise • Power Sharing Q2', question: 'State one prudential reason and one moral reason for power-sharing.', steps: ['Prudential: Reduces social conflict and keeps political stability.', 'Moral: Power-sharing is the true spirit of democracy where people have a right to be consulted.'], answer: 'Prudential: Prevents conflict; Moral: Core spirit of democracy.' }],
+          quiz: [{ q: 'Education and Forests belong to which list in the Indian Constitution?', options: ['Union List', 'State List', 'Concurrent List', 'Residuary'], correct: 2, explanation: 'Both Union and State governments can legislate on Concurrent List subjects.' }]
+        },
+        {
+          id: 'ch10',
+          number: 10,
+          title: 'Gender, Religion, Caste & Political Parties (Political Science)',
+          summary: 'Secularism in India, social divisions in politics, functions & challenges of political parties, and national vs state parties.',
+          formulas: ['India is a secular state with no official religion', 'National Party criteria set by Election Commission of India'],
+          questions: [{ id: 'c10-ss-10-q1', exercise: 'NCERT Exercise • Political Parties Q1', question: 'State the various functions political parties perform in a democracy.', steps: ['Contest elections, put forward policies & programmes, make laws, form and run governments, and play the role of opposition.'], answer: 'Contesting elections, forming government/opposition, law-making, and shaping public opinion.' }],
+          quiz: [{ q: 'How many components does a political party have?', options: ['Two', 'Three (Leaders, Active Members, Followers)', 'Four', 'Five'], correct: 1, explanation: 'A political party consists of leaders, active members, and followers.' }]
+        },
+        {
+          id: 'ch11',
+          number: 11,
+          title: 'Outcomes of Democracy (Political Science)',
+          summary: 'Accountable, responsive, and legitimate government; economic growth, inequality, and dignity & freedom of citizens.',
+          formulas: ['Democracy ensures political equality (one person, one vote, one value)', 'Transparency: Right to examine decision-making processes'],
+          questions: [{ id: 'c10-ss-11-q1', exercise: 'NCERT Exercise • Q1', question: 'How does democracy produce an accountable, responsive and legitimate government?', steps: ['Citizens choose rulers via regular free elections and hold them accountable through legislatures, media, and RTI.'], answer: 'Through regular elections, public debate, and constitutional accountability.' }],
+          quiz: [{ q: 'Which feature makes democracy a legitimate government?', options: ['Fastest decisions', 'People’s own elected government', 'Zero poverty', 'Single-party rule'], correct: 1, explanation: 'Democracy is people’s own government chosen through universal suffrage.' }]
+        },
+        {
+          id: 'ch12',
+          number: 12,
+          title: 'Development & Sectors of Indian Economy (Economics)',
+          summary: 'Per capita income, HDI (UNDP), sustainability of development, Primary/Secondary/Tertiary sectors, and organised vs unorganised sectors.',
+          formulas: ['Per Capita Income = Total National Income / Total Population', 'MGNREGA 2005 guarantees 100 days of rural wage employment'],
+          questions: [{ id: 'c10-ss-12-q1', exercise: 'NCERT Exercise • Development Q4', question: 'What is the main criterion used by the World Bank in classifying different countries? What are its limitations?', steps: ['World Bank uses Per Capita Income.', 'Limitation: It hides income inequality and ignores health, literacy, and environmental quality.'], answer: 'Per Capita Income; ignores income distribution, health, and education.' }],
+          quiz: [{ q: 'Which sector contributes the largest share to India’s GDP?', options: ['Primary', 'Secondary', 'Tertiary (Service)', 'Mining'], correct: 2, explanation: 'The Tertiary / Service sector is the largest contributor to India’s GDP.' }]
+        },
+        {
+          id: 'ch13',
+          number: 13,
+          title: 'Money, Credit & Globalisation (Economics)',
+          summary: 'Double coincidence of wants, formal vs informal credit, SHGs (Self-Help Groups), MNCs, and factors enabling globalisation.',
+          formulas: ['Formal credit: Banks & Cooperatives (supervised by RBI)', 'Informal credit: Moneylenders, traders (high interest)'],
+          questions: [{ id: 'c10-ss-13-q1', exercise: 'NCERT Exercise • Money & Credit Q1', question: 'In situations with high risks, credit might create further problems for the borrower. Explain.', steps: ['If a crop fails or business loses money, the borrower falls into a debt trap and may have to sell land or assets to repay.'], answer: 'Borrowing during high risk can lead to a debt trap if returns fail.' }],
+          quiz: [{ q: 'Who supervises the functioning of formal sources of loans in India?', options: ['SEBI', 'Reserve Bank of India (RBI)', 'NITI Aayog', 'Ministry of Commerce'], correct: 1, explanation: 'RBI monitors banks’ cash reserves and lending practices.' }]
         }
       ]
     },
     {
       id: 'english',
       name: 'English',
-      book: 'First Flight & Footprints Without Feet',
+      book: 'First Flight & Footprints Without Feet (Class 10)',
       icon: '📖',
-      description: 'A Letter to God, Nelson Mandela, Dust of Snow, Fire and Ice, and A Triumph of Surgery.',
+      description: 'All 9 First Flight prose & poem units plus key Footprints Without Feet lessons.',
       chapters: [
         {
           id: 'ch1',
           number: 1,
           title: 'A Letter to God',
-          summary: 'G.L. Fuentes’s ironic story of Lencho, a hardworking farmer with unshakeable faith in God, whose crops are destroyed by hailstones—prompting him to write a letter to God asking for 100 pesos.',
-          formulas: [
-            'Author: G.L. Fuentes',
-            'Literary Device: Situational Irony (Lencho calls the kind post office employees "a bunch of crooks")'
-          ],
-          questions: [
-            {
-              id: 'c10-e-1-q1',
-              exercise: 'Oral Comprehension • Q2',
-              question: 'Who read the letter? What did the postmaster do then?',
-              steps: [
-                'First the postman saw the address "To God" and laughed, then handed it to the postmaster.',
-                'Initially amused, the postmaster soon turned serious, deeply moved by Lencho’s firm faith in God.',
-                'So as not to shake the writer’s faith, he decided to answer the letter by collecting money from his employees and contributing part of his own salary—raising 70 pesos.'
-              ],
-              answer: 'The postmaster read the letter and collected 70 pesos with his colleagues to send to Lencho signed "God".'
-            }
-          ],
-          quiz: [
-            {
-              q: 'How much money did Lencho receive in the envelope from the postmaster?',
-              options: ['100 pesos', '70 pesos', '50 pesos', '30 pesos'],
-              correct: 1,
-              explanation: 'The postmaster could collect only 70 pesos, which led Lencho to suspect the post office staff took the remaining 30 pesos.'
-            }
-          ]
+          summary: 'G.L. Fuentes’s ironic story of Lencho’s unshakeable faith in God and the postmaster’s anonymous kindness.',
+          formulas: ['Author: G.L. Fuentes | Poems: Dust of Snow, Fire and Ice (Robert Frost)'],
+          questions: [{ id: 'c10-e-1-q1', exercise: 'Oral Comprehension • Q2', question: 'Who read the letter? What did the postmaster do then?', steps: ['The postman gave it to the postmaster, who collected 70 pesos with his staff and mailed it to Lencho signed "God".'], answer: 'The postmaster read it and collected 70 pesos to preserve Lencho’s faith.' }],
+          quiz: [{ q: 'How many pesos did Lencho receive?', options: ['100', '70', '50', '30'], correct: 1, explanation: 'The postmaster could raise 70 pesos.' }]
+        },
+        {
+          id: 'ch2',
+          number: 2,
+          title: 'Nelson Mandela: Long Walk to Freedom',
+          summary: 'Excerpts from Nelson Mandela’s autobiography celebrating South Africa’s first democratic, non-racial government (10 May 1994).',
+          formulas: ['Twin obligations: Obligation to family & obligation to community/country'],
+          questions: [{ id: 'c10-e-2-q1', exercise: 'Oral Comprehension • Q3', question: 'What does courage mean to Mandela?', steps: ['Mandela learned that courage is not the absence of fear, but the triumph over it.'], answer: 'Courage is not the absence of fear, but the triumph over it.' }],
+          quiz: [{ q: 'When was South Africa’s democratic inauguration held?', options: ['10 May 1994', '15 August 1947', '26 January 1950', '10 May 1990'], correct: 0, explanation: 'The inauguration took place on 10 May 1994.' }]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'Two Stories about Flying',
+          summary: 'Part I: His First Flight (young seagull conquering fear) & Part II: The Black Aeroplane (mysterious pilot guiding a Dakota through storm clouds).',
+          formulas: ['Part I Author: Liam O’Flaherty | Part II Author: Frederick Forsyth'],
+          questions: [{ id: 'c10-e-3-q1', exercise: 'Thinking about the Text • Q1', question: 'Why was the young seagull afraid to fly?', steps: ['He felt certain his wings would never support him over the vast stretch of sea below.'], answer: 'He feared his wings would not support him over the great expanse of sea.' }],
+          quiz: [{ q: 'What tempted the young seagull to make his first flight?', options: ['A crab', 'A piece of fish held by his mother', 'His brothers', 'Rain'], correct: 1, explanation: 'Maddened by hunger, he dived at the fish in his mother’s beak.' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'From the Diary of Anne Frank',
+          summary: 'Anne Frank’s reflections on loneliness, her diary "Kitty", and her witty essay for strict maths teacher Mr. Keesing.',
+          formulas: ['"Paper has more patience than people."'],
+          questions: [{ id: 'c10-e-4-q1', exercise: 'Oral Comprehension • Q1', question: 'Why does Anne want to keep a diary?', steps: ['She had no true confidant to share her deepest thoughts with, so she named her diary "Kitty".'], answer: 'Because she had no close friend to confide in.' }],
+          quiz: [{ q: 'What name did Anne give her diary?', options: ['Margot', 'Kitty', 'Sanne', 'Bep'], correct: 1, explanation: 'Anne named her diary "Kitty".' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Glimpses of India',
+          summary: 'Three cultural snapshots: A Baker from Goa (Lucio Rodrigues), Coorg (Lokesh Abrol), and Tea from Assam (Arup Kumar Datta).',
+          formulas: ['Goan baker = "Pader" | Coorg = Coffee & Kaveri river origin | Assam = Tea gardens'],
+          questions: [{ id: 'c10-e-5-q1', exercise: 'Coorg • Q1', question: 'Where is Coorg?', steps: ['Coorg (Kodagu), the smallest district of Karnataka, lies midway between Mysore and the coastal town of Mangalore.'], answer: 'Midway between Mysore and Mangalore in Karnataka.' }],
+          quiz: [{ q: 'What are Goan village bakers traditionally called?', options: ['Kabai', 'Pader', 'Bol', 'Kodavu'], correct: 1, explanation: 'They are called "pader".' }]
+        },
+        {
+          id: 'ch6',
+          number: 6,
+          title: 'Mijbil the Otter',
+          summary: 'Gavin Maxwell’s heartwarming account of adopting and travelling with an intelligent otter named Mijbil from Iraq to London.',
+          formulas: ['Author: Gavin Maxwell | Species: Lutrogale perspicillata maxwelli (Maxwell’s otter)'],
+          questions: [{ id: 'c10-e-6-q1', exercise: 'Oral Comprehension • Q2', question: 'Why was the otter named "Maxwell’s otter"?', steps: ['It belonged to a race previously unknown to science and was christened Lutrogale perspicillata maxwelli by zoologists.'], answer: 'Because it belonged to a newly discovered subspecies named after Gavin Maxwell.' }],
+          quiz: [{ q: 'Which toy did Mijbil invent his favourite game with?', options: ['A ball', 'Marbles and a suitcase', 'A feather', 'A bell'], correct: 1, explanation: 'He rolled marbles on his belly and juggled ping-pong balls on a sloping suitcase.' }]
+        },
+        {
+          id: 'ch7',
+          number: 7,
+          title: 'Madam Rides the Bus',
+          summary: 'Vallikkannan’s story of eight-year-old Valli’s carefully planned solo bus ride to town and her first encounter with life and death.',
+          formulas: ['Bus fare: 30 paise one way (60 paise round trip)'],
+          questions: [{ id: 'c10-e-7-q1', exercise: 'Oral Comprehension • Q2', question: 'What was Valli’s favourite pastime?', steps: ['Standing in the front doorway of her house watching the street and especially the bus travelling between her village and the nearest town.'], answer: 'Standing in the doorway watching the street and the town-bound bus.' }],
+          quiz: [{ q: 'How old was Valli?', options: ['6 years', '8 years', '10 years', '12 years'], correct: 1, explanation: 'Valliammai (Valli) was eight years old.' }]
+        },
+        {
+          id: 'ch8',
+          number: 8,
+          title: 'The Sermon at Benares',
+          summary: 'Gautama Buddha teaches Kisa Gotami, grieving over her dead son, that death is universal and peace comes from overcoming sorrow.',
+          formulas: ['Mustard seeds condition: Must come from a house where no one has ever died'],
+          questions: [{ id: 'c10-e-8-q1', exercise: 'Thinking about the Text • Q2', question: 'Why did Kisa Gotami go from house to house a second time?', steps: ['Buddha asked for a handful of mustard seeds from a house where no beloved had ever died; she realised every family had experienced death.'], answer: 'To find a house untouched by death, which taught her that death is common to all.' }],
+          quiz: [{ q: 'Where did Gautama Buddha preach his first sermon?', options: ['Lumbini', 'Bodh Gaya', 'Benares (Sarnath)', 'Kushinagar'], correct: 2, explanation: 'Buddha preached his first sermon at Benares.' }]
+        },
+        {
+          id: 'ch9',
+          number: 9,
+          title: 'The Proposal (Play)',
+          summary: 'Anton Chekhov’s comedic one-act play about wealthy Russian neighbours Lomov, Natalya, and Chubukov arguing over Oxen Meadows and hunting dogs.',
+          formulas: ['Playwright: Anton Chekhov | Characters: Chubukov, Natalya, Lomov'],
+          questions: [{ id: 'c10-e-9-q1', exercise: 'Thinking about the Play • Q1', question: 'What does Chubukov at first suspect Lomov has come for?', steps: ['Chubukov initially thinks Lomov has come to borrow money.'], answer: 'He suspects Lomov has come to borrow money.' }],
+          quiz: [{ q: 'What are the names of Lomov’s and Natalya’s dogs?', options: ['Guess and Squeezer', 'Rex and Max', 'Bruno and Tommy', 'Spot and Rover'], correct: 0, explanation: 'Lomov’s dog is Guess and Natalya’s dog is Squeezer.' }]
         }
       ]
     },
@@ -402,39 +977,79 @@ export const class10Data = {
       name: 'Hindi',
       book: 'Kshitij Bhag 2 (क्षितिज भाग 2) व कृतिका',
       icon: '🪔',
-      description: 'सूरदास के पद, राम-लक्ष्मण-परशुराम संवाद, नेताजी का चश्मा और व्याकरण।',
+      description: 'सूरदास के पद, राम-लक्ष्मण-परशुराम संवाद, उत्साह, नेताजी का चश्मा, बालगोबिन भगत और अन्य प्रमुख पाठ।',
       chapters: [
         {
           id: 'ch1',
           number: 1,
-          title: 'सूरदास के पद',
-          summary: 'सूरसागर के भ्रमरगीत प्रसंग से लिए गए इन पदों में श्रीकृष्ण द्वारा मथुरा जाने के बाद उद्धव के माध्यम से भेजे गए योग-संदेश पर गोपियों की विरह-वेदना और अनन्य प्रेम का वर्णन है।',
-          formulas: [
-            'कवि: सूरदास (सूरसागर — भ्रमरगीत)',
-            'प्रमुख अलंकार: उपमा, अनुप्रास और दृष्टांत अलंकार',
-            'मुख्य भाव: ज्ञान और योग मार्ग पर प्रेम और भक्ति की विजय'
-          ],
-          questions: [
-            {
-              id: 'c10-h-1-q1',
-              exercise: 'प्रश्न-अभ्यास • प्रश्न 1',
-              question: 'गोपियों द्वारा उद्धव को भाग्यवान कहने में क्या व्यंग्य निहित है?',
-              steps: [
-                'गोपियाँ उद्धव को "बड़भागी" (भाग्यवान) कहकर वास्तव में उन पर व्यंग्य कर रही हैं।',
-                'उनका आशय है कि श्रीकृष्ण जैसे प्रेम के सागर के समीप रहकर भी उद्धव उनके प्रेम-बंधन से अछूते रहे—जैसे कमल का पत्ता जल में रहकर भी भीगता नहीं है।',
-                'इसलिए गोपियाँ उन्हें अभागा मानती हैं जो प्रेम के आनंद से वंचित रह गए।'
-              ],
-              answer: 'गोपियाँ व्यंग्य करती हैं कि श्रीकृष्ण के पास रहकर भी उद्धव प्रेम के बंधन से अछूते रह गए।'
-            }
-          ],
-          quiz: [
-            {
-              q: 'गोपियों ने अपने आप को किसके समान बताया है?',
-              options: ['कमल के पत्ते के समान', 'तेल की मटकी के समान', 'गुड़ से चिपटी चींटियों के समान', 'बादल के समान'],
-              correct: 2,
-              explanation: 'गोपियाँ कहती हैं—"गुर चाँटी ज्यों पागी", अर्थात् वे गुड़ से चिपटी चींटियों के समान कृष्ण-प्रेम में लीन हैं।'
-            }
-          ]
+          title: 'पद (सूरदास)',
+          summary: 'सूरसागर के भ्रमरगीत प्रसंग में गोपियों द्वारा उद्धव के योग संदेश पर व्यंग्य और कृष्ण-प्रेम की अनन्यता।',
+          formulas: ['कवि: सूरदास | ग्रंथ: सूरसागर (भ्रमरगीत)'],
+          questions: [{ id: 'c10-h-1-q1', exercise: 'प्रश्न-अभ्यास • प्रश्न 1', question: 'गोपियों द्वारा उद्धव को भाग्यवान कहने में क्या व्यंग्य निहित है?', steps: ['श्रीकृष्ण के समीप रहकर भी उद्धव प्रेम-बंधन से अछूते रहे, इसलिए गोपियाँ उन्हें व्यंग्य में बड़भागी कहती हैं।'], answer: 'कृष्ण के पास रहकर भी प्रेम से वंचित रहने का व्यंग्य।' }],
+          quiz: [{ q: 'गोपियों ने अपने आप को किसके समान बताया है?', options: ['कमल पत्र', 'गुड़ से चिपटी चींटियाँ', 'तेल की मटकी', 'बादल'], correct: 1, explanation: '"गुर चाँटी ज्यों पागी"।' }]
+        },
+        {
+          id: 'ch2',
+          number: 2,
+          title: 'राम-लक्ष्मण-परशुराम संवाद (तुलसीदास)',
+          summary: 'रामचरितमानस के बालकांड से लिया गया यह प्रसंग सीता स्वयंवर में शिव धनुष टूटने के बाद हुए संवाद को दर्शाता है।',
+          formulas: ['कवि: गोस्वामी तुलसीदास | भाषा: अवधी | छंद: दोहा-चौपाई'],
+          questions: [{ id: 'c10-h-2-q1', exercise: 'प्रश्न-अभ्यास • प्रश्न 1', question: 'परशुराम के क्रोध करने पर लक्ष्मण ने धनुष के टूट जाने के लिए कौन-कौन से तर्क दिए?', steps: ['लक्ष्मण ने कहा कि बचपन में उन्होंने कई छोटी धनुहियाँ तोड़ी हैं, यह तो पुराना जीर्ण धनुष था जो राम के छूते ही टूट गया।'], answer: 'सभी धनुष एक समान हैं और यह पुराना धनुष राम के छूने भर से टूट गया।' }],
+          quiz: [{ q: '"राम-लक्ष्मण-परशुराम संवाद" किस भाषा में रचित है?', options: ['ब्रज', 'अवधी', 'खड़ी बोली', 'मैथिली'], correct: 1, explanation: 'रामचरितमानस अवधी भाषा में रचित है।' }]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'आत्मकथ्य / उत्साह और अट नहीं रही है',
+          summary: 'जयशंकर प्रसाद की आत्मकथ्य तथा निराला जी की "उत्साह" (बादल को क्रांति व नवजीवन का प्रतीक) और "अट नहीं रही है" (फागुन की सुंदरता)।',
+          formulas: ['उत्साह: आह्वान गीत (सूर्यकांत त्रिपाठी "निराला")'],
+          questions: [{ id: 'c10-h-3-q1', exercise: 'उत्साह • प्रश्न 1', question: 'कवि ने बादल से फुहार, रिमझिम या बरसने के स्थान पर "गरजने" के लिए क्यों कहा है?', steps: ['निराला बादल को क्रांति और नए उत्साह का प्रतीक मानते हैं, इसलिए वे शांत बरसने के बजाय गरजकर नई चेतना जगाने का आह्वान करते हैं।'], answer: 'क्रांति, शक्ति और नई चेतना जगाने के लिए।' }],
+          quiz: [{ q: '"अट नहीं रही है" कविता में किस महीने की मादकता का वर्णन है?', options: ['सावन', 'फागुन', 'जेठ', 'पौष'], correct: 1, explanation: 'कविता में फागुन मास की असीम सुंदरता का वर्णन है।' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'यह दंतुरित मुस्कान और फसल (नागार्जुन)',
+          summary: 'छोटे शिशु की दंतुरित मुस्कान का मनमोहक वर्णन तथा फसल के निर्माण में मिट्टी, पानी, हवा, धूप और किसान के श्रम का योगदान।',
+          formulas: ['कवि: नागार्जुन | फसल = प्रकृति के तत्वों + किसान के श्रम का परिणाम'],
+          questions: [{ id: 'c10-h-4-q1', exercise: 'फसल • प्रश्न 1', question: 'कवि के अनुसार फसल क्या है?', steps: ['फसल नदियों के पानी का जादू, लाखों हाथों के स्पर्श की गरिमा, विभिन्न मिट्टियों का गुण-धर्म और सूरज की किरणों का रूपांतरण है।'], answer: 'फसल प्रकृति के तत्वों और मनुष्य के परिश्रम का संयुक्त परिणाम है।' }],
+          quiz: [{ q: '"दंतुरित मुस्कान" का अर्थ क्या है?', options: ['बूढ़े व्यक्ति की हँसी', 'नए-नए दाँत निकलते शिशु की मुस्कान', 'फूलों का खिलना', 'प्रकृति का रोना'], correct: 1, explanation: 'जिस शिशु के अभी नए दाँत निकल रहे हों, उसकी मुस्कान को दंतुरित मुस्कान कहते हैं।' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'नेताजी का चश्मा (स्वयं प्रकाश)',
+          summary: 'कैप्टन चश्मेवाले के माध्यम से आम नागरिकों की देशभक्ति और राष्ट्रीय प्रतीकों के प्रति सम्मान की प्रेरक कहानी।',
+          formulas: ['लेखक: स्वयं प्रकाश | प्रमुख पात्र: हालदार साहब, कैप्टन चश्मेवाला, पानवाला'],
+          questions: [{ id: 'c10-h-5-q1', exercise: 'पाठ्यपुस्तक • प्रश्न 1', question: 'सेनानी न होते हुए भी चश्मेवाले को लोग कैप्टन क्यों कहते थे?', steps: ['क्योंकि उसके मन में नेताजी सुभाष चंद्र बोस और देश के प्रति अपार देशभक्ति व सम्मान की भावना थी; वह बिना चश्मे की मूर्ति पर रोज़ चश्मा लगाता था।'], answer: 'उसकी सच्ची देशभक्ति और नेताजी के प्रति सम्मान के कारण लोग उसे कैप्टन कहते थे।' }],
+          quiz: [{ q: 'नेताजी की मूर्ति पर सरकंडे का चश्मा किसने लगाया था?', options: ['पानवाले ने', 'किसी बच्चे ने', 'हालदार साहब ने', 'मूर्तिकार ने'], correct: 1, explanation: 'कैप्टन की मृत्यु के बाद किसी बच्चे ने सरकंडे का छोटा चश्मा लगाया था।' }]
+        },
+        {
+          id: 'ch6',
+          number: 6,
+          title: 'बालगोबिन भगत (रामवृक्ष बेनीपुरी)',
+          summary: 'गृहस्थ होते हुए भी सच्चे साधु जैसा आचरण करने वाले बालगोबिन भगत के कबीर-भक्ति, श्रम और सामाजिक रूढ़ियों के विरोध का चित्रण।',
+          formulas: ['लेखक: रामवृक्ष बेनीपुरी | आदर्श: कबीरदास के पद व सादगी'],
+          questions: [{ id: 'c10-h-6-q1', exercise: 'पाठ्यपुस्तक • प्रश्न 1', question: 'खेतीबारी से जुड़े गृहस्थ बालगोबिन भगत अपनी किन चारित्रिक विशेषताओं के कारण साधु कहलाते थे?', steps: ['वे कभी झूठ नहीं बोलते थे, किसी की चीज़ बिना पूछे नहीं छूते थे, कबीर को साहब मानते थे और पुत्र की मृत्यु पर भी शोक के बजाय आत्मा-परमात्मा के मिलन का उत्सव मनाया।'], answer: 'सत्यनिष्ठा, अपरिग्रह, कबीर-भक्ति और रूढ़ियों से ऊपर उठकर मानवीय दृष्टिकोण अपनाने के कारण।' }],
+          quiz: [{ q: 'बालगोबिन भगत किसके गीत गाते थे?', options: ['तुलसीदास', 'सूरदास', 'कबीरदास', 'मीराबाई'], correct: 2, explanation: 'वे कबीर को अपना "साहब" मानते थे और उन्हीं के पद गाते थे।' }]
+        },
+        {
+          id: 'ch7',
+          number: 7,
+          title: 'लखनवी अंदाज़ व एक कहानी यह भी',
+          summary: 'यशपाल का पतनशील सामंती वर्ग पर व्यंग्य ("लखनवी अंदाज़") और मन्नू भंडारी का आत्मकथ्य ("एक कहानी यह भी")।',
+          formulas: ['लखनवी अंदाज़: यशपाल | एक कहानी यह भी: मन्नू भंडारी'],
+          questions: [{ id: 'c10-h-7-q1', exercise: 'लखनवी अंदाज़ • प्रश्न 1', question: 'लेखक को नवाब साहब के किन हाव-भावों से महसूस हुआ कि वे उनसे बातचीत करने के लिए तनिक भी उत्सुक नहीं हैं?', steps: ['लेखक के डिब्बे में चढ़ते ही नवाब साहब की आँखों में असंतोष उभरा और वे खिड़की से बाहर देखने लगे।'], answer: 'उनकी आँखों के असंतोष और खिड़की से बाहर देखने के व्यवहार से।' }],
+          quiz: [{ q: '"एक कहानी यह भी" की लेखिका कौन हैं?', options: ['महादेवी वर्मा', 'मन्नू भंडारी', 'सुभद्रा कुमारी चौहान', 'कृष्णा सोबती'], correct: 1, explanation: 'यह आत्मकथात्मक पाठ मन्नू भंडारी द्वारा रचित है।' }]
+        },
+        {
+          id: 'ch8',
+          number: 8,
+          title: 'नौबतखाने में इबादत और संस्कृति',
+          summary: 'शहनाई वादक उस्ताद बिस्मिल्ला खाँ का संगीत प्रेम व सरल जीवन, तथा भदंत आनंद कौसल्यायन द्वारा सभ्यता और संस्कृति का अंतर।',
+          formulas: ['बिस्मिल्ला खाँ (भारत रत्न) — काशी विश्वनाथ मंदिर के बाहर शहनाई वादन'],
+          questions: [{ id: 'c10-h-8-q1', exercise: 'नौबतखाने में इबादत • प्रश्न 1', question: 'शहनाई की दुनिया में डुमराँव को क्यों याद किया जाता है?', steps: ['बिस्मिल्ला खाँ का जन्म डुमराँव में हुआ था और शहनाई की रीड बनाने वाली नरकट घास वहीं सोन नदी के किनारे पाई जाती है।'], answer: 'बिस्मिल्ला खाँ की जन्मभूमि होने और शहनाई की रीड (नरकट) की उपलब्धता के कारण।' }],
+          quiz: [{ q: 'उस्ताद बिस्मिल्ला खाँ किस वाद्ययंत्र के लिए विश्वप्रसिद्ध थे?', options: ['सरोद', 'तबला', 'शहनाई', 'सितार'], correct: 2, explanation: 'वे महान शहनाई वादक थे।' }]
         }
       ]
     }

@@ -107,12 +107,12 @@ export function buildSearchIndex() {
  */
 export function getFeaturedChapters() {
   const picks = [
-    { classId: '10', subjectId: 'maths', chapterId: 'ch2' },
-    { classId: '10', subjectId: 'science', chapterId: 'ch2' },
-    { classId: '9', subjectId: 'science', chapterId: 'ch1' },
-    { classId: '8', subjectId: 'maths', chapterId: 'ch3' },
+    { classId: '10', subjectId: 'maths', chapterId: 'ch4' },
+    { classId: '10', subjectId: 'science', chapterId: 'ch11' },
+    { classId: '9', subjectId: 'science', chapterId: 'ch7' },
+    { classId: '8', subjectId: 'maths', chapterId: 'ch9' },
     { classId: '7', subjectId: 'science', chapterId: 'ch2' },
-    { classId: '6', subjectId: 'maths', chapterId: 'ch4' }
+    { classId: '6', subjectId: 'maths', chapterId: 'ch6' }
   ];
 
   return picks
