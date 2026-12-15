@@ -224,63 +224,720 @@ export const class6Data = {
     {
       id: 'social',
       name: 'Social Science',
-      book: 'NCERT Class 6 Exploring Society: India & Beyond (14 Chapters)',
+      book: 'Exploring Society: India and Beyond (Class 6 • 14 Chapters)',
       icon: '🌍',
-      description: 'All 14 chapters of Class 6 Exploring Society covering geography, Indian civilisation, diversity, Panchayati Raj & work.',
+      description: 'All 14 chapters of NCERT Class 6 Exploring Society: India and Beyond across Geography, History, Cultural Roots, Governance & Economics.',
       chapters: [
         {
           id: 'ch1',
           number: 1,
           title: 'Locating Places on the Earth',
-          summary: 'Maps, scale, cardinal directions, symbols, latitudes, longitudes, Prime Meridian, and Indian Standard Time.',
-          formulas: ['Equator = 0° Latitude | Prime Meridian = 0° Longitude (Greenwich)', 'IST = GMT + 5 hours 30 minutes'],
-          questions: [{ id: 'c6-ss-1-q1', exercise: 'Exploring Society Ch 1 • Practice', question: 'What are the three components of a map?', steps: ['Distance (scale), Direction (North arrow), and Symbols (conventional signs).'], answer: 'Distance (scale), Direction, and Symbols.' }],
-          quiz: [{ q: 'Which line divides the Earth into Northern and Southern Hemispheres?', options: ['Prime Meridian', 'Equator', 'Tropic of Cancer', 'Arctic Circle'], correct: 1, explanation: 'The 0° Equator divides Earth into Northern and Southern Hemispheres.' }]
+          summary: 'Understanding maps, their three components (distance, direction, symbols), latitudes, longitudes, the Prime Meridian, time zones, and Indian Standard Time (IST).',
+          formulas: [
+            '3 Map Components: Distance (Scale), Direction (N-E-S-W), and Conventional Symbols',
+            'Equator = 0° Latitude | Prime Meridian = 0° Longitude (Greenwich)',
+            'Earth rotates 360° in 24 hrs → 15° per hour (4 minutes per 1° longitude)',
+            'IST (82.5° E) = GMT + 5 hours 30 minutes'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-1-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'What are the three basic components of a map, and why are they useful?',
+              concept: 'A map is a flat, scaled drawing of the Earth or part of it; three standard tools help anyone read it accurately.',
+              steps: [
+                { title: 'Distance (Scale)', text: 'Shows the ratio between actual ground distance and map distance (e.g., 1 cm = 500 km).' },
+                { title: 'Direction', text: 'Marked with an arrow pointing North (N), making it easy to find South, East, West, and intermediate directions.' },
+                { title: 'Symbols', text: 'Standard signs (like blue for water or dashed lines for boundaries) let maps pack clear information in small spaces.' }
+              ],
+              answer: 'The three components are Distance (scale), Direction, and Symbols; together they allow accurate measurement and reading of places.'
+            },
+            {
+              id: 'c6-ss-1-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Distinguish between parallels of latitude and meridians of longitude.',
+              concept: 'Together, latitudes and longitudes form a coordinate grid to pinpoint any location on Earth.',
+              steps: [
+                { title: 'Latitudes (Parallels)', text: 'East–west circles parallel to the Equator (0°). They measure distance North or South (up to 90° N and 90° S) and help indicate climate zones.' },
+                { title: 'Longitudes (Meridians)', text: 'Half-circles running from North Pole to South Pole starting at the Prime Meridian (0°, up to 180° E/W). They help calculate local and standard time.' }
+              ],
+              answer: 'Latitudes run east–west parallel to the Equator (0°–90° N/S), whereas longitudes run pole-to-pole from the Prime Meridian (0°–180° E/W) and determine time.'
+            },
+            {
+              id: 'c6-ss-1-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'If it is 12:00 noon at Greenwich (0°), what time is it in India according to Indian Standard Time (IST)?',
+              concept: 'India uses 82.5° E as its Standard Meridian, and every 15° east adds 1 hour.',
+              steps: [
+                { title: 'Convert longitude to time', text: '82.5° E divided by 15° per hour gives the time ahead of GMT:', math: '82.5 ÷ 15 = 5.5 hours = 5 hours 30 minutes' },
+                { title: 'Add to Greenwich time', text: 'Since India lies east of Greenwich, add 5 hours 30 minutes to 12:00 noon.' }
+              ],
+              answer: '5:30 PM IST.'
+            }
+          ],
+          quiz: [
+            { q: 'Which imaginary line divides the Earth into the Northern and Southern Hemispheres?', options: ['Prime Meridian', 'Equator', 'Tropic of Cancer', 'International Date Line'], correct: 1, explanation: 'The 0° Equator divides the Earth into Northern and Southern Hemispheres.' },
+            { q: 'Approximately how many minutes does the Earth take to rotate through 1° of longitude?', options: ['1 minute', '4 minutes', '15 minutes', '60 minutes'], correct: 1, explanation: '360° in 1,440 minutes (24 hours) equals 4 minutes per degree.' }
+          ]
         },
         {
           id: 'ch2',
           number: 2,
-          title: 'Oceans and Continents & Landforms and Life',
-          summary: 'Five oceans, seven continents, islands, and major landforms (mountains, plateaus, plains) and how people live there.',
-          formulas: ['5 Oceans: Pacific, Atlantic, Indian, Southern, Arctic', '7 Continents: Asia, Africa, N. America, S. America, Antarctica, Europe, Australia'],
-          questions: [{ id: 'c6-ss-2-q1', exercise: 'Exploring Society Ch 2–3 • Practice', question: 'Name the largest ocean and largest continent on Earth.', steps: ['Largest ocean: Pacific Ocean. Largest continent: Asia.'], answer: 'Pacific Ocean and Asia.' }],
-          quiz: [{ q: 'Which landform is rich in mineral deposits like the Chota Nagpur Plateau?', options: ['Plains', 'Plateaus', 'Deltas', 'Deserts'], correct: 1, explanation: 'Plateaus are storehouses of minerals.' }]
+          title: 'Oceans and Continents',
+          summary: 'Distribution of water and land across Earth, the five oceans, seven continents, islands, marine life, ocean disasters like tsunamis, and why protecting oceans is vital.',
+          formulas: [
+            'Earth Surface: ~71% Water (Hydrosphere) & ~29% Land',
+            '5 Oceans (largest to smallest): Pacific, Atlantic, Indian, Southern, Arctic',
+            '7 Continents: Asia, Africa, North America, South America, Antarctica, Europe, Australia'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-2-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'Why is Earth called the "Blue Planet", and how do oceans benefit life on Earth?',
+              concept: 'Nearly three-fourths of Earth’s surface is covered by water, making oceans central to weather and life.',
+              steps: [
+                { title: 'Appearance from Space', text: 'About 71% of the Earth’s surface is covered by oceans and seas, giving Earth a blue look from space.' },
+                { title: 'Importance for Life', text: 'Oceans drive the water cycle (bringing rain like India’s monsoon), regulate global climate, produce much of Earth’s oxygen via marine plants, and support food and trade.' }
+              ],
+              answer: 'Earth looks blue because 71% of its surface is water; oceans regulate climate, bring rainfall, produce oxygen, and support biodiversity and livelihoods.'
+            },
+            {
+              id: 'c6-ss-2-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Name the five oceans and seven continents, and explain why Europe and Asia are sometimes called Eurasia.',
+              concept: 'Continents are large continuous landmasses, while oceans are interconnected water bodies.',
+              steps: [
+                { title: 'Five Oceans', text: 'Pacific Ocean (largest), Atlantic Ocean, Indian Ocean, Southern (Antarctic) Ocean, and Arctic Ocean (smallest).' },
+                { title: 'Seven Continents', text: 'Asia, Africa, North America, South America, Antarctica, Europe, and Australia.' },
+                { title: 'Eurasia', text: 'Europe and Asia form a single continuous landmass separated mainly by historical and cultural conventions, so geographers often call the combined landmass Eurasia.' }
+              ],
+              answer: '5 oceans: Pacific, Atlantic, Indian, Southern, Arctic; 7 continents: Asia, Africa, N. America, S. America, Antarctica, Europe, Australia. Europe and Asia share one continuous landmass called Eurasia.'
+            },
+            {
+              id: 'c6-ss-2-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'What is a tsunami, and how do nations prepare for it today?',
+              concept: 'Submarine earthquakes or volcanic eruptions can displace huge volumes of seawater.',
+              steps: [
+                { title: 'Meaning of Tsunami', text: 'A tsunami is a series of giant, destructive ocean waves triggered by underwater earthquakes or volcanic eruptions (such as the 2004 Indian Ocean tsunami).' },
+                { title: 'Preparedness', text: 'Countries now cooperate through early-warning centres (including India’s INCOIS) that detect seabed quakes and alert coastal towns in advance.' }
+              ],
+              answer: 'A tsunami is a powerful ocean wave caused by underwater earthquakes/volcanoes; early-warning systems alert coastal areas to evacuate safely.'
+            }
+          ],
+          quiz: [
+            { q: 'Which is the largest and deepest ocean on Earth?', options: ['Indian Ocean', 'Atlantic Ocean', 'Pacific Ocean', 'Arctic Ocean'], correct: 2, explanation: 'The Pacific Ocean is the largest and deepest ocean.' },
+            { q: 'Which is the largest island in the world?', options: ['Sri Lanka', 'Greenland', 'Madagascar', 'Andaman'], correct: 1, explanation: 'Greenland is the world’s largest island (Australia is counted as a continent).' }
+          ]
         },
         {
           id: 'ch3',
           number: 3,
-          title: 'Timeline, India That Is Bharat & Indian Civilisation',
-          summary: 'BCE/CE timelines, archaeological & literary sources, origin of names Bharat/India, and Harappan (Indus-Sarasvati) urban planning.',
-          formulas: ['Harappan cities: Harappa, Mohenjo-daro, Dholavira, Lothal, Rakhigarhi'],
-          questions: [{ id: 'c6-ss-3-q1', exercise: 'Exploring Society Ch 4–6 • Practice', question: 'Mention two remarkable features of Harappan cities.', steps: ['1. Grid-pattern streets with baked-brick houses and covered drainage systems.', '2. Great Bath (Mohenjo-daro), granaries, and dockyard at Lothal.'], answer: 'Planned grid streets with covered drains, Great Bath, and Lothal dockyard.' }],
-          quiz: [{ q: 'Which Harappan site had a famous brick dockyard for sea trade?', options: ['Kalibangan', 'Lothal', 'Banawali', 'Ropar'], correct: 1, explanation: 'Lothal in Gujarat had a well-engineered dockyard.' }]
+          title: 'Landforms and Life',
+          summary: 'How mountains, plateaus, and plains are formed and how each major landform shapes human settlement, farming, culture, minerals, and challenges.',
+          formulas: [
+            'Mountains: High elevation, steep slopes (e.g., Himalayas, Andes)',
+            'Plateaus: Elevated flat-topped "tablelands", rich in minerals (e.g., Deccan, Chota Nagpur)',
+            'Plains: Flat fertile lowlands (< 300 m), densely populated (e.g., Ganga-Brahmaputra Plain)'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-3-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'Compare the three major landforms—mountains, plateaus, and plains—in terms of shape and human use.',
+              concept: 'Elevation and slope determine agriculture, transport, and economic activities.',
+              steps: [
+                { title: 'Mountains', text: 'Broad base and steep peaks (e.g., Himalayas). People practise terrace farming, herding, and tourism, though rugged terrain makes transport harder.' },
+                { title: 'Plateaus', text: 'Elevated land with a relatively flat top (e.g., Deccan and Chota Nagpur plateaus). Rich in minerals like iron and coal, supporting mining and cotton farming.' },
+                { title: 'Plains', text: 'Flat, low-lying lands built by river silt (e.g., Northern Plains of India). Ideal for intensive agriculture, roads, railways, and dense cities.' }
+              ],
+              answer: 'Mountains have steep slopes (terrace farming/tourism), plateaus are mineral-rich tablelands (mining), and plains are fertile flatlands supporting dense populations and farming.'
+            },
+            {
+              id: 'c6-ss-3-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Why are river plains among the most densely populated regions in the world?',
+              concept: 'Rivers continually deposit nutrient-rich alluvium across floodplains.',
+              steps: [
+                { title: 'Fertile Soil & Water', text: 'Alluvial soil and steady river water allow farmers to grow abundant crops like rice and wheat year-round.' },
+                { title: 'Easy Transport & Trade', text: 'Flat terrain makes building houses, canals, roads, and railways far easier and cheaper than in steep mountains.' }
+              ],
+              answer: 'River plains offer fertile alluvial soil, reliable water supply, and flat ground that makes farming, transport, and settlement easy.'
+            },
+            {
+              id: 'c6-ss-3-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'Mention two natural challenges faced in mountain regions and two ways people adapt to them.',
+              concept: 'Steep relief and cold climates demand resilient local practices.',
+              steps: [
+                { title: 'Challenges', text: 'Landslides, flash floods or avalanches, along with thin soil and difficult roads.' },
+                { title: 'Adaptations', text: 'People carve step-like terrace fields to prevent soil erosion and build sloped roofs or sturdy stone/wood homes.' }
+              ],
+              answer: 'Challenges: landslides/flash floods and difficult terrain. Adaptations: terrace farming and sloped-roof houses suited to snow and rain.'
+            }
+          ],
+          quiz: [
+            { q: 'Which landform is often called a "storehouse of minerals"?', options: ['Mountains', 'Plateaus', 'River Plains', 'Deltas'], correct: 1, explanation: 'Plateaus such as the Chota Nagpur Plateau are rich in coal, iron, and manganese.' },
+            { q: 'Terrace farming is most commonly practised on which landform?', options: ['Mountain slopes', 'Coastal plains', 'Deserts', 'River deltas'], correct: 0, explanation: 'Steps cut into mountain slopes hold soil and water for crops.' }
+          ]
         },
         {
           id: 'ch4',
           number: 4,
-          title: 'India’s Cultural Roots & Unity in Diversity',
-          summary: 'Vedic traditions, Upanishads, Buddhism, Jainism, tribal traditions, and India’s diverse food, textiles, festivals & epics.',
-          formulas: ['"Unity in Diversity" — celebrated across India’s languages, textiles & festivals'],
-          questions: [{ id: 'c6-ss-4-q1', exercise: 'Exploring Society Ch 7–8 • Practice', question: 'How do India’s textiles and festivals reflect unity in diversity?', steps: ['Regions have distinct weaves (Banarasi, Kanjeevaram, Pochampally) and harvest festivals (Pongal, Makar Sankranti, Bihu, Lohri) celebrating shared seasons and values.'], answer: 'Regional crafts and harvest festivals share common themes across diverse local styles.' }],
-          quiz: [{ q: 'Where did Siddhartha Gautama attain enlightenment to become the Buddha?', options: ['Lumbini', 'Bodh Gaya', 'Sarnath', 'Kushinagar'], correct: 1, explanation: 'He attained enlightenment under the Bodhi tree at Bodh Gaya.' }]
+          title: 'Timeline and Sources of History',
+          summary: 'Measuring historical time using BCE/CE, decades, and centuries, understanding eras from prehistory to early humans, and learning how historians reconstruct the past from sources.',
+          formulas: [
+            'BCE (Before Common Era) counts backward; CE (Common Era) counts forward (no Year 0)',
+            'Decade = 10 years | Century = 100 years | Millennium = 1,000 years',
+            'Sources: Archaeological (tools, coins, ruins) & Literary (manuscripts, inscriptions)'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-4-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'How do historians measure time using BCE and CE, and why is there no Year 0?',
+              concept: 'Modern calendars count years forward and backward from the conventional birth year of Jesus Christ (1 CE).',
+              steps: [
+                { title: 'Meaning of BCE & CE', text: 'CE (Common Era) refers to years from year 1 onward, while BCE (Before Common Era) counts backward before 1 CE (larger BCE number = older date).' },
+                { title: 'No Year 0', text: '1 BCE is immediately followed by 1 CE. Therefore, to find the gap between a BCE year and a CE year, add them and subtract 1 (e.g., 500 BCE to 500 CE is 999 years).' }
+              ],
+              answer: 'BCE counts years backward before 1 CE and CE counts forward from 1 CE; there is no Year 0, so 1 BCE leads directly to 1 CE.'
+            },
+            {
+              id: 'c6-ss-4-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'What are the main types of sources historians use to study the past?',
+              concept: 'Historians cross-check physical remains and written records like detectives.',
+              steps: [
+                { title: 'Archaeological Sources', text: 'Material remains dug up or preserved—stone tools, pottery, ornaments, coins, bones, and ruined buildings.' },
+                { title: 'Epigraphic & Literary Sources', text: 'Inscriptions carved on stone/copper plates, plus manuscripts, travel accounts, epics, and oral traditions.' }
+              ],
+              answer: 'Historians use archaeological sources (tools, pottery, coins, monuments), inscriptions, written manuscripts, and oral traditions.'
+            },
+            {
+              id: 'c6-ss-4-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'How did the Ice Age ending around 12,000 years ago change early human life?',
+              concept: 'Warmer climates reshaped vegetation, animal life, and food gathering.',
+              steps: [
+                { title: 'From Hunter-Gatherers to Farming', text: 'As Ice Age glaciers melted, warmer weather helped wild grains grow and rivers stabilise.' },
+                { title: 'Settled Villages', text: 'People began domesticating plants (wheat, barley) and animals (sheep, goats, cattle), settling near rivers and making pottery to store grain.' }
+              ],
+              answer: 'Warmer post-Ice Age conditions allowed early humans to shift gradually from nomadic hunting-gathering to farming, herding, and settled village life.'
+            }
+          ],
+          quiz: [
+            { q: 'How many years equal one millennium?', options: ['10 years', '100 years', '500 years', '1,000 years'], correct: 3, explanation: '1 decade = 10 years, 1 century = 100 years, and 1 millennium = 1,000 years.' },
+            { q: 'Which of these is an archaeological source of history?', options: ['An old printed textbook', 'Ancient terracotta pottery', 'A modern newspaper', 'An online map'], correct: 1, explanation: 'Physical artefacts like ancient pottery, coins, and tools are archaeological sources.' }
+          ]
         },
         {
           id: 'ch5',
           number: 5,
-          title: 'Family, Community & Grassroots Democracy (Governance)',
-          summary: 'Family & community values, three organs of government, Gram Sabha & Gram Panchayat (rural), and Municipalities (urban).',
-          formulas: ['3 Levels of Government: Local (Panchayat/Municipality), State, Union (Central)'],
-          questions: [{ id: 'c6-ss-5-q1', exercise: 'Exploring Society Ch 9–12 • Practice', question: 'What is the role of the Gram Sabha in rural local government?', steps: ['The Gram Sabha includes all adult voters of the village; it approves development plans and monitors the work of the Gram Panchayat.'], answer: 'It reviews, approves, and monitors the Gram Panchayat’s work.' }],
-          quiz: [{ q: 'Who is the elected head of a Gram Panchayat?', options: ['Mayor', 'Sarpanch', 'District Collector', 'Governor'], correct: 1, explanation: 'The Sarpanch heads the Gram Panchayat.' }]
+          title: 'India, That Is Bharat',
+          summary: 'Tracing the historical names of our land—Sapta Sindhava, Bharatavarsha, Jambudvipa, Hind/Hindu, and India—through ancient Indian texts, inscriptions, and foreign accounts.',
+          formulas: [
+            'Sapta Sindhava (Rigveda): "Land of the seven rivers"',
+            'Bharatavarsha / Bharata: Named after the Bharata tribe (Rigveda) & Emperor Bharata',
+            'Jambudvipa: "Island of the jamun tree" used in Mahabharata & Ashokan inscriptions',
+            'Sindhu → Hind / Hindu (Persians) → Indoi (Greeks) → India'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-5-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'How did the names "Bharata" and "Bharatavarsha" originate in ancient Indian tradition?',
+              concept: 'Early Vedic and Puranic literature used "Bharata" first for a people and later for the whole subcontinent.',
+              steps: [
+                { title: 'The Bharatas in the Rigveda', text: 'The Rigveda mentions the Bharatas as an important early Vedic tribe in the northwest.' },
+                { title: 'Vishnu Purana & Constitution', text: 'Later texts such as the Mahabharata and Vishnu Purana described the whole land from the snowy Himalayas to the southern ocean as "Bharatavarsha"—a tradition honoured in Article 1 of India’s Constitution ("India, that is Bharat").' }
+              ],
+              answer: '"Bharata" came from the ancient Bharata tribe in the Rigveda and evolved into "Bharatavarsha" in the Mahabharata and Puranas to mean the whole Indian subcontinent.'
+            },
+            {
+              id: 'c6-ss-5-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Explain how the river name "Sindhu" gave rise to the names "Hindu" and "India".',
+              concept: 'Neighbouring Persians and Greeks adapted the Sanskrit name of the Sindhu (Indus) river to their own pronunciation.',
+              steps: [
+                { title: 'Persian Adaptation (Hind / Hindu)', text: 'Ancient Persians pronounced "s" as "h", turning "Sindhu" into "Hind" or "Hindu" for the land east of the Indus.' },
+                { title: 'Greek & European Adaptation (India)', text: 'The Greeks dropped the "h", calling the region "Indoi" or "Indike", which passed into Latin and English as "India".' }
+              ],
+              answer: 'Persians turned "Sindhu" into "Hind/Hindu", while Greeks dropped the "h" to say "Indoi", which eventually became "India".'
+            },
+            {
+              id: 'c6-ss-5-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'What does "Jambudvipa" mean, and which ancient ruler used it in his inscriptions?',
+              concept: 'Geography in early Indian records often linked land to native flora.',
+              steps: [
+                { title: 'Meaning', text: '"Jambudvipa" literally means "the island of the jamun (rose apple) tree".' },
+                { title: 'Historical Usage', text: 'Emperor Ashoka (3rd century BCE) used "Jambudvipa" in his inscriptions to describe his vast empire covering almost all of the Indian subcontinent.' }
+              ],
+              answer: '"Jambudvipa" means "island of the jamun tree"; Emperor Ashoka used it in his 3rd-century BCE inscriptions for the Indian subcontinent.'
+            }
+          ],
+          quiz: [
+            { q: 'What does "Sapta Sindhava" in the Rigveda refer to?', options: ['Seven sacred mountains', 'Land of the seven rivers', 'Seven oceans', 'Seven dynasties'], correct: 1, explanation: 'Sapta Sindhava refers to the northwestern region of the Indus and its tributaries.' },
+            { q: 'Who wrote the Sanskrit epic Mahabharata verses defining Bharatavarsha and also mentioned Kashmir to Kanyakumari?', options: ['Ancient Puranas & Epics', 'Greek travellers only', 'British mapmakers', 'Roman emperors'], correct: 0, explanation: 'Indian epics and texts like the Mahabharata and Vishnu Purana described the subcontinent as Bharatavarsha and Jambudvipa.' }
+          ]
         },
         {
           id: 'ch6',
           number: 6,
-          title: 'The Value of Work & Economic Activities Around Us',
-          summary: 'Economic vs non-economic activities and Primary, Secondary, and Tertiary sectors in daily life.',
-          formulas: ['Primary: Farming, mining | Secondary: Manufacturing | Tertiary: Services (teaching, transport, banking)'],
-          questions: [{ id: 'c6-ss-6-q1', exercise: 'Exploring Society Ch 13–14 • Practice', question: 'Give one example each of economic and non-economic activities.', steps: ['Economic: A teacher teaching in school for a salary.', 'Non-economic: A parent helping their child with homework at home out of love.'], answer: 'Economic: Teaching for salary; Non-economic: Helping family members out of care.' }],
-          quiz: [{ q: 'Dairy farming and agriculture belong to which economic sector?', options: ['Primary sector', 'Secondary sector', 'Tertiary sector', 'Quaternary sector'], correct: 0, explanation: 'Activities drawing directly from natural resources belong to the Primary sector.' }]
+          title: 'The Beginnings of Indian Civilisation',
+          summary: 'Rise of India’s first cities (c. 2600–1900 BCE) along the Indus and Sarasvati rivers—planned towns like Harappa, Mohenjo-daro, Dholavira, Lothal, and Rakhigarhi—crafts, trade, and decline.',
+          formulas: [
+            'Indus-Sarasvati (Harappan) Mature Phase: c. 2600 BCE – 1900 BCE',
+            'Key Sites: Harappa, Mohenjo-daro, Dholavira (Gujarat), Lothal (dockyard), Kalibangan, Rakhigarhi',
+            'Known for: Citadel & Lower Town, baked-brick covered drains, seals, bronze & beads'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-6-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'Describe the main features of Harappan town planning and sanitation.',
+              concept: 'Harappan cities were among the world’s earliest examples of planned urban engineering.',
+              steps: [
+                { title: 'Citadel & Lower Town', text: 'Cities usually had an upper walled Citadel (public buildings like Mohenjo-daro’s Great Bath and granaries) and a Lower Town with streets intersecting at right angles.' },
+                { title: 'Brick Houses & Covered Drains', text: 'Houses were built of uniform baked bricks with private wells and bathrooms connected to covered street drains cleaned through inspection holes.' }
+              ],
+              answer: 'Harappan cities featured a raised Citadel and grid-patterned Lower Town, uniform baked-brick houses, private wells, and covered street drainage.'
+            },
+            {
+              id: 'c6-ss-6-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'How do we know that Harappans carried out skilled crafts and long-distance trade?',
+              concept: 'Standardised weights, exotic stones, and coastal dockyards point to organised commerce.',
+              steps: [
+                { title: 'Crafts & Metallurgy', text: 'Artisans crafted carnelian beads, shell bangles, terracotta toys, and bronze tools (such as the famous "Dancing Girl" figurine).' },
+                { title: 'Weights, Seals & Lothal Dockyard', text: 'Cubical stone weights, steatite animal seals, and the huge brick dockyard at Lothal show active trade within India and by sea with Mesopotamia (Oman/Iraq).' }
+              ],
+              answer: 'Carnelian beads, bronze figurines, standardised stone weights, steatite seals, and the Lothal dockyard prove advanced crafts and maritime trade.'
+            },
+            {
+              id: 'c6-ss-6-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'What factors likely led to the decline of Harappan cities around 1900 BCE?',
+              concept: 'Cities depend on reliable rivers, agriculture, and trade networks.',
+              steps: [
+                { title: 'Climate Change & Drying Rivers', text: 'Weaker monsoons and the gradual drying up of the Sarasvati (Ghaggar-Hakra) river reduced harvests.' },
+                { title: 'Shift to Rural Life', text: 'There is no evidence of warfare; instead, urban civic order faded and people migrated eastward and southward into smaller farming villages.' }
+              ],
+              answer: 'Drying of the Sarasvati river and prolonged climate shifts weakened agriculture, causing people to move away from large cities into smaller rural settlements.'
+            }
+          ],
+          quiz: [
+            { q: 'Which Harappan site in Gujarat is famous for its massive brick dockyard?', options: ['Kalibangan', 'Lothal', 'Banawali', 'Mohenjo-daro'], correct: 1, explanation: 'Lothal had an engineered dockyard connected to the Gulf of Khambhat for sea trade.' },
+            { q: 'Why is the Harappan Civilisation also called the Indus-Sarasvati Civilisation?', options: ['Many sites lie along the Indus and ancient Sarasvati rivers', 'It existed only in South India', 'It was discovered in 1999', 'It used iron swords'], correct: 0, explanation: 'Hundreds of Harappan settlements stood in the basins of the Indus and the now-dried Sarasvati river.' }
+          ]
+        },
+        {
+          id: 'ch7',
+          number: 7,
+          title: 'India’s Cultural Roots',
+          summary: 'Exploring ancient spiritual and philosophical streams—the Vedas and Upanishads, Buddhism, Jainism, and rich folk and tribal traditions—that shaped India’s respect for truth and nature.',
+          formulas: [
+            '4 Vedas: Rigveda, Yajurveda, Samaveda, Atharvaveda ("Ekam sat vipra bahudha vadanti")',
+            'Buddhism (Siddhartha Gautama / Buddha): Ahimsa, Four Noble Truths, Eightfold Path',
+            'Jainism (Vardhamana Mahavira): Ahimsa (non-violence), Anekantavada, Aparigraha'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-7-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'What are the Vedas and Upanishads, and what key message did they teach?',
+              concept: 'India’s oldest oral compositions evolved into deep philosophical enquiry.',
+              steps: [
+                { title: 'The Four Vedas', text: 'Composed in Sanskrit (beginning with the Rigveda), the Vedas contain hymns to nature deities and emphasise "Truth is one, though sages call it by many names".' },
+                { title: 'The Upanishads', text: 'Later philosophical dialogues asked questions about the universe, the soul (Atman), and inner realisation ("Vasudhaiva Kutumbakam" — the world is one family).' }
+              ],
+              answer: 'The Vedas are ancient Sanskrit hymns celebrating truth and nature, while the Upanishads explore deeper philosophy about the soul, universe, and human unity.'
+            },
+            {
+              id: 'c6-ss-7-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'State two core teachings each of Buddhism and Jainism.',
+              concept: 'Both traditions arose in the 6th century BCE questioning rituals and emphasising ethical living.',
+              steps: [
+                { title: 'Buddhism (Gautama Buddha)', text: 'Taught that ignorance and craving cause suffering, and peace comes through non-violence (ahimsa), compassion, and the Middle Path of mindful living.' },
+                { title: 'Jainism (Mahavira)', text: 'Taught strict non-violence towards all living beings (ahimsa), truthfulness, non-possessiveness (aparigraha), and respect for multiple viewpoints (anekantavada).' }
+              ],
+              answer: 'Buddhism teaches overcoming craving through compassion and the Middle Path; Jainism stresses strict ahimsa (non-violence), non-possessiveness, and respect for many viewpoints.'
+            },
+            {
+              id: 'c6-ss-7-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'How have tribal traditions enriched India’s cultural roots?',
+              concept: 'Tribal and classical traditions constantly exchanged ideas over centuries.',
+              steps: [
+                { title: 'Reverence for Nature', text: 'Tribal communities revere sacred groves, hills, rivers, and animals, fostering sustainable coexistence with forests.' },
+                { title: 'Living Cultural Exchange', text: 'Many folk deities and art forms became integral to wider Indian traditions (for example, Lord Jagannath’s worship in Puri has tribal origins).' }
+              ],
+              answer: 'Tribal traditions deepened India’s respect for sacred forests and nature and contributed deities, stories, and art to mainstream Indian culture.'
+            }
+          ],
+          quiz: [
+            { q: 'Under which tree at Bodh Gaya did Siddhartha Gautama attain enlightenment?', options: ['Banyan tree', 'Peepal (Bodhi) tree', 'Neem tree', 'Sal tree'], correct: 1, explanation: 'He became the Buddha under the Bodhi (peepal) tree at Bodh Gaya.' },
+            { q: 'Which principle means "non-violence towards every living creature" in both Jainism and Buddhism?', options: ['Aparigraha', 'Ahimsa', 'Anekantavada', 'Satya'], correct: 1, explanation: 'Ahimsa means non-violence in thought, word, and action.' }
+          ]
+        },
+        {
+          id: 'ch8',
+          number: 8,
+          title: 'Unity in Diversity, or ‘Many in the One’',
+          summary: 'Celebrating India’s remarkable cultural variety in food, textiles, festivals, and epics (Ramayana & Mahabharata) while recognising the shared threads uniting all regions.',
+          formulas: [
+            'Staple grains across India: Rice, wheat, millets (jowar, bajra, ragi), pulses & spices',
+            'Textiles: Handloom weaves like Banarasi, Kanjeevaram, Pochampally, Patola, Muga silk',
+            'Shared Traditions: Harvest festivals (Makara Sankranti, Pongal, Lohri, Bihu) & Epics'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-8-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'How do Indian food and clothing show "unity in diversity"?',
+              concept: 'Shared base ingredients and garments adapt creatively to regional climates and crafts.',
+              steps: [
+                { title: 'Food Diversity & Common Staples', text: 'Almost every Indian kitchen uses rice, wheat, millets, lentils, turmeric, and ginger, yet transforms them into distinct regional dishes like idli, dal-baati, dhokla, or thukpa.' },
+                { title: 'Textiles & Drapes', text: 'Across states, handloom sarees and unstitched drapes share a common heritage while displaying unique local weaves and patterns (Chintz, Banarasi, Kanjeevaram, Pashmina).' }
+              ],
+              answer: 'Common staples like rice, millets, and spices yield diverse regional cuisines, while traditional drapes like sarees show shared styles with unique local weaves.'
+            },
+            {
+              id: 'c6-ss-8-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Give examples of how one seasonal festival is celebrated under different names across India.',
+              concept: 'India’s farming calendar links communities from Kashmir to Kanyakumari.',
+              steps: [
+                { title: 'Mid-January Harvest Festival', text: 'Around 14 January, the same solar transition and harvest season is celebrated as Makara Sankranti in central/west India, Pongal in Tamil Nadu, Lohri in Punjab, and Magh Bihu in Assam.' },
+                { title: 'Common Values', text: 'Though songs, sweets, and rituals vary locally, all express gratitude for sunshine, crops, and community togetherness.' }
+              ],
+              answer: 'Makara Sankranti, Pongal, Lohri, and Magh Bihu all celebrate the winter harvest around mid-January with distinct local customs.'
+            },
+            {
+              id: 'c6-ss-8-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'How have the Ramayana and Mahabharata acted as a unifying cultural thread across India?',
+              concept: 'Stories travel across languages, folk theatres, and communities.',
+              steps: [
+                { title: 'Regional Retellings', text: 'Both epics were translated and adapted into Tamil, Bengali, Assamese, Malayalam, tribal folk songs, and puppet theatre across every region.' },
+                { title: 'Shared Moral Values', text: 'Characters, place legends, and values of dharma (duty and righteousness) connect communities from North to South and East to West.' }
+              ],
+              answer: 'Retold in nearly every Indian language and folk tradition, the Ramayana and Mahabharata weave shared cultural references and ethical values across India.'
+            }
+          ],
+          quiz: [
+            { q: 'Which harvest festival is celebrated in Tamil Nadu around the same time as Lohri and Makara Sankranti?', options: ['Onam', 'Pongal', 'Baisakhi', 'Hornbill'], correct: 1, explanation: 'Pongal in Tamil Nadu is celebrated in mid-January alongside Makara Sankranti and Lohri.' },
+            { q: 'India’s cultural richness is best described by which phrase?', options: ['Uniform culture', 'Unity in diversity', 'Single language nation', 'Isolated regions'], correct: 1, explanation: 'India celebrates diverse customs, foods, and languages united by shared values.' }
+          ]
+        },
+        {
+          id: 'ch9',
+          number: 9,
+          title: 'Family and Community',
+          summary: 'Understanding nuclear and joint families as the bedrock of society, roles and responsibilities at home, and how wider communities support each other through cooperation and seva.',
+          formulas: [
+            'Types of Families: Nuclear family (parents & children) & Joint family (grandparents, parents, aunts/uncles, cousins)',
+            'Key Family Values: Ahimsa (non-harming), Dana (giving), Seva (service), Tyaga (sacrifice)',
+            'Community: Neighbourhoods, RWAs, village groups, and self-help groups working together'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-9-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'Differentiate between a joint family and a nuclear family, noting one strength of each.',
+              concept: 'Family structures adapt to livelihoods and living conditions while nurturing care.',
+              steps: [
+                { title: 'Joint Family', text: 'Multiple generations (grandparents, parents, uncles, aunts, cousins) live together. Strength: shared childcare, elder care, and strong emotional/financial support.' },
+                { title: 'Nuclear Family', text: 'Consists of a couple and their children (or a single parent and children). Strength: greater flexibility, quick decision-making, and easier relocation for work.' }
+              ],
+              answer: 'A joint family brings multiple generations together for shared support, while a nuclear family consists of parents and children offering greater mobility and flexibility.'
+            },
+            {
+              id: 'c6-ss-9-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Why is the family called the fundamental unit of society, and what values do children learn in it?',
+              concept: 'Habits of empathy and duty begin at home.',
+              steps: [
+                { title: 'Foundation of Society', text: 'Families raise, protect, and educate children, passing down language, traditions, and social behaviour.' },
+                { title: 'Core Values', text: 'Children learn sharing (dana), helping without expecting return (seva), respect for elders, and sharing household responsibilities.' }
+              ],
+              answer: 'Families nurture children and pass down culture and core values like cooperation, sharing (dana), service (seva), and mutual respect.'
+            },
+            {
+              id: 'c6-ss-9-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'How do communities step in when a family or village faces a big challenge?',
+              concept: 'Communities operate on mutual interdependence ("Halma" or shared labour traditions).',
+              steps: [
+                { title: 'Everyday Cooperation', text: 'Communities share festivals, maintain parks/ponds, and organise Residents’ Welfare Associations (RWAs) in cities or panchayat efforts in villages.' },
+                { title: 'Crisis & Water Conservation', text: 'During floods, disasters, or water scarcity (like Madhya Pradesh’s Bhil Halma tradition of tree-planting and pond digging), neighbours pool labour and food to help everyone.' }
+              ],
+              answer: 'Communities pool labour, food, and resources—through neighbourhood groups, RWAs, or traditions like Halma—to solve shared problems and help in crises.'
+            }
+          ],
+          quiz: [
+            { q: 'Which type of family includes grandparents, parents, uncles, aunts, and cousins living together?', options: ['Nuclear family', 'Joint family', 'Single-parent family', 'Hostel group'], correct: 1, explanation: 'A joint family includes multiple generations living under one roof.' },
+            { q: 'The Bhil community tradition of coming together voluntarily to solve water or community needs is called:', options: ['Halma', 'Sarpanch', 'Grama', 'Sabha'], correct: 0, explanation: 'Halma is a collective voluntary effort practised by the Bhil community.' }
+          ]
+        },
+        {
+          id: 'ch10',
+          number: 10,
+          title: 'Grassroots Democracy — Part 1: Governance',
+          summary: 'Why societies need rules and governance, the three organs of government (Legislature, Executive, Judiciary), separation of powers, and India’s three tiers of government.',
+          formulas: [
+            '3 Organs: Legislature (makes laws), Executive (implements laws), Judiciary (enforces & protects rights)',
+            '3 Tiers in India: Local (Panchayat/Municipality) → State → Central/Union Government',
+            'Democracy: Government "of the people, by the people, for the people" via elected representatives'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-10-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'Explain the roles of the three organs of government and why separation of powers is important.',
+              concept: 'Dividing government duties prevents misuse of power and creates checks and balances.',
+              steps: [
+                { title: 'Legislature', text: 'Makes new laws and updates or removes old ones (e.g., Parliament and State Assemblies).' },
+                { title: 'Executive', text: 'Implements laws and runs daily administration (President/PM/Ministers, police, and civil servants).' },
+                { title: 'Judiciary', text: 'Resolves disputes, punishes lawbreakers, and ensures laws obey the Constitution. Keeping these organs separate ensures one checks the other.' }
+              ],
+              answer: 'The Legislature makes laws, the Executive implements them, and the Judiciary interprets them and protects justice; keeping them separate prevents concentration of power.'
+            },
+            {
+              id: 'c6-ss-10-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Name the three levels of government in India and give one example of what each handles.',
+              concept: 'India divides responsibilities across Local, State, and Union levels so local issues are solved quickly.',
+              steps: [
+                { title: 'Local Government', text: 'Handles local roads, street lighting, water supply, and sanitation via Gram Panchayats or Municipalities.' },
+                { title: 'State Government', text: 'Handles state police, schools, hospitals, and agriculture across the state.' },
+                { title: 'Central (Union) Government', text: 'Handles national defence, railways, currency, and foreign affairs for the whole country.' }
+              ],
+              answer: 'Local (village/city sanitation and roads), State (police and state health/education), and Central/Union (defence, railways, foreign affairs).'
+            },
+            {
+              id: 'c6-ss-10-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'How is a representative democracy different from direct democracy?',
+              concept: 'In large countries, millions of citizens cannot vote on every single daily law directly.',
+              steps: [
+                { title: 'Direct Democracy', text: 'Citizens themselves vote directly on laws and community decisions (possible in small groups like a Gram Sabha or school council).' },
+                { title: 'Representative Democracy', text: 'Adult citizens (18+ in India) elect representatives (MLAs, MPs, Ward Councillors) who debate and make laws on their behalf.' }
+              ],
+              answer: 'In direct democracy citizens vote directly on decisions, whereas in representative democracy voters elect leaders to govern on their behalf.'
+            }
+          ],
+          quiz: [
+            { q: 'Which organ of government has the power to decide whether a law has been broken and impose penalties?', options: ['Legislature', 'Executive', 'Judiciary', 'Election Commission'], correct: 2, explanation: 'The Judiciary (courts) resolves disputes and decides punishments under the law.' },
+            { q: 'India’s motto "Satyameva Jayate" means:', options: ['Duty comes first', 'Truth alone triumphs', 'Unity in diversity', 'Work is worship'], correct: 1, explanation: 'Satyameva Jayate ("Truth alone triumphs") is India’s national motto.' }
+          ]
+        },
+        {
+          id: 'ch11',
+          number: 11,
+          title: 'Grassroots Democracy — Part 2: Local Government in Rural Areas',
+          summary: 'How the three-tier Panchayati Raj system empowers villages—Gram Sabha & Gram Panchayat at the village level, Panchayat Samiti at the block level, and Zila Parishad at the district level.',
+          formulas: [
+            '3 Tiers of Panchayati Raj: Gram Panchayat (Village) → Panchayat Samiti (Block) → Zila Parishad (District)',
+            'Gram Sabha: All adult voters of a village/cluster who review and approve Gram Panchayat work',
+            '1/3rd (one-third) of seats in Panchayati Raj are reserved for women'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-11-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'What is the difference between a Gram Sabha and a Gram Panchayat?',
+              concept: 'Villagers participate directly through the Gram Sabha, while an elected council executes the work.',
+              steps: [
+                { title: 'Gram Sabha', text: 'A meeting of all registered adult voters (18+ years) of the village. It discusses village needs, approves plans, and questions elected members.' },
+                { title: 'Gram Panchayat', text: 'The smaller elected executive council headed by a Sarpanch (or Pradhan), assisted by a Panchayat Secretary, that carries out road, water, school, and health works.' }
+              ],
+              answer: 'The Gram Sabha consists of all adult voters in the village who oversee and approve plans, whereas the Gram Panchayat is the smaller elected body (led by a Sarpanch) that executes them.'
+            },
+            {
+              id: 'c6-ss-11-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Describe the three-tier structure of the Panchayati Raj system in India.',
+              concept: 'Rural local self-government connects every village up to the district level.',
+              steps: [
+                { title: 'Village Level — Gram Panchayat', text: 'Looks after drinking water, village roads, cleanliness, primary health, and schools.' },
+                { title: 'Block Level — Panchayat Samiti', text: 'Coordinates development plans across a group of villages (block) and channels government funds.' },
+                { title: 'District Level — Zila Parishad', text: 'Oversees and coordinates all blocks across the entire district.' }
+              ],
+              answer: 'The three tiers are Gram Panchayat (village level), Panchayat Samiti (block level), and Zila Parishad (district level).'
+            },
+            {
+              id: 'c6-ss-11-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'How do Child-Friendly Panchayats and women’s reservation strengthen rural democracy?',
+              concept: 'Inclusive participation ensures the needs of women and children are heard.',
+              steps: [
+                { title: 'Women’s Reservation', text: 'One-third (33%) of Panchayati Raj seats are reserved for women, bringing women leaders like Sarpanches forward to solve water, sanitation, and livelihood issues.' },
+                { title: 'Child-Friendly Panchayats', text: 'Initiatives like Bal Sabhas and Bal Panchayats allow children to voice concerns about safe schools, playgrounds, and stopping child labour or child marriage.' }
+              ],
+              answer: 'Reserving one-third of seats for women and holding Bal Sabhas/Bal Panchayats ensure women and children shape village priorities and welfare.'
+            }
+          ],
+          quiz: [
+            { q: 'Who is the elected head of a Gram Panchayat?', options: ['Mayor', 'Sarpanch', 'District Collector', 'Ward Councillor'], correct: 1, explanation: 'The elected head of a Gram Panchayat is called the Sarpanch (or Pradhan).' },
+            { q: 'What minimum fraction of seats in Panchayati Raj institutions is reserved for women?', options: ['One-fourth', 'One-third', 'One-tenth', 'None'], correct: 1, explanation: 'At least one-third of all seats are reserved for women.' }
+          ]
+        },
+        {
+          id: 'ch12',
+          number: 12,
+          title: 'Grassroots Democracy — Part 3: Local Government in Urban Areas',
+          summary: 'How cities and towns are governed through wards and Urban Local Bodies—Nagar Panchayats, Municipal Councils, and Municipal Corporations—and citizens’ role in keeping cities clean.',
+          formulas: [
+            'Nagar Panchayat: Small towns transitioning from rural to urban',
+            'Municipal Council (Nagar Palika): Smaller cities & medium towns',
+            'Municipal Corporation (Mahanagar Nigam): Large cities (> 10 lakh population), headed by a Mayor'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-12-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'What are the three types of Urban Local Bodies in India, and how are they decided?',
+              concept: 'Towns and cities need governance suited to their population size and complexity.',
+              steps: [
+                { title: 'Nagar Panchayat', text: 'Formed for smaller towns transitioning from villages to urban areas.' },
+                { title: 'Municipal Council (Nagar Palika)', text: 'Governs smaller and medium-sized cities/towns.' },
+                { title: 'Municipal Corporation (Mahanagar Nigam)', text: 'Governs large cities (generally over 10 lakh population) and is headed by an elected Mayor.' }
+              ],
+              answer: 'Based on population size, India has Nagar Panchayats (small towns), Municipal Councils (medium cities), and Municipal Corporations (large cities).'
+            },
+            {
+              id: 'c6-ss-12-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'List four important functions performed by a Municipality or Municipal Corporation.',
+              concept: 'Urban local bodies maintain everyday civic infrastructure and public health.',
+              steps: [
+                { title: 'Sanitation & Waste', text: 'Garbage collection, solid-waste segregation, cleaning drains, and maintaining public toilets.' },
+                { title: 'Water, Roads & Records', text: 'Providing clean drinking water, street lights, local roads, parks, and registering births and deaths.' }
+              ],
+              answer: 'Key functions include water supply, garbage disposal and sanitation, street lighting/local roads, and maintaining birth and death records.'
+            },
+            {
+              id: 'c6-ss-12-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'How is an urban local body funded, and how can citizens help it work better?',
+              concept: 'Effective city governance is a partnership between municipalities and residents.',
+              steps: [
+                { title: 'Sources of Funds', text: 'Municipalities collect property tax, water charges, trade licence fees, and receive grants from the State Government.' },
+                { title: 'Role of Citizens', text: 'Citizens pay taxes honestly, segregate wet and dry waste at home, report broken pipes or street lights, and avoid wasting water.' }
+              ],
+              answer: 'Urban bodies are funded through property taxes, service fees, and state grants; citizens help by segregating waste, conserving water, and paying taxes.'
+            }
+          ],
+          quiz: [
+            { q: 'Cities in India with a population above 10 lakh are generally governed by a:', options: ['Gram Panchayat', 'Nagar Panchayat', 'Municipal Corporation', 'Panchayat Samiti'], correct: 2, explanation: 'Large cities (over 10 lakh people) have a Municipal Corporation.' },
+            { q: 'Each city is divided into smaller administrative areas for elections and local services called:', options: ['Blocks', 'Wards', 'Districts', 'Villages'], correct: 1, explanation: 'Cities and towns are divided into Wards, each electing a Ward Councillor.' }
+          ]
+        },
+        {
+          id: 'ch13',
+          number: 13,
+          title: 'The Value of Work',
+          summary: 'Distinguishing economic activities (paid in money or kind) from non-economic activities (driven by love, care, and seva), and appreciating the dignity of all honest work.',
+          formulas: [
+            'Economic Activities: Work done to earn money/livelihood (salary, wage, fee, payment in kind)',
+            'Non-Economic Activities: Work done out of love, care, duty, or community service without payment',
+            'Value Addition: Skill and effort increase a raw material’s usefulness and worth'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-13-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'Distinguish between economic and non-economic activities with two examples of each.',
+              concept: 'Work matters both when it earns money and when it supports family and community out of care.',
+              steps: [
+                { title: 'Economic Activities', text: 'Activities carried out to earn a living or income (salary, wages, or payment in kind). Examples: A doctor treating hospital patients for a fee; a farmer selling crops in the market.' },
+                { title: 'Non-Economic Activities', text: 'Activities done out of affection, responsibility, or social service (seva) without monetary payment. Examples: Parents cooking meals at home; volunteers serving free food at a gurdwara langar.' }
+              ],
+              answer: 'Economic activities earn money or livelihood (e.g., paid teaching, selling crops), while non-economic activities are unpaid acts of care or service (e.g., family care, community seva).'
+            },
+            {
+              id: 'c6-ss-13-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'How does the same task sometimes count as economic and other times as non-economic?',
+              concept: 'The difference lies in the purpose and whether monetary payment is involved, not the task itself.',
+              steps: [
+                { title: 'Paid Context (Economic)', text: 'When a tailor stitches clothes for customers for money, or a chef cooks in a restaurant, it is an economic activity.' },
+                { title: 'Unpaid Care Context (Non-Economic)', text: 'When the same tailor mends a family member’s shirt at home or cooks dinner for the family out of love, it is a non-economic activity.' }
+              ],
+              answer: 'Cooking or stitching is economic when done for pay/profit, and non-economic when done freely for one’s own family or community.'
+            },
+            {
+              id: 'c6-ss-13-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'Why are non-economic activities like household work and community service (seva) essential to society?',
+              concept: 'Not everything valuable has a price tag.',
+              steps: [
+                { title: 'Family Well-being', text: 'Cooking, cleaning, caring for elders, and helping children study keep families healthy and enable earners to work.' },
+                { title: 'Social Harmony', text: 'Community service such as Swachh Bharat cleanliness drives, planting trees (Van Mahotsav), or disaster relief builds trust and shared pride.' }
+              ],
+              answer: 'Unpaid household care and community seva keep families thriving, build social harmony, and support economic life even without monetary pay.'
+            }
+          ],
+          quiz: [
+            { q: 'Volunteering to clean a neighbourhood park during a Swachh Bharat drive is an example of:', options: ['Economic activity', 'Non-economic activity', 'Secondary manufacturing', 'Banking service'], correct: 1, explanation: 'Unpaid community service done for public good is a non-economic activity.' },
+            { q: 'Payment made in goods (such as sacks of grain instead of cash) for farm labour is called:', options: ['Salary', 'Payment in kind', 'Interest', 'Tax'], correct: 1, explanation: 'Non-cash compensation using goods is called payment in kind.' }
+          ]
+        },
+        {
+          id: 'ch14',
+          number: 14,
+          title: 'Economic Activities Around Us',
+          summary: 'Classification of economic work into Primary, Secondary, and Tertiary sectors, and how real-life cooperatives like AMUL connect all three sectors cleanly.',
+          formulas: [
+            'Primary Sector: Directly uses natural resources (farming, forestry, fishing, mining)',
+            'Secondary Sector: Transforms raw materials into finished goods (textile mills, bakeries, factories)',
+            'Tertiary Sector: Provides services supporting production & people (transport, banking, teaching, IT)'
+          ],
+          questions: [
+            {
+              id: 'c6-ss-14-q1',
+              exercise: 'NCERT Exercise • Q1',
+              question: 'Explain the three economic sectors with two examples of each.',
+              concept: 'Every product travels from nature, to processing, to services that deliver it to us.',
+              steps: [
+                { title: 'Primary Sector', text: 'Activities that harvest or extract directly from nature. Examples: growing wheat, dairy farming, fishing, and coal mining.' },
+                { title: 'Secondary Sector', text: 'Manufacturing and processing raw materials into usable goods. Examples: turning wheat into flour/bread, or cotton into cloth.' },
+                { title: 'Tertiary (Service) Sector', text: 'Services that support the other two sectors and consumers. Examples: truck transport, retail shops, banking, healthcare, and teaching.' }
+              ],
+              answer: 'Primary extracts natural resources (farming, mining), Secondary manufactures goods (textiles, bakeries), and Tertiary provides services (transport, banking, shops).'
+            },
+            {
+              id: 'c6-ss-14-q2',
+              exercise: 'NCERT Exercise • Q2',
+              question: 'Using the AMUL dairy cooperative example, show how the three sectors depend on one another.',
+              concept: 'All three sectors are linked in a continuous supply chain from farm to home.',
+              steps: [
+                { title: 'Primary (Villagers Raising Cows)', text: 'Dairy farmers care for cows and buffaloes and produce raw milk.' },
+                { title: 'Secondary (Milk Processing)', text: 'Cooperative chilling centres and factories pasteurise milk and make butter, cheese, ghee, and milk powder.' },
+                { title: 'Tertiary (Transport & Sales)', text: 'Refrigerated trucks, cold storage, and neighbourhood shops deliver AMUL products to families nationwide.' }
+              ],
+              answer: 'In AMUL, dairy farmers supply milk (Primary), factories process it into butter/cheese (Secondary), and trucks and shops distribute it (Tertiary)—showing all three depend on each other.'
+            },
+            {
+              id: 'c6-ss-14-q3',
+              exercise: 'NCERT Exercise • Q3',
+              question: 'What is a cooperative, and how did it benefit milk farmers in Gujarat?',
+              concept: 'Working together removes middlemen and gives small producers fair returns.',
+              steps: [
+                { title: 'Meaning of Cooperative', text: 'An organisation owned and run collectively by producers or consumers for their mutual benefit.' },
+                { title: 'Impact on Farmers', text: 'Guided by Sardar Vallabhbhai Patel, Tribhuvandas Patel, and Dr. Verghese Kurien, Anand’s dairy cooperative ensured steady collection, fair prices, and shared profits instead of exploitation by middlemen.' }
+              ],
+              answer: 'A cooperative is a member-owned group; the Anand dairy cooperative freed Gujarat’s farmers from middlemen, ensuring fair prices and steady income.'
+            }
+          ],
+          quiz: [
+            { q: 'Converting raw cotton into yarn and shirts in a factory belongs to which economic sector?', options: ['Primary sector', 'Secondary sector', 'Tertiary sector', 'Non-economic sector'], correct: 1, explanation: 'Manufacturing raw materials into finished products is the Secondary sector.' },
+            { q: 'Which sector includes truck drivers, teachers, doctors, and shopkeepers?', options: ['Primary sector', 'Secondary sector', 'Tertiary sector', 'Mining sector'], correct: 2, explanation: 'Activities that provide services rather than raw materials or physical goods belong to the Tertiary sector.' }
+          ]
         }
       ]
     },
