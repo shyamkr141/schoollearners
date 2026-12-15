@@ -268,11 +268,9 @@ function renderHome() {
                 ${CLASSES.map((c) => `<option value="${c.id}" ${c.id === '10' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
               </select>
               <select class="finder-select" id="finderSubjectSelect" aria-label="Select Subject">
-                <option value="maths">Mathematics</option>
-                <option value="science">Science</option>
-                <option value="social">Social Science</option>
-                <option value="english">English</option>
-                <option value="hindi">Hindi</option>
+                ${(getClassById('10')?.subjects || [])
+                  .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
+                  .join('')}
               </select>
             </div>
             <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Open NCERT Solutions →</button>
@@ -500,6 +498,22 @@ function attachHomeEvents() {
     scrollBtn.addEventListener('click', (e) => {
       e.preventDefault();
       document.getElementById('cbse-classes')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  const finderClassSelect = document.getElementById('finderClassSelect');
+  const finderSubjectSelect = document.getElementById('finderSubjectSelect');
+  if (finderClassSelect && finderSubjectSelect) {
+    finderClassSelect.addEventListener('change', () => {
+      const cls = getClassById(finderClassSelect.value);
+      if (!cls) return;
+      const prev = finderSubjectSelect.value;
+      finderSubjectSelect.innerHTML = cls.subjects
+        .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
+        .join('');
+      if (cls.subjects.some((s) => s.id === prev)) {
+        finderSubjectSelect.value = prev;
+      }
     });
   }
 

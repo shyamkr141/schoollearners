@@ -757,128 +757,236 @@ export const class10Data = {
       ]
     },
     {
-      id: 'social',
-      name: 'Social Science',
-      book: 'History, Geography, Political Science & Economics (Class 10)',
-      icon: '🌍',
-      description: 'All NCERT Class 10 History, Geography, Civics, and Economics chapters.',
+      id: 'history',
+      name: 'History',
+      book: 'India and the Contemporary World - II (5 Chapters)',
+      icon: '🏛️',
+      description: 'NCERT Class 10 History: Nationalism in Europe, Nationalism in India, Global World, Industrialisation & Print Culture.',
       chapters: [
         {
           id: 'ch1',
           number: 1,
-          title: 'The Rise of Nationalism in Europe (History)',
+          title: 'The Rise of Nationalism in Europe',
           summary: 'Napoleonic Code (1804), Treaty of Vienna (1815), Mazzini, and Unification of Germany & Italy.',
           formulas: ['1804: Civil Code (Napoleonic Code)', '1871: Unification of Germany under Bismarck'],
-          questions: [{ id: 'c10-ss-1-q1', exercise: 'NCERT Exercise • Q1(a)', question: 'Write a note on Giuseppe Mazzini.', steps: ['Born in Genoa (1805), Mazzini founded Young Italy and Young Europe to fight for a unified Italian republic.'], answer: 'Italian revolutionary who founded Young Italy and Young Europe.' }],
+          questions: [{ id: 'c10-his-1-q1', exercise: 'NCERT Exercise • Q1(a)', question: 'Write a note on Giuseppe Mazzini.', steps: ['Born in Genoa (1805), Mazzini founded Young Italy and Young Europe to fight for a unified Italian republic.'], answer: 'Italian revolutionary who founded Young Italy and Young Europe.' }],
           quiz: [{ q: 'Who hosted the Congress of Vienna (1815)?', options: ['Bismarck', 'Duke Metternich', 'Mazzini', 'Garibaldi'], correct: 1, explanation: 'Austrian Chancellor Duke Metternich hosted the Congress of Vienna.' }]
         },
         {
           id: 'ch2',
           number: 2,
-          title: 'Nationalism in India (History)',
+          title: 'Nationalism in India',
           summary: 'First World War impact, Satyagraha, Rowlatt Act, Jallianwala Bagh, Non-Cooperation Movement, and Civil Disobedience (Dandi March).',
           formulas: ['1919: Rowlatt Act & Jallianwala Bagh', '12 March 1930: Dandi Salt March started'],
-          questions: [{ id: 'c10-ss-2-q1', exercise: 'NCERT Exercise • Q1(b)', question: 'Why were Indians outraged by the Rowlatt Act?', steps: ['It gave the British government enormous powers to repress political activities and detain political prisoners without trial for two years.'], answer: 'Because it allowed detention of political prisoners without trial for up to two years.' }],
+          questions: [{ id: 'c10-his-2-q1', exercise: 'NCERT Exercise • Q1(b)', question: 'Why were Indians outraged by the Rowlatt Act?', steps: ['It gave the British government enormous powers to repress political activities and detain political prisoners without trial for two years.'], answer: 'Because it allowed detention of political prisoners without trial for up to two years.' }],
           quiz: [{ q: 'In which year was the Non-Cooperation Movement launched?', options: ['1915', '1920–21', '1930', '1942'], correct: 1, explanation: 'Adopted at the Nagpur Congress session (Dec 1920) and launched in Jan 1921.' }]
         },
         {
           id: 'ch3',
           number: 3,
-          title: 'The Making of a Global World (History)',
+          title: 'The Making of a Global World',
           summary: 'Pre-modern Silk Routes, global exchange of food & disease, and interconnected trade.',
           formulas: ['Silk Routes connected Asia with Europe and Northern Africa'],
-          questions: [{ id: 'c10-ss-3-q1', exercise: 'NCERT Exercise • Q1', question: 'Give two examples of different types of global exchanges which took place before the 17th century.', steps: ['1. Asian silk, spices, and textiles traded via Silk Routes for European gold and silver.', '2. Food crops like potatoes, tomatoes, and maize spread from the Americas to Europe and Asia.'], answer: 'Silk/spices traded for precious metals, and American crops spread across Asia & Europe.' }],
+          questions: [{ id: 'c10-his-3-q1', exercise: 'NCERT Exercise • Q1', question: 'Give two examples of different types of global exchanges which took place before the 17th century.', steps: ['1. Asian silk, spices, and textiles traded via Silk Routes for European gold and silver.', '2. Food crops like potatoes, tomatoes, and maize spread from the Americas to Europe and Asia.'], answer: 'Silk/spices traded for precious metals, and American crops spread across Asia & Europe.' }],
           quiz: [{ q: 'Which routes linked Asia with Europe and North Africa before modern times?', options: ['Spice Canal', 'Silk Routes', 'Grand Trunk Road', 'Cape Route'], correct: 1, explanation: 'The Silk Routes carried silk, spices, pottery, and cultural exchange.' }]
         },
         {
           id: 'ch4',
           number: 4,
-          title: 'Print Culture and the Modern World (History)',
-          summary: 'Print in China & Japan, Gutenberg’s printing press, Print Revolution, and rise of print & reform in India.',
-          formulas: ['Johann Gutenberg developed the movable-type printing press in 1430s', 'Vernacular Press Act passed in 1878'],
-          questions: [{ id: 'c10-ss-4-q1', exercise: 'NCERT Exercise • Q1(a)', question: 'Why did Martin Luther welcome print and speak out in praise of it?', steps: ['Luther’s Ninety-Five Theses were reproduced rapidly and read widely, triggering the Protestant Reformation.'], answer: 'Print spread his reform ideas rapidly across Europe, leading him to call printing "the ultimate gift of God".' }],
-          quiz: [{ q: 'Who wrote "Gulamgiri" in 1871 against caste injustice?', options: ['Raja Rammohun Roy', 'Jyotiba Phule', 'B.R. Ambedkar', 'Bal Gangadhar Tilak'], correct: 1, explanation: 'Jyotiba Phule wrote Gulamgiri.' }]
+          title: 'The Age of Industrialisation',
+          summary: 'Proto-industrialisation, coming up of factories, hand labour vs steam power, weavers in India, and advertisements.',
+          formulas: ['Proto-industrialisation: Production for international market before factories', 'Spinning Jenny invented by James Hargreaves (1764)'],
+          questions: [{ id: 'c10-his-4-q1', exercise: 'NCERT Exercise • Q1(b)', question: 'Why did some industrialists in nineteenth-century Europe prefer hand labour over machines?', steps: ['Human labour was plentiful and cheap, seasonal demand varied, and intricate designs could only be produced by skilled hands.'], answer: 'Cheap abundant labour, seasonal demand, and intricate handcrafted designs.' }],
+          quiz: [{ q: 'Who invented the Spinning Jenny?', options: ['James Watt', 'James Hargreaves', 'Richard Arkwright', 'Matthew Boulton'], correct: 1, explanation: 'James Hargreaves devised the Spinning Jenny in 1764.' }]
         },
         {
           id: 'ch5',
           number: 5,
-          title: 'Resources and Development (Geography)',
+          title: 'Print Culture and the Modern World',
+          summary: 'Print in China & Japan, Gutenberg’s printing press, Print Revolution, and rise of print & reform in India.',
+          formulas: ['Johann Gutenberg developed the movable-type printing press in 1430s', 'Vernacular Press Act passed in 1878'],
+          questions: [{ id: 'c10-his-5-q1', exercise: 'NCERT Exercise • Q1(a)', question: 'Why did Martin Luther welcome print and speak out in praise of it?', steps: ['Luther’s Ninety-Five Theses were reproduced rapidly and read widely, triggering the Protestant Reformation.'], answer: 'Print spread his reform ideas rapidly across Europe, leading him to call printing "the ultimate gift of God".' }],
+          quiz: [{ q: 'Who wrote "Gulamgiri" in 1871 against caste injustice?', options: ['Raja Rammohun Roy', 'Jyotiba Phule', 'B.R. Ambedkar', 'Bal Gangadhar Tilak'], correct: 1, explanation: 'Jyotiba Phule wrote Gulamgiri.' }]
+        }
+      ]
+    },
+    {
+      id: 'geography',
+      name: 'Geography',
+      book: 'Contemporary India - II (7 Chapters)',
+      icon: '🌍',
+      description: 'NCERT Class 10 Geography: Resources, Forests, Water, Agriculture, Minerals, Manufacturing & Lifelines.',
+      chapters: [
+        {
+          id: 'ch1',
+          number: 1,
+          title: 'Resources and Development',
           summary: 'Classification of resources, sustainable development, Agenda 21, land degradation, and major soil types of India.',
           formulas: ['Alluvial soil: Most widespread & fertile | Black (Regur) soil: Ideal for cotton'],
-          questions: [{ id: 'c10-ss-5-q1', exercise: 'NCERT Exercise • Q2(i)', question: 'Name three states having black soil and the crop which is mainly grown in it.', steps: ['States: Maharashtra, Madhya Pradesh, and Gujarat.', 'Main crop grown: Cotton.'], answer: 'Maharashtra, Madhya Pradesh, Gujarat; Cotton.' }],
+          questions: [{ id: 'c10-geo-1-q1', exercise: 'NCERT Exercise • Q2(i)', question: 'Name three states having black soil and the crop which is mainly grown in it.', steps: ['States: Maharashtra, Madhya Pradesh, and Gujarat.', 'Main crop grown: Cotton.'], answer: 'Maharashtra, Madhya Pradesh, Gujarat; Cotton.' }],
           quiz: [{ q: 'Which soil is also known as Regur soil?', options: ['Alluvial', 'Laterite', 'Black soil', 'Red soil'], correct: 2, explanation: 'Black cotton soil is locally called Regur soil.' }]
+        },
+        {
+          id: 'ch2',
+          number: 2,
+          title: 'Forest and Wildlife Resources',
+          summary: 'Conservation of biodiversity, Project Tiger (1973), Reserved/Protected/Unclassed forests, and community conservation.',
+          formulas: ['Project Tiger launched in 1973', 'Indian Wildlife (Protection) Act enacted in 1972'],
+          questions: [{ id: 'c10-geo-2-q1', exercise: 'NCERT Exercise • Q5', question: 'Describe how communities have conserved and protected forests and wildlife in India.', steps: ['Villagers in Sariska fought mining using the Wildlife Protection Act, while Chipko Movement and sacred groves protected trees.'], answer: 'Through sacred groves, Chipko Movement, Joint Forest Management, and community resistance against mining.' }],
+          quiz: [{ q: 'In which year was the Indian Wildlife (Protection) Act implemented?', options: ['1952', '1972', '1986', '1992'], correct: 1, explanation: 'The Wildlife (Protection) Act was enacted in 1972.' }]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'Water Resources',
+          summary: 'Water scarcity causes, multi-purpose river valley projects (Bhakra Nangal, Hirakud), and traditional rainwater harvesting.',
+          formulas: ['Tankas (Rajasthan), Bamboo Drip Irrigation (Meghalaya), Rooftop Rainwater Harvesting (mandatory in Tamil Nadu)'],
+          questions: [{ id: 'c10-geo-3-q1', exercise: 'NCERT Exercise • Q2(ii)', question: 'Compare the advantages and disadvantages of multi-purpose river projects.', steps: ['Advantages: Irrigation, hydroelectricity, flood control, and water supply.', 'Disadvantages: Displacement of local communities, submergence of forests, and ecological disruption.'], answer: 'Benefits include irrigation & power; drawbacks include displacement and ecological loss.' }],
+          quiz: [{ q: 'Which Indian state first made rooftop rainwater harvesting compulsory for all houses?', options: ['Rajasthan', 'Tamil Nadu', 'Kerala', 'Gujarat'], correct: 1, explanation: 'Tamil Nadu made rooftop rainwater harvesting mandatory statewide.' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'Agriculture',
+          summary: 'Primitive, intensive & commercial farming; Kharif, Rabi & Zaid seasons; major food & cash crops; and Bhoodan-Gramdan.',
+          formulas: ['Kharif (monsoon): Rice, Maize, Cotton | Rabi (winter): Wheat, Mustard, Gram'],
+          questions: [{ id: 'c10-geo-4-q1', exercise: 'NCERT Exercise • Q2(i)', question: 'Name one important beverage crop and specify the geographical conditions required for its growth.', steps: ['Tea requires warm, moist, frost-free climate, frequent evenly distributed showers, and deep well-drained fertile soil.'], answer: 'Tea; needs warm frost-free climate, well-drained slopes, and frequent showers.' }],
+          quiz: [{ q: 'Which crop is a Kharif crop in India?', options: ['Wheat', 'Gram', 'Paddy (Rice)', 'Mustard'], correct: 2, explanation: 'Paddy (rice) is sown with the onset of monsoon as a Kharif crop.' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Minerals and Energy Resources',
+          summary: 'Mode of occurrence of minerals, iron ore, manganese, bauxite, mica, coal, petroleum, and non-conventional renewable energy.',
+          formulas: ['Solar, Wind, Tidal, Biogas = Non-conventional renewable energy', 'Bauxite is the chief ore of Aluminium'],
+          questions: [{ id: 'c10-geo-5-q1', exercise: 'NCERT Exercise • Q3(i)', question: 'Why do we need to conserve mineral resources?', steps: ['Minerals take millions of years to form and are finite, non-renewable resources; rapid extraction increases cost and lowers ore grade.'], answer: 'Minerals are finite and non-renewable, requiring sustainable conservation.' }],
+          quiz: [{ q: 'Which mineral is extracted from Bauxite ore?', options: ['Iron', 'Copper', 'Aluminium', 'Mica'], correct: 2, explanation: 'Bauxite is the chief ore of Aluminium.' }]
         },
         {
           id: 'ch6',
           number: 6,
-          title: 'Forest and Wildlife Resources (Geography)',
-          summary: 'Conservation of biodiversity, Project Tiger (1973), Reserved/Protected/Unclassed forests, and community conservation (Chipko, Joint Forest Management).',
-          formulas: ['Project Tiger launched in 1973', 'Indian Wildlife (Protection) Act enacted in 1972'],
-          questions: [{ id: 'c10-ss-6-q1', exercise: 'NCERT Exercise • Q5', question: 'Describe how communities have conserved and protected forests and wildlife in India.', steps: ['Villagers in Sariska fought mining using the Wildlife Protection Act.', 'Chipko Movement resisted deforestation in the Himalayas; Beej Bachao Andolan promoted diverse traditional crops.'], answer: 'Through sacred groves, Chipko Movement, Joint Forest Management, and community resistance against mining.' }],
-          quiz: [{ q: 'In which year was the Indian Wildlife (Protection) Act implemented?', options: ['1952', '1972', '1986', '1992'], correct: 1, explanation: 'The Wildlife (Protection) Act was enacted in 1972.' }]
+          title: 'Manufacturing Industries',
+          summary: 'Importance of manufacturing, classification of industries (agro, mineral, basic, consumer), industrial pollution & control.',
+          formulas: ['Manufacturing is the backbone of economic development', 'NTPC ISO-14001 environmental management practices'],
+          questions: [{ id: 'c10-geo-6-q1', exercise: 'NCERT Exercise • Q2(ii)', question: 'Why is iron and steel industry called a basic industry?', steps: ['All other heavy, medium, and light industries depend on iron and steel for their machinery, tools, and construction materials.'], answer: 'Because all other industries depend on it for machinery and raw materials.' }],
+          quiz: [{ q: 'Which city is known as the electronic capital of India?', options: ['Pune', 'Bengaluru', 'Hyderabad', 'Chennai'], correct: 1, explanation: 'Bengaluru is widely recognised as India’s electronic capital.' }]
         },
         {
           id: 'ch7',
           number: 7,
-          title: 'Water Resources & Agriculture (Geography)',
-          summary: 'Multi-purpose river valley projects, rainwater harvesting (tankas, bamboo drip irrigation), and Rabi/Kharif/Zaid cropping seasons.',
-          formulas: ['Kharif (monsoon): Rice, Maize, Cotton | Rabi (winter): Wheat, Mustard, Gram'],
-          questions: [{ id: 'c10-ss-7-q1', exercise: 'NCERT Exercise • Agriculture Q2(i)', question: 'Name one important beverage crop and specify the geographical conditions required for its growth.', steps: ['Tea is a major beverage crop.', 'Requires warm, moist, frost-free climate, frequent evenly distributed showers, and deep well-drained fertile soil.'], answer: 'Tea; needs warm frost-free climate, well-drained slopes, and frequent showers.' }],
-          quiz: [{ q: 'Which crop is a Kharif crop in India?', options: ['Wheat', 'Gram', 'Paddy (Rice)', 'Mustard'], correct: 2, explanation: 'Paddy (rice) is sown with the onset of monsoon as a Kharif crop.' }]
+          title: 'Lifelines of National Economy',
+          summary: 'Roadways (Golden Quadrilateral), Railways, Pipelines, Waterways, Airways, Communication, and International Trade & Tourism.',
+          formulas: ['Golden Quadrilateral links Delhi, Kolkata, Chennai, and Mumbai', 'National Waterway 1: Ganga (Prayagraj to Haldia)'],
+          questions: [{ id: 'c10-geo-7-q1', exercise: 'NCERT Exercise • Q2(i)', question: 'State any three merits of roadways over railways.', steps: ['1. Lower construction cost. 2. Can traverse dissected and hilly terrain easily. 3. Provides door-to-door service with lower loading cost.'], answer: 'Lower construction cost, ability to reach hilly terrain, and door-to-door service.' }],
+          quiz: [{ q: 'Which port is the deepest land-locked and well-protected port on the east coast of India?', options: ['Chennai', 'Paradwip', 'Visakhapatnam', 'Haldia'], correct: 2, explanation: 'Visakhapatnam is a deep, land-locked port.' }]
+        }
+      ]
+    },
+    {
+      id: 'civics',
+      name: 'Civics',
+      book: 'Democratic Politics - II (5 Chapters)',
+      icon: '⚖️',
+      description: 'NCERT Class 10 Political Science (Civics): Power-sharing, Federalism, Gender-Religion-Caste, Parties & Outcomes.',
+      chapters: [
+        {
+          id: 'ch1',
+          number: 1,
+          title: 'Power-sharing',
+          summary: 'Belgium vs Sri Lanka case studies, prudential & moral reasons for power-sharing, and horizontal/vertical forms.',
+          formulas: ['Horizontal: Legislature, Executive, Judiciary | Vertical: Union, State, Local'],
+          questions: [{ id: 'c10-civ-1-q1', exercise: 'NCERT Exercise • Q2', question: 'State one prudential reason and one moral reason for power-sharing.', steps: ['Prudential: Reduces social conflict and keeps political stability.', 'Moral: Power-sharing is the true spirit of democracy where citizens are consulted.'], answer: 'Prudential: Prevents conflict; Moral: Core spirit of democracy.' }],
+          quiz: [{ q: 'Power shared among Legislature, Executive, and Judiciary is called:', options: ['Vertical', 'Horizontal', 'Federal', 'Coalition'], correct: 1, explanation: 'All three organs sit at the same level, forming horizontal checks and balances.' }]
         },
         {
-          id: 'ch8',
-          number: 8,
-          title: 'Minerals, Energy & Manufacturing (Geography)',
-          summary: 'Ferrous & non-ferrous minerals, conventional vs non-conventional energy, and classification & importance of manufacturing industries.',
-          formulas: ['Solar, Wind, Tidal, Biogas = Non-conventional renewable energy', 'Manufacturing is the backbone of economic development'],
-          questions: [{ id: 'c10-ss-8-q1', exercise: 'NCERT Exercise • Minerals Q3(i)', question: 'Why do we need to conserve mineral resources?', steps: ['Minerals take millions of years to form and are finite, non-renewable resources.', 'Rapid extraction raises costs and lowers ore quality.'], answer: 'Minerals are finite and non-renewable, requiring sustainable conservation.' }],
-          quiz: [{ q: 'Which mineral is extracted from Bauxite ore?', options: ['Iron', 'Copper', 'Aluminium', 'Mica'], correct: 2, explanation: 'Bauxite is the chief ore of Aluminium.' }]
-        },
-        {
-          id: 'ch9',
-          number: 9,
-          title: 'Power-sharing & Federalism (Political Science)',
-          summary: 'Belgium vs Sri Lanka, prudential & moral reasons for power-sharing, three-tier Indian federalism, and 1992 decentralisation.',
-          formulas: ['Horizontal: Legislature, Executive, Judiciary | Vertical: Union, State, Local', '3 Lists: Union, State, Concurrent'],
-          questions: [{ id: 'c10-ss-9-q1', exercise: 'NCERT Exercise • Power Sharing Q2', question: 'State one prudential reason and one moral reason for power-sharing.', steps: ['Prudential: Reduces social conflict and keeps political stability.', 'Moral: Power-sharing is the true spirit of democracy where people have a right to be consulted.'], answer: 'Prudential: Prevents conflict; Moral: Core spirit of democracy.' }],
+          id: 'ch2',
+          number: 2,
+          title: 'Federalism',
+          summary: 'Key features of federalism, Union/State/Concurrent lists, linguistic states, language policy, and 1992 Panchayati Raj decentralisation.',
+          formulas: ['3 Constitutional Lists: Union List, State List, Concurrent List', '1992 Amendment: 33% seats reserved for women in local bodies'],
+          questions: [{ id: 'c10-civ-2-q1', exercise: 'NCERT Exercise • Q4', question: 'What is the main difference between a federal form of government and a unitary one?', steps: ['In a federal system, power is constitutionally divided between central and state governments; in a unitary system, either there is only one level or sub-units are subordinate to the centre.'], answer: 'Federalism divides power constitutionally across tiers; unitary systems centralise authority.' }],
           quiz: [{ q: 'Education and Forests belong to which list in the Indian Constitution?', options: ['Union List', 'State List', 'Concurrent List', 'Residuary'], correct: 2, explanation: 'Both Union and State governments can legislate on Concurrent List subjects.' }]
         },
         {
-          id: 'ch10',
-          number: 10,
-          title: 'Gender, Religion, Caste & Political Parties (Political Science)',
-          summary: 'Secularism in India, social divisions in politics, functions & challenges of political parties, and national vs state parties.',
-          formulas: ['India is a secular state with no official religion', 'National Party criteria set by Election Commission of India'],
-          questions: [{ id: 'c10-ss-10-q1', exercise: 'NCERT Exercise • Political Parties Q1', question: 'State the various functions political parties perform in a democracy.', steps: ['Contest elections, put forward policies & programmes, make laws, form and run governments, and play the role of opposition.'], answer: 'Contesting elections, forming government/opposition, law-making, and shaping public opinion.' }],
-          quiz: [{ q: 'How many components does a political party have?', options: ['Two', 'Three (Leaders, Active Members, Followers)', 'Four', 'Five'], correct: 1, explanation: 'A political party consists of leaders, active members, and followers.' }]
+          id: 'ch3',
+          number: 3,
+          title: 'Gender, Religion and Caste',
+          summary: 'Public-private division & women’s political representation, communalism vs secularism, and caste in politics.',
+          formulas: ['India is a secular state with no official religion', 'Nari Shakti Vandan Adhiniyam (Women’s Reservation Act 2023): 33% seats in Lok Sabha & State Assemblies'],
+          questions: [{ id: 'c10-civ-3-q1', exercise: 'NCERT Exercise • Q4', question: 'Mention any two constitutional provisions that make India a secular state.', steps: ['1. India has no official state religion.', '2. Every citizen has the Fundamental Right to profess, practice, and propagate any religion, and the Constitution prohibits religious discrimination.'], answer: 'No official religion, freedom to practice any faith, and prohibition of religious discrimination.' }],
+          quiz: [{ q: 'Which of the following reflects a secular state?', options: ['One official religion', 'Equal respect & freedom for all religions', 'Ban on all festivals', 'Religious tax'], correct: 1, explanation: 'Secularism guarantees equal freedom and no official state religion.' }]
         },
         {
-          id: 'ch11',
-          number: 11,
-          title: 'Outcomes of Democracy (Political Science)',
+          id: 'ch4',
+          number: 4,
+          title: 'Political Parties',
+          summary: 'Functions & necessity of political parties, party systems, National vs State parties, challenges, and party reforms.',
+          formulas: ['3 Components of a party: Leaders, Active Members, Followers'],
+          questions: [{ id: 'c10-civ-4-q1', exercise: 'NCERT Exercise • Q1', question: 'State the various functions political parties perform in a democracy.', steps: ['Contest elections, put forward policies & programmes, make laws, form and run governments, and play the role of opposition.'], answer: 'Contesting elections, forming government/opposition, law-making, and shaping public opinion.' }],
+          quiz: [{ q: 'Who grants recognition to National and State political parties in India?', options: ['Parliament', 'Supreme Court', 'Election Commission of India', 'President'], correct: 2, explanation: 'The Election Commission of India registers and recognises parties.' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Outcomes of Democracy',
           summary: 'Accountable, responsive, and legitimate government; economic growth, inequality, and dignity & freedom of citizens.',
-          formulas: ['Democracy ensures political equality (one person, one vote, one value)', 'Transparency: Right to examine decision-making processes'],
-          questions: [{ id: 'c10-ss-11-q1', exercise: 'NCERT Exercise • Q1', question: 'How does democracy produce an accountable, responsive and legitimate government?', steps: ['Citizens choose rulers via regular free elections and hold them accountable through legislatures, media, and RTI.'], answer: 'Through regular elections, public debate, and constitutional accountability.' }],
+          formulas: ['Democracy ensures political equality (one person, one vote, one value)'],
+          questions: [{ id: 'c10-civ-5-q1', exercise: 'NCERT Exercise • Q1', question: 'How does democracy produce an accountable, responsive and legitimate government?', steps: ['Citizens choose rulers via regular free elections and hold them accountable through legislatures, media, and RTI.'], answer: 'Through regular elections, public debate, and constitutional accountability.' }],
           quiz: [{ q: 'Which feature makes democracy a legitimate government?', options: ['Fastest decisions', 'People’s own elected government', 'Zero poverty', 'Single-party rule'], correct: 1, explanation: 'Democracy is people’s own government chosen through universal suffrage.' }]
+        }
+      ]
+    },
+    {
+      id: 'economics',
+      name: 'Economics',
+      book: 'Understanding Economic Development (5 Chapters)',
+      icon: '💹',
+      description: 'NCERT Class 10 Economics: Development, Sectors of Economy, Money & Credit, Globalisation & Consumer Rights.',
+      chapters: [
+        {
+          id: 'ch1',
+          number: 1,
+          title: 'Development',
+          summary: 'Different people, different developmental goals; per capita income (World Bank) vs Human Development Index (UNDP); sustainability.',
+          formulas: ['Per Capita Income = Total National Income / Total Population', 'HDI indicators: Health (Life expectancy), Education, Per Capita Income'],
+          questions: [{ id: 'c10-eco-1-q1', exercise: 'NCERT Exercise • Q4', question: 'What is the main criterion used by the World Bank in classifying countries? What are its limitations?', steps: ['World Bank uses Per Capita Income.', 'Limitation: It hides income inequality and ignores health, literacy, and environmental quality.'], answer: 'Per Capita Income; ignores income distribution, health, and education.' }],
+          quiz: [{ q: 'Which organisation publishes the Human Development Report (HDI)?', options: ['World Bank', 'UNDP', 'IMF', 'WTO'], correct: 1, explanation: 'United Nations Development Programme (UNDP) publishes HDI.' }]
         },
         {
-          id: 'ch12',
-          number: 12,
-          title: 'Development & Sectors of Indian Economy (Economics)',
-          summary: 'Per capita income, HDI (UNDP), sustainability of development, Primary/Secondary/Tertiary sectors, and organised vs unorganised sectors.',
-          formulas: ['Per Capita Income = Total National Income / Total Population', 'MGNREGA 2005 guarantees 100 days of rural wage employment'],
-          questions: [{ id: 'c10-ss-12-q1', exercise: 'NCERT Exercise • Development Q4', question: 'What is the main criterion used by the World Bank in classifying different countries? What are its limitations?', steps: ['World Bank uses Per Capita Income.', 'Limitation: It hides income inequality and ignores health, literacy, and environmental quality.'], answer: 'Per Capita Income; ignores income distribution, health, and education.' }],
+          id: 'ch2',
+          number: 2,
+          title: 'Sectors of the Indian Economy',
+          summary: 'Primary, Secondary & Tertiary sectors; GDP; disguised unemployment; MGNREGA 2005; organised vs unorganised; public vs private sectors.',
+          formulas: ['MGNREGA 2005 guarantees 100 days of rural wage employment per year'],
+          questions: [{ id: 'c10-eco-2-q1', exercise: 'NCERT Exercise • Q9', question: 'What do you understand by disguised unemployment? Explain with an example.', steps: ['Disguised unemployment occurs when more people are employed in a job than actually needed; removing extra workers does not reduce output (common in small family farms).'], answer: 'More workers employed than required, where extra workers have zero marginal productivity.' }],
           quiz: [{ q: 'Which sector contributes the largest share to India’s GDP?', options: ['Primary', 'Secondary', 'Tertiary (Service)', 'Mining'], correct: 2, explanation: 'The Tertiary / Service sector is the largest contributor to India’s GDP.' }]
         },
         {
-          id: 'ch13',
-          number: 13,
-          title: 'Money, Credit & Globalisation (Economics)',
-          summary: 'Double coincidence of wants, formal vs informal credit, SHGs (Self-Help Groups), MNCs, and factors enabling globalisation.',
-          formulas: ['Formal credit: Banks & Cooperatives (supervised by RBI)', 'Informal credit: Moneylenders, traders (high interest)'],
-          questions: [{ id: 'c10-ss-13-q1', exercise: 'NCERT Exercise • Money & Credit Q1', question: 'In situations with high risks, credit might create further problems for the borrower. Explain.', steps: ['If a crop fails or business loses money, the borrower falls into a debt trap and may have to sell land or assets to repay.'], answer: 'Borrowing during high risk can lead to a debt trap if returns fail.' }],
-          quiz: [{ q: 'Who supervises the functioning of formal sources of loans in India?', options: ['SEBI', 'Reserve Bank of India (RBI)', 'NITI Aayog', 'Ministry of Commerce'], correct: 1, explanation: 'RBI monitors banks’ cash reserves and lending practices.' }]
+          id: 'ch3',
+          number: 3,
+          title: 'Money and Credit',
+          summary: 'Money eliminating double coincidence of wants, modern banking & cheques, collateral & terms of credit, formal vs informal loans, and SHGs.',
+          formulas: ['Formal credit: Banks & Cooperatives (supervised by RBI)', 'SHGs (Self-Help Groups): 15–20 members pooling savings'],
+          questions: [{ id: 'c10-eco-3-q1', exercise: 'NCERT Exercise • Q1', question: 'In situations with high risks, credit might create further problems for the borrower. Explain.', steps: ['If a crop fails or business loses money, the borrower falls into a debt trap and may have to sell land or assets to repay.'], answer: 'Borrowing during high risk can lead to a debt trap if returns fail.' }],
+          quiz: [{ q: 'Who supervises formal sources of loans in India?', options: ['SEBI', 'Reserve Bank of India (RBI)', 'NITI Aayog', 'NABARD'], correct: 1, explanation: 'RBI monitors banks’ cash reserves and lending practices.' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'Globalisation and the Indian Economy',
+          summary: 'MNCs interlinking production across countries, foreign trade, liberalisation, WTO, and impact of globalisation on India.',
+          formulas: ['Globalisation = Rapid integration or interconnection between countries', 'Liberalisation (1991): Removing government trade barriers'],
+          questions: [{ id: 'c10-eco-4-q1', exercise: 'NCERT Exercise • Q1', question: 'What do you understand by globalisation? Explain in your own words.', steps: ['Globalisation is the process of rapid integration between countries through greater foreign trade, MNC investments, technology, and movement of services.'], answer: 'Rapid integration and interconnection of economies across countries.' }],
+          quiz: [{ q: 'Removing barriers or restrictions set by the government on foreign trade is known as:', options: ['Privatisation', 'Liberalisation', 'Nationalisation', 'Taxation'], correct: 1, explanation: 'Removing trade barriers is called liberalisation.' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Consumer Rights',
+          summary: 'Consumer exploitation, COPRA (Consumer Protection Act 1986), RTI, consumer courts, and quality logos (ISI, Agmark, Hallmark).',
+          formulas: ['ISI: Industrial/electrical goods | Agmark: Agricultural products | Hallmark: Gold jewellery', 'National Consumers’ Day in India: 24 December'],
+          questions: [{ id: 'c10-eco-5-q1', exercise: 'NCERT Exercise • Q2', question: 'Mention a few factors which cause exploitation of consumers.', steps: ['Limited information on product quality/expiry, adulteration, hoarding/black marketing, misleading advertisements, and weak consumer awareness.'], answer: 'Lack of awareness, misleading ads, adulteration, and limited information.' }],
+          quiz: [{ q: 'Which certification mark ensures purity of gold jewellery in India?', options: ['Agmark', 'ISI', 'Hallmark', 'FPO'], correct: 2, explanation: 'BIS Hallmark certifies gold purity.' }]
         }
       ]
     },

@@ -240,73 +240,217 @@ export const class9Data = {
       ]
     },
     {
-      id: 'social',
-      name: 'Social Science',
-      book: 'History, Geography, Political Science & Economics (Class 9)',
-      icon: '🌍',
-      description: 'French & Russian Revolutions, Nazism, India’s geography & climate, Democracy, and Economics.',
+      id: 'history',
+      name: 'History',
+      book: 'India and the Contemporary World - I (5 Chapters)',
+      icon: '🏛️',
+      description: 'NCERT Class 9 History: French Revolution, Russian Revolution, Nazism, Forest Society & Pastoralists.',
       chapters: [
         {
           id: 'ch1',
           number: 1,
-          title: 'The French Revolution (History)',
+          title: 'The French Revolution',
           summary: '1789 French Revolution, Estates system, Bastille, Declaration of Rights of Man, and rise of Napoleon.',
           formulas: ['14 July 1789: Storming of the Bastille'],
-          questions: [{ id: 'c9-ss-1-q1', exercise: 'NCERT Exercise • Q1', question: 'Describe the circumstances leading to the outbreak of revolutionary protest in France.', steps: ['Empty royal treasury, unjust taxation on the Third Estate, severe subsistence crisis, and Enlightenment ideals sparked the 1789 protest.'], answer: 'Financial crisis, unfair taxes on Third Estate, bread shortages, and Enlightenment ideas.' }],
+          questions: [{ id: 'c9-his-1-q1', exercise: 'NCERT Exercise • Q1', question: 'Describe the circumstances leading to the outbreak of revolutionary protest in France.', steps: ['Empty royal treasury, unjust taxation on the Third Estate, severe subsistence crisis, and Enlightenment ideals sparked the 1789 protest.'], answer: 'Financial crisis, unfair taxes on Third Estate, bread shortages, and Enlightenment ideas.' }],
           quiz: [{ q: 'When was the Bastille stormed?', options: ['14 July 1789', '26 January 1789', '5 May 1789', '1792'], correct: 0, explanation: '14 July 1789.' }]
         },
         {
           id: 'ch2',
           number: 2,
-          title: 'Socialism in Europe & Russian Revolution (History)',
+          title: 'Socialism in Europe and the Russian Revolution',
           summary: 'Liberals, radicals, conservatives, 1905 & 1917 Russian Revolutions, Lenin, and Stalin’s collectivisation.',
           formulas: ['1917 Bolshevik (October) Revolution led by Vladimir Lenin'],
-          questions: [{ id: 'c9-ss-2-q1', exercise: 'NCERT Exercise • Q2', question: 'In what ways was the working population in Russia different from other countries in Europe before 1917?', steps: ['About 85% of Russians depended on agriculture, and industrial workers were divided by skill yet united during strikes.'], answer: 'Overwhelmingly agricultural (~85%) with deeply impoverished peasants and workers.' }],
+          questions: [{ id: 'c9-his-2-q1', exercise: 'NCERT Exercise • Q2', question: 'In what ways was the working population in Russia different from other countries in Europe before 1917?', steps: ['About 85% of Russians depended on agriculture, and industrial workers were divided by skill yet united during strikes.'], answer: 'Overwhelmingly agricultural (~85%) with deeply impoverished peasants and workers.' }],
           quiz: [{ q: 'Who led the Bolshevik Party in 1917?', options: ['Tsar Nicholas II', 'Vladimir Lenin', 'Karl Marx', 'Kerensky'], correct: 1, explanation: 'Vladimir Lenin led the Bolsheviks.' }]
         },
         {
           id: 'ch3',
           number: 3,
-          title: 'Nazism and the Rise of Hitler (History)',
+          title: 'Nazism and the Rise of Hitler',
           summary: 'Weimar Republic, Treaty of Versailles, Great Depression, Hitler’s rise, Nazi racial ideology, and the Holocaust.',
           formulas: ['1919: Treaty of Versailles | 1933: Hitler appointed Chancellor'],
-          questions: [{ id: 'c9-ss-3-q1', exercise: 'NCERT Exercise • Q1', question: 'Describe the problems faced by the Weimar Republic.', steps: ['Harsh Treaty of Versailles terms, hyperinflation (1923), political instability, and Great Depression unemployment.'], answer: 'Versailles war guilt, hyperinflation, economic depression, and weak coalitions.' }],
+          questions: [{ id: 'c9-his-3-q1', exercise: 'NCERT Exercise • Q1', question: 'Describe the problems faced by the Weimar Republic.', steps: ['Harsh Treaty of Versailles terms, hyperinflation (1923), political instability, and Great Depression unemployment.'], answer: 'Versailles war guilt, hyperinflation, economic depression, and weak coalitions.' }],
           quiz: [{ q: 'What was the German Parliament called?', options: ['Duma', 'Reichstag', 'Estates General', 'Diet'], correct: 1, explanation: 'The German Parliament was the Reichstag.' }]
         },
         {
           id: 'ch4',
           number: 4,
-          title: 'India – Size, Location & Physical Features (Geography)',
-          summary: 'India’s latitudinal/longitudinal extent, Standard Meridian (82°30′E), Himalayas, Northern Plains, Peninsular Plateau, Deserts, Coastal Plains, and Islands.',
-          formulas: ['Tropic of Cancer (23°30′N) passes through 8 Indian states', 'Area = 3.28 million sq km (7th largest country)'],
-          questions: [{ id: 'c9-ss-4-q1', exercise: 'NCERT Exercise • Q2(ii)', question: 'Why is 82°30′E selected as the Standard Meridian of India?', steps: ['It passes near Mirzapur (UP) right through the middle of India’s longitudinal extent, keeping a uniform IST across the country.'], answer: 'It lies centrally between eastern and western India, giving one uniform Standard Time.' }],
-          quiz: [{ q: 'Which mountain range is the youngest fold mountain system in India?', options: ['Aravalli', 'Vindhya', 'Himalayas', 'Satpura'], correct: 2, explanation: 'The Himalayas are geologically young fold mountains.' }]
+          title: 'Forest Society and Colonialism',
+          summary: 'Deforestation under colonial rule, commercial forestry, Forest Acts, rebellion in Bastar, and Java forest management.',
+          formulas: ['1865: First Indian Forest Act | 1906: Dietrich Brandis set up Indian Forest Service earlier in 1864'],
+          questions: [{ id: 'c9-his-4-q1', exercise: 'NCERT Exercise • Q1', question: 'Discuss how the changes in forest management in the colonial period affected shifting cultivators.', steps: ['European foresters banned shifting cultivation (jhum/podu), forcing many forest communities to leave their homes or work as cheap forest labour.'], answer: 'Shifting cultivation was banned, displacing forest dwellers and disrupting their livelihoods.' }],
+          quiz: [{ q: 'In which region did Gunda Dhur lead the 1910 forest rebellion?', options: ['Chotanagpur', 'Bastar', 'Santhal Pargana', 'Garhwal'], correct: 1, explanation: 'Gunda Dhur led the 1910 rebellion in Bastar.' }]
         },
         {
           id: 'ch5',
           number: 5,
-          title: 'Drainage, Climate & Population (Geography)',
-          summary: 'Himalayan vs Peninsular rivers, Indian monsoon mechanism, cold/hot/rainy seasons, and population density & growth.',
-          formulas: ['Major Himalayan rivers: Indus, Ganga, Brahmaputra | Dakshin Ganga: Godavari'],
-          questions: [{ id: 'c9-ss-5-q1', exercise: 'NCERT Exercise • Climate Q2(i)', question: 'What are the controls affecting the climate of India?', steps: ['Latitude, altitude, pressure and wind system, distance from the sea, ocean currents, and relief features.'], answer: 'Latitude, altitude, pressure/winds, continentality, ocean currents, and relief.' }],
+          title: 'Pastoralists in the Modern World',
+          summary: 'Seasonal movement of Indian pastoralists (Gujjar Bakarwals, Gaddis, Dhangars, Raikas) and Maasai pastoralists under colonial laws.',
+          formulas: ['Pastoralists migrate seasonally between highlands and plains for fresh pastures'],
+          questions: [{ id: 'c9-his-5-q1', exercise: 'NCERT Exercise • Q1', question: 'Explain why nomadic tribes need to move from one place to another.', steps: ['Seasonal shifts in rain and snowfall dry up grass or cover mountains in snow; moving lets herds find fresh pasture and water year-round.'], answer: 'To follow seasonal rainfall and snowmelt so their herds always have fresh grass and water.' }],
+          quiz: [{ q: 'Which pastoralist community herds sheep and goats in Himachal Pradesh?', options: ['Dhangars', 'Gaddi shepherds', 'Raikas', 'Maasai'], correct: 1, explanation: 'Gaddi shepherds live in Himachal Pradesh.' }]
+        }
+      ]
+    },
+    {
+      id: 'geography',
+      name: 'Geography',
+      book: 'Contemporary India - I (6 Chapters)',
+      icon: '🌍',
+      description: 'NCERT Class 9 Geography: India’s size & location, physical features, drainage, climate, vegetation & population.',
+      chapters: [
+        {
+          id: 'ch1',
+          number: 1,
+          title: 'India – Size and Location',
+          summary: 'Latitudinal & longitudinal extent of India, Tropic of Cancer, Standard Meridian (82°30′E), and India’s neighbours.',
+          formulas: ['Tropic of Cancer (23°30′N) passes through 8 Indian states', 'Area = 3.28 million sq km (7th largest country)'],
+          questions: [{ id: 'c9-geo-1-q1', exercise: 'NCERT Exercise • Q2(ii)', question: 'Why is 82°30′E selected as the Standard Meridian of India?', steps: ['It passes centrally near Mirzapur (UP) between India’s eastern and western extremes, giving one uniform Indian Standard Time.'], answer: 'It lies centrally between eastern and western India, giving one uniform Standard Time.' }],
+          quiz: [{ q: 'What is the time lag from Gujarat to Arunachal Pradesh?', options: ['1 hour', '2 hours', '3 hours', '30 minutes'], correct: 1, explanation: 'Roughly 30° longitude difference creates a 2-hour sun-time lag.' }]
+        },
+        {
+          id: 'ch2',
+          number: 2,
+          title: 'Physical Features of India',
+          summary: 'The Himalayan Mountains, Northern Plains, Peninsular Plateau, Indian Desert, Coastal Plains, and Islands.',
+          formulas: ['3 Himalayan parallel ranges: Himadri (Great), Himachal (Lesser), Shiwaliks'],
+          questions: [{ id: 'c9-geo-2-q1', exercise: 'NCERT Exercise • Q3(ii)', question: 'Name the three major divisions of the Himalayas from north to south.', steps: ['1. Great or Inner Himalayas (Himadri). 2. Himachal or Lesser Himalayas. 3. Outer Himalayas (Shiwaliks).'], answer: 'Himadri, Himachal, and Shiwaliks.' }],
+          quiz: [{ q: 'Which mountain range is the youngest fold mountain system in India?', options: ['Aravalli', 'Vindhya', 'Himalayas', 'Satpura'], correct: 2, explanation: 'The Himalayas are geologically young fold mountains.' }]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'Drainage',
+          summary: 'Himalayan rivers (Indus, Ganga, Brahmaputra), Peninsular rivers (Narmada, Tapi, Godavari, Mahanadi, Krishna, Kaveri), lakes, and river conservation.',
+          formulas: ['Ganga + Brahmaputra form Sundarban Delta (world’s largest)', 'Dakshin Ganga: Godavari'],
+          questions: [{ id: 'c9-geo-3-q1', exercise: 'NCERT Exercise • Q3', question: 'Discuss the significant difference between the Himalayan and the Peninsular rivers.', steps: ['Himalayan rivers are perennial (fed by snowmelt & rain) with long courses; Peninsular rivers are seasonal (rain-fed) with shorter, shallower courses.'], answer: 'Himalayan rivers are perennial and snow-fed; Peninsular rivers are seasonal and rain-fed.' }],
           quiz: [{ q: 'Which river is known as Dakshin Ganga?', options: ['Krishna', 'Kaveri', 'Godavari', 'Mahanadi'], correct: 2, explanation: 'Godavari is the largest Peninsular river and is called Dakshin Ganga.' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'Climate',
+          summary: 'Weather vs climate, six climate controls, Indian monsoon onset & withdrawal, and four seasons of India.',
+          formulas: ['Monsoon arrives in Kerala in early June', 'Mawsynram (Meghalaya) receives the highest average rainfall in the world'],
+          questions: [{ id: 'c9-geo-4-q1', exercise: 'NCERT Exercise • Q2(i)', question: 'What are the controls affecting the climate of India?', steps: ['Latitude, altitude, pressure and wind system, distance from the sea, ocean currents, and relief features.'], answer: 'Latitude, altitude, pressure/winds, continentality, ocean currents, and relief.' }],
+          quiz: [{ q: 'Why does India experience a monsoon type of climate?', options: ['Seasonal reversal of wind direction', 'Constant snowfall', 'Lack of oceans', 'Tundra vegetation'], correct: 0, explanation: 'Monsoon refers to the seasonal reversal in wind direction during a year.' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Natural Vegetation and Wildlife',
+          summary: 'Tropical evergreen, deciduous, thorn, montane, and mangrove forests, plus wildlife conservation & biosphere reserves.',
+          formulas: ['Sundari trees thrive in Sundarbans Mangrove forests', 'Wildlife Protection Act in India: 1972'],
+          questions: [{ id: 'c9-geo-5-q1', exercise: 'NCERT Exercise • Q2(ii)', question: 'Why has India a rich heritage of flora and fauna?', steps: ['Diverse relief (mountains, plains, deserts), varied soils, wide temperature/rainfall zones, and abundant sunlight support huge biodiversity.'], answer: 'Due to varied landforms, soils, climate zones, and abundant sunlight.' }],
+          quiz: [{ q: 'Which forest type is the most widespread in India?', options: ['Tropical Evergreen', 'Tropical Deciduous (Monsoon)', 'Montane', 'Mangrove'], correct: 1, explanation: 'Tropical Deciduous forests cover the largest area in India.' }]
         },
         {
           id: 'ch6',
           number: 6,
-          title: 'Democracy, Constitutional Design & Elections (Civics)',
-          summary: 'Meaning of democracy, South Africa & India’s Constitution making, Preamble values, electoral constituencies, and Election Commission.',
-          formulas: ['Preamble ideals: Sovereign, Socialist, Secular, Democratic, Republic'],
-          questions: [{ id: 'c9-ss-6-q1', exercise: 'NCERT Exercise • Democracy Q5', question: 'Write four arguments in favour of democracy.', steps: ['More accountable government, improves quality of decision-making, resolves conflicts peacefully, and enhances citizen dignity.'], answer: 'Accountability, better decisions, peaceful conflict resolution, and citizen dignity.' }],
+          title: 'Population',
+          summary: 'Population size & distribution, growth processes (birth rate, death rate, migration), age composition, literacy, and NPP 2000.',
+          formulas: ['Population Density = Total Population / Total Land Area', 'India’s Census is conducted every 10 years'],
+          questions: [{ id: 'c9-geo-6-q1', exercise: 'NCERT Exercise • Q2(i)', question: 'Why is the rate of population growth in India declining since 1981?', steps: ['Falling birth rates due to rising literacy (especially female education), better healthcare awareness, and family planning efforts.'], answer: 'Declining birth rates driven by education, healthcare, and family welfare awareness.' }],
+          quiz: [{ q: 'Which is the primary factor changing population size besides birth and death rates?', options: ['Tourism', 'Migration', 'Weather', 'Elections'], correct: 1, explanation: 'Births, deaths, and migration are the three main components of population change.' }]
+        }
+      ]
+    },
+    {
+      id: 'civics',
+      name: 'Civics',
+      book: 'Democratic Politics - I (5 Chapters)',
+      icon: '⚖️',
+      description: 'NCERT Class 9 Political Science (Civics): Democracy, Constitutional Design, Elections, Institutions & Rights.',
+      chapters: [
+        {
+          id: 'ch1',
+          number: 1,
+          title: 'What is Democracy? Why Democracy?',
+          summary: 'Features of democracy, arguments against & for democracy, and broader meaning of representative democracy.',
+          formulas: ['Democracy: Rulers are elected by the people in free & fair elections'],
+          questions: [{ id: 'c9-civ-1-q1', exercise: 'NCERT Exercise • Q5', question: 'Write four arguments in favour of democracy.', steps: ['More accountable government, improves quality of decision-making, resolves differences peacefully, and enhances dignity of citizens.'], answer: 'Accountability, better decisions, peaceful conflict resolution, and citizen dignity.' }],
+          quiz: [{ q: 'In a democracy, final decision-making power must rest with:', options: ['Army generals', 'Those elected by the people', 'Monarchs', 'Foreign diplomats'], correct: 1, explanation: 'Elected representatives must hold supreme decision-making power.' }]
+        },
+        {
+          id: 'ch2',
+          number: 2,
+          title: 'Constitutional Design',
+          summary: 'Apartheid struggle in South Africa (Nelson Mandela), why we need a Constitution, making of Indian Constitution, and Preamble values.',
+          formulas: ['Constituent Assembly President: Dr. Rajendra Prasad | Drafting Chair: Dr. B.R. Ambedkar'],
+          questions: [{ id: 'c9-civ-2-q1', exercise: 'NCERT Exercise • Q3', question: 'What do the words "Secular" and "Republic" mean in the Preamble of the Indian Constitution?', steps: ['Secular: Citizens have complete freedom to follow any religion and the state has no official religion.', 'Republic: The head of the state is an elected person, not a hereditary monarch.'], answer: 'Secular: No official religion & equal freedom; Republic: Elected head of state.' }],
+          quiz: [{ q: 'Who was the President of India’s Constituent Assembly?', options: ['Dr. B.R. Ambedkar', 'Dr. Rajendra Prasad', 'Jawaharlal Nehru', 'Mahatma Gandhi'], correct: 1, explanation: 'Dr. Rajendra Prasad chaired the Constituent Assembly.' }]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'Electoral Politics',
+          summary: 'Why elections are needed, constituencies & reserved seats, voters’ list, nomination, campaigning, and independent Election Commission.',
+          formulas: ['Universal Adult Franchise: Every citizen aged 18+ has one vote of equal value'],
+          questions: [{ id: 'c9-civ-3-q1', exercise: 'NCERT Exercise • Q3', question: 'What makes an election democratic?', steps: ['One person one vote, real choices for voters, regular elections, the candidate preferred by people gets elected, and free & fair conduct.'], answer: 'Equal voting rights, real choices, regular intervals, and free & fair conduct.' }],
           quiz: [{ q: 'Who conducts free and fair elections in India?', options: ['Supreme Court', 'Parliament', 'Election Commission of India', 'Prime Minister'], correct: 2, explanation: 'The independent Election Commission of India conducts elections.' }]
         },
         {
-          id: 'ch7',
-          number: 7,
-          title: 'Institutions, Rights & Economics (Civics & Economics)',
-          summary: 'Parliament, Executive, Judiciary, Fundamental Rights, People as Resource, Poverty as a Challenge, and Food Security (PDS).',
-          formulas: ['6 Fundamental Rights | Buffer Stock managed by FCI'],
-          questions: [{ id: 'c9-ss-7-q1', exercise: 'NCERT Exercise • People as Resource Q2', question: 'What is the role of education in human capital formation?', steps: ['Education builds skills, raises productivity and earnings, and improves civic awareness and health outcomes.'], answer: 'Education transforms population into productive human capital.' }],
+          id: 'ch4',
+          number: 4,
+          title: 'Working of Institutions',
+          summary: 'Mandal Commission example, Parliament (Lok Sabha & Rajya Sabha), Political vs Permanent Executive, Prime Minister & Council of Ministers, and Judiciary.',
+          formulas: ['Lok Sabha has greater power over Money Bills and No-Confidence Motions'],
+          questions: [{ id: 'c9-civ-4-q1', exercise: 'NCERT Exercise • Q4', question: 'Why is the Lok Sabha more powerful than the Rajya Sabha?', steps: ['In a joint sitting Lok Sabha’s larger strength prevails, Money Bills can only originate in Lok Sabha, and the Council of Ministers is responsible to Lok Sabha.'], answer: 'Lok Sabha controls Money Bills, Council of Ministers, and has majority strength in joint sittings.' }],
+          quiz: [{ q: 'Who is the head of the government in India’s Parliamentary system?', options: ['President', 'Prime Minister', 'Chief Justice', 'Speaker'], correct: 1, explanation: 'The Prime Minister is the head of government; the President is head of state.' }]
+        },
+        {
+          id: 'ch5',
+          number: 5,
+          title: 'Democratic Rights',
+          summary: 'Life without rights (Guantanamo, Saudi Arabia, Kosovo), 6 Fundamental Rights in the Indian Constitution, Right to Constitutional Remedies, and PIL.',
+          formulas: ['Dr. Ambedkar called Right to Constitutional Remedies (Art 32) the "heart and soul" of the Constitution'],
+          questions: [{ id: 'c9-civ-5-q1', exercise: 'NCERT Exercise • Q3', question: 'Why did Dr. B.R. Ambedkar call the Right to Constitutional Remedies the heart and soul of our Constitution?', steps: ['Because without the right to move the Supreme Court or High Courts to enforce Fundamental Rights, the other rights would merely remain words on paper.'], answer: 'It makes all other Fundamental Rights enforceable through courts.' }],
+          quiz: [{ q: 'Which Fundamental Right prohibits human trafficking and forced labour?', options: ['Right to Equality', 'Right against Exploitation', 'Right to Freedom', 'Cultural Rights'], correct: 1, explanation: 'Right against Exploitation (Articles 23–24) bans trafficking, begar, and child labour.' }]
+        }
+      ]
+    },
+    {
+      id: 'economics',
+      name: 'Economics',
+      book: 'NCERT Class 9 Economics (4 Chapters)',
+      icon: '💹',
+      description: 'NCERT Class 9 Economics: Village Palampur, People as Resource, Poverty as a Challenge & Food Security in India.',
+      chapters: [
+        {
+          id: 'ch1',
+          number: 1,
+          title: 'The Story of Village Palampur',
+          summary: 'Four factors of production (land, labour, physical capital, human capital), multiple cropping, Green Revolution, and non-farm activities.',
+          formulas: ['4 Factors of Production: Land, Labour, Physical Capital (fixed & working), Human Capital'],
+          questions: [{ id: 'c9-eco-1-q1', exercise: 'NCERT Exercise • Q4', question: 'What are the ways to increase farm production on the same piece of land?', steps: ['1. Multiple cropping (growing more than one crop in a year, e.g., jowar-bajra, potato, wheat). 2. Modern farming methods (HYV seeds, irrigation, fertilisers).'], answer: 'Multiple cropping and modern farming methods (HYV seeds, irrigation).' }],
+          quiz: [{ q: 'Raw materials and money in hand are examples of:', options: ['Fixed capital', 'Working capital', 'Land', 'Human capital'], correct: 1, explanation: 'Tools/machines are fixed capital; raw materials & cash used up in production are working capital.' }]
+        },
+        {
+          id: 'ch2',
+          number: 2,
+          title: 'People as Resource',
+          summary: 'Human capital formation through education & health, economic activities (primary, secondary, tertiary), and seasonal/disguised/educated unemployment.',
+          formulas: ['Investment in Education + Health + Training = Human Capital'],
+          questions: [{ id: 'c9-eco-2-q1', exercise: 'NCERT Exercise • Q2', question: 'What is the role of education in human capital formation?', steps: ['Education builds knowledge and skills, boosts productivity and income, and creates a healthier, more aware society.'], answer: 'Education transforms population into productive human capital.' }],
+          quiz: [{ q: 'Which type of unemployment is most common in urban educated youth?', options: ['Seasonal unemployment', 'Educated unemployment', 'Disguised only', 'None'], correct: 1, explanation: 'Many graduates struggle to find jobs matching their qualifications (educated unemployment).' }]
+        },
+        {
+          id: 'ch3',
+          number: 3,
+          title: 'Poverty as a Challenge',
+          summary: 'Dimensions of poverty, poverty line, vulnerable groups, inter-state disparities, global trends, and anti-poverty programmes.',
+          formulas: ['Calorie norm in India: 2400 kcal/day (Rural) & 2100 kcal/day (Urban)'],
+          questions: [{ id: 'c9-eco-3-q1', exercise: 'NCERT Exercise • Q2', question: 'Identify the social and economic groups which are most vulnerable to poverty in India.', steps: ['Social groups: Scheduled Castes (SC) and Scheduled Tribes (ST). Economic groups: Rural agricultural labour households and urban casual labour households.'], answer: 'SC/ST households, rural landless farm labourers, and urban casual workers.' }],
+          quiz: [{ q: 'Which scheme guarantees 100 days of wage employment per year to rural households?', options: ['PMGY', 'MGNREGA 2005', 'AAY', 'NFWP'], correct: 1, explanation: 'Mahatma Gandhi National Rural Employment Guarantee Act (2005).' }]
+        },
+        {
+          id: 'ch4',
+          number: 4,
+          title: 'Food Security in India',
+          summary: 'Three dimensions of food security (availability, accessibility, affordability), Bengal famine (1943), Buffer Stock (FCI), MSP, PDS, and cooperatives.',
+          formulas: ['Food Security = Availability + Accessibility + Affordability', 'Buffer Stock procured by FCI at MSP'],
+          questions: [{ id: 'c9-eco-4-q1', exercise: 'NCERT Exercise • Q1', question: 'How is food security ensured in India?', steps: ['Through maintaining a Buffer Stock of wheat and rice via FCI at MSP and distributing subsidised grains across Fair Price Shops under the Public Distribution System (PDS).'], answer: 'Through Buffer Stock (FCI) and the Public Distribution System (PDS).' }],
           quiz: [{ q: 'Which body procures food grains for India’s Buffer Stock?', options: ['RBI', 'FCI (Food Corporation of India)', 'NABARD', 'SEBI'], correct: 1, explanation: 'Food Corporation of India (FCI) procures and stores buffer stock.' }]
         }
       ]
