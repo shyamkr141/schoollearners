@@ -32,7 +32,7 @@ function addRoute(routePath, { title, description, priority, changefreq }) {
 }
 
 addRoute('/', {
-  title: 'School Learner — Free CBSE & NCERT Solutions (Class 6 to 10)',
+  title: 'School Learners — Free CBSE & NCERT Solutions (Class 6 to 10)',
   description:
     'Free step-by-step NCERT Solutions, chapter revision notes, key formulas, and practice MCQs for CBSE Class 6, 7, 8, 9, and 10 in English & Hindi Medium.',
   changefreq: 'daily',
@@ -42,22 +42,22 @@ addRoute('/', {
 const resourceMeta = [
   {
     id: 'solutions',
-    title: 'NCERT Solutions (Class 10 to 6) — School Learner',
+    title: 'NCERT Solutions (Class 10 to 6) — School Learners',
     description: 'Browse free CBSE NCERT Solutions for Classes 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi.'
   },
   {
     id: 'notes',
-    title: 'CBSE Revision Notes & Formula Sheets (Class 10 to 6) — School Learner',
+    title: 'CBSE Revision Notes & Formula Sheets (Class 10 to 6) — School Learners',
     description: 'Quick chapter summaries, equations, and key CBSE formulas for Classes 6 to 10 exam revision.'
   },
   {
     id: 'quiz',
-    title: 'CBSE Practice MCQs & Chapter Quizzes (Class 10 to 6) — School Learner',
+    title: 'CBSE Practice MCQs & Chapter Quizzes (Class 10 to 6) — School Learners',
     description: 'Test your NCERT concepts with CBSE-pattern chapter MCQs and instant answers for Classes 6 to 10.'
   },
   {
     id: 'print',
-    title: 'Printable NCERT Study Sheets & PDF (Class 10 to 6) — School Learner',
+    title: 'Printable NCERT Study Sheets & PDF (Class 10 to 6) — School Learners',
     description: 'Print or save clean step-by-step NCERT chapter solutions as PDF for Classes 6 to 10.'
   }
 ];
@@ -73,7 +73,7 @@ for (const res of resourceMeta) {
 
 for (const cls of CLASSES) {
   addRoute(`/class/${cls.id}`, {
-    title: `${cls.name} NCERT Solutions (All Subjects) — School Learner`,
+    title: `${cls.name} NCERT Solutions (All Subjects) — School Learners`,
     description: `Free ${cls.name} CBSE & NCERT Solutions, chapter summaries, formulas, and MCQs: ${cls.tagline}`,
     changefreq: 'weekly',
     priority: '0.9'
@@ -81,7 +81,7 @@ for (const cls of CLASSES) {
 
   for (const subj of cls.subjects) {
     addRoute(`/class/${cls.id}/${subj.id}`, {
-      title: `${cls.name} ${subj.name} NCERT Solutions (${subj.book}) — School Learner`,
+      title: `${cls.name} ${subj.name} NCERT Solutions (${subj.book}) — School Learners`,
       description: `${cls.name} ${subj.name} NCERT Solutions covering all ${subj.chapters.length} chapters of ${subj.book}. ${subj.description}`,
       changefreq: 'weekly',
       priority: '0.8'
@@ -89,7 +89,7 @@ for (const cls of CLASSES) {
 
     for (const ch of subj.chapters) {
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}`, {
-        title: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title} — School Learner`,
+        title: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title} — School Learners`,
         description: `Chapter ${ch.number} (${ch.title}) ${cls.name} ${subj.name} NCERT Solutions, summary, key concepts & MCQs: ${ch.summary}`,
         changefreq: 'monthly',
         priority: '0.7'

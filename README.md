@@ -1,4 +1,4 @@
-# School Learner — NCERT Solutions (Class 6 to 10)
+# School Learners — NCERT Solutions (Class 6 to 10)
 
 A fast, distraction-free NCERT study portal providing step-by-step solutions, chapter summaries, key formulas, and interactive practice quizzes for **Classes 6, 7, 8, 9, and 10**.
 
@@ -7,7 +7,7 @@ A fast, distraction-free NCERT study portal providing step-by-step solutions, ch
 - **Step-by-Step Solutions**: Toggleable NCERT exercise & in-text answers with highlighted final results.
 - **Notes & Formulas**: Quick revision overview and key formulas/facts per chapter.
 - **Interactive Practice Quizzes**: Chapter-wise MCQs with instant explanations.
-- **Global Search (`Ctrl+K`)**: Instant search across classes, subjects, chapters, formulas, and questions.
+- **Global Search**: Instant search across classes, subjects, chapters, formulas, and questions.
 - **Study Corner & Dark Mode**: Bookmark questions, mark chapters completed (`localStorage`), switch between light/dark themes, and print/save chapters as PDF.
 
 ## Run Locally

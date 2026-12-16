@@ -99,5 +99,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`School Learner running on port ${PORT}`);
+  console.log(`School Learners running on port ${PORT}`);
 });

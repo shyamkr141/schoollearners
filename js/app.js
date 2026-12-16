@@ -182,7 +182,7 @@ function updateStaticChromeLanguage() {
     footerContent.innerHTML = hi
       ? `
         <div class="footer-brand">
-          <div class="brand-name">School Learner</div>
+          <div class="brand-name">School Learners</div>
           <p>कक्षा 6 से 10 तक के विद्यार्थियों के लिए स्पष्ट चरणबद्ध NCERT समाधान, अध्याय सारांश, प्रमुख सूत्र और अभ्यास क्विज़। स्व-अध्ययन व बोर्ड परीक्षा की तैयारी के लिए निर्मित।</p>
         </div>
         <div class="footer-links">
@@ -208,7 +208,7 @@ function updateStaticChromeLanguage() {
       `
       : `
         <div class="footer-brand">
-          <div class="brand-name">School Learner</div>
+          <div class="brand-name">School Learners</div>
           <p>Clear, step-by-step NCERT Solutions, chapter summaries, key formulas, and practice quizzes for Classes 6 to 10. Built for focused self-study and exam preparation.</p>
         </div>
         <div class="footer-links">
@@ -238,12 +238,12 @@ function updateStaticChromeLanguage() {
   if (footerBottom) {
     footerBottom.innerHTML = hi
       ? `
-        <span>© 2026 School Learner • NCERT / CBSE पाठ्यक्रम के अनुरूप निःशुल्क अध्ययन पोर्टल।</span>
-        <span class="footer-shortcuts">सुझाव: खोजने के लिए <kbd>Ctrl</kbd> + <kbd>K</kbd> दबाएं</span>
+        <span>© 2026 School Learners • NCERT / CBSE पाठ्यक्रम के अनुरूप निःशुल्क अध्ययन पोर्टल।</span>
+        <span>schoollearners.in</span>
       `
       : `
-        <span>© 2026 School Learner • Educational study resource aligned with NCERT / CBSE syllabus.</span>
-        <span class="footer-shortcuts">Tip: Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anytime to search</span>
+        <span>© 2026 School Learners • Educational study resource aligned with NCERT / CBSE syllabus.</span>
+        <span>schoollearners.in</span>
       `;
   }
 }
@@ -378,8 +378,8 @@ function render() {
   if (route.view === 'home') {
     updatePageSeo({
       title: tx(
-        'School Learner — Free CBSE & NCERT Solutions (Class 6 to 10)',
-        'School Learner — निःशुल्क CBSE व NCERT समाधान (कक्षा 6 से 10)'
+        'School Learners — Free CBSE & NCERT Solutions (Class 6 to 10)',
+        'School Learners — निःशुल्क CBSE व NCERT समाधान (कक्षा 6 से 10)'
       ),
       description: tx(
         'CBSE & NCERT Solutions, chapter revision notes, key formulas, and practice quizzes for Class 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi.',
@@ -397,7 +397,7 @@ function render() {
     const topic = getResourceTopics()[route.topicId];
     if (!topic) return redirectHome();
     updatePageSeo({
-      title: `${topic.title} (${tx('Class 10 to 6', 'कक्षा 10 से 6')}) — School Learner`,
+      title: `${topic.title} (${tx('Class 10 to 6', 'कक्षा 10 से 6')}) — School Learners`,
       description: topic.subtitle,
       canonicalPath: `/resource/${topic.id}`,
       breadcrumbs: [
@@ -415,7 +415,7 @@ function render() {
     if (!rawCls) return redirectHome();
     const cls = localizeClass(rawCls, state.medium);
     updatePageSeo({
-      title: `${cls.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learner`,
+      title: `${cls.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learners`,
       description: `${cls.name} ${tx('CBSE & NCERT Solutions, notes, and MCQs', 'CBSE व NCERT समाधान, नोट्स और अभ्यास क्विज़')}: ${cls.tagline}`,
       canonicalPath: `/class/${cls.id}`,
       breadcrumbs: [
@@ -434,7 +434,7 @@ function render() {
     const cls = localizeClass(rawCls, state.medium);
     const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
     updatePageSeo({
-      title: `${cls.name} ${subj.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learner`,
+      title: `${cls.name} ${subj.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learners`,
       description: `${cls.name} ${subj.name} (${subj.book}): ${subj.description}`,
       canonicalPath: `/class/${cls.id}/${subj.id}`,
       breadcrumbs: [
@@ -456,7 +456,7 @@ function render() {
     const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
     const ch = localizeChapter(rawCls.id, rawSubj.id, rawCh, state.medium);
     updatePageSeo({
-      title: `${ch.title} (${cls.name} ${subj.name}) — School Learner`,
+      title: `${ch.title} (${cls.name} ${subj.name}) — School Learners`,
       description: `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} (${ch.title}): ${ch.summary}`,
       canonicalPath: `/class/${cls.id}/${subj.id}/${ch.id}`,
       breadcrumbs: [
@@ -735,7 +735,7 @@ function renderHome() {
     <section class="section-block container">
       <div class="section-header">
         <div>
-          <h2>${tx('Why CBSE Students Prefer School Learner', 'विद्यार्थी School Learner क्यों पसंद करते हैं')}</h2>
+          <h2>${tx('Why CBSE Students Prefer School Learners', 'विद्यार्थी School Learners क्यों पसंद करते हैं')}</h2>
           <p>${tx('Focused purely on CBSE Class 6–10 mastery — zero distractions, zero clutter.', 'पूरी तरह CBSE कक्षा 6–10 की तैयारी पर केंद्रित — बिना किसी भटकाव के।')}</p>
         </div>
       </div>
@@ -772,14 +772,14 @@ function renderHome() {
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>${tx('Is School Learner completely free for CBSE Class 6 to 10?', 'क्या School Learner कक्षा 6 से 10 के लिए पूरी तरह निःशुल्क है?')}</summary>
+          <summary>${tx('Is School Learners completely free for CBSE Class 6 to 10?', 'क्या School Learners कक्षा 6 से 10 के लिए पूरी तरह निःशुल्क है?')}</summary>
           <div class="faq-answer">${tx(
             'Yes! All NCERT solutions, chapter revision notes, formula sheets, and MCQ quizzes for Classes 6, 7, 8, 9, and 10 are 100% free with no login or subscription required.',
             'हाँ! कक्षा 6, 7, 8, 9 और 10 के सभी NCERT समाधान, नोट्स, सूत्र शीट और MCQ क्विज़ बिना किसी लॉगिन या शुल्क के 100% निःशुल्क हैं।'
           )}</div>
         </details>
         <details class="faq-item">
-          <summary>${tx('Which subjects are covered under School Learner?', 'School Learner में कौन-कौन से विषय शामिल हैं?')}</summary>
+          <summary>${tx('Which subjects are covered under School Learners?', 'School Learners में कौन-कौन से विषय शामिल हैं?')}</summary>
           <div class="faq-answer">${tx(
             'Each class (6 to 10) covers Mathematics, Science, Social Science (History, Geography, Civics/Political Science), English, and Hindi based on NCERT textbooks.',
             'प्रत्येक कक्षा (6 से 10) में गणित, विज्ञान, सामाजिक विज्ञान (इतिहास, भूगोल, नागरिक शास्त्र, अर्थशास्त्र), अंग्रेजी और हिंदी शामिल हैं।'

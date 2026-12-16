@@ -1,7 +1,7 @@
 {
   "name": "school-learner",
   "version": "1.0.0",
-  "description": "School Learner - NCERT Solutions web app for Class 6 to 10",
+  "description": "School Learners - NCERT Solutions web app for Class 6 to 10",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
