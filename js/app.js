@@ -946,8 +946,8 @@ function renderHome() {
           <form class="hero-search-bar" id="heroSearchForm">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input type="search" id="heroSearchInput" placeholder="${tx(
-              'Search CBSE topic, chapter or formula (e.g. Trigonometry, Electricity)...',
-              'विषय, अध्याय या सूत्र खोजें (जैसे पृथ्वी, त्रिकोणमिति, विद्युत)...'
+              'Search chapter or topic...',
+              'अध्याय या विषय खोजें...'
             )}" autocomplete="off" />
             <button type="submit">${tx('Search', 'खोजें')}</button>
           </form>

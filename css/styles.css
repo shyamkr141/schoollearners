@@ -1308,6 +1308,11 @@ button {
   scroll-margin-top: 96px;
 }
 
+.exercise-group-heading .pill-tag {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 /* Chapter Main Content */
 .chapter-content-card {
   background: var(--surface);
@@ -1561,6 +1566,8 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .bookmark-q-btn.saved {
@@ -2628,13 +2635,18 @@ button {
     font-size: 0.76rem;
   }
   .hero {
-    padding: 26px 0 24px;
+    padding: 22px 0 22px;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    padding: 6px 11px;
+    white-space: nowrap;
   }
   .hero h1 {
-    font-size: 1.68rem;
+    font-size: 1.66rem;
   }
   .hero-stats-card {
-    padding: 18px;
+    padding: 16px;
   }
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2646,6 +2658,13 @@ button {
   .benefits-grid,
   .quick-finder-row {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .resource-card,
+  .class-card,
+  .benefit-card,
+  .chapter-preview-card {
+    padding: 16px;
   }
   .hero-cta-row {
     flex-direction: column;
@@ -2656,7 +2675,27 @@ button {
     justify-content: center;
   }
   .explorer-shell {
-    padding: 14px;
+    padding: 14px 12px;
+  }
+  .explorer-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+    padding-bottom: 12px;
+  }
+  .explorer-tab {
+    padding: 7px 1px;
+    font-size: 0.68rem;
+    letter-spacing: -0.02em;
+    text-align: center;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .explorer-ch-pill {
+    white-space: normal;
+    line-height: 1.35;
+    padding: 7px 10px;
   }
   .resource-class-card {
     padding: 16px 14px;
@@ -2670,6 +2709,15 @@ button {
   .chapter-content-card {
     padding: 14px 12px;
     border-radius: 14px;
+  }
+  .chapter-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .chapter-actions .btn {
+    justify-content: center;
+    padding: 9px 8px;
   }
   .qa-question-head {
     padding: 14px;
@@ -2686,18 +2734,36 @@ button {
   }
   .tab-group {
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
   }
   .tab-btn {
-    flex: 1 1 auto;
-    padding: 8px 10px;
-    font-size: 0.8rem;
+    padding: 8px 4px;
+    font-size: 0.72rem;
+    line-height: 1.25;
     text-align: center;
   }
   .chapter-pager .btn {
     width: 100%;
     justify-content: center;
+  }
+  .footer-grid {
+    gap: 18px 10px;
+  }
+  .footer-links a {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .footer-links:last-child {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-links:last-child ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 18px;
   }
   .modal-backdrop {
     padding: 16px 10px;
