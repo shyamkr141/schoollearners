@@ -96,8 +96,8 @@ function tx(en, hi) {
   return state.medium === 'hi' ? hi : en;
 }
 
-function isSocialSubject(subj) {
-  return Boolean(subj && ['social', 'history', 'geography', 'civics', 'economics'].includes(subj.id));
+function isDirectAnswerSubject(subj) {
+  return Boolean(subj && ['science', 'social', 'history', 'geography', 'civics', 'economics'].includes(subj.id));
 }
 
 function loadJSON(key, fallback) {
@@ -1208,7 +1208,7 @@ function renderChapterView(cls, subj, ch) {
             </div>
 
             ${
-              state.activeTab === 'solutions' && !isSocialSubject(subj)
+              state.activeTab === 'solutions' && !isDirectAnswerSubject(subj)
                 ? `<button type="button" class="btn" id="expandAllBtn">${tx('Expand / Collapse All', 'सभी खोलें / बंद करें')}</button>`
                 : ''
             }
@@ -1278,7 +1278,7 @@ function renderSolutionSteps(steps = []) {
 }
 
 function renderSolutionBody(q, subj) {
-  const isSocial = isSocialSubject(subj);
+  const isSocial = isDirectAnswerSubject(subj);
   const conceptHtml = q.concept
     ? `<div class="solution-concept-box"><strong>💡 ${tx(isSocial ? 'Key Idea' : 'Concept / Approach', isSocial ? 'मुख्य अवधारणा' : 'अवधारणा / विधि')}:</strong> ${escapeHtml(q.concept)}</div>`
     : '';
@@ -1377,7 +1377,7 @@ function renderSolutionBody(q, subj) {
 
 function renderSolutionsTab(cls, subj, ch) {
   const key = chapterKey(cls.id, subj.id, ch.id);
-  const isSocial = isSocialSubject(subj);
+  const isSocial = isDirectAnswerSubject(subj);
   const hasAutoOpened = state.autoOpenedChapters.has(key);
   const exerciseGroups = groupChapterQuestions(ch.questions || []);
 
@@ -1506,7 +1506,7 @@ function renderQuizTab(cls, subj, ch) {
 function attachChapterEvents(cls, subj, ch) {
   const chKey = chapterKey(cls.id, subj.id, ch.id);
   if (!state.autoOpenedChapters.has(chKey)) {
-    if (isSocialSubject(subj)) {
+    if (isDirectAnswerSubject(subj)) {
       (ch.questions || []).forEach((q) => state.openSolutions.add(q.id));
     } else if (ch.questions.length > 0) {
       state.openSolutions.add(ch.questions[0].id);
