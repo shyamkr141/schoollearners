@@ -86,6 +86,7 @@ const state = {
   activeQuestionId: null,
   explorerClassId: '10',
   openSolutions: new Set(),
+  openPoints: new Set(),
   autoOpenedChapters: new Set(),
   searchFilterClass: 'all',
   quizAnswers: {}
@@ -1308,20 +1309,59 @@ function renderSolutionBody(q, subj) {
   const answerLabel = q.conclusionLabel || tx('Answer', 'उत्तर');
 
   if (isSocial) {
+    const hasTrueFalse = Array.isArray(q.trueFalse) && q.trueFalse.length > 0;
+    const answerBlock = hasTrueFalse
+      ? `<div class="tf-card">
+          <div class="tf-card-head">✓ ${escapeHtml(answerLabel)}:</div>
+          <div class="tf-list">
+            ${q.trueFalse
+              .map(
+                (item, idx) => `
+              <div class="tf-row">
+                <div class="tf-row-left">
+                  <span class="tf-num">${idx + 1}</span>
+                  <span class="tf-statement">${escapeHtml(item.statement)}</span>
+                </div>
+                <span class="tf-badge ${item.isTrue ? 'is-true' : 'is-false'}">
+                  ${item.isTrue ? tx('✓ True', '✓ सत्य') : tx('✗ False', '✗ असत्य')}
+                </span>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>`
+      : `<div class="social-answer-box">
+          <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeHtml(q.answer)}
+        </div>`;
+
+    const hasDetails = Boolean(stepsHtml || partsHtml || conceptHtml);
+    const pointsOpen = state.openPoints.has(q.id);
+
     return `
-      <div class="social-answer-box">
-        <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeHtml(q.answer)}
-      </div>
+      ${answerBlock}
       ${
-        stepsHtml
+        hasDetails
           ? `<div class="social-points-wrap">
-              <div class="social-points-heading">${tx('Key Points & Explanation', 'मुख्य बिंदु एवं व्याख्या')}</div>
-              ${stepsHtml}
+              <button type="button" class="toggle-points-btn" data-toggle-points-qid="${escapeHtml(q.id)}" aria-expanded="${pointsOpen}">
+                ${
+                  pointsOpen
+                    ? tx('Hide Key Points & Explanation ▲', 'मुख्य बिंदु एवं व्याख्या छिपाएं ▲')
+                    : tx('Show Key Points & Explanation ▼', 'मुख्य बिंदु एवं व्याख्या देखें ▼')
+                }
+              </button>
+              <div class="social-points-body" ${pointsOpen ? '' : 'hidden'}>
+                ${
+                  stepsHtml
+                    ? `<div class="social-points-heading">${tx('Key Points & Explanation', 'मुख्य बिंदु एवं व्याख्या')}</div>${stepsHtml}`
+                    : ''
+                }
+                ${partsHtml}
+                ${conceptHtml}
+              </div>
             </div>`
           : ''
       }
-      ${partsHtml}
-      ${conceptHtml}
     `;
   }
 
@@ -1561,6 +1601,27 @@ function attachChapterEvents(cls, subj, ch) {
         body.setAttribute('hidden', '');
         card.classList.remove('open');
         btn.textContent = showLabel;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-toggle-points-qid]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.togglePointsQid;
+      const wrap = btn.closest('.social-points-wrap');
+      const body = wrap?.querySelector('.social-points-body');
+      if (!wrap || !body) return;
+      const nowOpen = body.hasAttribute('hidden');
+      if (nowOpen) {
+        state.openPoints.add(qid);
+        body.removeAttribute('hidden');
+        btn.textContent = tx('Hide Key Points & Explanation ▲', 'मुख्य बिंदु एवं व्याख्या छिपाएं ▲');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        state.openPoints.delete(qid);
+        body.setAttribute('hidden', '');
+        btn.textContent = tx('Show Key Points & Explanation ▼', 'मुख्य बिंदु एवं व्याख्या देखें ▼');
         btn.setAttribute('aria-expanded', 'false');
       }
     });

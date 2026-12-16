@@ -69,7 +69,8 @@ function extractQuestionSearchText(q) {
   const partsText = (q.parts || [])
     .map((p) => `${p.label || ''} ${p.title || ''} ${extractStepsText(p.steps)} ${p.result || ''}`)
     .join(' ');
-  return `${q.concept || ''} ${extractStepsText(q.steps)} ${partsText}`;
+  const tfText = (q.trueFalse || []).map((t) => `${t.statement || ''} ${t.isTrue ? 'true' : 'false'}`).join(' ');
+  return `${q.concept || ''} ${extractStepsText(q.steps)} ${partsText} ${tfText}`;
 }
 
 /**

@@ -687,14 +687,23 @@ export const class6Data = {
               id: 'c6-ss-7-q8',
               exercise: 'Questions, Activities & Projects (Page 123) • True or False',
               question: 'State whether the following 7 statements (Page 123) are True or False.',
+              trueFalse: [
+                { statement: 'The Vedic hymns were written on palm-leaf manuscripts.', isTrue: false },
+                { statement: 'The Vedas are India’s oldest texts.', isTrue: true },
+                { statement: 'The Vedic statement "ekam sat viprā bahudhā vadanti" reflects a belief in the unity of cosmic powers.', isTrue: false },
+                { statement: 'Buddhism is older than the Vedas.', isTrue: false },
+                { statement: 'Jainism emerged as a branch of Buddhism.', isTrue: false },
+                { statement: 'Both Buddhism and Jainism advocated for peaceful coexistence and the avoidance of harm to all living beings.', isTrue: true },
+                { statement: 'Tribal belief systems are limited to belief in spirits and minor deities.', isTrue: false }
+              ],
               steps: [
-                { title: '1. The Vedic hymns were written on palm-leaf manuscripts.', text: 'False (they were composed and transmitted orally before being written down later).' },
-                { title: '2. The Vedas are India’s oldest texts.', text: 'True.' },
-                { title: '3. The Vedic statement "ekam sat viprā bahudhā vadanti" reflects a belief in the unity of cosmic powers.', text: 'False (per textbook answer key — it reflects that truth/reality is one though sages call it by many names).' },
-                { title: '4. Buddhism is older than the Vedas.', text: 'False (the Vedas are much older than Buddhism).' },
-                { title: '5. Jainism emerged as a branch of Buddhism.', text: 'False (Jainism and Buddhism developed as distinct traditions).' },
-                { title: '6. Both Buddhism and Jainism advocated for peaceful coexistence and the avoidance of harm to all living beings.', text: 'True.' },
-                { title: '7. Tribal belief systems are limited to belief in spirits and minor deities.', text: 'False.' }
+                { title: '1. Vedic hymns on palm-leaf manuscripts → False', text: 'They were composed and transmitted orally for centuries before being written down later.' },
+                { title: '2. The Vedas are India’s oldest texts → True', text: 'The Rig Veda and other Vedas are the oldest surviving Indian texts.' },
+                { title: '3. "ekam sat viprā bahudhā vadanti" → False', text: 'Per the textbook answer key, it means the one truth/reality is called by many names by the wise.' },
+                { title: '4. Buddhism is older than the Vedas → False', text: 'The Vedic tradition is much older than Buddhism (6th century BCE).' },
+                { title: '5. Jainism emerged as a branch of Buddhism → False', text: 'Jainism and Buddhism arose as distinct traditions.' },
+                { title: '6. Peaceful coexistence & non-harm → True', text: 'Both Buddhism and Jainism placed ahimsa (non-violence) at the core of their teachings.' },
+                { title: '7. Tribal beliefs limited to spirits/minor deities → False', text: 'Tribal traditions hold deep reverence for sacred nature, ancestors, and deities that also shaped wider Indian culture.' }
               ],
               answer: '1. False | 2. True | 3. False | 4. False | 5. False | 6. True | 7. False'
             }
