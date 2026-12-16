@@ -185,6 +185,7 @@ function updateStaticChromeLanguage() {
         <div class="footer-brand">
           <div class="brand-name">School Learners</div>
           <p>कक्षा 6 से 10 तक के विद्यार्थियों के लिए स्पष्ट चरणबद्ध NCERT समाधान, अध्याय सारांश, प्रमुख सूत्र और अभ्यास क्विज़। स्व-अध्ययन व बोर्ड परीक्षा की तैयारी के लिए निर्मित।</p>
+          <p class="footer-contact-inline">ईमेल: <a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></p>
         </div>
         <div class="footer-links">
           <h3>कक्षाएं</h3>
@@ -206,11 +207,21 @@ function updateStaticChromeLanguage() {
             <li><a href="/class/6/social">कक्षा 6 सामाजिक विज्ञान</a></li>
           </ul>
         </div>
+        <div class="footer-links">
+          <h3>जानकारी व सहायता</h3>
+          <ul>
+            <li><a href="/about">हमारे बारे में (About Us)</a></li>
+            <li><a href="/contact">संपर्क करें (Contact Us)</a></li>
+            <li><a href="/privacy-policy">गोपनीयता नीति (Privacy Policy)</a></li>
+            <li><a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></li>
+          </ul>
+        </div>
       `
       : `
         <div class="footer-brand">
           <div class="brand-name">School Learners</div>
           <p>Clear, step-by-step NCERT Solutions, chapter summaries, key formulas, and practice quizzes for Classes 6 to 10. Built for focused self-study and exam preparation.</p>
+          <p class="footer-contact-inline">Email: <a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></p>
         </div>
         <div class="footer-links">
           <h3>Classes</h3>
@@ -230,6 +241,15 @@ function updateStaticChromeLanguage() {
             <li><a href="/class/9/maths">Class 9 Mathematics</a></li>
             <li><a href="/class/8/science">Class 8 Science</a></li>
             <li><a href="/class/6/social">Class 6 Social Science</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>About &amp; Support</h3>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></li>
           </ul>
         </div>
       `;
@@ -337,36 +357,41 @@ function navigateTo(target, replace = false) {
 function parseRoute() {
   const hash = (window.location.hash || '').replace(/^#/, '');
   const hashParts = hash.split('/').filter(Boolean);
+  if (hashParts[0] === 'about') return { view: 'about' };
+  if (hashParts[0] === 'contact') return { view: 'contact' };
+  if (hashParts[0] === 'privacy-policy') return { view: 'privacy' };
   if (hashParts[0] === 'resource' || hashParts[0] === 'class') {
     if (hashParts[0] === 'resource' && hashParts[1]) {
       return { view: 'resource', topicId: hashParts[1] };
     }
     if (hashParts[0] === 'class' && hashParts[1]) {
-      const classId = hashParts[1];
-      const subjectId = hashParts[2] || null;
-      const chapterId = hashParts[3] || null;
-      if (chapterId) return { view: 'chapter', classId, subjectId, chapterId };
-      if (subjectId) return { view: 'subject', classId, subjectId };
-      return { view: 'class', classId };
+      return parseClassParts(hashParts);
     }
   }
 
   const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   if (pathname === '/' || pathname === '/index.html') return { view: 'home' };
+  if (pathname === '/about') return { view: 'about' };
+  if (pathname === '/contact') return { view: 'contact' };
+  if (pathname === '/privacy-policy') return { view: 'privacy' };
 
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'resource' && parts[1]) {
     return { view: 'resource', topicId: parts[1] };
   }
   if (parts[0] === 'class' && parts[1]) {
-    const classId = parts[1];
-    const subjectId = parts[2] || null;
-    const chapterId = parts[3] || null;
-    if (chapterId) return { view: 'chapter', classId, subjectId, chapterId };
-    if (subjectId) return { view: 'subject', classId, subjectId };
-    return { view: 'class', classId };
+    return parseClassParts(parts);
   }
   return { view: 'home' };
+}
+
+function parseClassParts(parts) {
+  const classId = parts[1];
+  const subjectId = parts[2] || null;
+  const chapterId = parts[3] || null;
+  if (chapterId) return { view: 'chapter', classId, subjectId, chapterId };
+  if (subjectId) return { view: 'subject', classId, subjectId };
+  return { view: 'class', classId };
 }
 
 function render() {
@@ -391,6 +416,58 @@ function render() {
     });
     app.innerHTML = renderHome();
     attachHomeEvents();
+    return;
+  }
+
+  if (route.view === 'about') {
+    updatePageSeo({
+      title: tx('About Us — School Learners', 'हमारे बारे में — School Learners'),
+      description: tx(
+        'Learn about School Learners — a free CBSE & NCERT study portal for Class 6 to 10 students in English and Hindi Medium.',
+        'School Learners के बारे में जानें — कक्षा 6 से 10 के विद्यार्थियों के लिए निःशुल्क CBSE व NCERT अध्ययन पोर्टल।'
+      ),
+      canonicalPath: '/about',
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: tx('About Us', 'हमारे बारे में'), path: '/about' }
+      ]
+    });
+    app.innerHTML = renderAboutView();
+    return;
+  }
+
+  if (route.view === 'contact') {
+    updatePageSeo({
+      title: tx('Contact Us — School Learners', 'संपर्क करें — School Learners'),
+      description: tx(
+        'Contact School Learners at schoollearners07@gmail.com for NCERT chapter requests, feedback, or study support.',
+        'सुझाव, अध्याय अनुरोध या सहायता के लिए schoollearners07@gmail.com पर School Learners से संपर्क करें।'
+      ),
+      canonicalPath: '/contact',
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: tx('Contact Us', 'संपर्क करें'), path: '/contact' }
+      ]
+    });
+    app.innerHTML = renderContactView();
+    attachContactEvents();
+    return;
+  }
+
+  if (route.view === 'privacy') {
+    updatePageSeo({
+      title: tx('Privacy Policy — School Learners', 'गोपनीयता नीति — School Learners'),
+      description: tx(
+        'Read the Privacy Policy of School Learners (schoollearners.in) covering local study progress storage, cookies, and student safety.',
+        'School Learners (schoollearners.in) की गोपनीयता नीति पढ़ें।'
+      ),
+      canonicalPath: '/privacy-policy',
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: tx('Privacy Policy', 'गोपनीयता नीति'), path: '/privacy-policy' }
+      ]
+    });
+    app.innerHTML = renderPrivacyPolicyView();
     return;
   }
 
@@ -470,6 +547,262 @@ function render() {
     app.innerHTML = renderChapterView(cls, subj, ch);
     attachChapterEvents(cls, subj, ch);
   }
+}
+
+function renderAboutView() {
+  const stats = getDatasetStats();
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <span class="crumb-current">${tx('About Us', 'हमारे बारे में')}</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">${tx('CBSE & NCERT Study Portal • Classes 6–10', 'CBSE व NCERT अध्ययन पोर्टल • कक्षा 6–10')}</span>
+          <h1>${tx('About School Learners', 'School Learners के बारे में')}</h1>
+          <p>${tx(
+            'School Learners (schoollearners.in) is a free, distraction-free educational resource built to help Class 6 to 10 CBSE students understand NCERT chapters clearly and prepare confidently for school and board exams.',
+            'School Learners (schoollearners.in) कक्षा 6 से 10 तक के CBSE विद्यार्थियों के लिए बनाया गया एक निःशुल्क और सरल अध्ययन पोर्टल है, जो NCERT अध्यायों को आसानी से समझने और परीक्षा की मजबूत तैयारी में मदद करता है।'
+          )}</p>
+        </div>
+        <a href="/" class="btn">${tx('← Back to Home', '← होम पर वापस जाएं')}</a>
+      </section>
+
+      <article class="info-page-card">
+        <div class="info-section-grid">
+          <div class="info-box">
+            <h2>${tx('Our Mission', 'हमारा उद्देश्य')}</h2>
+            <p>${tx(
+              'Quality NCERT solutions, crisp chapter summaries, formulas, and practice quizzes should be accessible to every student without paywalls, login barriers, or clutter—in both English and Hindi Medium.',
+              'हर विद्यार्थी तक बिना किसी शुल्क, लॉगिन या विज्ञापन की उलझन के स्पष्ट NCERT समाधान, सारांश, सूत्र और अभ्यास क्विज़ पहुँचाना—अंग्रेजी और हिंदी दोनों माध्यमों में।'
+            )}</p>
+          </div>
+          <div class="info-box">
+            <h2>${tx('What We Cover', 'हम क्या प्रदान करते हैं')}</h2>
+            <ul class="policy-list">
+              <li>${tx(
+                `${stats.classesCount} CBSE Classes (Class 6 to 10) across ${stats.chaptersCount}+ chapters and ${stats.questionsCount}+ Q&As.`,
+                `${stats.classesCount} CBSE कक्षाएं (कक्षा 6 से 10), ${stats.chaptersCount}+ अध्याय और ${stats.questionsCount}+ प्रश्न-उत्तर।`
+              )}</li>
+              <li>${tx(
+                'Core subjects: Mathematics, Science, Social Science (History, Geography, Civics, Economics), English, and Hindi.',
+                'प्रमुख विषय: गणित, विज्ञान, सामाजिक विज्ञान (इतिहास, भूगोल, नागरिक शास्त्र, अर्थशास्त्र), अंग्रेजी और हिंदी।'
+              )}</li>
+              <li>${tx(
+                'Step-by-step derivations for Maths and direct answer-first study format with expandable key points for Science & Social Science.',
+                'गणित के लिए चरणबद्ध हल और विज्ञान व सामाजिक विज्ञान के लिए प्रश्न के तुरंत बाद उत्तर व मुख्य बिंदु।'
+              )}</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h2>${tx('Student-Friendly Features', 'विद्यार्थियों के लिए सुविधाएँ')}</h2>
+            <ul class="policy-list">
+              <li>${tx('Instant English & Hindi Medium switcher across the site.', 'पूरी वेबसाइट पर अंग्रेजी और हिंदी माध्यम बदलने की सुविधा।')}</li>
+              <li>${tx('Bookmark tough questions and track completed chapters on your device.', 'कठिन प्रश्नों को बुकमार्क करें और पूर्ण अध्यायों की प्रगति ट्रैक करें।')}</li>
+              <li>${tx('Clean Print / PDF study sheets and Dark Mode for comfortable night reading.', 'आसान प्रिंट / PDF स्टडी शीट और रात में पढ़ने के लिए डार्क मोड।')}</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h2>${tx('Reach Out to Us', 'हमसे जुड़ें')}</h2>
+            <p>${tx(
+              'Have a suggestion, correction, or chapter request? Write to us anytime at:',
+              'यदि आपका कोई सुझाव, सुधार या नए अध्याय का अनुरोध है, तो हमें ईमेल करें:'
+            )}</p>
+            <p><strong><a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></strong></p>
+            <a href="/contact" class="btn btn-primary">${tx('Go to Contact Page →', 'संपर्क पेज पर जाएं →')}</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  `;
+}
+
+function renderContactView() {
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <span class="crumb-current">${tx('Contact Us', 'संपर्क करें')}</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">${tx('Support & Feedback', 'सहायता और सुझाव')}</span>
+          <h1>${tx('Contact Us', 'संपर्क करें')}</h1>
+          <p>${tx(
+            'Found a typo, need solutions for a specific NCERT chapter, or want to share feedback? We would love to hear from students, parents, and teachers.',
+            'किसी उत्तर में सुधार बताना हो, किसी विशेष NCERT अध्याय की माँग करनी हो या सुझाव देना हो—हम विद्यार्थियों, अभिभावकों और शिक्षकों के संदेशों का स्वागत करते हैं।'
+          )}</p>
+        </div>
+        <a href="/" class="btn">${tx('← Back to Home', '← होम पर वापस जाएं')}</a>
+      </section>
+
+      <article class="info-page-card">
+        <div class="contact-grid">
+          <div class="info-box">
+            <h2>${tx('Official Contact Email', 'आधिकारिक संपर्क ईमेल')}</h2>
+            <p>${tx(
+              'For chapter requests, content corrections, copyright notices, or general enquiries, email us directly:',
+              'अध्याय अनुरोध, सामग्री सुधार, या किसी भी पूछताछ के लिए हमें सीधे ईमेल करें:'
+            )}</p>
+            <div class="contact-email-box">
+              <a href="mailto:schoollearners07@gmail.com" class="contact-email-link">schoollearners07@gmail.com</a>
+              <button type="button" class="btn" id="copyEmailBtn">${tx('Copy Email', 'ईमेल कॉपी करें')}</button>
+            </div>
+            <div class="contact-status" id="copyEmailStatus" aria-live="polite"></div>
+
+            <h3 style="margin-top: 14px;">${tx('What to Include in Your Message', 'संदेश में क्या लिखें')}</h3>
+            <ul class="policy-list">
+              <li>${tx('Your Class & Subject (e.g., Class 6 Social Science Ch 7)', 'अपनी कक्षा और विषय (जैसे कक्षा 6 सामाजिक विज्ञान अध्याय 7)')}</li>
+              <li>${tx('Preferred Medium (English or Hindi)', 'माध्यम (अंग्रेजी या हिंदी)')}</li>
+              <li>${tx('Question number or suggestion details', 'प्रश्न संख्या या अपने सुझाव का विवरण')}</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h2>${tx('Send Us a Message', 'हमें संदेश भेजें')}</h2>
+            <p>${tx(
+              'Fill out the details below to compose an email directly to schoollearners07@gmail.com in your mail app.',
+              'नीचे विवरण भरें — सबमिट करने पर आपके ईमेल ऐप में schoollearners07@gmail.com के लिए संदेश तैयार खुल जाएगा।'
+            )}</p>
+            <form class="contact-form" id="contactForm">
+              <div class="contact-field">
+                <label for="contactName">${tx('Your Name', 'आपका नाम')}</label>
+                <input type="text" id="contactName" class="field-input" required placeholder="${tx('e.g., Aarav Sharma', 'जैसे आरव शर्मा')}" />
+              </div>
+              <div class="contact-field">
+                <label for="contactSubject">${tx('Subject / Class & Chapter', 'विषय / कक्षा व अध्याय')}</label>
+                <input type="text" id="contactSubject" class="field-input" required placeholder="${tx('e.g., Class 8 Science Chapter Request', 'जैसे कक्षा 8 विज्ञान अध्याय अनुरोध')}" />
+              </div>
+              <div class="contact-field">
+                <label for="contactMessage">${tx('Message', 'संदेश')}</label>
+                <textarea id="contactMessage" rows="4" class="field-input" required placeholder="${tx('Write your question, feedback, or suggestion...', 'अपना प्रश्न या सुझाव यहाँ लिखें...')}"></textarea>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <button type="submit" class="btn btn-primary">${tx('Compose Email →', 'ईमेल भेजें →')}</button>
+                <a href="mailto:schoollearners07@gmail.com" class="btn">${tx('Open Mail App', 'मेल ऐप खोलें')}</a>
+              </div>
+              <div class="contact-status" id="contactFormStatus" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </article>
+    </div>
+  `;
+}
+
+function attachContactEvents() {
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyStatus = document.getElementById('copyEmailStatus');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('schoollearners07@gmail.com');
+        if (copyStatus) copyStatus.textContent = tx('Copied schoollearners07@gmail.com!', 'schoollearners07@gmail.com कॉपी हो गया!');
+      } catch {
+        if (copyStatus) copyStatus.textContent = 'schoollearners07@gmail.com';
+      }
+    });
+  }
+
+  const form = document.getElementById('contactForm');
+  const formStatus = document.getElementById('contactFormStatus');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName')?.value.trim() || '';
+      const subject = document.getElementById('contactSubject')?.value.trim() || 'School Learners Enquiry';
+      const msg = document.getElementById('contactMessage')?.value.trim() || '';
+      const body = `Name: ${name}\n\n${msg}`;
+      const mailto = `mailto:schoollearners07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      if (formStatus) {
+        formStatus.textContent = tx(
+          'Opening your email app addressed to schoollearners07@gmail.com...',
+          'schoollearners07@gmail.com पर ईमेल भेजने के लिए आपका मेल ऐप खुल रहा है...'
+        );
+      }
+    });
+  }
+}
+
+function renderPrivacyPolicyView() {
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <span class="crumb-current">${tx('Privacy Policy', 'गोपनीयता नीति')}</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">${tx('Last Updated: December 2026', 'अंतिम अपडेट: दिसंबर 2026')}</span>
+          <h1>${tx('Privacy Policy', 'गोपनीयता नीति')}</h1>
+          <p>${tx(
+            'Your privacy matters to us. This Privacy Policy explains how School Learners (https://schoollearners.in) handles information when you use our NCERT & CBSE study portal.',
+            'आपकी गोपनीयता हमारे लिए महत्वपूर्ण है। यह नीति बताती है कि School Learners (https://schoollearners.in) आपकी जानकारी को कैसे सुरक्षित रखता है।'
+          )}</p>
+        </div>
+        <a href="/" class="btn">${tx('← Back to Home', '← होम पर वापस जाएं')}</a>
+      </section>
+
+      <article class="info-page-card">
+        <div class="info-box">
+          <h2>${tx('1. No Account or Personal Data Collection', '1. कोई खाता या व्यक्तिगत डेटा संग्रह नहीं')}</h2>
+          <p>${tx(
+            'School Learners does not require sign-up, login, phone numbers, or personal registration to read NCERT solutions, notes, or quizzes. We do not collect or sell personal information from students.',
+            'School Learners पर NCERT समाधान, नोट्स या क्विज़ पढ़ने के लिए किसी साइन-अप, लॉगिन या मोबाइल नंबर की आवश्यकता नहीं है। हम विद्यार्थियों का व्यक्तिगत डेटा एकत्र या साझा नहीं करते।'
+          )}</p>
+        </div>
+
+        <div class="info-box">
+          <h2>${tx('2. Browser Local Storage (Study Progress & Preferences)', '2. ब्राउज़र लोकल स्टोरेज (अध्ययन प्रगति और प्राथमिकताएँ)')}</h2>
+          <p>${tx(
+            'To improve your study experience, School Learners stores only non-personal preferences locally inside your own browser using localStorage:',
+            'आपके अध्ययन अनुभव को बेहतर बनाने के लिए कुछ गैर-व्यक्तिगत प्राथमिकताएँ केवल आपके अपने ब्राउज़र के localStorage में सुरक्षित रहती हैं:'
+          )}</p>
+          <ul class="policy-list">
+            <li>${tx('Selected Theme (Light or Dark Mode)', 'चुनी गई थीम (लाइट या डार्क मोड)')}</li>
+            <li>${tx('Preferred Study Medium (English or Hindi)', 'चुना गया माध्यम (अंग्रेजी या हिंदी)')}</li>
+            <li>${tx('Bookmarked Questions & Completed Chapter Checkmarks', 'बुकमार्क किए गए प्रश्न और पूर्ण अध्यायों की सूची')}</li>
+          </ul>
+          <p style="margin-top:8px;">${tx(
+            'This data stays strictly on your device and can be cleared anytime through your browser settings.',
+            'यह डेटा केवल आपके डिवाइस पर रहता है और आप इसे ब्राउज़र सेटिंग्स से कभी भी हटा सकते हैं।'
+          )}</p>
+        </div>
+
+        <div class="info-box">
+          <h2>${tx('3. Third-Party Services, Fonts & Advertising', '3. तृतीय-पक्ष सेवाएँ, फ़ॉन्ट और विज्ञापन')}</h2>
+          <p>${tx(
+            'School Learners loads web fonts (such as Google Fonts) and may use standard analytics or third-party advertising partners (such as Google AdSense) in the future to keep educational resources free. Standard server logs (such as IP address, browser type, and requested page) are processed automatically by our hosting provider solely for security and performance.',
+            'बेहतर पठनीयता के लिए वेबसाइट Google Fonts का उपयोग करती है और अध्ययन सामग्री को निःशुल्क बनाए रखने हेतु भविष्य में Google AdSense या सामान्य एनालिटिक्स का उपयोग कर सकती है। सुरक्षा और प्रदर्शन के लिए होस्टिंग सर्वर सामान्य तकनीकी लॉग संसाधित कर सकता है।'
+          )}</p>
+        </div>
+
+        <div class="info-box">
+          <h2>${tx('4. Children’s Privacy & External Links', '4. बच्चों की सुरक्षा और बाहरी लिंक')}</h2>
+          <p>${tx(
+            'Our content is designed for Class 6 to 10 school students in a safe, clean educational format without user-generated public chats or intrusive forms. If you follow external links (for example, to email apps), those services operate under their own privacy policies.',
+            'हमारी सामग्री कक्षा 6 से 10 तक के विद्यार्थियों के लिए सुरक्षित शैक्षिक वातावरण में बनाई गई है। यदि आप बाहरी लिंक (जैसे ईमेल ऐप) खोलते हैं, तो उन पर संबंधित सेवा की नीति लागू होती है।'
+          )}</p>
+        </div>
+
+        <div class="info-box">
+          <h2>${tx('5. Contact & Policy Updates', '5. संपर्क और नीति में बदलाव')}</h2>
+          <p>${tx(
+            'We may update this Privacy Policy from time to time. If you have any privacy questions or concerns, please contact us at ',
+            'हम समय-समय पर इस नीति को अपडेट कर सकते हैं। किसी भी प्रश्न या जानकारी के लिए हमसे संपर्क करें: '
+          )}<strong><a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></strong>.</p>
+        </div>
+      </article>
+    </div>
+  `;
 }
 
 function redirectHome() {
@@ -1852,7 +2185,14 @@ function init() {
     if (link.target && link.target !== '_self') return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const href = link.getAttribute('href') || '';
-    if (href === '/' || href.startsWith('/class/') || href.startsWith('/resource/')) {
+    if (
+      href === '/' ||
+      href === '/about' ||
+      href === '/contact' ||
+      href === '/privacy-policy' ||
+      href.startsWith('/class/') ||
+      href.startsWith('/resource/')
+    ) {
       e.preventDefault();
       navigateTo(href);
     }

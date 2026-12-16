@@ -71,6 +71,36 @@ for (const res of resourceMeta) {
   });
 }
 
+const staticPages = [
+  {
+    path: '/about',
+    title: 'About Us — School Learners',
+    description:
+      'Learn about School Learners — a free CBSE & NCERT study portal for Class 6 to 10 students in English and Hindi Medium.'
+  },
+  {
+    path: '/contact',
+    title: 'Contact Us — School Learners',
+    description:
+      'Contact School Learners at schoollearners07@gmail.com for NCERT chapter requests, feedback, or study support.'
+  },
+  {
+    path: '/privacy-policy',
+    title: 'Privacy Policy — School Learners',
+    description:
+      'Read the Privacy Policy of School Learners (schoollearners.in) covering local study progress storage, cookies, and student safety.'
+  }
+];
+
+for (const pg of staticPages) {
+  addRoute(pg.path, {
+    title: pg.title,
+    description: pg.description,
+    changefreq: 'monthly',
+    priority: '0.6'
+  });
+}
+
 for (const cls of CLASSES) {
   addRoute(`/class/${cls.id}`, {
     title: `${cls.name} NCERT Solutions (All Subjects) — School Learners`,
