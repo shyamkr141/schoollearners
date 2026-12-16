@@ -1,0 +1,124 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { CLASSES } from '../js/data/index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const SITE_URL = 'https://schoollearners.in';
+const LAST_MOD = '2026-12-16';
+
+function xmlEscape(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+const urls = [];
+const seoRoutes = {};
+
+function addRoute(routePath, { title, description, priority, changefreq }) {
+  const cleanPath = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
+  urls.push({
+    loc: `${SITE_URL}${cleanPath}`,
+    lastmod: LAST_MOD,
+    changefreq,
+    priority
+  });
+  seoRoutes[cleanPath] = { title, description };
+}
+
+addRoute('/', {
+  title: 'School Learner — Free CBSE & NCERT Solutions (Class 6 to 10)',
+  description:
+    'Free step-by-step NCERT Solutions, chapter revision notes, key formulas, and practice MCQs for CBSE Class 6, 7, 8, 9, and 10 in English & Hindi Medium.',
+  changefreq: 'daily',
+  priority: '1.0'
+});
+
+const resourceMeta = [
+  {
+    id: 'solutions',
+    title: 'NCERT Solutions (Class 10 to 6) — School Learner',
+    description: 'Browse free CBSE NCERT Solutions for Classes 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi.'
+  },
+  {
+    id: 'notes',
+    title: 'CBSE Revision Notes & Formula Sheets (Class 10 to 6) — School Learner',
+    description: 'Quick chapter summaries, equations, and key CBSE formulas for Classes 6 to 10 exam revision.'
+  },
+  {
+    id: 'quiz',
+    title: 'CBSE Practice MCQs & Chapter Quizzes (Class 10 to 6) — School Learner',
+    description: 'Test your NCERT concepts with CBSE-pattern chapter MCQs and instant answers for Classes 6 to 10.'
+  },
+  {
+    id: 'print',
+    title: 'Printable NCERT Study Sheets & PDF (Class 10 to 6) — School Learner',
+    description: 'Print or save clean step-by-step NCERT chapter solutions as PDF for Classes 6 to 10.'
+  }
+];
+
+for (const res of resourceMeta) {
+  addRoute(`/resource/${res.id}`, {
+    title: res.title,
+    description: res.description,
+    changefreq: 'weekly',
+    priority: '0.8'
+  });
+}
+
+for (const cls of CLASSES) {
+  addRoute(`/class/${cls.id}`, {
+    title: `${cls.name} NCERT Solutions (All Subjects) — School Learner`,
+    description: `Free ${cls.name} CBSE & NCERT Solutions, chapter summaries, formulas, and MCQs: ${cls.tagline}`,
+    changefreq: 'weekly',
+    priority: '0.9'
+  });
+
+  for (const subj of cls.subjects) {
+    addRoute(`/class/${cls.id}/${subj.id}`, {
+      title: `${cls.name} ${subj.name} NCERT Solutions (${subj.book}) — School Learner`,
+      description: `${cls.name} ${subj.name} NCERT Solutions covering all ${subj.chapters.length} chapters of ${subj.book}. ${subj.description}`,
+      changefreq: 'weekly',
+      priority: '0.8'
+    });
+
+    for (const ch of subj.chapters) {
+      addRoute(`/class/${cls.id}/${subj.id}/${ch.id}`, {
+        title: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title} — School Learner`,
+        description: `Chapter ${ch.number} (${ch.title}) ${cls.name} ${subj.name} NCERT Solutions, summary, key concepts & MCQs: ${ch.summary}`,
+        changefreq: 'monthly',
+        priority: '0.7'
+      });
+    }
+  }
+}
+
+const sitemapXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...urls.map(
+    (u) =>
+      `  <url>\n    <loc>${xmlEscape(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+  ),
+  '</urlset>',
+  ''
+].join('\n');
+
+const robotsTxt = [
+  'User-agent: *',
+  'Allow: /',
+  '',
+  `Sitemap: ${SITE_URL}/sitemap.xml`,
+  ''
+].join('\n');
+
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
+fs.writeFileSync(path.join(ROOT, 'seo-routes.json'), JSON.stringify(seoRoutes), 'utf8');
+
+console.log(`Generated sitemap.xml (${urls.length} URLs), robots.txt, and seo-routes.json.`);

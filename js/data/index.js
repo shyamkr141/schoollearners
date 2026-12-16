@@ -88,7 +88,7 @@ export function buildSearchIndex(medium = 'en') {
       for (const rawCh of rawSubj.chapters) {
         const ch = localizeChapter(rawCls.id, rawSubj.id, rawCh, medium);
         const chHi = localizeChapter(rawCls.id, rawSubj.id, rawCh, 'hi');
-        const chapterRoute = `#class/${rawCls.id}/${rawSubj.id}/${rawCh.id}`;
+        const chapterRoute = `/class/${rawCls.id}/${rawSubj.id}/${rawCh.id}`;
         entries.push({
           type: 'chapter',
           classId: rawCls.id,
