@@ -40,8 +40,8 @@
   --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.16);
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-sans: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -234,6 +234,52 @@ button {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+.medium-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  gap: 2px;
+}
+
+.medium-opt {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  height: 100%;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.medium-opt:hover {
+  color: var(--text);
+}
+
+.medium-opt.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .medium-opt.active {
+  color: #0b1120;
+}
+
+.medium-short {
+  display: none;
 }
 
 .icon-btn {
@@ -1732,6 +1778,54 @@ button {
   color: var(--success);
 }
 
+/* Social Science Direct Answer-First Layout */
+.social-answer-box {
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  border: 1px solid color-mix(in srgb, var(--success) 38%, transparent);
+  border-left: 4px solid var(--success);
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.social-answer-box strong {
+  color: var(--success);
+}
+
+.social-points-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-points-heading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.hindi-fallback-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: var(--brand-orange-soft);
+  border: 1px solid color-mix(in srgb, var(--brand-orange) 30%, transparent);
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.hindi-fallback-banner strong {
+  color: var(--brand-orange);
+}
+
 /* Practice Quiz */
 .quiz-container {
   display: flex;
@@ -2203,7 +2297,23 @@ button {
     font-size: 0.66rem;
   }
   .header-actions {
-    gap: 6px;
+    gap: 5px;
+  }
+  .medium-switch {
+    height: 34px;
+    padding: 2px;
+    border-radius: 8px;
+  }
+  .medium-opt {
+    padding: 0 7px;
+    font-size: 0.74rem;
+    border-radius: 6px;
+  }
+  .medium-full {
+    display: none;
+  }
+  .medium-short {
+    display: inline;
   }
   .icon-btn {
     height: 34px;
@@ -2265,9 +2375,43 @@ button {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 400px) {
+  .container {
+    padding: 0 10px;
+  }
   .brand-tag {
     display: none;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand-logo {
+    width: 26px;
+    height: 26px;
+  }
+  .brand-name {
+    font-size: 0.82rem;
+    letter-spacing: -0.02em;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .icon-btn {
+    height: 30px;
+    padding: 0 6px;
+  }
+  .badge-count {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 0.68rem;
+  }
+  .medium-switch {
+    height: 30px;
+  }
+  .medium-opt {
+    padding: 0 5px;
+    font-size: 0.7rem;
   }
   .hero-search-bar {
     padding: 5px 6px 5px 10px;

@@ -7,8 +7,8 @@
   <meta name="description" content="CBSE & NCERT Solutions, chapter revision notes, key formulas, and practice quizzes for Class 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A8A'/%3E%3Cpath d='M16 20c6-3 12-3 16 0v26c-4-3-10-3-16 0V20zm32 0c-6-3-12-3-16 0v26c4-3 10-3 16 0V20z' fill='%23FFFDF9'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23F59E0B'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -26,7 +26,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">School Learner</span>
-          <span class="brand-tag">NCERT Solutions • Class 6–10</span>
+          <span class="brand-tag" id="brandTag">NCERT Solutions • Class 6–10</span>
         </span>
       </a>
 
@@ -39,9 +39,20 @@
       </nav>
 
       <div class="header-actions">
+        <div class="medium-switch" id="mediumSwitch" role="group" aria-label="Switch Study Medium">
+          <button type="button" class="medium-opt active" data-medium="en" title="English Medium" aria-pressed="true">
+            <span class="medium-full">English</span>
+            <span class="medium-short">EN</span>
+          </button>
+          <button type="button" class="medium-opt" data-medium="hi" title="हिंदी माध्यम (Hindi Medium)" aria-pressed="false">
+            <span class="medium-full">हिंदी</span>
+            <span class="medium-short">हिं</span>
+          </button>
+        </div>
+
         <button type="button" class="icon-btn search-trigger" id="openSearchBtn" title="Search chapters & questions (Ctrl+K)" aria-label="Search NCERT Solutions">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="btn-label">Search</span>
+          <span class="btn-label" id="searchBtnLabel">Search</span>
           <kbd class="kbd-hint">Ctrl K</kbd>
         </button>
 
@@ -99,7 +110,7 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container footer-grid" id="footerContent">
       <div class="footer-brand">
         <div class="brand-name">School Learner</div>
         <p>Clear, step-by-step NCERT Solutions, chapter summaries, key formulas, and practice quizzes for Classes 6 to 10. Built for focused self-study and exam preparation.</p>
@@ -125,12 +136,12 @@
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
+    <div class="container footer-bottom" id="footerBottom">
       <span>© 2026 School Learner • Educational study resource aligned with NCERT / CBSE syllabus.</span>
       <span class="footer-shortcuts">Tip: Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anytime to search</span>
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=9"></script>
+  <script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

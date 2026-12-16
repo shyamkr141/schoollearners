@@ -5,63 +5,99 @@ import {
   getChapterById,
   getDatasetStats,
   buildSearchIndex,
-  getFeaturedChapters
+  getFeaturedChapters,
+  localizeClass,
+  localizeSubject,
+  localizeChapter
 } from './data/index.js';
 
 const STORAGE_KEYS = {
   theme: 'sl_theme_v1',
+  medium: 'sl_medium_v1',
   completed: 'sl_completed_chapters_v1',
   bookmarks: 'sl_bookmarked_questions_v1'
 };
 
-const RESOURCE_TOPICS = {
-  solutions: {
-    id: 'solutions',
-    title: 'NCERT Solutions',
-    icon: '📘',
-    tab: 'solutions',
-    buttonSuffix: 'NCERT Solutions',
-    subtitle: 'Select your class (Class 10 to 6) and choose any subject to read step-by-step NCERT exercise & in-text solutions.'
-  },
-  notes: {
-    id: 'notes',
-    title: 'Revision Notes & Formulas',
-    icon: '📝',
-    tab: 'notes',
-    buttonSuffix: 'Notes & Formulas',
-    subtitle: 'Select your class (Class 10 to 6) and choose any subject for chapter summaries, key concepts, and formula sheets.'
-  },
-  quiz: {
-    id: 'quiz',
-    title: 'Practice MCQs & Quizzes',
-    icon: '🎯',
-    tab: 'quiz',
-    buttonSuffix: 'Practice Quiz',
-    subtitle: 'Select your class (Class 10 to 6) and choose any subject to test yourself with CBSE-pattern MCQs and instant answers.'
-  },
-  print: {
-    id: 'print',
-    title: 'Printable Study Sheets',
-    icon: '🖨️',
-    tab: 'solutions',
-    buttonSuffix: 'Study Sheets',
-    subtitle: 'Select your class (Class 10 to 6) and open any subject chapter to save or print clean step-by-step PDF study sheets.'
-  }
+function getResourceTopics() {
+  const hi = state.medium === 'hi';
+  return {
+    solutions: {
+      id: 'solutions',
+      title: hi ? 'NCERT समाधान' : 'NCERT Solutions',
+      icon: '📘',
+      tab: 'solutions',
+      buttonSuffix: hi ? 'NCERT समाधान' : 'NCERT Solutions',
+      subtitle: hi
+        ? 'अपनी कक्षा (कक्षा 10 से 6) चुनें और किसी भी विषय के चरणबद्ध NCERT अभ्यास और पाठ-गत प्रश्न-उत्तर पढ़ें।'
+        : 'Select your class (Class 10 to 6) and choose any subject to read step-by-step NCERT exercise & in-text solutions.'
+    },
+    notes: {
+      id: 'notes',
+      title: hi ? 'रिवीजन नोट्स और सूत्र' : 'Revision Notes & Formulas',
+      icon: '📝',
+      tab: 'notes',
+      buttonSuffix: hi ? 'नोट्स व सूत्र' : 'Notes & Formulas',
+      subtitle: hi
+        ? 'अध्याय सारांश, प्रमुख अवधारणाओं और सूत्र शीट के लिए कक्षा 10 से 6 में से कोई भी विषय चुनें।'
+        : 'Select your class (Class 10 to 6) and choose any subject for chapter summaries, key concepts, and formula sheets.'
+    },
+    quiz: {
+      id: 'quiz',
+      title: hi ? 'अभ्यास MCQ और क्विज़' : 'Practice MCQs & Quizzes',
+      icon: '🎯',
+      tab: 'quiz',
+      buttonSuffix: hi ? 'अभ्यास क्विज़' : 'Practice Quiz',
+      subtitle: hi
+        ? 'CBSE पैटर्न के बहुविकल्पीय प्रश्नों (MCQ) और तुरंत उत्तरों से अपनी तैयारी परखें।'
+        : 'Select your class (Class 10 to 6) and choose any subject to test yourself with CBSE-pattern MCQs and instant answers.'
+    },
+    print: {
+      id: 'print',
+      title: hi ? 'प्रिंटेबल स्टडी शीट' : 'Printable Study Sheets',
+      icon: '🖨️',
+      tab: 'solutions',
+      buttonSuffix: hi ? 'स्टडी शीट' : 'Study Sheets',
+      subtitle: hi
+        ? 'किसी भी अध्याय के संपूर्ण प्रश्न-उत्तर को एक क्लिक में साफ PDF स्टडी शीट के रूप में सेव या प्रिंट करें।'
+        : 'Save or print any chapter’s complete Q&A solutions as a clean step-by-step PDF study sheet.'
+    }
+  };
+}
+
+const searchIndexes = {
+  en: buildSearchIndex('en'),
+  hi: null
 };
 
-const searchIndex = buildSearchIndex();
+function getActiveSearchIndex() {
+  if (state.medium === 'hi') {
+    if (!searchIndexes.hi) searchIndexes.hi = buildSearchIndex('hi');
+    return searchIndexes.hi;
+  }
+  return searchIndexes.en;
+}
 
 const state = {
   theme: loadJSON(STORAGE_KEYS.theme, 'light'),
+  medium: loadJSON(STORAGE_KEYS.medium, 'en') === 'hi' ? 'hi' : 'en',
   completedChapters: new Set(loadJSON(STORAGE_KEYS.completed, [])),
   bookmarkedQuestions: loadJSON(STORAGE_KEYS.bookmarks, []),
   activeTab: 'solutions',
   activeQuestionId: null,
   explorerClassId: '10',
   openSolutions: new Set(),
+  autoOpenedChapters: new Set(),
   searchFilterClass: 'all',
   quizAnswers: {}
 };
+
+function tx(en, hi) {
+  return state.medium === 'hi' ? hi : en;
+}
+
+function isSocialSubject(subj) {
+  return Boolean(subj && ['social', 'history', 'geography', 'civics', 'economics'].includes(subj.id));
+}
 
 function loadJSON(key, fallback) {
   try {
@@ -97,6 +133,133 @@ function applyTheme(theme) {
   state.theme = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', state.theme);
   saveJSON(STORAGE_KEYS.theme, state.theme);
+}
+
+function updateStaticChromeLanguage() {
+  const hi = state.medium === 'hi';
+  document.documentElement.lang = hi ? 'hi' : 'en';
+
+  document.querySelectorAll('#mediumSwitch .medium-opt').forEach((btn) => {
+    const active = btn.dataset.medium === state.medium;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  const brandTag = document.getElementById('brandTag');
+  if (brandTag) brandTag.textContent = hi ? 'NCERT समाधान • कक्षा 6–10' : 'NCERT Solutions • Class 6–10';
+
+  document.querySelectorAll('.header-nav .nav-pill').forEach((link) => {
+    const id = link.dataset.class;
+    link.textContent = hi ? `कक्षा ${id}` : `Class ${id}`;
+  });
+
+  const searchLabel = document.getElementById('searchBtnLabel');
+  if (searchLabel) searchLabel.textContent = hi ? 'खोजें' : 'Search';
+
+  const searchInput = document.getElementById('globalSearchInput');
+  if (searchInput) {
+    searchInput.placeholder = hi
+      ? 'कक्षा 6–10 के अध्याय, सूत्र या प्रश्न खोजें (जैसे पृथ्वी, त्रिकोणमिति, ओम का नियम)...'
+      : "Search Class 6–10 chapters, formulas, topics (e.g., Pythagoras, Photosynthesis, Ohm's Law)...";
+  }
+
+  document.querySelectorAll('#searchClassFilters .filter-chip').forEach((chip) => {
+    const f = chip.dataset.filter;
+    chip.textContent = f === 'all' ? (hi ? 'सभी कक्षाएं' : 'All Classes') : hi ? `कक्षा ${f}` : `Class ${f}`;
+  });
+
+  const closeSearchBtn = document.getElementById('closeSearchBtn');
+  if (closeSearchBtn) closeSearchBtn.textContent = hi ? 'बंद करें' : 'Esc';
+
+  const bookmarksTitle = document.getElementById('bookmarksModalTitle');
+  if (bookmarksTitle) bookmarksTitle.textContent = hi ? 'मेरा स्टडी कॉर्नर' : 'My Study Corner';
+
+  const closeBookmarksBtn = document.getElementById('closeBookmarksBtn');
+  if (closeBookmarksBtn) closeBookmarksBtn.textContent = hi ? 'बंद करें' : 'Close';
+
+  const footerContent = document.getElementById('footerContent');
+  if (footerContent) {
+    footerContent.innerHTML = hi
+      ? `
+        <div class="footer-brand">
+          <div class="brand-name">School Learner</div>
+          <p>कक्षा 6 से 10 तक के विद्यार्थियों के लिए स्पष्ट चरणबद्ध NCERT समाधान, अध्याय सारांश, प्रमुख सूत्र और अभ्यास क्विज़। स्व-अध्ययन व बोर्ड परीक्षा की तैयारी के लिए निर्मित।</p>
+        </div>
+        <div class="footer-links">
+          <h3>कक्षाएं</h3>
+          <ul>
+            <li><a href="#class/6">कक्षा 6 NCERT समाधान</a></li>
+            <li><a href="#class/7">कक्षा 7 NCERT समाधान</a></li>
+            <li><a href="#class/8">कक्षा 8 NCERT समाधान</a></li>
+            <li><a href="#class/9">कक्षा 9 NCERT समाधान</a></li>
+            <li><a href="#class/10">कक्षा 10 NCERT समाधान</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>प्रमुख विषय</h3>
+          <ul>
+            <li><a href="#class/10/maths">कक्षा 10 गणित</a></li>
+            <li><a href="#class/10/science">कक्षा 10 विज्ञान</a></li>
+            <li><a href="#class/9/maths">कक्षा 9 गणित</a></li>
+            <li><a href="#class/8/science">कक्षा 8 विज्ञान</a></li>
+            <li><a href="#class/6/social">कक्षा 6 सामाजिक विज्ञान</a></li>
+          </ul>
+        </div>
+      `
+      : `
+        <div class="footer-brand">
+          <div class="brand-name">School Learner</div>
+          <p>Clear, step-by-step NCERT Solutions, chapter summaries, key formulas, and practice quizzes for Classes 6 to 10. Built for focused self-study and exam preparation.</p>
+        </div>
+        <div class="footer-links">
+          <h3>Classes</h3>
+          <ul>
+            <li><a href="#class/6">Class 6 NCERT Solutions</a></li>
+            <li><a href="#class/7">Class 7 NCERT Solutions</a></li>
+            <li><a href="#class/8">Class 8 NCERT Solutions</a></li>
+            <li><a href="#class/9">Class 9 NCERT Solutions</a></li>
+            <li><a href="#class/10">Class 10 NCERT Solutions</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>Core Subjects</h3>
+          <ul>
+            <li><a href="#class/10/maths">Class 10 Mathematics</a></li>
+            <li><a href="#class/10/science">Class 10 Science</a></li>
+            <li><a href="#class/9/maths">Class 9 Mathematics</a></li>
+            <li><a href="#class/8/science">Class 8 Science</a></li>
+            <li><a href="#class/6/social">Class 6 Social Science</a></li>
+          </ul>
+        </div>
+      `;
+  }
+
+  const footerBottom = document.getElementById('footerBottom');
+  if (footerBottom) {
+    footerBottom.innerHTML = hi
+      ? `
+        <span>© 2026 School Learner • NCERT / CBSE पाठ्यक्रम के अनुरूप निःशुल्क अध्ययन पोर्टल।</span>
+        <span class="footer-shortcuts">सुझाव: खोजने के लिए <kbd>Ctrl</kbd> + <kbd>K</kbd> दबाएं</span>
+      `
+      : `
+        <span>© 2026 School Learner • Educational study resource aligned with NCERT / CBSE syllabus.</span>
+        <span class="footer-shortcuts">Tip: Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anytime to search</span>
+      `;
+  }
+}
+
+function applyMedium(medium, shouldRender = true) {
+  state.medium = medium === 'hi' ? 'hi' : 'en';
+  saveJSON(STORAGE_KEYS.medium, state.medium);
+  updateStaticChromeLanguage();
+  if (shouldRender) {
+    render();
+    const searchModal = document.getElementById('searchModal');
+    if (searchModal && !searchModal.hidden) {
+      const input = document.getElementById('globalSearchInput');
+      renderSearchResults(input ? input.value : '');
+    }
+  }
 }
 
 function updateBookmarkBadge() {
@@ -137,43 +300,52 @@ function render() {
   updateHeaderNavActive(route.classId || null);
 
   if (route.view === 'home') {
-    document.title = 'School Learner — Free CBSE & NCERT Solutions (Class 6 to 10)';
+    document.title = tx(
+      'School Learner — Free CBSE & NCERT Solutions (Class 6 to 10)',
+      'School Learner — निःशुल्क CBSE व NCERT समाधान (कक्षा 6 से 10)'
+    );
     app.innerHTML = renderHome();
     attachHomeEvents();
     return;
   }
 
   if (route.view === 'resource') {
-    const topic = RESOURCE_TOPICS[route.topicId];
+    const topic = getResourceTopics()[route.topicId];
     if (!topic) return redirectHome();
-    document.title = `${topic.title} (Class 10 to 6) — School Learner`;
+    document.title = `${topic.title} (${tx('Class 10 to 6', 'कक्षा 10 से 6')}) — School Learner`;
     app.innerHTML = renderResourceView(topic);
     attachResourceEvents(topic);
     return;
   }
 
   if (route.view === 'class') {
-    const cls = getClassById(route.classId);
-    if (!cls) return redirectHome();
-    document.title = `${cls.name} NCERT Solutions — School Learner`;
+    const rawCls = getClassById(route.classId);
+    if (!rawCls) return redirectHome();
+    const cls = localizeClass(rawCls, state.medium);
+    document.title = `${cls.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learner`;
     app.innerHTML = renderClassView(cls);
     return;
   }
 
   if (route.view === 'subject') {
-    const cls = getClassById(route.classId);
-    const subj = getSubjectById(route.classId, route.subjectId);
-    if (!cls || !subj) return redirectHome();
-    document.title = `${cls.name} ${subj.name} NCERT Solutions — School Learner`;
+    const rawCls = getClassById(route.classId);
+    const rawSubj = getSubjectById(route.classId, route.subjectId);
+    if (!rawCls || !rawSubj) return redirectHome();
+    const cls = localizeClass(rawCls, state.medium);
+    const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
+    document.title = `${cls.name} ${subj.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learner`;
     app.innerHTML = renderSubjectView(cls, subj);
     return;
   }
 
   if (route.view === 'chapter') {
-    const cls = getClassById(route.classId);
-    const subj = getSubjectById(route.classId, route.subjectId);
-    const ch = getChapterById(route.classId, route.subjectId, route.chapterId);
-    if (!cls || !subj || !ch) return redirectHome();
+    const rawCls = getClassById(route.classId);
+    const rawSubj = getSubjectById(route.classId, route.subjectId);
+    const rawCh = getChapterById(route.classId, route.subjectId, route.chapterId);
+    if (!rawCls || !rawSubj || !rawCh) return redirectHome();
+    const cls = localizeClass(rawCls, state.medium);
+    const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
+    const ch = localizeChapter(rawCls.id, rawSubj.id, rawCh, state.medium);
     document.title = `${ch.title} (${cls.name} ${subj.name}) — School Learner`;
     app.innerHTML = renderChapterView(cls, subj, ch);
     attachChapterEvents(cls, subj, ch);
@@ -184,41 +356,46 @@ function redirectHome() {
   window.location.hash = '#home';
 }
 
-function renderExplorerPanel(cls) {
+function renderExplorerPanel(rawCls) {
+  const cls = localizeClass(rawCls, state.medium);
+  const chWord = tx('Ch', 'अध्याय');
+  const chsWord = tx('Chs', 'अध्याय');
   return `
     <div class="explorer-header-bar">
       <div>
-        <h3>${escapeHtml(cls.name)} CBSE & NCERT Syllabus</h3>
+        <h3>${escapeHtml(cls.name)} ${tx('CBSE & NCERT Syllabus', 'CBSE और NCERT पाठ्यक्रम')}</h3>
         <p>${escapeHtml(cls.tagline)}</p>
       </div>
-      <a href="#class/${cls.id}" class="btn btn-primary">Explore All ${escapeHtml(cls.name)} Subjects →</a>
+      <a href="#class/${cls.id}" class="btn btn-primary">${tx(`Explore All ${cls.name} Subjects →`, `${cls.name} के सभी विषय देखें →`)}</a>
     </div>
     <div class="explorer-subjects-grid">
       ${cls.subjects
-        .map(
-          (subj) => `
+        .map((rawSubj) => {
+          const subj = localizeSubject(cls.id, rawSubj, state.medium);
+          return `
           <div class="explorer-subject-card">
             <div class="explorer-subject-head">
               <a href="#class/${cls.id}/${subj.id}" class="explorer-subject-title">
                 <span>${subj.icon}</span>
                 <span>${escapeHtml(subj.name)}</span>
               </a>
-              <span class="pill-tag">${subj.chapters.length} ${subj.chapters.length === 1 ? 'Ch' : 'Chs'}</span>
+              <span class="pill-tag">${subj.chapters.length} ${subj.chapters.length === 1 ? chWord : chsWord}</span>
             </div>
             <div class="explorer-chapter-links">
               ${subj.chapters
-                .map(
-                  (ch) => `
+                .map((rawCh) => {
+                  const ch = localizeChapter(cls.id, subj.id, rawCh, state.medium);
+                  return `
                   <a href="#class/${cls.id}/${subj.id}/${ch.id}" class="explorer-ch-pill" title="${escapeHtml(ch.title)}">
-                    Ch ${ch.number}: ${escapeHtml(ch.title)}
+                    ${chWord} ${ch.number}: ${escapeHtml(ch.title)}
                   </a>
-                `
-                )
+                `;
+                })
                 .join('')}
             </div>
           </div>
-        `
-        )
+        `;
+        })
         .join('')}
     </div>
   `;
@@ -230,75 +407,88 @@ function renderHome() {
   const pct = stats.chaptersCount ? Math.round((completedCount / stats.chaptersCount) * 100) : 0;
   const featured = getFeaturedChapters();
   const activeExplorerCls = getClassById(state.explorerClassId) || CLASSES[CLASSES.length - 1];
+  const hi = state.medium === 'hi';
+  const cls10Subjects = (getClassById('10')?.subjects || []).map((s) => localizeSubject('10', s, state.medium));
 
   return `
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="hero-eyebrow">✨ 100% Free CBSE & NCERT Hub • Classes 6 to 10</span>
-          <h1>Learn Smarter, Score Higher in <span class="highlight">CBSE Exams</span></h1>
+          <span class="hero-eyebrow">${tx('✨ 100% Free CBSE & NCERT Hub • Classes 6 to 10', '✨ 100% निःशुल्क CBSE और NCERT पोर्टल • कक्षा 6 से 10')}</span>
+          <h1>${
+            hi
+              ? 'बेहतर सीखें, <span class="highlight">CBSE परीक्षाओं</span> में उच्च अंक पाएं'
+              : 'Learn Smarter, Score Higher in <span class="highlight">CBSE Exams</span>'
+          }</h1>
           <p class="hero-sub">
-            Step-by-step NCERT Solutions, quick revision notes, formula sheets, and chapter MCQs built exclusively for CBSE Class 6, 7, 8, 9, and 10 students.
+            ${tx(
+              'Step-by-step NCERT Solutions, quick revision notes, formula sheets, and chapter MCQs built exclusively for CBSE Class 6, 7, 8, 9, and 10 students.',
+              'कक्षा 6, 7, 8, 9 और 10 के विद्यार्थियों के लिए चरणबद्ध NCERT समाधान, त्वरित रिवीजन नोट्स, सूत्र शीट और अभ्यास प्रश्नोत्तरी।'
+            )}
           </p>
           <form class="hero-search-bar" id="heroSearchForm">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="heroSearchInput" placeholder="Search CBSE topic, chapter or formula (e.g. Trigonometry, Electricity)..." autocomplete="off" />
-            <button type="submit">Search</button>
+            <input type="search" id="heroSearchInput" placeholder="${tx(
+              'Search CBSE topic, chapter or formula (e.g. Trigonometry, Electricity)...',
+              'विषय, अध्याय या सूत्र खोजें (जैसे पृथ्वी, त्रिकोणमिति, विद्युत)...'
+            )}" autocomplete="off" />
+            <button type="submit">${tx('Search', 'खोजें')}</button>
           </form>
           <div class="trending-row">
-            <span>Popular:</span>
-            <button type="button" class="trending-chip" data-trend="Quadratic">Quadratic Equations</button>
-            <button type="button" class="trending-chip" data-trend="Ohm">Ohm's Law</button>
-            <button type="button" class="trending-chip" data-trend="Trigonometry">Trigonometry</button>
-            <button type="button" class="trending-chip" data-trend="Fractions">Fractions</button>
+            <span>${tx('Popular:', 'लोकप्रिय:')}</span>
+            <button type="button" class="trending-chip" data-trend="Quadratic">${tx('Quadratic Equations', 'द्विघात समीकरण')}</button>
+            <button type="button" class="trending-chip" data-trend="Ohm">${tx("Ohm's Law", 'ओम का नियम')}</button>
+            <button type="button" class="trending-chip" data-trend="Trigonometry">${tx('Trigonometry', 'त्रिकोणमिति')}</button>
+            <button type="button" class="trending-chip" data-trend="${hi ? 'पृथ्वी' : 'Fractions'}">${tx('Fractions', 'पृथ्वी व मानचित्र')}</button>
           </div>
           <div class="hero-cta-row">
-            <a href="#class/10" class="btn btn-orange">Start Class 10 Prep →</a>
-            <a href="#cbse-classes" class="btn" id="scrollToClassesBtn">Browse Class 6–10</a>
+            <a href="#class/10" class="btn btn-orange">${tx('Start Class 10 Prep →', 'कक्षा 10 की तैयारी शुरू करें →')}</a>
+            <a href="#cbse-classes" class="btn" id="scrollToClassesBtn">${tx('Browse Class 6–10', 'कक्षा 6–10 देखें')}</a>
           </div>
         </div>
 
-        <aside class="hero-stats-card" aria-label="CBSE Quick Finder and Progress">
+        <aside class="hero-stats-card" aria-label="${tx('CBSE Quick Finder and Progress', 'त्वरित खोज और प्रगति')}">
           <div class="stats-card-title">
-            <span>CBSE Quick Finder</span>
-            <span class="pill-tag primary">Class 6–10</span>
+            <span>${tx('CBSE Quick Finder', 'त्वरित विषय खोज')}</span>
+            <span class="pill-tag primary">${tx('Class 6–10', 'कक्षा 6–10')}</span>
           </div>
           <form class="quick-finder-box" id="quickFinderForm">
             <div class="quick-finder-row">
-              <select class="finder-select" id="finderClassSelect" aria-label="Select CBSE Class">
-                ${CLASSES.map((c) => `<option value="${c.id}" ${c.id === '10' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+              <select class="finder-select" id="finderClassSelect" aria-label="${tx('Select CBSE Class', 'कक्षा चुनें')}">
+                ${CLASSES.map((c) => {
+                  const lc = localizeClass(c, state.medium);
+                  return `<option value="${lc.id}" ${lc.id === '10' ? 'selected' : ''}>${escapeHtml(lc.name)}</option>`;
+                }).join('')}
               </select>
-              <select class="finder-select" id="finderSubjectSelect" aria-label="Select Subject">
-                ${(getClassById('10')?.subjects || [])
-                  .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
-                  .join('')}
+              <select class="finder-select" id="finderSubjectSelect" aria-label="${tx('Select Subject', 'विषय चुनें')}">
+                ${cls10Subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('')}
               </select>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Open NCERT Solutions →</button>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">${tx('Open NCERT Solutions →', 'NCERT समाधान खोलें →')}</button>
           </form>
 
           <div class="stats-grid">
             <div class="stat-box">
               <div class="stat-value">${stats.classesCount}</div>
-              <div class="stat-label">CBSE Classes (6–10)</div>
+              <div class="stat-label">${tx('CBSE Classes (6–10)', 'CBSE कक्षाएं (6–10)')}</div>
             </div>
             <div class="stat-box">
               <div class="stat-value">${stats.chaptersCount}</div>
-              <div class="stat-label">Solved Chapters</div>
+              <div class="stat-label">${tx('Solved Chapters', 'हल किए गए अध्याय')}</div>
             </div>
             <div class="stat-box">
               <div class="stat-value">${stats.questionsCount}+</div>
-              <div class="stat-label">Step-by-Step Q&As</div>
+              <div class="stat-label">${tx('Step-by-Step Q&As', 'चरणबद्ध प्रश्न-उत्तर')}</div>
             </div>
             <div class="stat-box">
               <div class="stat-value">100%</div>
-              <div class="stat-label">Free & Board Focused</div>
+              <div class="stat-label">${tx('Free & Board Focused', 'निःशुल्क व परीक्षा उपयोगी')}</div>
             </div>
           </div>
           <div class="progress-bar-wrap">
             <div class="progress-row">
-              <span>Your Study Progress</span>
-              <span>${completedCount} / ${stats.chaptersCount} chapters (${pct}%)</span>
+              <span>${tx('Your Study Progress', 'आपकी अध्ययन प्रगति')}</span>
+              <span>${completedCount} / ${stats.chaptersCount} ${tx('chapters', 'अध्याय')} (${pct}%)</span>
             </div>
             <div class="progress-track">
               <div class="progress-fill" style="width: ${pct}%"></div>
@@ -311,34 +501,34 @@ function renderHome() {
     <section class="section-block container">
       <div class="section-header">
         <div>
-          <h2>Free CBSE Study Materials</h2>
-          <p>Everything you need for daily school homework, unit tests, and CBSE Board exams.</p>
+          <h2>${tx('Free CBSE Study Materials', 'निःशुल्क CBSE अध्ययन सामग्री')}</h2>
+          <p>${tx('Everything you need for daily school homework, unit tests, and CBSE Board exams.', 'दैनिक होमवर्क, यूनिट टेस्ट और CBSE बोर्ड परीक्षाओं की संपूर्ण तैयारी।')}</p>
         </div>
       </div>
       <div class="resource-strip-grid">
         <a href="#resource/solutions" class="resource-card">
           <span class="resource-icon" aria-hidden="true">📘</span>
-          <h3>NCERT Solutions</h3>
-          <p>Clear step-by-step solved exercise & in-text questions written in CBSE marking style.</p>
-          <span class="resource-cta">View Solutions →</span>
+          <h3>${tx('NCERT Solutions', 'NCERT समाधान')}</h3>
+          <p>${tx('Clear step-by-step solved exercise & in-text questions written in CBSE marking style.', 'CBSE अंक योजना के अनुसार अभ्यास व पाठ-गत प्रश्नों के स्पष्ट हल।')}</p>
+          <span class="resource-cta">${tx('View Solutions →', 'समाधान देखें →')}</span>
         </a>
         <a href="#resource/notes" class="resource-card">
           <span class="resource-icon" aria-hidden="true">📝</span>
-          <h3>Revision Notes & Formulas</h3>
-          <p>Crisp chapter summaries, chemical equations, and math formulas for fast exam revision.</p>
-          <span class="resource-cta">Open Formula Sheets →</span>
+          <h3>${tx('Revision Notes & Formulas', 'रिवीजन नोट्स और सूत्र')}</h3>
+          <p>${tx('Crisp chapter summaries, chemical equations, and math formulas for fast exam revision.', 'त्वरित रिवीजन के लिए संक्षिप्त अध्याय सारांश, समीकरण और महत्वपूर्ण सूत्र।')}</p>
+          <span class="resource-cta">${tx('Open Formula Sheets →', 'सूत्र शीट खोलें →')}</span>
         </a>
         <a href="#resource/quiz" class="resource-card">
           <span class="resource-icon" aria-hidden="true">🎯</span>
-          <h3>Practice MCQs & Quizzes</h3>
-          <p>Test your chapter clarity immediately with CBSE-pattern MCQs and instant explanations.</p>
-          <span class="resource-cta">Take a Chapter Quiz →</span>
+          <h3>${tx('Practice MCQs & Quizzes', 'अभ्यास MCQ और क्विज़')}</h3>
+          <p>${tx('Test your chapter clarity immediately with CBSE-pattern MCQs and instant explanations.', 'CBSE पैटर्न के MCQ और तुरंत व्याख्या के साथ अपनी समझ की जाँच करें।')}</p>
+          <span class="resource-cta">${tx('Take a Chapter Quiz →', 'अध्याय क्विज़ दें →')}</span>
         </a>
         <a href="#resource/print" class="resource-card">
           <span class="resource-icon" aria-hidden="true">🖨️</span>
-          <h3>Printable Study Sheets</h3>
-          <p>Save any chapter’s complete Q&A solutions as a clean PDF using one-click Print / PDF.</p>
-          <span class="resource-cta">Try Study Print →</span>
+          <h3>${tx('Printable Study Sheets', 'प्रिंटेबल स्टडी शीट')}</h3>
+          <p>${tx('Save any chapter’s complete Q&A solutions as a clean PDF using one-click Print / PDF.', 'किसी भी अध्याय के प्रश्न-उत्तर को एक क्लिक में साफ PDF के रूप में सेव करें।')}</p>
+          <span class="resource-cta">${tx('Try Study Print →', 'स्टडी प्रिंट आज़माएं →')}</span>
         </a>
       </div>
     </section>
@@ -346,19 +536,20 @@ function renderHome() {
     <section class="section-block container" id="cbse-explorer">
       <div class="section-header">
         <div>
-          <h2>Explore CBSE Syllabus by Class</h2>
-          <p>Switch between Class 6 to Class 10 to jump straight to any subject or chapter.</p>
+          <h2>${tx('Explore CBSE Syllabus by Class', 'कक्षा के अनुसार पाठ्यक्रम देखें')}</h2>
+          <p>${tx('Switch between Class 6 to Class 10 to jump straight to any subject or chapter.', 'किसी भी विषय या अध्याय पर सीधे जाने के लिए कक्षा 6 से 10 चुनें।')}</p>
         </div>
       </div>
       <div class="explorer-shell">
-        <div class="explorer-tabs" role="tablist" aria-label="Select Class to Explore">
-          ${CLASSES.map(
-            (cls) => `
+        <div class="explorer-tabs" role="tablist" aria-label="${tx('Select Class to Explore', 'कक्षा चुनें')}">
+          ${CLASSES.map((rawCls) => {
+            const cls = localizeClass(rawCls, state.medium);
+            return `
             <button type="button" class="explorer-tab ${cls.id === activeExplorerCls.id ? 'active' : ''}" data-explorer-class="${cls.id}" role="tab" aria-selected="${cls.id === activeExplorerCls.id}">
               ${escapeHtml(cls.name)}
             </button>
-          `
-          ).join('')}
+          `;
+          }).join('')}
         </div>
         <div id="explorerPanel">
           ${renderExplorerPanel(activeExplorerCls)}
@@ -369,21 +560,22 @@ function renderHome() {
     <section class="section-block container" id="cbse-classes">
       <div class="section-header">
         <div>
-          <h2>Choose Your CBSE Class</h2>
-          <p>Dedicated NCERT modules for Maths, Science, Social Science, English, and Hindi.</p>
+          <h2>${tx('Choose Your CBSE Class', 'अपनी CBSE कक्षा चुनें')}</h2>
+          <p>${tx('Dedicated NCERT modules for Maths, Science, Social Science, English, and Hindi.', 'गणित, विज्ञान, सामाजिक विज्ञान, अंग्रेजी और हिंदी के लिए समर्पित NCERT मॉड्यूल।')}</p>
         </div>
       </div>
       <div class="classes-grid">
-        ${CLASSES.map((cls) => {
+        ${CLASSES.map((rawCls) => {
+          const cls = localizeClass(rawCls, state.medium);
           const chCount = cls.subjects.reduce((acc, s) => acc + s.chapters.length, 0);
           return `
             <a href="#class/${cls.id}" class="class-card" style="--card-accent: ${cls.accent}; --card-soft: ${cls.soft}">
-              <span class="class-badge">${cls.id}th</span>
+              <span class="class-badge">${escapeHtml(cls.shortLabel || `${cls.id}th`)}</span>
               <h3>${escapeHtml(cls.name)}</h3>
               <p>${escapeHtml(cls.tagline)}</p>
               <div class="class-meta">
-                <span>${cls.subjects.length} Subjects • ${chCount} Chapters</span>
-                <span>Open →</span>
+                <span>${cls.subjects.length} ${tx('Subjects', 'विषय')} • ${chCount} ${tx('Chapters', 'अध्याय')}</span>
+                <span>${tx('Open →', 'खोलें →')}</span>
               </div>
             </a>
           `;
@@ -394,22 +586,25 @@ function renderHome() {
     <section class="section-block container">
       <div class="section-header">
         <div>
-          <h2>Popular CBSE Chapters</h2>
-          <p>High-weightage chapters students revise most before unit tests and board exams.</p>
+          <h2>${tx('Popular CBSE Chapters', 'लोकप्रिय CBSE अध्याय')}</h2>
+          <p>${tx('High-weightage chapters students revise most before unit tests and board exams.', 'यूनिट टेस्ट और बोर्ड परीक्षाओं से पहले सबसे अधिक दोहराए जाने वाले प्रमुख अध्याय।')}</p>
         </div>
       </div>
       <div class="quick-chapters-grid">
         ${featured
-          .map(({ cls, subj, ch }) => {
+          .map(({ cls: rawCls, subj: rawSubj, ch: rawCh }) => {
+            const cls = localizeClass(rawCls, state.medium);
+            const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
+            const ch = localizeChapter(rawCls.id, rawSubj.id, rawCh, state.medium);
             const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
             return `
               <a href="#class/${cls.id}/${subj.id}/${ch.id}" class="chapter-preview-card">
                 <div class="tag-row">
                   <span class="pill-tag primary">${escapeHtml(cls.name)}</span>
                   <span class="pill-tag">${escapeHtml(subj.name)}</span>
-                  ${done ? '<span class="pill-tag success">✓ Completed</span>' : ''}
+                  ${done ? `<span class="pill-tag success">${tx('✓ Completed', '✓ पूर्ण')}</span>` : ''}
                 </div>
-                <h3>Ch ${ch.number}: ${escapeHtml(ch.title)}</h3>
+                <h3>${tx('Ch', 'अध्याय')} ${ch.number}: ${escapeHtml(ch.title)}</h3>
                 <p>${escapeHtml(ch.summary)}</p>
               </a>
             `;
@@ -421,30 +616,30 @@ function renderHome() {
     <section class="section-block container">
       <div class="section-header">
         <div>
-          <h2>Why CBSE Students Prefer School Learner</h2>
-          <p>Focused purely on CBSE Class 6–10 mastery — zero distractions, zero clutter.</p>
+          <h2>${tx('Why CBSE Students Prefer School Learner', 'विद्यार्थी School Learner क्यों पसंद करते हैं')}</h2>
+          <p>${tx('Focused purely on CBSE Class 6–10 mastery — zero distractions, zero clutter.', 'पूरी तरह CBSE कक्षा 6–10 की तैयारी पर केंद्रित — बिना किसी भटकाव के।')}</p>
         </div>
       </div>
       <div class="benefits-grid">
         <div class="benefit-card">
           <span class="benefit-icon" aria-hidden="true">✅</span>
-          <h3>Latest NCERT Aligned</h3>
-          <p>Every chapter follows the latest CBSE & NCERT textbook structure across all 5 core subjects.</p>
+          <h3>${tx('Latest NCERT Aligned', 'नवीनतम NCERT अनुरूप')}</h3>
+          <p>${tx('Every chapter follows the latest CBSE & NCERT textbook structure across all 5 core subjects.', 'प्रत्येक अध्याय नवीनतम CBSE व NCERT पाठ्यपुस्तक संरचना के अनुसार तैयार है।')}</p>
         </div>
         <div class="benefit-card">
           <span class="benefit-icon" aria-hidden="true">💡</span>
-          <h3>Step-by-Step Clarity</h3>
-          <p>Solutions explain formulas, substitutions, and final answers just like full-marks board papers.</p>
+          <h3>${tx('Step-by-Step Clarity', 'स्पष्ट व सटीक उत्तर')}</h3>
+          <p>${tx('Solutions explain formulas, substitutions, and final answers just like full-marks board papers.', 'उत्तरों में सूत्र, मुख्य बिंदु और सटीक निष्कर्ष बोर्ड परीक्षा शैली में लिखे गए हैं।')}</p>
         </div>
         <div class="benefit-card">
           <span class="benefit-icon" aria-hidden="true">🌙</span>
-          <h3>Night Study & Bookmarks</h3>
-          <p>Save tough questions to My Study Corner, mark finished chapters, and study comfortably in Dark Mode.</p>
+          <h3>${tx('Night Study & Bookmarks', 'डार्क मोड और बुकमार्क')}</h3>
+          <p>${tx('Save tough questions to My Study Corner, mark finished chapters, and study comfortably in Dark Mode.', 'कठिन प्रश्नों को स्टडी कॉर्नर में सेव करें और डार्क मोड में आराम से पढ़ें।')}</p>
         </div>
         <div class="benefit-card">
           <span class="benefit-icon" aria-hidden="true">⚡</span>
-          <h3>Fast on Any Phone</h3>
-          <p>Lightweight pages load instantly even on slow mobile networks with zero popups or sign-up walls.</p>
+          <h3>${tx('Fast on Any Phone', 'हर मोबाइल पर तेज़')}</h3>
+          <p>${tx('Lightweight pages load instantly even on slow mobile networks with zero popups or sign-up walls.', 'हल्के पेज धीमे नेटवर्क पर भी तुरंत खुलते हैं — बिना किसी लॉगिन या पॉपअप के।')}</p>
         </div>
       </div>
     </section>
@@ -452,26 +647,38 @@ function renderHome() {
     <section class="section-block container">
       <div class="section-header">
         <div>
-          <h2>Frequently Asked Questions</h2>
-          <p>Quick answers for CBSE Class 6 to 10 students and parents.</p>
+          <h2>${tx('Frequently Asked Questions', 'अक्सर पूछे जाने वाले प्रश्न (FAQ)')}</h2>
+          <p>${tx('Quick answers for CBSE Class 6 to 10 students and parents.', 'CBSE कक्षा 6 से 10 के विद्यार्थियों और अभिभावकों के लिए त्वरित उत्तर।')}</p>
         </div>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Is School Learner completely free for CBSE Class 6 to 10?</summary>
-          <div class="faq-answer">Yes! All NCERT solutions, chapter revision notes, formula sheets, and MCQ quizzes for Classes 6, 7, 8, 9, and 10 are 100% free with no login or subscription required.</div>
+          <summary>${tx('Is School Learner completely free for CBSE Class 6 to 10?', 'क्या School Learner कक्षा 6 से 10 के लिए पूरी तरह निःशुल्क है?')}</summary>
+          <div class="faq-answer">${tx(
+            'Yes! All NCERT solutions, chapter revision notes, formula sheets, and MCQ quizzes for Classes 6, 7, 8, 9, and 10 are 100% free with no login or subscription required.',
+            'हाँ! कक्षा 6, 7, 8, 9 और 10 के सभी NCERT समाधान, नोट्स, सूत्र शीट और MCQ क्विज़ बिना किसी लॉगिन या शुल्क के 100% निःशुल्क हैं।'
+          )}</div>
         </details>
         <details class="faq-item">
-          <summary>Which subjects are covered under School Learner?</summary>
-          <div class="faq-answer">Each class (6 to 10) covers Mathematics, Science, Social Science (History, Geography, Civics/Political Science), English, and Hindi based on NCERT textbooks.</div>
+          <summary>${tx('Which subjects are covered under School Learner?', 'School Learner में कौन-कौन से विषय शामिल हैं?')}</summary>
+          <div class="faq-answer">${tx(
+            'Each class (6 to 10) covers Mathematics, Science, Social Science (History, Geography, Civics/Political Science), English, and Hindi based on NCERT textbooks.',
+            'प्रत्येक कक्षा (6 से 10) में गणित, विज्ञान, सामाजिक विज्ञान (इतिहास, भूगोल, नागरिक शास्त्र, अर्थशास्त्र), अंग्रेजी और हिंदी शामिल हैं।'
+          )}</div>
         </details>
         <details class="faq-item">
-          <summary>How can I revise formulas and test myself before CBSE exams?</summary>
-          <div class="faq-answer">Inside any chapter, switch between the <strong>NCERT Solutions</strong>, <strong>Notes & Formulas</strong>, and <strong>Practice Quiz</strong> tabs. You can also hide solutions first to solve questions yourself, then reveal step-by-step answers.</div>
+          <summary>${tx('How can I switch between English and Hindi medium?', 'अंग्रेजी और हिंदी माध्यम के बीच कैसे बदलें?')}</summary>
+          <div class="faq-answer">${tx(
+            'Use the <strong>English / हिंदी</strong> switch button at the top bar anytime to switch the interface and available Hindi medium content across the website.',
+            'आप ऊपर हेडर में दिए <strong>English / हिंदी</strong> स्विच बटन से कभी भी पूरी वेबसाइट और उपलब्ध हिंदी माध्यम अध्याय देख सकते हैं।'
+          )}</div>
         </details>
         <details class="faq-item">
-          <summary>Can I save important questions or print chapter solutions as PDF?</summary>
-          <div class="faq-answer">Yes! Click <strong>☆ Save</strong> on any question to add it to your Study Corner bookmarks, or click <strong>Print / PDF</strong> inside a chapter to save a clean study sheet.</div>
+          <summary>${tx('Can I save important questions or print chapter solutions as PDF?', 'क्या मैं महत्वपूर्ण प्रश्न सेव कर सकता हूँ या PDF प्रिंट ले सकता हूँ?')}</summary>
+          <div class="faq-answer">${tx(
+            'Yes! Click <strong>☆ Save</strong> on any question to add it to your Study Corner bookmarks, or click <strong>Print / PDF</strong> inside a chapter to save a clean study sheet.',
+            'हाँ! किसी भी प्रश्न पर <strong>☆ सहेजें</strong> दबाकर उसे स्टडी कॉर्नर में सेव करें या अध्याय के अंदर <strong>प्रिंट / PDF</strong> से स्टडी शीट सेव करें।'
+          )}</div>
         </details>
       </div>
     </section>
@@ -510,7 +717,10 @@ function attachHomeEvents() {
       if (!cls) return;
       const prev = finderSubjectSelect.value;
       finderSubjectSelect.innerHTML = cls.subjects
-        .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
+        .map((s) => {
+          const ls = localizeSubject(cls.id, s, state.medium);
+          return `<option value="${ls.id}">${escapeHtml(ls.name)}</option>`;
+        })
         .join('');
       if (cls.subjects.some((s) => s.id === prev)) {
         finderSubjectSelect.value = prev;
@@ -552,27 +762,28 @@ function attachHomeEvents() {
 }
 
 function renderResourceView(topic) {
-  const classes10To6 = [...CLASSES].reverse();
+  const classes10To6 = [...CLASSES].reverse().map((c) => localizeClass(c, state.medium));
+  const topics = getResourceTopics();
 
   return `
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#home">Home</a>
+        <a href="#home">${tx('Home', 'होम')}</a>
         <span>/</span>
         <span class="crumb-current">${escapeHtml(topic.title)}</span>
       </nav>
 
       <section class="class-hero-banner">
         <div>
-          <span class="pill-tag primary">CBSE • Class 10 to Class 6</span>
+          <span class="pill-tag primary">${tx('CBSE • Class 10 to Class 6', 'CBSE • कक्षा 10 से कक्षा 6')}</span>
           <h1>${topic.icon} ${escapeHtml(topic.title)}</h1>
           <p>${escapeHtml(topic.subtitle)}</p>
         </div>
-        <a href="#home" class="btn">← Back to Home</a>
+        <a href="#home" class="btn">${tx('← Back to Home', '← होम पर वापस जाएं')}</a>
       </section>
 
-      <div class="resource-topic-tabs" role="navigation" aria-label="Study Material Categories">
-        ${Object.values(RESOURCE_TOPICS)
+      <div class="resource-topic-tabs" role="navigation" aria-label="${tx('Study Material Categories', 'अध्ययन सामग्री श्रेणियाँ')}">
+        ${Object.values(topics)
           .map(
             (t) => `
             <a href="#resource/${t.id}" class="explorer-tab ${t.id === topic.id ? 'active' : ''}">
@@ -591,19 +802,20 @@ function renderResourceView(topic) {
               <section class="resource-class-card" style="--card-accent: ${cls.accent}; --card-soft: ${cls.soft}">
                 <div class="resource-class-head">
                   <div class="resource-class-title-wrap">
-                    <span class="class-badge">${cls.id}th</span>
+                    <span class="class-badge">${escapeHtml(cls.shortLabel || `${cls.id}th`)}</span>
                     <div>
                       <h2>${escapeHtml(cls.name)} ${escapeHtml(topic.title)}</h2>
                       <p>${escapeHtml(cls.tagline)}</p>
                     </div>
                   </div>
-                  <span class="pill-tag">${cls.subjects.length} Subjects • ${chCount} Chapters</span>
+                  <span class="pill-tag">${cls.subjects.length} ${tx('Subjects', 'विषय')} • ${chCount} ${tx('Chapters', 'अध्याय')}</span>
                 </div>
 
                 <div class="resource-subject-buttons">
                   ${cls.subjects
-                    .map(
-                      (subj) => `
+                    .map((rawSubj) => {
+                      const subj = localizeSubject(cls.id, rawSubj, state.medium);
+                      return `
                       <a href="#class/${cls.id}/${subj.id}" class="subject-action-btn" data-set-tab="${topic.tab}">
                         <span class="subject-action-left">
                           <span aria-hidden="true">${subj.icon}</span>
@@ -611,8 +823,8 @@ function renderResourceView(topic) {
                         </span>
                         <span class="subject-action-arrow" aria-hidden="true">→</span>
                       </a>
-                    `
-                    )
+                    `;
+                    })
                     .join('')}
                 </div>
               </section>
@@ -633,26 +845,28 @@ function attachResourceEvents(topic) {
 }
 
 function renderClassView(cls) {
+  const chWord = tx('Ch', 'अध्याय');
   return `
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#home">Home</a>
+        <a href="#home">${tx('Home', 'होम')}</a>
         <span>/</span>
         <span class="crumb-current">${escapeHtml(cls.name)}</span>
       </nav>
 
       <section class="class-hero-banner" style="border-top: 4px solid ${cls.accent}">
         <div>
-          <span class="pill-tag primary">${escapeHtml(cls.name)} NCERT Curriculum</span>
-          <h1>${escapeHtml(cls.name)} NCERT Solutions</h1>
+          <span class="pill-tag primary">${escapeHtml(cls.name)} ${tx('NCERT Curriculum', 'NCERT पाठ्यक्रम')}</span>
+          <h1>${escapeHtml(cls.name)} ${tx('NCERT Solutions', 'NCERT समाधान')}</h1>
           <p>${escapeHtml(cls.tagline)}</p>
         </div>
-        <a href="#home" class="btn">← All Classes</a>
+        <a href="#home" class="btn">${tx('← All Classes', '← सभी कक्षाएं')}</a>
       </section>
 
       <div class="subjects-grid">
         ${cls.subjects
-          .map((subj) => {
+          .map((rawSubj) => {
+            const subj = localizeSubject(cls.id, rawSubj, state.medium);
             const doneCount = subj.chapters.filter((ch) =>
               state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id))
             ).length;
@@ -660,7 +874,7 @@ function renderClassView(cls) {
               <a href="#class/${cls.id}/${subj.id}" class="subject-card">
                 <div class="tag-row" style="justify-content: space-between; width: 100%;">
                   <span class="subject-icon" aria-hidden="true">${subj.icon}</span>
-                  <span class="pill-tag">${subj.chapters.length} ${subj.chapters.length === 1 ? 'Chapter' : 'Chapters'}${doneCount ? ` • ${doneCount} Done` : ''}</span>
+                  <span class="pill-tag">${subj.chapters.length} ${subj.chapters.length === 1 ? tx('Chapter', 'अध्याय') : tx('Chapters', 'अध्याय')}${doneCount ? ` • ${doneCount} ${tx('Done', 'पूर्ण')}` : ''}</span>
                 </div>
                 <h3>${escapeHtml(subj.name)}</h3>
                 <div class="subject-book-name">${escapeHtml(subj.book)}</div>
@@ -668,7 +882,10 @@ function renderClassView(cls) {
                 <ul class="subject-chapters-preview">
                   ${subj.chapters
                     .slice(0, 3)
-                    .map((ch) => `<li>• Ch ${ch.number}: ${escapeHtml(ch.title)}</li>`)
+                    .map((rawCh) => {
+                      const ch = localizeChapter(cls.id, subj.id, rawCh, state.medium);
+                      return `<li>• ${chWord} ${ch.number}: ${escapeHtml(ch.title)}</li>`;
+                    })
                     .join('')}
                 </ul>
               </a>
@@ -684,7 +901,7 @@ function renderSubjectView(cls, subj) {
   return `
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#home">Home</a>
+        <a href="#home">${tx('Home', 'होम')}</a>
         <span>/</span>
         <a href="#class/${cls.id}">${escapeHtml(cls.name)}</a>
         <span>/</span>
@@ -697,19 +914,20 @@ function renderSubjectView(cls, subj) {
           <h1>${subj.icon} ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</h1>
           <p>${escapeHtml(subj.description)}</p>
         </div>
-        <a href="#class/${cls.id}" class="btn">← Back to ${escapeHtml(cls.name)}</a>
+        <a href="#class/${cls.id}" class="btn">${tx(`← Back to ${cls.name}`, `← ${cls.name} पर वापस जाएं`)}</a>
       </section>
 
       <div class="quick-chapters-grid">
         ${subj.chapters
-          .map((ch) => {
+          .map((rawCh) => {
+            const ch = localizeChapter(cls.id, subj.id, rawCh, state.medium);
             const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
             return `
               <a href="#class/${cls.id}/${subj.id}/${ch.id}" class="chapter-preview-card">
                 <div class="tag-row">
-                  <span class="pill-tag primary">Chapter ${ch.number}</span>
-                  <span class="pill-tag">${ch.questions.length} Q&As</span>
-                  ${done ? '<span class="pill-tag success">✓ Completed</span>' : ''}
+                  <span class="pill-tag primary">${tx('Chapter', 'अध्याय')} ${ch.number}</span>
+                  <span class="pill-tag">${ch.questions.length} ${tx('Q&As', 'प्रश्न-उत्तर')}</span>
+                  ${done ? `<span class="pill-tag success">${tx('✓ Completed', '✓ पूर्ण')}</span>` : ''}
                 </div>
                 <h3>${escapeHtml(ch.title)}</h3>
                 <p>${escapeHtml(ch.summary)}</p>
@@ -752,36 +970,40 @@ function renderChapterView(cls, subj, ch) {
   const key = chapterKey(cls.id, subj.id, ch.id);
   const isCompleted = state.completedChapters.has(key);
   const idx = subj.chapters.findIndex((c) => c.id === ch.id);
-  const prevCh = idx > 0 ? subj.chapters[idx - 1] : null;
-  const nextCh = idx < subj.chapters.length - 1 ? subj.chapters[idx + 1] : null;
+  const prevRaw = idx > 0 ? subj.chapters[idx - 1] : null;
+  const nextRaw = idx < subj.chapters.length - 1 ? subj.chapters[idx + 1] : null;
+  const prevCh = prevRaw ? localizeChapter(cls.id, subj.id, prevRaw, state.medium) : null;
+  const nextCh = nextRaw ? localizeChapter(cls.id, subj.id, nextRaw, state.medium) : null;
   const exerciseGroups = groupChapterQuestions(ch.questions || []);
+  const chWord = tx('Ch', 'अध्याय');
+  const qUnit = tx('Q', 'प्र.');
 
   return `
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#home">Home</a>
+        <a href="#home">${tx('Home', 'होम')}</a>
         <span>/</span>
         <a href="#class/${cls.id}">${escapeHtml(cls.name)}</a>
         <span>/</span>
         <a href="#class/${cls.id}/${subj.id}">${escapeHtml(subj.name)}</a>
         <span>/</span>
-        <span class="crumb-current">Chapter ${ch.number}: ${escapeHtml(ch.title)}</span>
+        <span class="crumb-current">${tx('Chapter', 'अध्याय')} ${ch.number}: ${escapeHtml(ch.title)}</span>
       </nav>
 
       <div class="chapter-layout">
-        <aside class="chapter-sidebar" aria-label="Exercises, Questions and Chapters">
+        <aside class="chapter-sidebar" aria-label="${tx('Exercises, Questions and Chapters', 'अभ्यास, प्रश्न और अध्याय')}">
           ${
             exerciseGroups.length
               ? `
             <div class="sidebar-exercises-wrap">
-              <h2 class="sidebar-heading">Exercises &amp; Questions</h2>
+              <h2 class="sidebar-heading">${tx('Exercises &amp; Questions', 'अभ्यास और प्रश्न')}</h2>
               ${exerciseGroups
                 .map(
                   (grp) => `
                   <div class="sidebar-ex-group">
                     <button type="button" class="sidebar-ex-link" data-jump-ex="${escapeHtml(grp.id)}">
                       <span>${escapeHtml(grp.title)}</span>
-                      <span class="pill-tag">${grp.items.length} Q</span>
+                      <span class="pill-tag">${grp.items.length} ${qUnit}</span>
                     </button>
                     <div class="sidebar-q-grid">
                       ${grp.items
@@ -806,13 +1028,14 @@ function renderChapterView(cls, subj, ch) {
           <h2 class="sidebar-heading">${escapeHtml(cls.name)} • ${escapeHtml(subj.name)}</h2>
           <div class="sidebar-chapter-list">
             ${subj.chapters
-              .map((item) => {
+              .map((rawItem) => {
+                const item = localizeChapter(cls.id, subj.id, rawItem, state.medium);
                 const active = item.id === ch.id;
                 const done = state.completedChapters.has(chapterKey(cls.id, subj.id, item.id));
                 return `
                   <a href="#class/${cls.id}/${subj.id}/${item.id}" class="sidebar-chapter-link ${active ? 'active' : ''}">
-                    <span>Ch ${item.number}: ${escapeHtml(item.title)}</span>
-                    ${done ? '<span class="done-dot" title="Completed"></span>' : ''}
+                    <span>${chWord} ${item.number}: ${escapeHtml(item.title)}</span>
+                    ${done ? `<span class="done-dot" title="${tx('Completed', 'पूर्ण')}"></span>` : ''}
                   </a>
                 `;
               })
@@ -825,8 +1048,8 @@ function renderChapterView(cls, subj, ch) {
             <div>
               <div class="tag-row">
                 <span class="pill-tag primary">${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</span>
-                <span class="pill-tag">Chapter ${ch.number}</span>
-                ${isCompleted ? '<span class="pill-tag success">✓ Completed</span>' : ''}
+                <span class="pill-tag">${tx('Chapter', 'अध्याय')} ${ch.number}</span>
+                ${isCompleted ? `<span class="pill-tag success">${tx('✓ Completed', '✓ पूर्ण')}</span>` : ''}
               </div>
               <h1>${escapeHtml(ch.title)}</h1>
               <p class="chapter-subtitle">${escapeHtml(ch.summary)}</p>
@@ -834,30 +1057,39 @@ function renderChapterView(cls, subj, ch) {
 
             <div class="chapter-actions">
               <button type="button" class="btn ${isCompleted ? 'btn-success' : ''}" id="toggleCompleteBtn">
-                ${isCompleted ? '✓ Completed' : 'Mark Complete'}
+                ${isCompleted ? tx('✓ Completed', '✓ पूर्ण') : tx('Mark Complete', 'पूर्ण चिह्नित करें')}
               </button>
-              <button type="button" class="btn" id="printChapterBtn" title="Print or Save as PDF">
-                🖨️ Print / PDF
+              <button type="button" class="btn" id="printChapterBtn" title="${tx('Print or Save as PDF', 'प्रिंट या PDF सेव करें')}">
+                ${tx('🖨️ Print / PDF', '🖨️ प्रिंट / PDF')}
               </button>
             </div>
           </div>
 
+          ${
+            state.medium === 'hi' && ch.isTranslated === false
+              ? `<div class="hindi-fallback-banner" role="note">
+                  <span aria-hidden="true">ℹ️</span>
+                  <div><strong>हिंदी माध्यम अनुवाद प्रगति पर है:</strong> इस अध्याय के हिंदी प्रश्न-उत्तर जल्द जोड़े जा रहे हैं। अभी अध्ययन के लिए अंग्रेज़ी सामग्री दिखाई जा रही है।</div>
+                </div>`
+              : ''
+          }
+
           <div class="tabs-bar">
             <div class="tab-group" role="tablist">
               <button type="button" class="tab-btn ${state.activeTab === 'solutions' ? 'active' : ''}" data-tab="solutions" role="tab">
-                NCERT Solutions (${ch.questions.length})
+                ${tx('NCERT Solutions', 'NCERT समाधान')} (${ch.questions.length})
               </button>
               <button type="button" class="tab-btn ${state.activeTab === 'notes' ? 'active' : ''}" data-tab="notes" role="tab">
-                Notes & Formulas
+                ${tx('Notes & Formulas', 'नोट्स और सूत्र')}
               </button>
               <button type="button" class="tab-btn ${state.activeTab === 'quiz' ? 'active' : ''}" data-tab="quiz" role="tab">
-                Practice Quiz (${(ch.quiz || []).length})
+                ${tx('Practice Quiz', 'अभ्यास क्विज़')} (${(ch.quiz || []).length})
               </button>
             </div>
 
             ${
               state.activeTab === 'solutions'
-                ? `<button type="button" class="btn" id="expandAllBtn">Expand / Collapse All</button>`
+                ? `<button type="button" class="btn" id="expandAllBtn">${tx('Expand / Collapse All', 'सभी खोलें / बंद करें')}</button>`
                 : ''
             }
           </div>
@@ -875,13 +1107,13 @@ function renderChapterView(cls, subj, ch) {
           <div class="chapter-pager">
             ${
               prevCh
-                ? `<a href="#class/${cls.id}/${subj.id}/${prevCh.id}" class="btn">← Ch ${prevCh.number}: ${escapeHtml(prevCh.title)}</a>`
+                ? `<a href="#class/${cls.id}/${subj.id}/${prevCh.id}" class="btn">← ${chWord} ${prevCh.number}: ${escapeHtml(prevCh.title)}</a>`
                 : `<span></span>`
             }
             ${
               nextCh
-                ? `<a href="#class/${cls.id}/${subj.id}/${nextCh.id}" class="btn btn-primary">Ch ${nextCh.number}: ${escapeHtml(nextCh.title)} →</a>`
-                : `<a href="#class/${cls.id}/${subj.id}" class="btn">All ${escapeHtml(subj.name)} Chapters</a>`
+                ? `<a href="#class/${cls.id}/${subj.id}/${nextCh.id}" class="btn btn-primary">${chWord} ${nextCh.number}: ${escapeHtml(nextCh.title)} →</a>`
+                : `<a href="#class/${cls.id}/${subj.id}" class="btn">${tx(`All ${subj.name} Chapters`, `${subj.name} के सभी अध्याय`)}</a>`
             }
           </div>
         </article>
@@ -925,9 +1157,10 @@ function renderSolutionSteps(steps = []) {
   `;
 }
 
-function renderSolutionBody(q) {
+function renderSolutionBody(q, subj) {
+  const isSocial = isSocialSubject(subj);
   const conceptHtml = q.concept
-    ? `<div class="solution-concept-box"><strong>💡 Concept / Approach:</strong> ${escapeHtml(q.concept)}</div>`
+    ? `<div class="solution-concept-box"><strong>💡 ${tx(isSocial ? 'Key Idea' : 'Concept / Approach', isSocial ? 'मुख्य अवधारणा' : 'अवधारणा / विधि')}:</strong> ${escapeHtml(q.concept)}</div>`
     : '';
 
   const partsHtml =
@@ -943,7 +1176,7 @@ function renderSolutionBody(q) {
                 <span>${escapeHtml(part.title)}</span>
               </div>
               ${renderSolutionSteps(part.steps || [])}
-              ${part.result ? `<div class="part-result"><strong>Result:</strong> ${escapeHtml(part.result)}</div>` : ''}
+              ${part.result ? `<div class="part-result"><strong>${tx('Result', 'परिणाम')}:</strong> ${escapeHtml(part.result)}</div>` : ''}
             </div>
           `
           )
@@ -953,7 +1186,25 @@ function renderSolutionBody(q) {
       : '';
 
   const stepsHtml = renderSolutionSteps(q.steps || []);
-  const answerLabel = q.conclusionLabel || 'Answer';
+  const answerLabel = q.conclusionLabel || tx('Answer', 'उत्तर');
+
+  if (isSocial) {
+    return `
+      <div class="social-answer-box">
+        <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeHtml(q.answer)}
+      </div>
+      ${
+        stepsHtml
+          ? `<div class="social-points-wrap">
+              <div class="social-points-heading">${tx('Key Points & Explanation', 'मुख्य बिंदु एवं व्याख्या')}</div>
+              ${stepsHtml}
+            </div>`
+          : ''
+      }
+      ${partsHtml}
+      ${conceptHtml}
+    `;
+  }
 
   return `
     ${conceptHtml}
@@ -966,7 +1217,17 @@ function renderSolutionBody(q) {
 }
 
 function renderSolutionsTab(cls, subj, ch) {
+  const key = chapterKey(cls.id, subj.id, ch.id);
+  const isSocial = isSocialSubject(subj);
+  const hasAutoOpened = state.autoOpenedChapters.has(key);
   const exerciseGroups = groupChapterQuestions(ch.questions || []);
+
+  const hideBtnText = isSocial
+    ? tx('Hide Answer ▲', 'उत्तर छिपाएं ▲')
+    : tx('Hide Step-by-Step Solution ▲', 'चरणबद्ध हल छिपाएं ▲');
+  const showBtnText = isSocial
+    ? tx('Show Answer ▼', 'उत्तर देखें ▼')
+    : tx('View Step-by-Step Solution ▼', 'चरणबद्ध हल देखें ▼');
 
   return `
     <div class="questions-list">
@@ -975,11 +1236,11 @@ function renderSolutionsTab(cls, subj, ch) {
           (grp) => `
           <div class="exercise-group-heading" id="${escapeHtml(grp.id)}">
             <span>${escapeHtml(grp.title)}</span>
-            <span class="pill-tag primary">${grp.items.length} ${grp.items.length === 1 ? 'Question' : 'Questions'}</span>
+            <span class="pill-tag primary">${grp.items.length} ${grp.items.length === 1 ? tx('Question', 'प्रश्न') : tx('Questions', 'प्रश्न')}</span>
           </div>
           ${grp.items
             .map(({ q, label, globalIndex }) => {
-              const isOpen = state.openSolutions.has(q.id) || globalIndex === 0;
+              const isOpen = hasAutoOpened ? state.openSolutions.has(q.id) : isSocial || globalIndex === 0;
               const isSaved = state.bookmarkedQuestions.some((b) => b.id === q.id);
               const isTargeted = state.activeQuestionId === q.id;
               return `
@@ -988,18 +1249,18 @@ function renderSolutionsTab(cls, subj, ch) {
                     <div class="qa-top-row">
                       <span class="qa-exercise-badge">${escapeHtml(q.exercise)}</span>
                       <button type="button" class="bookmark-q-btn ${isSaved ? 'saved' : ''}" data-bookmark-qid="${escapeHtml(q.id)}">
-                        ${isSaved ? '★ Saved' : '☆ Save'}
+                        ${isSaved ? tx('★ Saved', '★ सहेजा गया') : tx('☆ Save', '☆ सहेजें')}
                       </button>
                     </div>
                     <h3 class="qa-question-text">${escapeHtml(label)}. ${escapeHtml(q.question)}</h3>
                     <div class="qa-toggle-row">
-                      <button type="button" class="toggle-solution-btn" data-toggle-qid="${escapeHtml(q.id)}" aria-expanded="${isOpen}">
-                        ${isOpen ? 'Hide Step-by-Step Solution ▲' : 'View Step-by-Step Solution ▼'}
+                      <button type="button" class="toggle-solution-btn" data-toggle-qid="${escapeHtml(q.id)}" data-social="${isSocial ? '1' : '0'}" aria-expanded="${isOpen}">
+                        ${isOpen ? hideBtnText : showBtnText}
                       </button>
                     </div>
                   </div>
                   <div class="qa-solution-body" ${isOpen ? '' : 'hidden'}>
-                    ${renderSolutionBody(q)}
+                    ${renderSolutionBody(q, subj)}
                   </div>
                 </section>
               `;
@@ -1016,11 +1277,11 @@ function renderNotesTab(ch) {
   return `
     <div class="notes-grid">
       <div class="note-box">
-        <h3>Chapter Overview</h3>
+        <h3>${tx('Chapter Overview', 'अध्याय सारांश')}</h3>
         <p style="margin:0;">${escapeHtml(ch.summary)}</p>
       </div>
       <div class="note-box">
-        <h3>Key Formulas, Concepts & Facts</h3>
+        <h3>${tx('Key Formulas, Concepts & Facts', 'प्रमुख सूत्र, अवधारणाएं और तथ्य')}</h3>
         <ul class="formula-list">
           ${(ch.formulas || [])
             .map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`)
@@ -1034,7 +1295,7 @@ function renderNotesTab(ch) {
 function renderQuizTab(cls, subj, ch) {
   const quiz = ch.quiz || [];
   if (!quiz.length) {
-    return `<div class="empty-state">Practice quiz questions for this chapter are coming soon.</div>`;
+    return `<div class="empty-state">${tx('Practice quiz questions for this chapter are coming soon.', 'इस अध्याय के अभ्यास प्रश्न जल्द जोड़े जाएंगे।')}</div>`;
   }
 
   return `
@@ -1066,7 +1327,7 @@ function renderQuizTab(cls, subj, ch) {
               ${
                 answered
                   ? `<div class="quiz-explanation">
-                      <strong>${chosen === item.correct ? '✓ Correct!' : '✗ Not quite.'}</strong>
+                      <strong>${chosen === item.correct ? tx('✓ Correct!', '✓ बिल्कुल सही!') : tx('✗ Not quite.', '✗ सही उत्तर नहीं है।')}</strong>
                       ${escapeHtml(item.explanation)}
                     </div>`
                   : ''
@@ -1080,9 +1341,14 @@ function renderQuizTab(cls, subj, ch) {
 }
 
 function attachChapterEvents(cls, subj, ch) {
-  // Default open the first question so users immediately see an example solution
-  if (ch.questions.length > 0 && !state.openSolutions.has(ch.questions[0].id)) {
-    state.openSolutions.add(ch.questions[0].id);
+  const chKey = chapterKey(cls.id, subj.id, ch.id);
+  if (!state.autoOpenedChapters.has(chKey)) {
+    if (isSocialSubject(subj)) {
+      (ch.questions || []).forEach((q) => state.openSolutions.add(q.id));
+    } else if (ch.questions.length > 0) {
+      state.openSolutions.add(ch.questions[0].id);
+    }
+    state.autoOpenedChapters.add(chKey);
   }
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -1154,21 +1420,28 @@ function attachChapterEvents(cls, subj, ch) {
   document.querySelectorAll('[data-toggle-qid]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const qid = btn.dataset.toggleQid;
+      const isSocial = btn.dataset.social === '1';
       const card = btn.closest('.qa-card');
       const body = card?.querySelector('.qa-solution-body');
       if (!card || !body) return;
       const nowOpen = body.hasAttribute('hidden');
+      const hideLabel = isSocial
+        ? tx('Hide Answer ▲', 'उत्तर छिपाएं ▲')
+        : tx('Hide Step-by-Step Solution ▲', 'चरणबद्ध हल छिपाएं ▲');
+      const showLabel = isSocial
+        ? tx('Show Answer ▼', 'उत्तर देखें ▼')
+        : tx('View Step-by-Step Solution ▼', 'चरणबद्ध हल देखें ▼');
       if (nowOpen) {
         state.openSolutions.add(qid);
         body.removeAttribute('hidden');
         card.classList.add('open');
-        btn.textContent = 'Hide Step-by-Step Solution ▲';
+        btn.textContent = hideLabel;
         btn.setAttribute('aria-expanded', 'true');
       } else {
         state.openSolutions.delete(qid);
         body.setAttribute('hidden', '');
         card.classList.remove('open');
-        btn.textContent = 'View Step-by-Step Solution ▼';
+        btn.textContent = showLabel;
         btn.setAttribute('aria-expanded', 'false');
       }
     });
@@ -1233,7 +1506,7 @@ function renderSearchResults(query) {
   if (!container) return;
 
   const q = query.trim().toLowerCase();
-  const matches = searchIndex
+  const matches = getActiveSearchIndex()
     .filter((entry) => {
       if (state.searchFilterClass !== 'all' && entry.classId !== state.searchFilterClass) {
         return false;
@@ -1244,7 +1517,10 @@ function renderSearchResults(query) {
     .slice(0, 20);
 
   if (!matches.length) {
-    container.innerHTML = `<div class="empty-state">No NCERT chapters or solutions matched "<strong>${escapeHtml(query)}</strong>". Try searching "Triangles", "Electricity", "Fractions", or "Mazzini".</div>`;
+    container.innerHTML = `<div class="empty-state">${tx(
+      `No NCERT chapters or solutions matched "<strong>${escapeHtml(query)}</strong>". Try searching "Triangles", "Electricity", "Fractions", or "Mazzini".`,
+      `"<strong>${escapeHtml(query)}</strong>" से मिलता कोई NCERT अध्याय या प्रश्न नहीं मिला। "पृथ्वी", "लोकतंत्र", "Triangles" या "Electricity" खोजकर देखें।`
+    )}</div>`;
     return;
   }
 
@@ -1255,7 +1531,7 @@ function renderSearchResults(query) {
         <div class="tag-row">
           <span class="pill-tag primary">${escapeHtml(item.className)}</span>
           <span class="pill-tag">${escapeHtml(item.subjectName)}</span>
-          <span class="pill-tag">${item.type === 'chapter' ? 'Chapter' : 'Question'}</span>
+          <span class="pill-tag">${item.type === 'chapter' ? tx('Chapter', 'अध्याय') : tx('Question', 'प्रश्न')}</span>
         </div>
         <strong style="font-size:0.95rem;">${escapeHtml(item.title)}</strong>
         <span style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(item.subtitle)}</span>
@@ -1280,10 +1556,13 @@ function openBookmarksModal() {
 
   body.innerHTML = `
     <div class="note-box">
-      <h3>Study Progress</h3>
-      <p style="margin:0; font-size:0.9rem;">You have completed <strong>${completedCount}</strong> out of <strong>${stats.chaptersCount}</strong> chapters across Classes 6–10.</p>
+      <h3>${tx('Study Progress', 'अध्ययन प्रगति')}</h3>
+      <p style="margin:0; font-size:0.9rem;">${tx(
+        `You have completed <strong>${completedCount}</strong> out of <strong>${stats.chaptersCount}</strong> chapters across Classes 6–10.`,
+        `आपने कक्षा 6–10 के कुल <strong>${stats.chaptersCount}</strong> में से <strong>${completedCount}</strong> अध्याय पूरे किए हैं।`
+      )}</p>
     </div>
-    <h3 style="margin: 8px 0 4px; font-size: 0.95rem;">Saved Questions (${state.bookmarkedQuestions.length})</h3>
+    <h3 style="margin: 8px 0 4px; font-size: 0.95rem;">${tx('Saved Questions', 'सहेजे गए प्रश्न')} (${state.bookmarkedQuestions.length})</h3>
     ${
       state.bookmarkedQuestions.length
         ? state.bookmarkedQuestions
@@ -1292,14 +1571,17 @@ function openBookmarksModal() {
             <div class="search-result-item">
               <div class="tag-row" style="justify-content:space-between;">
                 <span class="pill-tag primary">${escapeHtml(b.meta)}</span>
-                <button type="button" class="close-modal-btn" data-remove-bookmark="${escapeHtml(b.id)}">Remove</button>
+                <button type="button" class="close-modal-btn" data-remove-bookmark="${escapeHtml(b.id)}">${tx('Remove', 'हटाएं')}</button>
               </div>
               <a href="${b.route}" data-bookmark-nav style="font-weight:600; font-size:0.93rem;">${escapeHtml(b.question)}</a>
             </div>
           `
             )
             .join('')
-        : `<div class="empty-state">No saved questions yet. Click "☆ Save" on any NCERT solution to revise it here later!</div>`
+        : `<div class="empty-state">${tx(
+            'No saved questions yet. Click "☆ Save" on any NCERT solution to revise it here later!',
+            'अभी कोई प्रश्न सहेजा नहीं गया है। किसी भी NCERT समाधान पर "☆ सहेजें" दबाएं!'
+          )}</div>`
     }
   `;
 
@@ -1331,7 +1613,14 @@ function closeBookmarksModal() {
 
 function init() {
   applyTheme(state.theme);
+  applyMedium(state.medium, false);
   updateBookmarkBadge();
+
+  document.querySelectorAll('#mediumSwitch .medium-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyMedium(btn.dataset.medium);
+    });
+  });
 
   document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
     applyTheme(state.theme === 'light' ? 'dark' : 'light');
