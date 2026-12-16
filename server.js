@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const db = require('./db');
 
 const PORT = process.env.PORT || 4173;
 const ROOT = __dirname;
@@ -29,6 +30,14 @@ try {
   seoRoutes = {};
 }
 
+let cachedIndexHtml = null;
+function getIndexTemplate() {
+  if (!cachedIndexHtml) {
+    cachedIndexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  }
+  return cachedIndexHtml;
+}
+
 function escapeHtmlAttr(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -37,22 +46,69 @@ function escapeHtmlAttr(str) {
     .replace(/"/g, '&quot;');
 }
 
-function injectSeoMeta(html, cleanPath) {
-  const meta = seoRoutes[cleanPath] || seoRoutes['/'];
-  if (!meta) return html;
-  const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
-  const safeTitle = escapeHtmlAttr(meta.title);
-  const safeDesc = escapeHtmlAttr(meta.description);
+function parseCookies(req) {
+  const out = {};
+  const raw = req.headers.cookie || '';
+  for (const part of raw.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      out[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return out;
+}
 
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*(" \/>)/, `$1${safeDesc}$2`)
-    .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(canonicalUrl)}$2`)
-    .replace(/(<meta property="og:title" content=")[^"]*(" \/>)/, `$1${safeTitle}$2`)
-    .replace(/(<meta property="og:description" content=")[^"]*(" \/>)/, `$1${safeDesc}$2`)
-    .replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(canonicalUrl)}$2`)
-    .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${safeTitle}$2`)
-    .replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(safeDesc)}$2`);
+function getMediumFromReq(req, queryParams) {
+  const qMed = queryParams.get('medium');
+  if (qMed === 'hi' || qMed === 'en') return qMed;
+  const cookies = parseCookies(req);
+  return cookies.sl_medium === 'hi' ? 'hi' : 'en';
+}
+
+function injectSeoAndPayload(html, cleanPath, medium) {
+  const meta = seoRoutes[cleanPath] || seoRoutes['/'];
+  let out = html;
+  if (meta) {
+    const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
+    const safeTitle = escapeHtmlAttr(meta.title);
+    const safeDesc = escapeHtmlAttr(meta.description);
+
+    out = out
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
+      .replace(/(<meta name="description" content=")[^"]*(" \/>)/, `$1${safeDesc}$2`)
+      .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(canonicalUrl)}$2`)
+      .replace(/(<meta property="og:title" content=")[^"]*(" \/>)/, `$1${safeTitle}$2`)
+      .replace(/(<meta property="og:description" content=")[^"]*(" \/>)/, `$1${safeDesc}$2`)
+      .replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(canonicalUrl)}$2`)
+      .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${safeTitle}$2`)
+      .replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, `$1${safeDesc}$2`);
+  }
+
+  // Embed initial route data directly in HTML so zero secondary loading spinner is needed
+  const parts = cleanPath.split('/').filter(Boolean);
+  let initialPayload = { medium, stats: db.getStatus() };
+  if (parts[0] === 'class' && parts[1] && parts[2] && parts[3]) {
+    const chapterData = db.getChapterPayload(parts[1], parts[2], parts[3], medium);
+    if (chapterData) {
+      initialPayload = {
+        medium,
+        type: 'chapter',
+        key: `${medium}:${parts[1]}/${parts[2]}/${parts[3]}`,
+        stats: db.getStatus(),
+        data: chapterData
+      };
+    }
+  } else {
+    initialPayload = {
+      medium,
+      type: 'catalog',
+      data: db.getCatalogPayload(medium)
+    };
+  }
+
+  const safeJson = JSON.stringify(initialPayload).replace(/</g, '\\u003c');
+  const scriptTag = `<script id="initialPayload" type="application/json">${safeJson}</script>\n</body>`;
+  return out.replace('</body>', scriptTag);
 }
 
 function sendCompressedOrRaw(req, res, statusCode, headers, buffer, ext) {
@@ -77,11 +133,99 @@ function sendCompressedOrRaw(req, res, statusCode, headers, buffer, ext) {
   res.end(buffer);
 }
 
-const server = http.createServer((req, res) => {
-  const [rawUrl, rawQuery = ''] = (req.url || '/').split('?');
-  const cleanPath = rawUrl === '/' ? '/' : rawUrl.replace(/\/+$/, '');
-  const filePath = path.join(ROOT, cleanPath === '/' ? 'index.html' : cleanPath);
+function sendJson(req, res, statusCode, obj, cacheControl = 'no-cache') {
+  const buf = Buffer.from(JSON.stringify(obj), 'utf8');
+  sendCompressedOrRaw(
+    req,
+    res,
+    statusCode,
+    {
+      'Content-Type': MIME_TYPES['.json'],
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': cacheControl
+    },
+    buf,
+    '.json'
+  );
+}
 
+function readJsonBody(req, limitBytes = 32768) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > limitBytes) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+        return;
+      }
+      body += chunk.toString('utf8');
+    });
+    req.on('end', () => {
+      try {
+        resolve(body ? JSON.parse(body) : {});
+      } catch {
+        reject(new Error('Invalid JSON'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+async function handleRequest(req, res) {
+  await db.initDataStore();
+
+  const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+  const rawUrl = urlObj.pathname;
+  const rawQuery = urlObj.search ? urlObj.search.slice(1) : '';
+  const cleanPath = rawUrl === '/' ? '/' : rawUrl.replace(/\/+$/, '');
+  const medium = getMediumFromReq(req, urlObj.searchParams);
+
+  // API Routes
+  if (cleanPath === '/api/health') {
+    return sendJson(req, res, 200, db.getStatus());
+  }
+
+  if (cleanPath === '/api/catalog') {
+    return sendJson(req, res, 200, db.getCatalogPayload(medium), 'public, max-age=300');
+  }
+
+  if (cleanPath.startsWith('/api/chapter/')) {
+    const segs = cleanPath.replace('/api/chapter/', '').split('/').filter(Boolean);
+    if (segs.length === 3) {
+      const payload = db.getChapterPayload(segs[0], segs[1], segs[2], medium);
+      if (!payload) return sendJson(req, res, 404, { error: 'Chapter not found' });
+      return sendJson(req, res, 200, payload, 'public, max-age=3600');
+    }
+    return sendJson(req, res, 400, { error: 'Invalid chapter path' });
+  }
+
+  if (cleanPath === '/api/search') {
+    const q = urlObj.searchParams.get('q') || '';
+    const classId = urlObj.searchParams.get('classId') || 'all';
+    const results = db.searchContent(q, classId, medium);
+    return sendJson(req, res, 200, { results });
+  }
+
+  if (cleanPath === '/api/contact' && req.method === 'POST') {
+    try {
+      const data = await readJsonBody(req);
+      const name = String(data.name || '').trim();
+      const subject = String(data.subject || '').trim();
+      const message = String(data.message || '').trim();
+      if (!name || !subject || !message) {
+        return sendJson(req, res, 400, { error: 'Name, subject, and message are required.' });
+      }
+      const saved = await db.saveContactMessage({ name, subject, message });
+      return sendJson(req, res, 200, saved);
+    } catch (err) {
+      return sendJson(req, res, 400, { error: err.message });
+    }
+  }
+
+  // Static Files
+  const filePath = path.join(ROOT, cleanPath === '/' ? 'index.html' : cleanPath);
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     res.end('Forbidden');
@@ -89,7 +233,7 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(filePath, (err, stats) => {
-    if (!err && stats.isFile()) {
+    if (!err && stats.isFile() && cleanPath !== '/') {
       const ext = path.extname(filePath).toLowerCase();
       const isVersioned = /\bv=/.test(rawQuery);
       const cacheControl =
@@ -97,9 +241,7 @@ const server = http.createServer((req, res) => {
           ? 'no-cache, must-revalidate'
           : isVersioned
           ? 'public, max-age=604800, immutable'
-          : ext === '.js' || ext === '.css'
-          ? 'public, max-age=3600'
-          : 'public, max-age=3600';
+          : 'no-cache, must-revalidate';
 
       fs.readFile(filePath, (readErr, buf) => {
         if (readErr) {
@@ -123,35 +265,48 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    if (path.extname(cleanPath)) {
+    if (path.extname(cleanPath) && cleanPath !== '/index.html') {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
       return;
     }
 
-    fs.readFile(path.join(ROOT, 'index.html'), 'utf8', (readErr, html) => {
-      if (readErr) {
-        res.writeHead(500);
-        res.end('Server Error');
-        return;
-      }
-      const out = Buffer.from(injectSeoMeta(html, cleanPath), 'utf8');
+    try {
+      const html = getIndexTemplate();
+      const out = Buffer.from(injectSeoAndPayload(html, cleanPath, medium), 'utf8');
       sendCompressedOrRaw(
         req,
         res,
         200,
         {
-          'Content-Type': 'text/html; charset=utf-8',
+          'Content-Type': MIME_TYPES['.html'],
           'X-Content-Type-Options': 'nosniff',
           'Cache-Control': 'no-cache, must-revalidate'
         },
         out,
         '.html'
       );
-    });
+    } catch {
+      res.writeHead(500);
+      res.end('Server Error');
+    }
+  });
+}
+
+const server = http.createServer((req, res) => {
+  handleRequest(req, res).catch((err) => {
+    console.error('Request error:', err);
+    if (!res.headersSent) {
+      res.writeHead(500);
+      res.end('Internal Server Error');
+    }
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`School Learners running on port ${PORT}`);
-});
+db.initDataStore()
+  .catch((err) => console.error('Initial data load warning:', err))
+  .finally(() => {
+    server.listen(PORT, '0.0.0.0', () => {
+      console.log(`School Learners running on port ${PORT}`);
+    });
+  });

@@ -1,19 +1,33 @@
 import {
-  getCatalogClasses,
-  getCatalogClassById,
-  getCatalogSubjectById,
   getDatasetStats,
-  buildSearchIndex,
-  getFeaturedChapters,
-  ensureClassLoaded,
-  ensureHindiModuleLoaded,
-  getLoadedChapter,
+  getCachedCatalog,
+  ensureCatalogLoaded,
+  getCachedChapter,
+  ensureChapterLoaded,
+  searchRemote,
   localizeClass,
-  localizeSubject,
-  localizeCatalogChapter,
-  localizeLoadedChapter,
-  preloadAllForSearch
-} from './data/loader.js';
+  localizeSubject
+} from './data/loader.js?v=20';
+
+function getCatalogClasses() {
+  return getCachedCatalog(state.medium)?.classes || [];
+}
+
+function getCatalogClassById(classId) {
+  return getCatalogClasses().find((c) => c.id === String(classId)) || null;
+}
+
+function getCatalogSubjectById(classId, subjectId) {
+  return getCatalogClassById(classId)?.subjects.find((s) => s.id === subjectId) || null;
+}
+
+function getFeaturedChapters() {
+  return getCachedCatalog(state.medium)?.featured || [];
+}
+
+function localizeCatalogChapter(classId, subjectId, ch) {
+  return ch;
+}
 
 const STORAGE_KEYS = {
   theme: 'sl_theme_v1',
@@ -68,24 +82,7 @@ function getResourceTopics() {
   };
 }
 
-const searchIndexes = {
-  en: buildSearchIndex('en'),
-  hi: null
-};
-
-function invalidateSearchIndexes() {
-  searchIndexes.en = null;
-  searchIndexes.hi = null;
-}
-
-function getActiveSearchIndex() {
-  if (state.medium === 'hi') {
-    if (!searchIndexes.hi) searchIndexes.hi = buildSearchIndex('hi');
-    return searchIndexes.hi;
-  }
-  if (!searchIndexes.en) searchIndexes.en = buildSearchIndex('en');
-  return searchIndexes.en;
-}
+// Server-backed search uses /api/search
 
 const state = {
   theme: loadJSON(STORAGE_KEYS.theme, 'light'),
@@ -278,6 +275,7 @@ function updateStaticChromeLanguage() {
 function applyMedium(medium, shouldRender = true) {
   state.medium = medium === 'hi' ? 'hi' : 'en';
   saveJSON(STORAGE_KEYS.medium, state.medium);
+  document.cookie = `sl_medium=${state.medium}; path=/; max-age=31536000; SameSite=Lax`;
   updateStaticChromeLanguage();
   if (shouldRender) {
     render();
@@ -400,30 +398,35 @@ function parseClassParts(parts) {
   return { view: 'class', classId };
 }
 
+function renderRetryCard(app, msgEn, msgHi) {
+  app.innerHTML = `
+    <div class="container">
+      <div class="loading-state">
+        <p>${tx(msgEn, msgHi)}</p>
+        <button type="button" class="btn btn-primary" id="retryLoadBtn">${tx('Retry', 'पुनः प्रयास करें')}</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('retryLoadBtn')?.addEventListener('click', () => render());
+}
+
+function renderLoadingCard(app, text) {
+  app.innerHTML = `
+    <div class="container">
+      <div class="loading-state">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p>${escapeHtml(text)}</p>
+      </div>
+    </div>
+  `;
+}
+
 function render() {
   const route = parseRoute();
   const app = document.getElementById('app');
   if (!app) return;
 
   updateHeaderNavActive(route.classId || null);
-
-  if (route.view === 'home') {
-    updatePageSeo({
-      title: tx(
-        'School Learners — Free CBSE & NCERT Solutions (Class 6 to 10)',
-        'School Learners — निःशुल्क CBSE व NCERT समाधान (कक्षा 6 से 10)'
-      ),
-      description: tx(
-        'CBSE & NCERT Solutions, chapter revision notes, key formulas, and practice quizzes for Class 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi.',
-        'कक्षा 6, 7, 8, 9 और 10 के लिए निःशुल्क NCERT समाधान, अध्याय सारांश, प्रमुख सूत्र और अभ्यास क्विज़।'
-      ),
-      canonicalPath: '/',
-      breadcrumbs: [{ name: tx('Home', 'होम'), path: '/' }]
-    });
-    app.innerHTML = renderHome();
-    attachHomeEvents();
-    return;
-  }
 
   if (route.view === 'about') {
     updatePageSeo({
@@ -477,6 +480,66 @@ function render() {
     return;
   }
 
+  if (route.view === 'chapter') {
+    const cached = getCachedChapter(route.classId, route.subjectId, route.chapterId, state.medium);
+    if (!cached) {
+      renderLoadingCard(app, tx('Loading chapter solutions...', 'अध्याय समाधान लोड हो रहे हैं...'));
+      ensureChapterLoaded(route.classId, route.subjectId, route.chapterId, state.medium)
+        .then((res) => {
+          if (!res) return redirectHome();
+          const latest = parseRoute();
+          if (latest.view === 'chapter' && latest.classId === route.classId && latest.subjectId === route.subjectId && latest.chapterId === route.chapterId) {
+            render();
+          }
+        })
+        .catch(() => renderRetryCard(app, 'Network is slow. Tap Retry to load this chapter.', 'नेटवर्क धीमा है। पुनः प्रयास करें।'));
+      return;
+    }
+
+    const { cls, subj, chapter: ch } = cached;
+    updatePageSeo({
+      title: `${ch.title} (${cls.name} ${subj.name}) — School Learners`,
+      description: `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} (${ch.title}): ${ch.summary}`,
+      canonicalPath: `/class/${cls.id}/${subj.id}/${ch.id}`,
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: cls.name, path: `/class/${cls.id}` },
+        { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
+        { name: `${tx('Chapter', 'अध्याय')} ${ch.number}: ${ch.title}`, path: `/class/${cls.id}/${subj.id}/${ch.id}` }
+      ]
+    });
+    app.innerHTML = renderChapterView(cls, subj, ch);
+    attachChapterEvents(cls, subj, ch);
+    return;
+  }
+
+  // Catalog-backed routes (home, resource, class, subject)
+  if (!getCachedCatalog(state.medium)) {
+    renderLoadingCard(app, tx('Loading syllabus...', 'पाठ्यक्रम लोड हो रहा है...'));
+    ensureCatalogLoaded(state.medium)
+      .then(() => render())
+      .catch(() => renderRetryCard(app, 'Network is slow. Tap Retry to load.', 'नेटवर्क धीमा है। पुनः प्रयास करें।'));
+    return;
+  }
+
+  if (route.view === 'home') {
+    updatePageSeo({
+      title: tx(
+        'School Learners — Free CBSE & NCERT Solutions (Class 6 to 10)',
+        'School Learners — निःशुल्क CBSE व NCERT समाधान (कक्षा 6 से 10)'
+      ),
+      description: tx(
+        'CBSE & NCERT Solutions, chapter revision notes, key formulas, and practice quizzes for Class 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi.',
+        'कक्षा 6, 7, 8, 9 और 10 के लिए निःशुल्क NCERT समाधान, अध्याय सारांश, प्रमुख सूत्र और अभ्यास क्विज़।'
+      ),
+      canonicalPath: '/',
+      breadcrumbs: [{ name: tx('Home', 'होम'), path: '/' }]
+    });
+    app.innerHTML = renderHome();
+    attachHomeEvents();
+    return;
+  }
+
   if (route.view === 'resource') {
     const topic = getResourceTopics()[route.topicId];
     if (!topic) return redirectHome();
@@ -495,9 +558,8 @@ function render() {
   }
 
   if (route.view === 'class') {
-    const rawCls = getCatalogClassById(route.classId);
-    if (!rawCls) return redirectHome();
-    const cls = localizeClass(rawCls, state.medium);
+    const cls = getCatalogClassById(route.classId);
+    if (!cls) return redirectHome();
     updatePageSeo({
       title: `${cls.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learners`,
       description: `${cls.name} ${tx('CBSE & NCERT Solutions, notes, and MCQs', 'CBSE व NCERT समाधान, नोट्स और अभ्यास क्विज़')}: ${cls.tagline}`,
@@ -512,11 +574,9 @@ function render() {
   }
 
   if (route.view === 'subject') {
-    const rawCls = getCatalogClassById(route.classId);
-    const rawSubj = getCatalogSubjectById(route.classId, route.subjectId);
-    if (!rawCls || !rawSubj) return redirectHome();
-    const cls = localizeClass(rawCls, state.medium);
-    const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
+    const cls = getCatalogClassById(route.classId);
+    const subj = getCatalogSubjectById(route.classId, route.subjectId);
+    if (!cls || !subj) return redirectHome();
     updatePageSeo({
       title: `${cls.name} ${subj.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learners`,
       description: `${cls.name} ${subj.name} (${subj.book}): ${subj.description}`,
@@ -528,85 +588,6 @@ function render() {
       ]
     });
     app.innerHTML = renderSubjectView(cls, subj);
-    return;
-  }
-
-  if (route.view === 'chapter') {
-    const catCls = getCatalogClassById(route.classId);
-    const catSubj = getCatalogSubjectById(route.classId, route.subjectId);
-    const catCh = catSubj?.chapters.find((c) => c.id === route.chapterId);
-    if (!catCls || !catSubj || !catCh) return redirectHome();
-
-    const cls = localizeClass(catCls, state.medium);
-    const subj = localizeSubject(catCls.id, catSubj, state.medium);
-    const previewCh = localizeCatalogChapter(catCls.id, catSubj.id, catCh, state.medium);
-
-    updatePageSeo({
-      title: `${previewCh.title} (${cls.name} ${subj.name}) — School Learners`,
-      description: `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${previewCh.number} (${previewCh.title}): ${previewCh.summary}`,
-      canonicalPath: `/class/${cls.id}/${subj.id}/${previewCh.id}`,
-      breadcrumbs: [
-        { name: tx('Home', 'होम'), path: '/' },
-        { name: cls.name, path: `/class/${cls.id}` },
-        { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
-        { name: `${tx('Chapter', 'अध्याय')} ${previewCh.number}: ${previewCh.title}`, path: `/class/${cls.id}/${subj.id}/${previewCh.id}` }
-      ]
-    });
-
-    const rawCh = getLoadedChapter(route.classId, route.subjectId, route.chapterId);
-    if (!rawCh) {
-      app.innerHTML = `
-        <div class="container">
-          <div class="loading-state">
-            <div class="loading-spinner" aria-hidden="true"></div>
-            <p>${tx(`Loading ${cls.name} ${subj.name} — Ch ${previewCh.number}: ${previewCh.title}...`, `${cls.name} ${subj.name} — अध्याय ${previewCh.number} लोड हो रहा है...`)}</p>
-          </div>
-        </div>
-      `;
-      Promise.all([
-        ensureClassLoaded(route.classId),
-        state.medium === 'hi' ? ensureHindiModuleLoaded(route.classId, route.subjectId) : Promise.resolve(null)
-      ])
-        .then(() => {
-          invalidateSearchIndexes();
-          const latest = parseRoute();
-          if (latest.view === 'chapter' && latest.classId === route.classId && latest.subjectId === route.subjectId && latest.chapterId === route.chapterId) {
-            render();
-          }
-        })
-        .catch(() => {
-          app.innerHTML = `
-            <div class="container">
-              <div class="loading-state">
-                <p>${tx('Network is slow or unavailable. Please tap Retry to load this chapter.', 'नेटवर्क धीमा है। अध्याय लोड करने के लिए पुनः प्रयास करें दबाएं।')}</p>
-                <button type="button" class="btn btn-primary" id="retryChapterBtn">${tx('Retry', 'पुनः प्रयास करें')}</button>
-              </div>
-            </div>
-          `;
-          document.getElementById('retryChapterBtn')?.addEventListener('click', () => render());
-        });
-      return;
-    }
-
-    if (state.medium === 'hi' && route.classId === '6' && route.subjectId === 'social' && !localizeLoadedChapter(route.classId, route.subjectId, rawCh, 'hi').isTranslated) {
-      app.innerHTML = `
-        <div class="container">
-          <div class="loading-state">
-            <div class="loading-spinner" aria-hidden="true"></div>
-            <p>हिंदी माध्यम सामग्री लोड हो रही है...</p>
-          </div>
-        </div>
-      `;
-      ensureHindiModuleLoaded(route.classId, route.subjectId).then(() => {
-        invalidateSearchIndexes();
-        render();
-      });
-      return;
-    }
-
-    const ch = localizeLoadedChapter(catCls.id, catSubj.id, rawCh, state.medium);
-    app.innerHTML = renderChapterView(cls, subj, ch);
-    attachChapterEvents(cls, subj, ch);
   }
 }
 
@@ -773,12 +754,34 @@ function attachContactEvents() {
   const form = document.getElementById('contactForm');
   const formStatus = document.getElementById('contactFormStatus');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('contactName')?.value.trim() || '';
       const subject = document.getElementById('contactSubject')?.value.trim() || 'School Learners Enquiry';
-      const msg = document.getElementById('contactMessage')?.value.trim() || '';
-      const body = `Name: ${name}\n\n${msg}`;
+      const message = document.getElementById('contactMessage')?.value.trim() || '';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, subject, message })
+        });
+        const data = await res.json();
+        if (res.ok && data.savedToDb) {
+          form.reset();
+          if (formStatus) {
+            formStatus.textContent = tx(
+              '✓ Message saved! Our team will review it soon.',
+              '✓ आपका संदेश सफलतापूर्वक सेव हो गया है!'
+            );
+          }
+          return;
+        }
+      } catch {
+        // Fallback to mailto
+      }
+
+      const body = `Name: ${name}\n\n${message}`;
       const mailto = `mailto:schoollearners07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
       if (formStatus) {
@@ -2060,7 +2063,8 @@ function attachChapterEvents(cls, subj, ch) {
 }
 
 /* Search Modal Logic */
-let fullSearchLoaded = false;
+let searchDebounceTimer = null;
+let searchReqCounter = 0;
 
 function openSearchModal(initialQuery = '') {
   const modal = document.getElementById('searchModal');
@@ -2072,16 +2076,6 @@ function openSearchModal(initialQuery = '') {
   input.value = initialQuery;
   renderSearchResults(initialQuery);
   setTimeout(() => input.focus(), 20);
-
-  if (!fullSearchLoaded) {
-    preloadAllForSearch(state.medium).then(() => {
-      fullSearchLoaded = true;
-      invalidateSearchIndexes();
-      if (!modal.hidden) {
-        renderSearchResults(input.value);
-      }
-    });
-  }
 }
 
 function closeSearchModal() {
@@ -2095,44 +2089,47 @@ function renderSearchResults(query) {
   const container = document.getElementById('searchResults');
   if (!container) return;
 
-  const q = query.trim().toLowerCase();
-  const matches = getActiveSearchIndex()
-    .filter((entry) => {
-      if (state.searchFilterClass !== 'all' && entry.classId !== state.searchFilterClass) {
-        return false;
+  clearTimeout(searchDebounceTimer);
+  const currentReq = ++searchReqCounter;
+
+  searchDebounceTimer = setTimeout(async () => {
+    try {
+      const matches = await searchRemote(query, state.searchFilterClass, state.medium);
+      if (currentReq !== searchReqCounter) return;
+
+      if (!matches.length) {
+        container.innerHTML = `<div class="empty-state">${tx(
+          `No NCERT chapters or solutions matched "<strong>${escapeHtml(query)}</strong>". Try searching "Triangles", "Electricity", "Fractions", or "Mazzini".`,
+          `"<strong>${escapeHtml(query)}</strong>" से मिलता कोई NCERT अध्याय या प्रश्न नहीं मिला। "पृथ्वी", "लोकतंत्र", "Triangles" या "Electricity" खोजकर देखें।`
+        )}</div>`;
+        return;
       }
-      if (!q) return entry.type === 'chapter';
-      return entry.searchText.includes(q);
-    })
-    .slice(0, 20);
 
-  if (!matches.length) {
-    container.innerHTML = `<div class="empty-state">${tx(
-      `No NCERT chapters or solutions matched "<strong>${escapeHtml(query)}</strong>". Try searching "Triangles", "Electricity", "Fractions", or "Mazzini".`,
-      `"<strong>${escapeHtml(query)}</strong>" से मिलता कोई NCERT अध्याय या प्रश्न नहीं मिला। "पृथ्वी", "लोकतंत्र", "Triangles" या "Electricity" खोजकर देखें।`
-    )}</div>`;
-    return;
-  }
+      container.innerHTML = matches
+        .map(
+          (item) => `
+          <a href="${item.route}" class="search-result-item" data-search-link>
+            <div class="tag-row">
+              <span class="pill-tag primary">${escapeHtml(item.className)}</span>
+              <span class="pill-tag">${escapeHtml(item.subjectName)}</span>
+              <span class="pill-tag">${item.type === 'chapter' ? tx('Chapter', 'अध्याय') : tx('Question', 'प्रश्न')}</span>
+            </div>
+            <strong style="font-size:0.95rem;">${escapeHtml(item.title)}</strong>
+            <span style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(item.subtitle)}</span>
+          </a>
+        `
+        )
+        .join('');
 
-  container.innerHTML = matches
-    .map(
-      (item) => `
-      <a href="${item.route}" class="search-result-item" data-search-link>
-        <div class="tag-row">
-          <span class="pill-tag primary">${escapeHtml(item.className)}</span>
-          <span class="pill-tag">${escapeHtml(item.subjectName)}</span>
-          <span class="pill-tag">${item.type === 'chapter' ? tx('Chapter', 'अध्याय') : tx('Question', 'प्रश्न')}</span>
-        </div>
-        <strong style="font-size:0.95rem;">${escapeHtml(item.title)}</strong>
-        <span style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(item.subtitle)}</span>
-      </a>
-    `
-    )
-    .join('');
-
-  container.querySelectorAll('[data-search-link]').forEach((el) => {
-    el.addEventListener('click', () => closeSearchModal());
-  });
+      container.querySelectorAll('[data-search-link]').forEach((el) => {
+        el.addEventListener('click', () => closeSearchModal());
+      });
+    } catch {
+      if (currentReq === searchReqCounter) {
+        container.innerHTML = `<div class="empty-state">${tx('Search temporarily unavailable.', 'खोज अभी उपलब्ध नहीं है।')}</div>`;
+      }
+    }
+  }, 100);
 }
 
 /* Bookmarks Modal Logic */
