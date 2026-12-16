@@ -513,6 +513,7 @@ function getCatalogPayload(medium = 'en') {
               title: ch.title,
               summary: ch.summary,
               questionsCount: (rawCh.questions || []).length,
+              quizCount: (rawCh.quiz || []).length,
               isTranslated: ch.isTranslated
             };
           })

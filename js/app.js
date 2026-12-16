@@ -305,12 +305,15 @@ function setMetaTag(selector, attr, value) {
   if (el && value) el.setAttribute(attr, value);
 }
 
-function updatePageSeo({ title, description, canonicalPath = '/', breadcrumbs = [] }) {
+function updatePageSeo({ title, description, keywords, canonicalPath = '/', breadcrumbs = [] }) {
   if (title) document.title = title;
   if (description) {
     setMetaTag('meta[name="description"]', 'content', description);
     setMetaTag('meta[property="og:description"]', 'content', description);
     setMetaTag('meta[name="twitter:description"]', 'content', description);
+  }
+  if (keywords) {
+    setMetaTag('meta[name="keywords"]', 'content', keywords);
   }
   if (title) {
     setMetaTag('meta[property="og:title"]', 'content', title);
@@ -393,7 +396,8 @@ function parseClassParts(parts) {
   const classId = parts[1];
   const subjectId = parts[2] || null;
   const chapterId = parts[3] || null;
-  if (chapterId) return { view: 'chapter', classId, subjectId, chapterId };
+  const tab = parts[4] === 'notes' || parts[4] === 'quiz' ? parts[4] : null;
+  if (chapterId) return { view: 'chapter', classId, subjectId, chapterId, tab };
   if (subjectId) return { view: 'subject', classId, subjectId };
   return { view: 'class', classId };
 }
@@ -497,16 +501,38 @@ function render() {
     }
 
     const { cls, subj, chapter: ch } = cached;
+    const urlTab = route.tab || new URLSearchParams(window.location.search).get('tab');
+    state.activeTab = urlTab === 'notes' || urlTab === 'quiz' ? urlTab : 'solutions';
+    const baseChPath = `/class/${cls.id}/${subj.id}/${ch.id}`;
+    const seoCanonical = state.activeTab === 'solutions' ? baseChPath : `${baseChPath}/${state.activeTab}`;
+    const seoTitle =
+      state.activeTab === 'notes'
+        ? `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} Notes: ${ch.title} — School Learners`
+        : state.activeTab === 'quiz'
+        ? `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} MCQ Quiz: ${ch.title} — School Learners`
+        : `NCERT Solutions for ${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number}: ${ch.title} — School Learners`;
+    const seoKeywords =
+      state.activeTab === 'notes'
+        ? `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, CBSE Revision Notes`
+        : state.activeTab === 'quiz'
+        ? `${ch.title} MCQ Quiz, ${cls.name} ${subj.name} Chapter ${ch.number} Quiz, NCERT Objective Questions`
+        : `${cls.name} ${subj.name} Chapter ${ch.number} NCERT Solutions, ${ch.title} Question Answers, ${subj.book}`;
+
+    const crumbs = [
+      { name: tx('Home', 'होम'), path: '/' },
+      { name: cls.name, path: `/class/${cls.id}` },
+      { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
+      { name: `${tx('Chapter', 'अध्याय')} ${ch.number}: ${ch.title}`, path: baseChPath }
+    ];
+    if (state.activeTab === 'notes') crumbs.push({ name: tx('Notes', 'नोट्स'), path: `${baseChPath}/notes` });
+    if (state.activeTab === 'quiz') crumbs.push({ name: tx('Practice Quiz', 'अभ्यास क्विज़'), path: `${baseChPath}/quiz` });
+
     updatePageSeo({
-      title: `${ch.title} (${cls.name} ${subj.name}) — School Learners`,
+      title: seoTitle,
       description: `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} (${ch.title}): ${ch.summary}`,
-      canonicalPath: `/class/${cls.id}/${subj.id}/${ch.id}`,
-      breadcrumbs: [
-        { name: tx('Home', 'होम'), path: '/' },
-        { name: cls.name, path: `/class/${cls.id}` },
-        { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
-        { name: `${tx('Chapter', 'अध्याय')} ${ch.number}: ${ch.title}`, path: `/class/${cls.id}/${subj.id}/${ch.id}` }
-      ]
+      keywords: seoKeywords,
+      canonicalPath: seoCanonical,
+      breadcrumbs: crumbs
     });
     app.innerHTML = renderChapterView(cls, subj, ch);
     attachChapterEvents(cls, subj, ch);
@@ -1439,16 +1465,25 @@ function renderSubjectView(cls, subj) {
           .map((rawCh) => {
             const ch = localizeCatalogChapter(cls.id, subj.id, rawCh, state.medium);
             const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
+            const baseChPath = `/class/${cls.id}/${subj.id}/${ch.id}`;
+            const mainSuffix = state.activeTab === 'notes' || state.activeTab === 'quiz' ? `/${state.activeTab}` : '';
             return `
-              <a href="/class/${cls.id}/${subj.id}/${ch.id}" class="chapter-preview-card">
-                <div class="tag-row">
-                  <span class="pill-tag primary">${tx('Chapter', 'अध्याय')} ${ch.number}</span>
-                  <span class="pill-tag">${ch.questionsCount ?? ch.questions?.length ?? 0} ${tx('Q&As', 'प्रश्न-उत्तर')}</span>
-                  ${done ? `<span class="pill-tag success">${tx('✓ Completed', '✓ पूर्ण')}</span>` : ''}
+              <article class="chapter-preview-card">
+                <a href="${baseChPath}${mainSuffix}" class="chapter-card-main">
+                  <div class="tag-row">
+                    <span class="pill-tag primary">${tx('Chapter', 'अध्याय')} ${ch.number}</span>
+                    <span class="pill-tag">${ch.questionsCount ?? ch.questions?.length ?? 0} ${tx('Q&As', 'प्रश्न-उत्तर')}</span>
+                    ${done ? `<span class="pill-tag success">${tx('✓ Completed', '✓ पूर्ण')}</span>` : ''}
+                  </div>
+                  <h3>${escapeHtml(ch.title)}</h3>
+                  <p>${escapeHtml(ch.summary)}</p>
+                </a>
+                <div class="chapter-card-links">
+                  <a href="${baseChPath}" class="chapter-mini-link">${tx('Solutions', 'समाधान')}</a>
+                  <a href="${baseChPath}/notes" class="chapter-mini-link">${tx('Notes', 'नोट्स')}</a>
+                  ${(ch.quizCount ?? ch.quiz?.length ?? 0) > 0 ? `<a href="${baseChPath}/quiz" class="chapter-mini-link">${tx('Quiz', 'क्विज़')} (${ch.quizCount ?? ch.quiz?.length})</a>` : ''}
                 </div>
-                <h3>${escapeHtml(ch.title)}</h3>
-                <p>${escapeHtml(ch.summary)}</p>
-              </a>
+              </article>
             `;
           })
           .join('')}
@@ -1593,15 +1628,15 @@ function renderChapterView(cls, subj, ch) {
 
           <div class="tabs-bar">
             <div class="tab-group" role="tablist">
-              <button type="button" class="tab-btn ${state.activeTab === 'solutions' ? 'active' : ''}" data-tab="solutions" role="tab">
+              <a href="/class/${cls.id}/${subj.id}/${ch.id}" class="tab-btn ${state.activeTab === 'solutions' ? 'active' : ''}" data-tab="solutions" role="tab">
                 ${tx('NCERT Solutions', 'NCERT समाधान')} (${ch.questions.length})
-              </button>
-              <button type="button" class="tab-btn ${state.activeTab === 'notes' ? 'active' : ''}" data-tab="notes" role="tab">
+              </a>
+              <a href="/class/${cls.id}/${subj.id}/${ch.id}/notes" class="tab-btn ${state.activeTab === 'notes' ? 'active' : ''}" data-tab="notes" role="tab">
                 ${tx('Notes & Formulas', 'नोट्स और सूत्र')}
-              </button>
-              <button type="button" class="tab-btn ${state.activeTab === 'quiz' ? 'active' : ''}" data-tab="quiz" role="tab">
+              </a>
+              <a href="/class/${cls.id}/${subj.id}/${ch.id}/quiz" class="tab-btn ${state.activeTab === 'quiz' ? 'active' : ''}" data-tab="quiz" role="tab">
                 ${tx('Practice Quiz', 'अभ्यास क्विज़')} (${(ch.quiz || []).length})
-              </button>
+              </a>
             </div>
 
             ${
@@ -2116,19 +2151,12 @@ function attachChapterEvents(cls, subj, ch) {
     state.autoOpenedChapters.add(chKey);
   }
 
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.activeTab = btn.dataset.tab;
-      render();
-    });
-  });
-
   document.querySelectorAll('[data-jump-ex]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const exId = btn.dataset.jumpEx;
       state.activeTab = 'solutions';
       state.activeQuestionId = null;
-      render();
+      navigateTo(`/class/${cls.id}/${subj.id}/${ch.id}`, true);
       setTimeout(() => {
         document.getElementById(exId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 20);
@@ -2141,7 +2169,7 @@ function attachChapterEvents(cls, subj, ch) {
       state.activeTab = 'solutions';
       state.activeQuestionId = qid;
       state.openSolutions.add(qid);
-      render();
+      navigateTo(`/class/${cls.id}/${subj.id}/${ch.id}`, true);
       setTimeout(() => {
         document.querySelector(`.qa-card[data-qid="${qid}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 20);

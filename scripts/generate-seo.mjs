@@ -21,21 +21,31 @@ function xmlEscape(str) {
 const urls = [];
 const seoRoutes = {};
 
-function addRoute(routePath, { title, description, priority, changefreq }) {
+function addRoute(routePath, { title, description, keywords, ogImage, noindex = false, priority, changefreq }) {
   const cleanPath = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
-  urls.push({
-    loc: `${SITE_URL}${cleanPath}`,
-    lastmod: LAST_MOD,
-    changefreq,
-    priority
-  });
-  seoRoutes[cleanPath] = { title, description };
+  if (!noindex) {
+    urls.push({
+      loc: `${SITE_URL}${cleanPath}`,
+      lastmod: LAST_MOD,
+      changefreq,
+      priority
+    });
+  }
+  seoRoutes[cleanPath] = {
+    title,
+    description,
+    ...(keywords ? { keywords } : {}),
+    ...(ogImage ? { ogImage } : {}),
+    ...(noindex ? { noindex: true } : {})
+  };
 }
 
 addRoute('/', {
-  title: 'School Learners — Free CBSE & NCERT Solutions (Class 6 to 10)',
+  title: 'School Learners — Free CBSE & NCERT Solutions, Notes & Quizzes (Class 6 to 10)',
   description:
-    'Free step-by-step NCERT Solutions, chapter revision notes, key formulas, and practice MCQs for CBSE Class 6, 7, 8, 9, and 10 in English & Hindi Medium.',
+    'Free step-by-step NCERT Solutions, illustrated chapter revision notes, key formulas, and practice MCQs for CBSE Class 6, 7, 8, 9, and 10 in English & Hindi Medium.',
+  keywords:
+    'NCERT Solutions Class 6 to 10, CBSE Revision Notes, NCERT Practice Quiz MCQs, Class 10 Maths NCERT Solutions, Class 6 Social Science Notes, School Learners',
   changefreq: 'daily',
   priority: '1.0'
 });
@@ -119,11 +129,36 @@ for (const cls of CLASSES) {
     });
 
     for (const ch of subj.chapters) {
+      const firstImage = (ch.notes?.sections || []).find((s) => s.image?.src)?.image?.src || null;
+      const qCount = (ch.questions || []).length;
+      const quizCount = (ch.quiz || []).length;
+
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}`, {
         title: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title} — School Learners`,
-        description: `Chapter ${ch.number} (${ch.title}) ${cls.name} ${subj.name} NCERT Solutions, summary, key concepts & MCQs: ${ch.summary}`,
-        changefreq: 'monthly',
-        priority: '0.7'
+        description: `Chapter ${ch.number} (${ch.title}) ${cls.name} ${subj.name} NCERT Solutions (${qCount} solved questions), summary & answers: ${ch.summary}`,
+        keywords: `${cls.name} ${subj.name} Chapter ${ch.number} NCERT Solutions, ${ch.title} Question Answers, ${subj.book} Chapter ${ch.number}, CBSE ${cls.name}`,
+        ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
+        changefreq: 'weekly',
+        priority: '0.8'
+      });
+
+      addRoute(`/class/${cls.id}/${subj.id}/${ch.id}/notes`, {
+        title: `${cls.name} ${subj.name} Chapter ${ch.number} Notes: ${ch.title} — School Learners`,
+        description: `Revision notes, key definitions, important dates & quick summary for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`,
+        keywords: `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, ${ch.title} Summary, CBSE Revision Notes`,
+        ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
+        changefreq: 'weekly',
+        priority: ch.notes ? '0.85' : '0.6'
+      });
+
+      addRoute(`/class/${cls.id}/${subj.id}/${ch.id}/quiz`, {
+        title: `${cls.name} ${subj.name} Chapter ${ch.number} MCQ Quiz: ${ch.title} — School Learners`,
+        description: `Practice ${quizCount > 0 ? `${quizCount} ` : ''}CBSE-pattern MCQs with instant answers and explanations for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title}.`,
+        keywords: `${ch.title} MCQ Quiz, ${cls.name} ${subj.name} Chapter ${ch.number} Quiz, NCERT Objective Questions ${ch.title}`,
+        ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
+        noindex: quizCount === 0,
+        changefreq: 'weekly',
+        priority: quizCount >= 5 ? '0.8' : '0.6'
       });
     }
   }
@@ -143,6 +178,7 @@ const sitemapXml = [
 const robotsTxt = [
   'User-agent: *',
   'Allow: /',
+  'Disallow: /api/',
   '',
   `Sitemap: ${SITE_URL}/sitemap.xml`,
   ''

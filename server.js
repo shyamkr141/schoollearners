@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const db = require('./db');
+const { buildSsrView } = require('./ssr');
 
 const PORT = process.env.PORT || 4173;
 const ROOT = __dirname;
@@ -69,8 +70,10 @@ function getMediumFromReq(req, queryParams) {
 }
 
 function injectSeoAndPayload(html, cleanPath, medium) {
-  const meta = seoRoutes[cleanPath] || seoRoutes['/'];
+  const meta = seoRoutes[cleanPath] || (cleanPath === '/' || cleanPath === '/index.html' ? seoRoutes['/'] : null);
+  const ssr = buildSsrView(cleanPath, db, medium);
   let out = html;
+
   if (meta) {
     const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
     const safeTitle = escapeHtmlAttr(meta.title);
@@ -85,6 +88,43 @@ function injectSeoAndPayload(html, cleanPath, medium) {
       .replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(canonicalUrl)}$2`)
       .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${safeTitle}$2`)
       .replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, `$1${safeDesc}$2`);
+
+    if (meta.keywords) {
+      out = out.replace(/(<meta name="keywords" content=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(meta.keywords)}$2`);
+    }
+    if (meta.noindex || ssr.status === 404) {
+      out = out.replace(
+        /(<meta name="robots" content=")[^"]*(" \/>)/,
+        '$1noindex, follow$2'
+      );
+    }
+    if (meta.ogImage) {
+      const safeImg = escapeHtmlAttr(meta.ogImage);
+      out = out
+        .replace(/(<meta name="twitter:card" content=")[^"]*(" \/>)/, '$1summary_large_image$2')
+        .replace(
+          '</head>',
+          `  <meta property="og:image" content="${safeImg}" />\n  <meta name="twitter:image" content="${safeImg}" />\n</head>`
+        );
+    }
+  } else if (ssr.status === 404) {
+    out = out
+      .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found — School Learners</title>')
+      .replace(/(<meta name="robots" content=")[^"]*(" \/>)/, '$1noindex, follow$2');
+  }
+
+  // Inject crawlable Server-Side Rendered HTML inside <main id="app">
+  out = out.replace(
+    /(<main id="app"[^>]*>)[\s\S]*?(<\/main>)/,
+    `$1\n${ssr.html}\n  $2`
+  );
+
+  // Inject route-specific Schema.org JSON-LD (Breadcrumbs, FAQPage, Article)
+  if (ssr.schemas && ssr.schemas.length) {
+    const schemaTags = ssr.schemas
+      .map((s) => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`)
+      .join('\n  ');
+    out = out.replace('</head>', `  ${schemaTags}\n</head>`);
   }
 
   // Embed initial route data directly in HTML so zero secondary loading spinner is needed
@@ -111,7 +151,10 @@ function injectSeoAndPayload(html, cleanPath, medium) {
 
   const safeJson = JSON.stringify(initialPayload).replace(/</g, '\\u003c');
   const scriptTag = `<script id="initialPayload" type="application/json">${safeJson}</script>\n</body>`;
-  return out.replace('</body>', scriptTag);
+  return {
+    statusCode: ssr.status || 200,
+    html: out.replace('</body>', scriptTag)
+  };
 }
 
 function sendCompressedOrRaw(req, res, statusCode, headers, buffer, ext) {
@@ -277,11 +320,12 @@ async function handleRequest(req, res) {
 
     try {
       const html = getIndexTemplate();
-      const out = Buffer.from(injectSeoAndPayload(html, cleanPath, medium), 'utf8');
+      const rendered = injectSeoAndPayload(html, cleanPath, medium);
+      const out = Buffer.from(rendered.html, 'utf8');
       sendCompressedOrRaw(
         req,
         res,
-        200,
+        rendered.statusCode,
         {
           'Content-Type': MIME_TYPES['.html'],
           'X-Content-Type-Options': 'nosniff',
