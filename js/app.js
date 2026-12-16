@@ -1,15 +1,19 @@
 import {
-  CLASSES,
-  getClassById,
-  getSubjectById,
-  getChapterById,
+  getCatalogClasses,
+  getCatalogClassById,
+  getCatalogSubjectById,
   getDatasetStats,
   buildSearchIndex,
   getFeaturedChapters,
+  ensureClassLoaded,
+  ensureHindiModuleLoaded,
+  getLoadedChapter,
   localizeClass,
   localizeSubject,
-  localizeChapter
-} from './data/index.js';
+  localizeCatalogChapter,
+  localizeLoadedChapter,
+  preloadAllForSearch
+} from './data/loader.js';
 
 const STORAGE_KEYS = {
   theme: 'sl_theme_v1',
@@ -69,11 +73,17 @@ const searchIndexes = {
   hi: null
 };
 
+function invalidateSearchIndexes() {
+  searchIndexes.en = null;
+  searchIndexes.hi = null;
+}
+
 function getActiveSearchIndex() {
   if (state.medium === 'hi') {
     if (!searchIndexes.hi) searchIndexes.hi = buildSearchIndex('hi');
     return searchIndexes.hi;
   }
+  if (!searchIndexes.en) searchIndexes.en = buildSearchIndex('en');
   return searchIndexes.en;
 }
 
@@ -185,7 +195,6 @@ function updateStaticChromeLanguage() {
         <div class="footer-brand">
           <div class="brand-name">School Learners</div>
           <p>कक्षा 6 से 10 तक के विद्यार्थियों के लिए स्पष्ट चरणबद्ध NCERT समाधान, अध्याय सारांश, प्रमुख सूत्र और अभ्यास क्विज़। स्व-अध्ययन व बोर्ड परीक्षा की तैयारी के लिए निर्मित।</p>
-          <p class="footer-contact-inline">ईमेल: <a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></p>
         </div>
         <div class="footer-links">
           <h3>कक्षाएं</h3>
@@ -213,7 +222,6 @@ function updateStaticChromeLanguage() {
             <li><a href="/about">हमारे बारे में (About Us)</a></li>
             <li><a href="/contact">संपर्क करें (Contact Us)</a></li>
             <li><a href="/privacy-policy">गोपनीयता नीति (Privacy Policy)</a></li>
-            <li><a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></li>
           </ul>
         </div>
       `
@@ -221,7 +229,6 @@ function updateStaticChromeLanguage() {
         <div class="footer-brand">
           <div class="brand-name">School Learners</div>
           <p>Clear, step-by-step NCERT Solutions, chapter summaries, key formulas, and practice quizzes for Classes 6 to 10. Built for focused self-study and exam preparation.</p>
-          <p class="footer-contact-inline">Email: <a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></p>
         </div>
         <div class="footer-links">
           <h3>Classes</h3>
@@ -249,7 +256,6 @@ function updateStaticChromeLanguage() {
             <li><a href="/about">About Us</a></li>
             <li><a href="/contact">Contact Us</a></li>
             <li><a href="/privacy-policy">Privacy Policy</a></li>
-            <li><a href="mailto:schoollearners07@gmail.com">schoollearners07@gmail.com</a></li>
           </ul>
         </div>
       `;
@@ -489,7 +495,7 @@ function render() {
   }
 
   if (route.view === 'class') {
-    const rawCls = getClassById(route.classId);
+    const rawCls = getCatalogClassById(route.classId);
     if (!rawCls) return redirectHome();
     const cls = localizeClass(rawCls, state.medium);
     updatePageSeo({
@@ -506,8 +512,8 @@ function render() {
   }
 
   if (route.view === 'subject') {
-    const rawCls = getClassById(route.classId);
-    const rawSubj = getSubjectById(route.classId, route.subjectId);
+    const rawCls = getCatalogClassById(route.classId);
+    const rawSubj = getCatalogSubjectById(route.classId, route.subjectId);
     if (!rawCls || !rawSubj) return redirectHome();
     const cls = localizeClass(rawCls, state.medium);
     const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
@@ -526,24 +532,79 @@ function render() {
   }
 
   if (route.view === 'chapter') {
-    const rawCls = getClassById(route.classId);
-    const rawSubj = getSubjectById(route.classId, route.subjectId);
-    const rawCh = getChapterById(route.classId, route.subjectId, route.chapterId);
-    if (!rawCls || !rawSubj || !rawCh) return redirectHome();
-    const cls = localizeClass(rawCls, state.medium);
-    const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
-    const ch = localizeChapter(rawCls.id, rawSubj.id, rawCh, state.medium);
+    const catCls = getCatalogClassById(route.classId);
+    const catSubj = getCatalogSubjectById(route.classId, route.subjectId);
+    const catCh = catSubj?.chapters.find((c) => c.id === route.chapterId);
+    if (!catCls || !catSubj || !catCh) return redirectHome();
+
+    const cls = localizeClass(catCls, state.medium);
+    const subj = localizeSubject(catCls.id, catSubj, state.medium);
+    const previewCh = localizeCatalogChapter(catCls.id, catSubj.id, catCh, state.medium);
+
     updatePageSeo({
-      title: `${ch.title} (${cls.name} ${subj.name}) — School Learners`,
-      description: `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} (${ch.title}): ${ch.summary}`,
-      canonicalPath: `/class/${cls.id}/${subj.id}/${ch.id}`,
+      title: `${previewCh.title} (${cls.name} ${subj.name}) — School Learners`,
+      description: `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${previewCh.number} (${previewCh.title}): ${previewCh.summary}`,
+      canonicalPath: `/class/${cls.id}/${subj.id}/${previewCh.id}`,
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
         { name: cls.name, path: `/class/${cls.id}` },
         { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
-        { name: `${tx('Chapter', 'अध्याय')} ${ch.number}: ${ch.title}`, path: `/class/${cls.id}/${subj.id}/${ch.id}` }
+        { name: `${tx('Chapter', 'अध्याय')} ${previewCh.number}: ${previewCh.title}`, path: `/class/${cls.id}/${subj.id}/${previewCh.id}` }
       ]
     });
+
+    const rawCh = getLoadedChapter(route.classId, route.subjectId, route.chapterId);
+    if (!rawCh) {
+      app.innerHTML = `
+        <div class="container">
+          <div class="loading-state">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <p>${tx(`Loading ${cls.name} ${subj.name} — Ch ${previewCh.number}: ${previewCh.title}...`, `${cls.name} ${subj.name} — अध्याय ${previewCh.number} लोड हो रहा है...`)}</p>
+          </div>
+        </div>
+      `;
+      Promise.all([
+        ensureClassLoaded(route.classId),
+        state.medium === 'hi' ? ensureHindiModuleLoaded(route.classId, route.subjectId) : Promise.resolve(null)
+      ])
+        .then(() => {
+          invalidateSearchIndexes();
+          const latest = parseRoute();
+          if (latest.view === 'chapter' && latest.classId === route.classId && latest.subjectId === route.subjectId && latest.chapterId === route.chapterId) {
+            render();
+          }
+        })
+        .catch(() => {
+          app.innerHTML = `
+            <div class="container">
+              <div class="loading-state">
+                <p>${tx('Network is slow or unavailable. Please tap Retry to load this chapter.', 'नेटवर्क धीमा है। अध्याय लोड करने के लिए पुनः प्रयास करें दबाएं।')}</p>
+                <button type="button" class="btn btn-primary" id="retryChapterBtn">${tx('Retry', 'पुनः प्रयास करें')}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('retryChapterBtn')?.addEventListener('click', () => render());
+        });
+      return;
+    }
+
+    if (state.medium === 'hi' && route.classId === '6' && route.subjectId === 'social' && !localizeLoadedChapter(route.classId, route.subjectId, rawCh, 'hi').isTranslated) {
+      app.innerHTML = `
+        <div class="container">
+          <div class="loading-state">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <p>हिंदी माध्यम सामग्री लोड हो रही है...</p>
+          </div>
+        </div>
+      `;
+      ensureHindiModuleLoaded(route.classId, route.subjectId).then(() => {
+        invalidateSearchIndexes();
+        render();
+      });
+      return;
+    }
+
+    const ch = localizeLoadedChapter(catCls.id, catSubj.id, rawCh, state.medium);
     app.innerHTML = renderChapterView(cls, subj, ch);
     attachChapterEvents(cls, subj, ch);
   }
@@ -837,7 +898,7 @@ function renderExplorerPanel(rawCls) {
             <div class="explorer-chapter-links">
               ${subj.chapters
                 .map((rawCh) => {
-                  const ch = localizeChapter(cls.id, subj.id, rawCh, state.medium);
+                  const ch = localizeCatalogChapter(cls.id, subj.id, rawCh, state.medium);
                   return `
                   <a href="/class/${cls.id}/${subj.id}/${ch.id}" class="explorer-ch-pill" title="${escapeHtml(ch.title)}">
                     ${chWord} ${ch.number}: ${escapeHtml(ch.title)}
@@ -859,9 +920,9 @@ function renderHome() {
   const completedCount = state.completedChapters.size;
   const pct = stats.chaptersCount ? Math.round((completedCount / stats.chaptersCount) * 100) : 0;
   const featured = getFeaturedChapters();
-  const activeExplorerCls = getClassById(state.explorerClassId) || CLASSES[CLASSES.length - 1];
+  const activeExplorerCls = getCatalogClassById(state.explorerClassId) || getCatalogClasses()[getCatalogClasses().length - 1];
   const hi = state.medium === 'hi';
-  const cls10Subjects = (getClassById('10')?.subjects || []).map((s) => localizeSubject('10', s, state.medium));
+  const cls10Subjects = (getCatalogClassById('10')?.subjects || []).map((s) => localizeSubject('10', s, state.medium));
 
   return `
     <section class="hero">
@@ -908,7 +969,7 @@ function renderHome() {
           <form class="quick-finder-box" id="quickFinderForm">
             <div class="quick-finder-row">
               <select class="finder-select" id="finderClassSelect" aria-label="${tx('Select CBSE Class', 'कक्षा चुनें')}">
-                ${CLASSES.map((c) => {
+                ${getCatalogClasses().map((c) => {
                   const lc = localizeClass(c, state.medium);
                   return `<option value="${lc.id}" ${lc.id === '10' ? 'selected' : ''}>${escapeHtml(lc.name)}</option>`;
                 }).join('')}
@@ -995,7 +1056,7 @@ function renderHome() {
       </div>
       <div class="explorer-shell">
         <div class="explorer-tabs" role="tablist" aria-label="${tx('Select Class to Explore', 'कक्षा चुनें')}">
-          ${CLASSES.map((rawCls) => {
+          ${getCatalogClasses().map((rawCls) => {
             const cls = localizeClass(rawCls, state.medium);
             return `
             <button type="button" class="explorer-tab ${cls.id === activeExplorerCls.id ? 'active' : ''}" data-explorer-class="${cls.id}" role="tab" aria-selected="${cls.id === activeExplorerCls.id}">
@@ -1018,7 +1079,7 @@ function renderHome() {
         </div>
       </div>
       <div class="classes-grid">
-        ${CLASSES.map((rawCls) => {
+        ${getCatalogClasses().map((rawCls) => {
           const cls = localizeClass(rawCls, state.medium);
           const chCount = cls.subjects.reduce((acc, s) => acc + s.chapters.length, 0);
           return `
@@ -1048,7 +1109,7 @@ function renderHome() {
           .map(({ cls: rawCls, subj: rawSubj, ch: rawCh }) => {
             const cls = localizeClass(rawCls, state.medium);
             const subj = localizeSubject(rawCls.id, rawSubj, state.medium);
-            const ch = localizeChapter(rawCls.id, rawSubj.id, rawCh, state.medium);
+            const ch = localizeCatalogChapter(rawCls.id, rawSubj.id, rawCh, state.medium);
             const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
             return `
               <a href="/class/${cls.id}/${subj.id}/${ch.id}" class="chapter-preview-card">
@@ -1166,7 +1227,7 @@ function attachHomeEvents() {
   const finderSubjectSelect = document.getElementById('finderSubjectSelect');
   if (finderClassSelect && finderSubjectSelect) {
     finderClassSelect.addEventListener('change', () => {
-      const cls = getClassById(finderClassSelect.value);
+      const cls = getCatalogClassById(finderClassSelect.value);
       if (!cls) return;
       const prev = finderSubjectSelect.value;
       finderSubjectSelect.innerHTML = cls.subjects
@@ -1200,7 +1261,7 @@ function attachHomeEvents() {
   document.querySelectorAll('[data-explorer-class]').forEach((tab) => {
     tab.addEventListener('click', () => {
       state.explorerClassId = tab.dataset.explorerClass;
-      const cls = getClassById(state.explorerClassId);
+      const cls = getCatalogClassById(state.explorerClassId);
       const panel = document.getElementById('explorerPanel');
       if (cls && panel) {
         document.querySelectorAll('[data-explorer-class]').forEach((t) => {
@@ -1215,7 +1276,7 @@ function attachHomeEvents() {
 }
 
 function renderResourceView(topic) {
-  const classes10To6 = [...CLASSES].reverse().map((c) => localizeClass(c, state.medium));
+  const classes10To6 = [...getCatalogClasses()].reverse().map((c) => localizeClass(c, state.medium));
   const topics = getResourceTopics();
 
   return `
@@ -1336,7 +1397,7 @@ function renderClassView(cls) {
                   ${subj.chapters
                     .slice(0, 3)
                     .map((rawCh) => {
-                      const ch = localizeChapter(cls.id, subj.id, rawCh, state.medium);
+                      const ch = localizeCatalogChapter(cls.id, subj.id, rawCh, state.medium);
                       return `<li>• ${chWord} ${ch.number}: ${escapeHtml(ch.title)}</li>`;
                     })
                     .join('')}
@@ -1373,13 +1434,13 @@ function renderSubjectView(cls, subj) {
       <div class="quick-chapters-grid">
         ${subj.chapters
           .map((rawCh) => {
-            const ch = localizeChapter(cls.id, subj.id, rawCh, state.medium);
+            const ch = localizeCatalogChapter(cls.id, subj.id, rawCh, state.medium);
             const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
             return `
               <a href="/class/${cls.id}/${subj.id}/${ch.id}" class="chapter-preview-card">
                 <div class="tag-row">
                   <span class="pill-tag primary">${tx('Chapter', 'अध्याय')} ${ch.number}</span>
-                  <span class="pill-tag">${ch.questions.length} ${tx('Q&As', 'प्रश्न-उत्तर')}</span>
+                  <span class="pill-tag">${ch.questionsCount ?? ch.questions?.length ?? 0} ${tx('Q&As', 'प्रश्न-उत्तर')}</span>
                   ${done ? `<span class="pill-tag success">${tx('✓ Completed', '✓ पूर्ण')}</span>` : ''}
                 </div>
                 <h3>${escapeHtml(ch.title)}</h3>
@@ -1425,8 +1486,8 @@ function renderChapterView(cls, subj, ch) {
   const idx = subj.chapters.findIndex((c) => c.id === ch.id);
   const prevRaw = idx > 0 ? subj.chapters[idx - 1] : null;
   const nextRaw = idx < subj.chapters.length - 1 ? subj.chapters[idx + 1] : null;
-  const prevCh = prevRaw ? localizeChapter(cls.id, subj.id, prevRaw, state.medium) : null;
-  const nextCh = nextRaw ? localizeChapter(cls.id, subj.id, nextRaw, state.medium) : null;
+  const prevCh = prevRaw ? localizeCatalogChapter(cls.id, subj.id, prevRaw, state.medium) : null;
+  const nextCh = nextRaw ? localizeCatalogChapter(cls.id, subj.id, nextRaw, state.medium) : null;
   const exerciseGroups = groupChapterQuestions(ch.questions || []);
   const chWord = tx('Ch', 'अध्याय');
   const qUnit = tx('Q', 'प्र.');
@@ -1482,7 +1543,7 @@ function renderChapterView(cls, subj, ch) {
           <div class="sidebar-chapter-list">
             ${subj.chapters
               .map((rawItem) => {
-                const item = localizeChapter(cls.id, subj.id, rawItem, state.medium);
+                const item = localizeCatalogChapter(cls.id, subj.id, rawItem, state.medium);
                 const active = item.id === ch.id;
                 const done = state.completedChapters.has(chapterKey(cls.id, subj.id, item.id));
                 return `
@@ -1999,6 +2060,8 @@ function attachChapterEvents(cls, subj, ch) {
 }
 
 /* Search Modal Logic */
+let fullSearchLoaded = false;
+
 function openSearchModal(initialQuery = '') {
   const modal = document.getElementById('searchModal');
   const input = document.getElementById('globalSearchInput');
@@ -2009,6 +2072,16 @@ function openSearchModal(initialQuery = '') {
   input.value = initialQuery;
   renderSearchResults(initialQuery);
   setTimeout(() => input.focus(), 20);
+
+  if (!fullSearchLoaded) {
+    preloadAllForSearch(state.medium).then(() => {
+      fullSearchLoaded = true;
+      invalidateSearchIndexes();
+      if (!modal.hidden) {
+        renderSearchResults(input.value);
+      }
+    });
+  }
 }
 
 function closeSearchModal() {
