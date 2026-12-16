@@ -537,50 +537,171 @@ export const class6Data = {
           id: 'ch7',
           number: 7,
           title: 'India’s Cultural Roots',
-          summary: 'Exploring ancient spiritual and philosophical streams—the Vedas and Upanishads, Buddhism, Jainism, and rich folk and tribal traditions—that shaped India’s respect for truth and nature.',
+          summary: 'Exploring ancient spiritual and philosophical streams—the Vedas and Upanishads, Vedanta, Yoga, Buddhism, Jainism, and folk & tribal traditions—that shaped India’s cultural roots.',
           formulas: [
             '4 Vedas: Rigveda, Yajurveda, Samaveda, Atharvaveda ("Ekam sat vipra bahudha vadanti")',
-            'Buddhism (Siddhartha Gautama / Buddha): Ahimsa, Four Noble Truths, Eightfold Path',
-            'Jainism (Vardhamana Mahavira): Ahimsa (non-violence), Anekantavada, Aparigraha'
+            '1st Millennium BCE Schools: Vedanta, Buddhism (Siddhartha Gautama), Jainism (Mahavira), Yoga',
+            'Jain Core Principles: Ahimsa (non-violence), Aparigraha (detachment), Anekantavada (many aspects of truth)'
           ],
           questions: [
             {
-              id: 'c6-ss-7-q1',
-              exercise: 'NCERT Exercise • Q1',
-              question: 'What are the Vedas and Upanishads, and what key message did they teach?',
-              concept: 'India’s oldest oral compositions evolved into deep philosophical enquiry.',
+              id: 'c6-ss-7-bq1',
+              exercise: 'The Big Questions (Page 105) • Q1',
+              question: 'What are the Vedas? What is their message?',
               steps: [
-                { title: 'The Four Vedas', text: 'Composed in Sanskrit (beginning with the Rigveda), the Vedas contain hymns to nature deities and emphasise "Truth is one, though sages call it by many names".' },
-                { title: 'The Upanishads', text: 'Later philosophical dialogues asked questions about the universe, the soul (Atman), and inner realisation ("Vasudhaiva Kutumbakam" — the world is one family).' }
+                { title: 'The Four Vedas', text: 'There are four Vedas: the Rig Veda, the Yajur Veda, the Sama Veda, and the Atharva Veda.' },
+                { title: 'Composers & Deities', text: 'They consist of thousands of hymns, poems, and songs composed by rishis (male sages) and rishikas (female sages), dedicated to deities like Indra, Agni, Varuna, Sarasvati, and many more.' },
+                { title: 'Core Message', text: 'Besides spiritual knowledge, they convey the message that truth is divine and unity should prevail among individuals.' }
               ],
-              answer: 'The Vedas are ancient Sanskrit hymns celebrating truth and nature, while the Upanishads explore deeper philosophy about the soul, universe, and human unity.'
+              answer: 'The Vedas are ancient sacred texts (Rig, Yajur, Sama, and Atharva Veda) containing hymns composed by rishis and rishikas; their message is that truth is divine and unity should prevail among individuals.'
+            },
+            {
+              id: 'c6-ss-7-bq2',
+              exercise: 'The Big Questions (Page 105) • Q2',
+              question: 'What new schools of thought emerged in India in the 1st millennium BCE? What are their core principles?',
+              steps: [
+                { title: '(i) Vedanta', text: 'Emphasizes that everything in the universe—humans, nature, plants, and animals—originates from one ultimate reality called Brahman.' },
+                { title: '(ii) Buddhism', text: 'Founded by Buddha, this philosophy is based on the belief that practicing ahimsa and inner discipline can eliminate human suffering.' },
+                { title: '(iii) Jainism', text: 'Founded by Mahavira, it emphasizes the interconnectedness and interdependence of all living beings and advocates detachment from material possessions.' },
+                { title: '(iv) Yoga', text: 'Aims to achieve the realization of Brahman in one’s consciousness through practices like meditation, physical postures, and breathing techniques.' }
+              ],
+              answer: 'The major schools that emerged in the 1st millennium BCE are Vedanta (everything originates from Brahman), Buddhism (ahimsa and inner discipline end suffering), Jainism (interdependence of all beings and detachment), and Yoga (realization through meditation, postures, and breath).'
+            },
+            {
+              id: 'c6-ss-7-bq3',
+              exercise: 'The Big Questions (Page 105) • Q3',
+              question: 'What is the contribution of folk and tribal traditions to Indian culture?',
+              steps: [
+                { title: 'Sacred Nature Worship', text: 'Folk traditions worship natural elements such as mountains, rivers, trees, plants, and animals, considering them sacred.' },
+                { title: 'Tribal Roots in Hinduism', text: 'Tribal communities have their own deities, concepts, legends, and rituals, many of which later became integral parts of Hinduism (for instance, Lord Jagannath and several forms of mother goddesses were originally tribal deities).' }
+              ],
+              answer: 'Folk and tribal beliefs immensely enriched Indian culture through the sacred worship of nature (mountains, rivers, trees, animals) and by contributing deities, legends, and rituals—such as Lord Jagannath and mother goddesses—into wider Indian traditions.'
+            },
+            {
+              id: 'c6-ss-7-le1',
+              exercise: "Let's Explore (Page 115) • Q1",
+              question: 'Discuss the way the Buddha is depicted in the relief panel.',
+              steps: [
+                { title: 'Posture & Halo', text: 'He is shown in a standing posture, surrounded by his disciples, with a halo around his head and using hand gestures to impart his wisdom.' },
+                { title: 'Disciples’ Reverence', text: 'The disciples are portrayed with folded hands, bowing in reverence as they attentively absorb the teachings of their master; some are shown holding offerings as a mark of respect.' }
+              ],
+              answer: 'The panel depicts Buddha standing with a halo around his head, using hand gestures to teach, while his disciples bow with folded hands and offerings in deep reverence.'
+            },
+            {
+              id: 'c6-ss-7-le2',
+              exercise: "Let's Explore (Page 115) • Q2",
+              question: 'Can you name some states of India or some other countries where Buddhism is a major religion even today?',
+              steps: [
+                { title: 'Regions in India', text: 'Tripura, Mizoram, Sikkim, West Bengal, Maharashtra, Arunachal Pradesh, and Ladakh (Union Territory).' },
+                { title: 'Countries Worldwide', text: 'Sri Lanka, Bhutan, Myanmar, Thailand, Cambodia, Laos, Japan, Vietnam, and Taiwan.' }
+              ],
+              answer: 'In India: Tripura, Mizoram, Sikkim, West Bengal, Maharashtra, Arunachal Pradesh, and Ladakh. Countries: Sri Lanka, Bhutan, Myanmar, Thailand, Cambodia, Laos, Japan, Vietnam, and Taiwan.'
+            },
+            {
+              id: 'c6-ss-7-le3',
+              exercise: "Let's Explore (Page 118) • Q1",
+              question: 'Observe the Jain temple panel (New Delhi). What is striking about it? What messages does it carry?',
+              steps: [
+                { title: 'Striking Imagery', text: 'It portrays a lioness and a deer (predator and prey in the wild) drinking peacefully from the same vessel; it also shows a cub feeding on milk from a cow and a calf feeding from the lioness.' },
+                { title: 'Core Message', text: 'All creatures can live in peace and harmony regardless of their roles in nature, reflecting the interconnection and interdependence of all living beings and a life free from violence.' }
+              ],
+              answer: 'Strikingly, a lioness and deer drink from the same vessel while a cub and calf nurse across species—conveying that all creatures are interconnected and can live in peace, harmony, and non-violence.'
+            },
+            {
+              id: 'c6-ss-7-q1',
+              exercise: 'Questions, Activities & Projects (Page 123) • Q1',
+              question: 'If you were Nachiketa, what questions would you like to ask Yama? Write them down in 100–150 words.',
+              steps: [
+                { title: '(i)–(iii) Life, Death & Soul', text: '(i) How can one overcome the fear of death? (ii) How can one achieve freedom from the cycle of birth and death? (iii) What happens to the soul after the death of an individual?' },
+                { title: '(iv)–(v) Detachment & Salvation', text: '(iv) How can one detach oneself from the material world? (v) What disciplines should one follow to attain salvation?' },
+                { title: '(vi)–(vii) Afterlife & Karma', text: '(vi) Do heaven and hell exist? (vii) Does the soul have to suffer the consequences of bad karma?' }
+              ],
+              answer: 'If I were Nachiketa, I would ask Yama how to overcome the fear of death, achieve freedom from the cycle of birth and death, what happens to the soul after death, how to detach from material things, what disciplines lead to salvation, whether heaven and hell exist, and how bad karma affects the soul.'
             },
             {
               id: 'c6-ss-7-q2',
-              exercise: 'NCERT Exercise • Q2',
-              question: 'State two core teachings each of Buddhism and Jainism.',
-              concept: 'Both traditions arose in the 6th century BCE questioning rituals and emphasising ethical living.',
+              exercise: 'Questions, Activities & Projects (Page 123) • Q2',
+              question: 'Explain a few central ideas of Buddhism. Briefly comment upon them.',
               steps: [
-                { title: 'Buddhism (Gautama Buddha)', text: 'Taught that ignorance and craving cause suffering, and peace comes through non-violence (ahimsa), compassion, and the Middle Path of mindful living.' },
-                { title: 'Jainism (Mahavira)', text: 'Taught strict non-violence towards all living beings (ahimsa), truthfulness, non-possessiveness (aparigraha), and respect for multiple viewpoints (anekantavada).' }
+                { title: '(i) Root of Suffering', text: 'Ignorance and attachment are the root causes of human suffering.' },
+                { title: '(ii) Inner Discipline & Ahimsa', text: 'The practice of sincere inner discipline and non-violence is essential for enlightenment.' },
+                { title: '(iii) Purity of the Soul', text: 'Purity of the soul can only be achieved through truthfulness and by following dharma.' },
+                { title: '(iv) Self-Conquest', text: 'Conquering oneself is more difficult than defeating a thousand men on a battlefield a thousand times.' }
               ],
-              answer: 'Buddhism teaches overcoming craving through compassion and the Middle Path; Jainism stresses strict ahimsa (non-violence), non-possessiveness, and respect for many viewpoints.'
+              answer: 'Buddhism’s central ideas are: ignorance and attachment cause suffering; inner discipline and non-violence lead to enlightenment; true purity comes through truthfulness and dharma; and conquering oneself is greater than conquering armies.'
             },
             {
               id: 'c6-ss-7-q3',
-              exercise: 'NCERT Exercise • Q3',
-              question: 'How have tribal traditions enriched India’s cultural roots?',
-              concept: 'Tribal and classical traditions constantly exchanged ideas over centuries.',
+              exercise: 'Questions, Activities & Projects (Page 123) • Q3',
+              question: 'Discuss in class the quotation of the Buddha which begins with “Not by water is one made pure, though many people may bathe here [in sacred rivers]” to make sure that its meaning has been understood by all.',
               steps: [
-                { title: 'Reverence for Nature', text: 'Tribal communities revere sacred groves, hills, rivers, and animals, fostering sustainable coexistence with forests.' },
-                { title: 'Living Cultural Exchange', text: 'Many folk deities and art forms became integral to wider Indian traditions (for example, Lord Jagannath’s worship in Puri has tribal origins).' }
+                { title: 'Meaning of the Quotation', text: 'People often engage in external rituals, such as bathing in sacred rivers, to purify their souls and rid themselves of past karmas.' },
+                { title: 'True Internal Purity', text: 'The Buddha teaches that true internal purity cannot come from water alone—it is achieved only through truthfulness, righteousness, and following dharma.' }
               ],
-              answer: 'Tribal traditions deepened India’s respect for sacred forests and nature and contributed deities, stories, and art to mainstream Indian culture.'
+              answer: 'This quotation highlights that bathing in sacred rivers alone cannot purify the soul; true internal purity comes only through truthfulness, righteousness, and following dharma.'
+            },
+            {
+              id: 'c6-ss-7-q4',
+              exercise: 'Questions, Activities & Projects (Page 123) • Q4',
+              question: 'Explain a few central ideas of Jainism. Briefly comment upon them.',
+              steps: [
+                { title: '(i) Ahimsa', text: 'Refraining from physical violence against any person or animal and even avoiding ill feelings towards anyone.' },
+                { title: '(ii) Aparigraha', text: 'Detachment from material possessions and limiting oneself to only what is truly necessary in life.' },
+                { title: '(iii) Anekantavada', text: 'Truth has many aspects and cannot be fully described by any single statement.' },
+                { title: '(iv) Interdependence of All Creatures', text: 'All living beings are interconnected and dependent on each other; they cannot survive without mutual support.' }
+              ],
+              answer: 'Central ideas of Jainism include Ahimsa (non-violence in action and thought), Aparigraha (detachment from possessions), Anekantavada (truth has many aspects), and the interdependence of all living creatures.'
+            },
+            {
+              id: 'c6-ss-7-q5',
+              exercise: 'Questions, Activities & Projects (Page 123) • Q5',
+              question: 'Consider and discuss in class André Béteille’s thought (see page 122).',
+              steps: [
+                { title: 'Mutual Cultural Influence', text: 'André Béteille observed that castes, tribes, and Hinduism have significantly influenced one another, mutually contributing to the formation of Indian culture.' },
+                { title: 'Two-Way Exchange', text: 'While many believe tribal religions were shaped by Hinduism, he pointed out that Hinduism itself has been influenced by tribal religions both during its early development and throughout its evolution.' }
+              ],
+              answer: 'André Béteille observed that Indian culture grew through mutual exchange: not only did Hinduism influence tribal religions, but tribal religions also deeply shaped Hinduism throughout its development.'
+            },
+            {
+              id: 'c6-ss-7-q6',
+              exercise: 'Questions, Activities & Projects (Page 123) • Q6',
+              question: 'Make a list of popular gods and goddesses in your region and the festivals they are associated with.',
+              steps: [
+                { title: 'Lord Shiva / Goddess Durga / Sun Deity', text: 'Lord Shiva → Maha Shivratri | Goddess Durga → Durga Puja, Navratri | Sun Deity → Chhath Puja.' },
+                { title: 'Lord Krishna / Lord Ganesha', text: 'Lord Krishna → Janmashtami | Lord Ganesha → Ganesh Chaturthi.' },
+                { title: 'Goddess Lakshmi / Goddess Saraswati / Lord Rama', text: 'Goddess Lakshmi → Diwali | Goddess Saraswati → Vasant Panchami | Lord Rama → Ram Navami.' }
+              ],
+              answer: 'Shiva (Maha Shivratri), Durga (Durga Puja/Navratri), Sun Deity (Chhath Puja), Krishna (Janmashtami), Ganesha (Ganesh Chaturthi), Lakshmi (Diwali), Saraswati (Vasant Panchami), and Rama (Ram Navami).'
+            },
+            {
+              id: 'c6-ss-7-q7',
+              exercise: 'Questions, Activities & Projects (Page 123) • Q7',
+              question: 'As a class activity, list two or three tribal groups from your region or State. Document some of their art and belief systems.',
+              steps: [
+                { title: 'Bhil Tribe', text: 'Art: Famous for wall paintings with geometrical patterns depicting mythology and festivals. Belief System: Great respect for nature, ancestor worship, and animism.' },
+                { title: 'Santhal Tribe', text: 'Art: Use bright colours to depict harvest festivals, nature, and tribal life. Belief System: Deep love and compassion for Mother Nature, with rituals for agricultural prosperity.' }
+              ],
+              answer: 'Bhil Tribe (famous for geometric mythological wall paintings; reverence for nature and ancestors) and Santhal Tribe (bright harvest/nature paintings; deep devotion to Mother Nature and agricultural rituals).'
+            },
+            {
+              id: 'c6-ss-7-q8',
+              exercise: 'Questions, Activities & Projects (Page 123) • True or False',
+              question: 'State whether the following 7 statements (Page 123) are True or False.',
+              steps: [
+                { title: '1. The Vedic hymns were written on palm-leaf manuscripts.', text: 'False (they were composed and transmitted orally before being written down later).' },
+                { title: '2. The Vedas are India’s oldest texts.', text: 'True.' },
+                { title: '3. The Vedic statement "ekam sat viprā bahudhā vadanti" reflects a belief in the unity of cosmic powers.', text: 'False (per textbook answer key — it reflects that truth/reality is one though sages call it by many names).' },
+                { title: '4. Buddhism is older than the Vedas.', text: 'False (the Vedas are much older than Buddhism).' },
+                { title: '5. Jainism emerged as a branch of Buddhism.', text: 'False (Jainism and Buddhism developed as distinct traditions).' },
+                { title: '6. Both Buddhism and Jainism advocated for peaceful coexistence and the avoidance of harm to all living beings.', text: 'True.' },
+                { title: '7. Tribal belief systems are limited to belief in spirits and minor deities.', text: 'False.' }
+              ],
+              answer: '1. False | 2. True | 3. False | 4. False | 5. False | 6. True | 7. False'
             }
           ],
           quiz: [
             { q: 'Under which tree at Bodh Gaya did Siddhartha Gautama attain enlightenment?', options: ['Banyan tree', 'Peepal (Bodhi) tree', 'Neem tree', 'Sal tree'], correct: 1, explanation: 'He became the Buddha under the Bodhi (peepal) tree at Bodh Gaya.' },
-            { q: 'Which principle means "non-violence towards every living creature" in both Jainism and Buddhism?', options: ['Aparigraha', 'Ahimsa', 'Anekantavada', 'Satya'], correct: 1, explanation: 'Ahimsa means non-violence in thought, word, and action.' }
+            { q: 'Which Jain principle states that truth has many aspects and cannot be described by a single statement?', options: ['Aparigraha', 'Ahimsa', 'Anekantavada', 'Brahman'], correct: 2, explanation: 'Anekantavada means truth has multiple aspects or viewpoints.' }
           ]
         },
         {
