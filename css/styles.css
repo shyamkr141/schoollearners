@@ -2677,20 +2677,25 @@ button {
   .explorer-shell {
     padding: 14px 12px;
   }
-  .explorer-tabs {
+  #cbse-explorer .explorer-tabs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 4px;
     overflow: visible;
     padding-bottom: 12px;
   }
-  .explorer-tab {
-    padding: 7px 1px;
+  #cbse-explorer .explorer-tabs .explorer-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 7px 2px;
     font-size: 0.68rem;
     letter-spacing: -0.02em;
     text-align: center;
     white-space: nowrap;
     min-width: 0;
+    overflow: hidden;
   }
   .explorer-ch-pill {
     white-space: normal;
