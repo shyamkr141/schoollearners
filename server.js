@@ -18,6 +18,9 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon'
 };
 
@@ -236,10 +239,11 @@ async function handleRequest(req, res) {
     if (!err && stats.isFile() && cleanPath !== '/') {
       const ext = path.extname(filePath).toLowerCase();
       const isVersioned = /\bv=/.test(rawQuery);
+      const isStaticImage = ext === '.jpg' || ext === '.jpeg' || ext === '.png' || ext === '.webp' || ext === '.svg';
       const cacheControl =
         ext === '.html'
           ? 'no-cache, must-revalidate'
-          : isVersioned
+          : isVersioned || isStaticImage
           ? 'public, max-age=604800, immutable'
           : 'no-cache, must-revalidate';
 

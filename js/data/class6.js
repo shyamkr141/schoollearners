@@ -540,9 +540,125 @@ export const class6Data = {
           summary: 'Exploring ancient spiritual and philosophical streams—the Vedas and Upanishads, Vedanta, Yoga, Buddhism, Jainism, and folk & tribal traditions—that shaped India’s cultural roots.',
           formulas: [
             '4 Vedas: Rigveda, Yajurveda, Samaveda, Atharvaveda ("Ekam sat vipra bahudha vadanti")',
-            '1st Millennium BCE Schools: Vedanta, Buddhism (Siddhartha Gautama), Jainism (Mahavira), Yoga',
+            '1st Millennium BCE Schools: Vedanta, Buddhism (Siddhartha Gautama), Jainism (Mahavira), Yoga, Charvaka',
             'Jain Core Principles: Ahimsa (non-violence), Aparigraha (detachment), Anekantavada (many aspects of truth)'
           ],
+          notes: {
+            openingQuote: {
+              text: '“That which cannot be stolen; that which cannot be confiscated by rulers; … that which is not a burden as it does not weigh anything; that which, though it is used, only grows every day — that is the greatest wealth of all, the wealth of true knowledge.”',
+              source: 'Subhāṣhita (Wise Saying) — NCERT Class 6 Chapter 7'
+            },
+            sections: [
+              {
+                title: '1. One Trunk, Many Branches (Cultural Heritage)',
+                image: {
+                  src: '/images/notes/c6-ss-ch7-banyan-roots.jpg',
+                  alt: 'Banyan tree diagram illustrating India’s Cultural Roots: Vedas, Indus-Sarasvati, and Tribal roots feeding Shared Core Dharma, Truth, Ahimsa',
+                  caption: 'Fig 1: Like an ancient banyan tree, India’s shared cultural trunk supports diverse traditions and schools of thought.'
+                },
+                points: [
+                  '**Banyan Tree Metaphor:** Indian culture is several millennia old — deep roots (ancient traditions) nurture one common trunk, from which many branches grow (**art, literature, science, medicine, governance, yoga, and schools of thought**).',
+                  '**Schools of Thought:** Groups of thinkers or spiritual seekers who share similar ideas about human life and the universe.',
+                  '**Deep Origins:** Some cultural roots go all the way back to the **Indus / Harappan / Sindhu-Sarasvatī civilisation**.'
+                ]
+              },
+              {
+                title: '2. The Vedas & Vedic Society',
+                image: {
+                  src: '/images/notes/c6-ss-ch7-vedas-gurukul.jpg',
+                  alt: 'Ancient Indian Gurukul with a rishi and rishika teaching students by a river with sacred fire and palm-leaf scrolls',
+                  caption: 'Fig 2: Vedic hymns composed by rishis and rishikas were passed down orally across generations.'
+                },
+                points: [
+                  '**Meaning & Four Vedas:** *"Veda"* comes from the Sanskrit root **vid** (knowledge). The four Vedas are **Ṛig Veda** (oldest), **Yajur Veda**, **Sāma Veda**, and **Atharva Veda**.',
+                  '**Oral Heritage:** Thousands of hymns composed in early Sanskrit in the **Sapta Sindhava** region by **rishis** (male sages) and **rishikas** (female sages) were memorised and passed down orally for **100–200 generations** (**UNESCO Intangible Heritage, 2008**).',
+                  '**Cosmic Order & Unity:** Deities like *Indra, Agni, Varuṇa, Sarasvatī,* and *Uṣhas* sustained **ṛitam** (truth and cosmic order). Famous teaching: **“ekam sat viprā bahudhā vadanti”** (*Truth is one; the wise call it by many names*).',
+                  '**Vedic Society:** Organised into clans called **janas** (e.g., *Bharatas, Purus, Kurus*) with rulers (**rājā**), assemblies (**sabhā** and **samiti**), and varied professions (farmers, weavers, potters, carpenters, healers, priests).'
+                ]
+              },
+              {
+                title: '3. Upanishads, Vedanta & Yoga',
+                points: [
+                  '**From Rituals to Inquiry:** Early Vedic prayers and **yajñas** (fire offerings to *Agni*) grew complex over time, leading thinkers to ask deeper inner questions in the **Upaniṣhads**.',
+                  '**Core Ideas:** Introduced **rebirth**, **karma** (actions and their results), **ātman** (immortal individual Self), and **brahman** (one divine essence behind everything — distinct from god Brahmā).',
+                  '**Vedanta & Yoga:** Key mantras **“aham brahmāsmi”** (*I am divine*) and **“tat tvam asi”** (*You are That*) express interconnectedness (**“sarve bhavantu sukhinaḥ”** — *May all beings be happy*). **Yoga** developed methods to realise *brahman* within; together these shaped **Hinduism**.',
+                  '**Famous Upanishadic Seekers:** **Śhvetaketu** learned from his father Rishi Uddālaka Āruṇi (banyan seed & clay analogy); **Nachiketa** questioned **Yama** (god of death) about the immortal *ātman*; rishika **Gārgī** debated Rishi Yājñavalkya on *brahman* in King Janaka’s court.'
+                ]
+              },
+              {
+                title: '4. Buddhism & Jainism (1st Millennium BCE)',
+                image: {
+                  src: '/images/notes/c6-ss-ch7-buddha-jainism.jpg',
+                  alt: 'Split textbook illustration: Siddhartha Gautama meditating under the Bodhi tree on the left, and a deer with a lioness resting peacefully on the right representing Ahimsa',
+                  caption: 'Fig 3: Both Buddhism and Jainism placed inner discipline and Ahimsa (non-violence) at the heart of life.'
+                },
+                points: [
+                  '**New Questioning Movements:** Around the 6th century BCE, Buddhism and Jainism emerged without accepting Vedic authority, focusing on ending suffering through personal ethics.',
+                  '**Buddhism (Siddhārtha Gautama, ~560 BCE):** Born in **Lumbini** (Nepal), left his palace at 29 after seeing old age, sickness, death, and an ascetic. Meditated under a **pipal tree at Bodh Gaya** (Bihar) to become the **Buddha** (*awakened one*).',
+                  '**Buddha’s Teachings:** Identified **avidyā (ignorance)** and **attachment** as causes of suffering; taught **ahimsa** (*non-hurting*) and inner purity; founded the **Sangha** (*bhikṣhus* & *bhikṣhuṇīs*). **Jātaka tales** (like the selfless **monkey-king** at Bharhut) share these values.',
+                  '**Jainism (Vardhamāna Mahāvīra, early 6th c. BCE):** Born near **Vaiśhālī** (Bihar), left home at 30, practised 12 years of discipline to become **Mahāvīra** (*great hero*). *Jain* comes from **jina** (*conqueror* of ignorance and attachment).',
+                  '**Three Jain Pillars:** **Ahimsa** (non-violence in action and thought), **Anekāntavāda** (*truth has many aspects*), and **Aparigraha** (*non-possession / detachment*), stressing that all living beings are interdependent (illustrated by the **Rohineya** story).',
+                  '**Monasteries & Caves:** Buddhist and Jain monks and nuns travelled widely and lived in rock-cut caves such as **Ellora Caves** (Maharashtra, 6th–10th centuries CE, shared by Hindu, Buddhist, and Jain caves).'
+                ]
+              },
+              {
+                title: '5. Chārvāka School & Shared Cultural Trunk',
+                points: [
+                  '**Chārvāka (Lokāyata) School:** An ancient materialist school believing only the physical world exists and there is no life after death. Though it faded over time, it shows India’s openness to diverse ideas.',
+                  '**Common Shared Roots:** Despite differences, Vedic, Buddhist, and Jain traditions shared **dharma**, **karma**, **rebirth**, mental discipline, and the goal of ending ignorance and suffering.'
+                ]
+              },
+              {
+                title: '6. Folk and Tribal Roots',
+                image: {
+                  src: '/images/notes/c6-ss-ch7-folk-tribal.jpg',
+                  alt: 'Indian folk and tribal art landscape showing sacred mountains, forest, winding river, Sun and Moon, and people celebrating around a sacred tree',
+                  caption: 'Fig 4: Folk and tribal traditions revere mountains, forests, rivers, and trees as sacred, enriching Indian culture.'
+                },
+                points: [
+                  '**Oral & Community Traditions:** Alongside texts, India’s culture was shaped by **folk** (common people) and **tribal** (*janjāti*) oral traditions. A **tribe** is a close-knit clan sharing common descent, language, culture, and no private property.',
+                  '**Scale (2011 Census):** India officially had **705 tribes** (~**104 million people**). Old 19th-century biased labels like *"primitive"* have been discarded.',
+                  '**Sacred Nature & Deities:** Mountains, rivers, trees, and animals are held sacred—e.g., **Toda** tribals (Nilgiris) revere 30+ mountain peaks; Arunachal tribes worship **Donyipolo** (Sun-Moon); central India worships **Khandoba**; **Munda & Santhal** tribes worship **Singbonga**.',
+                  '**Two-Way Exchange:** Deities like **Lord Jagannath** (Puri) and mother-goddesses have tribal origins, while tribes adopted Hindu epics (*Rāmāyaṇa* & *Mahābhārata*). Sociologist **André Béteille** emphasised this lifelong **mutual enrichment**.'
+                ]
+              }
+            ],
+            comparisonTable: {
+              title: 'Quick Comparison: Major Schools of Thought',
+              headers: ['Feature', 'Vedic / Vedanta', 'Buddhism', 'Jainism'],
+              rows: [
+                ['Founder / Source', 'Rishis & Rishikas (Vedas, Upanishads)', 'Siddhārtha Gautama (The Buddha)', 'Vardhamāna Mahāvīra (and earlier Tīrthaṅkaras)'],
+                ['View on Vedas', 'Accepts authority of the Vedas', 'Does not accept Vedic authority', 'Does not accept Vedic authority'],
+                ['Core Principles', 'Ṛitam, Brahman & Ātman, Karma, Yoga', 'End avidyā & attachment, Ahimsa, Inner discipline', 'Ahimsa, Anekāntavāda, Aparigraha'],
+                ['Key Terms / Places', 'Sapta Sindhava, Sabhā-Samiti, Tat Tvam Asi', 'Bodh Gaya, Sangha, Jātaka Tales', 'Vaiśhālī, Jina, Interdependence']
+              ]
+            },
+            timeline: [
+              '5th–2nd Millennium BCE: Ṛig Veda hymns composed in Sapta Sindhava & transmitted orally',
+              'Early 1st Millennium BCE: Upaniṣhads, Vedanta, and Yoga take shape',
+              'c. 560 BCE / Early 6th c. BCE: Births of Siddhārtha Gautama (Lumbini) & Mahāvīra (Vaiśhālī)',
+              '6th–10th Centuries CE: Hindu, Buddhist & Jain rock-cut caves carved at Ellora',
+              '2008 CE: UNESCO recognises Vedic chanting as Intangible Heritage of Humanity'
+            ],
+            glossary: [
+              { term: 'Veda (vid)', meaning: 'Knowledge; India’s four oldest sacred texts (Ṛig, Yajur, Sāma, Atharva).' },
+              { term: 'Ṛitam', meaning: 'Truth and cosmic order in human life and the universe.' },
+              { term: 'Ātman & Brahman', meaning: 'Individual immortal Self (ātman) and one supreme divine essence (brahman).' },
+              { term: 'Karma & Rebirth', meaning: 'Law of actions and their results, linked to taking birth again and again.' },
+              { term: 'Ahimsa', meaning: 'Non-violence and non-hurting in both action and thought.' },
+              { term: 'Anekāntavāda', meaning: 'Jain principle that truth has many sides and viewpoints.' },
+              { term: 'Aparigraha', meaning: 'Non-possession; limiting oneself to what is truly needed.' },
+              { term: 'Sangha', meaning: 'Buddhist community of monks (bhikṣhus) and nuns (bhikṣhuṇīs).' },
+              { term: 'Tribe (Janjāti)', meaning: 'Close-knit community sharing descent, language, culture, and reverence for nature.' },
+              { term: 'Chārvāka (Lokāyata)', meaning: 'Ancient materialist school believing only the physical world exists.' }
+            ],
+            takeaways: [
+              'The Vedas, India’s earliest texts, gave rise to Vedanta and Yoga.',
+              'Buddhism and Jainism departed from Vedic authority and highlighted ahimsa, inner discipline, and ending ignorance.',
+              'Across different schools, shared values like dharma, karma, and overcoming suffering form one common trunk.',
+              'Folk and tribal traditions regard nature as sacred and continuously enriched wider Indian culture.'
+            ]
+          },
           questions: [
             {
               id: 'c6-ss-7-bq1',

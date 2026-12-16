@@ -77,6 +77,22 @@ function extractStepsText(steps = []) {
     .join(' ');
 }
 
+function extractNotesText(notes) {
+  if (!notes) return '';
+  const parts = [notes.openingQuote?.text, ...(notes.timeline || []), ...(notes.takeaways || [])];
+  for (const s of notes.sections || []) {
+    parts.push(s.title, ...(s.points || []));
+  }
+  if (notes.comparisonTable) {
+    parts.push(notes.comparisonTable.title, ...(notes.comparisonTable.headers || []));
+    for (const r of notes.comparisonTable.rows || []) parts.push(...r);
+  }
+  for (const g of notes.glossary || []) {
+    parts.push(g.term, g.meaning);
+  }
+  return parts.filter(Boolean).join(' ');
+}
+
 function extractQuestionSearchText(q) {
   const partsText = (q.parts || [])
     .map((p) => `${p.label || ''} ${p.title || ''} ${extractStepsText(p.steps)} ${p.result || ''}`)
@@ -164,6 +180,7 @@ function localizeChapterObj(ch, medium = 'en') {
     title: chHi.title || ch.title,
     summary: chHi.summary || ch.summary,
     formulas: chHi.formulas || ch.formulas,
+    notes: chHi.notes || ch.notes || null,
     questions,
     quiz: Array.isArray(chHi.quiz) && chHi.quiz.length ? chHi.quiz : ch.quiz,
     isTranslated: true
@@ -194,7 +211,7 @@ function buildIndexForMedium(medium) {
           title: `${chPrefix} ${ch.number}: ${ch.title}`,
           subtitle: `${cls.name} • ${subj.name} — ${ch.summary}`,
           route,
-          searchText: `${rawCls.name} ${clsHi.name} ${rawSubj.name} ${subjHi.name} ${rawCh.title} ${chHi.title} ${rawCh.summary} ${chHi.summary} ${(rawCh.formulas || []).join(' ')} ${(chHi.formulas || []).join(' ')}`.toLowerCase()
+          searchText: `${rawCls.name} ${clsHi.name} ${rawSubj.name} ${subjHi.name} ${rawCh.title} ${chHi.title} ${rawCh.summary} ${chHi.summary} ${(rawCh.formulas || []).join(' ')} ${(chHi.formulas || []).join(' ')} ${extractNotesText(rawCh.notes)} ${extractNotesText(chHi.notes)}`.toLowerCase()
         });
 
         const hiQMap = new Map((chHi.questions || []).map((qh) => [qh.id, qh]));
@@ -257,6 +274,7 @@ async function seedMySqlSchemaAndData(connPool) {
       title VARCHAR(255) NOT NULL,
       summary TEXT NOT NULL,
       formulas_json LONGTEXT NOT NULL,
+      notes_json LONGTEXT NULL,
       questions_json LONGTEXT NOT NULL,
       quiz_json LONGTEXT NOT NULL,
       hi_json LONGTEXT NULL,
@@ -274,6 +292,11 @@ async function seedMySqlSchemaAndData(connPool) {
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
+
+  const [notesCols] = await connPool.query("SHOW COLUMNS FROM chapters LIKE 'notes_json'");
+  if (!notesCols.length) {
+    await connPool.query('ALTER TABLE chapters ADD COLUMN notes_json LONGTEXT NULL AFTER formulas_json');
+  }
 
   const [countRows] = await connPool.query('SELECT COUNT(*) AS cnt FROM chapters');
   const existingCount = Number(countRows[0]?.cnt || 0);
@@ -300,9 +323,9 @@ async function seedMySqlSchemaAndData(connPool) {
 
         for (const ch of subj.chapters) {
           await connPool.query(
-            `INSERT INTO chapters (class_id, subject_id, id, number, title, summary, formulas_json, questions_json, quiz_json, hi_json)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-             ON DUPLICATE KEY UPDATE number=VALUES(number), title=VALUES(title), summary=VALUES(summary), formulas_json=VALUES(formulas_json), questions_json=VALUES(questions_json), quiz_json=VALUES(quiz_json), hi_json=VALUES(hi_json)`,
+            `INSERT INTO chapters (class_id, subject_id, id, number, title, summary, formulas_json, notes_json, questions_json, quiz_json, hi_json)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE number=VALUES(number), title=VALUES(title), summary=VALUES(summary), formulas_json=VALUES(formulas_json), notes_json=VALUES(notes_json), questions_json=VALUES(questions_json), quiz_json=VALUES(quiz_json), hi_json=VALUES(hi_json)`,
             [
               cls.id,
               subj.id,
@@ -311,6 +334,7 @@ async function seedMySqlSchemaAndData(connPool) {
               ch.title,
               ch.summary,
               JSON.stringify(ch.formulas || []),
+              ch.notes ? JSON.stringify(ch.notes) : null,
               JSON.stringify(ch.questions || []),
               JSON.stringify(ch.quiz || []),
               ch.hiData ? JSON.stringify(ch.hiData) : null
@@ -321,6 +345,22 @@ async function seedMySqlSchemaAndData(connPool) {
     }
     console.log('MySQL seed complete!');
   } else {
+    // Sync structured notes from JS modules into existing DB rows when newly added/updated
+    for (const cls of store.classes) {
+      for (const subj of cls.subjects) {
+        for (const ch of subj.chapters) {
+          if (ch.notes) {
+            const notesJson = JSON.stringify(ch.notes);
+            const formulasJson = JSON.stringify(ch.formulas || []);
+            await connPool.query(
+              'UPDATE chapters SET formulas_json = ?, notes_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (notes_json IS NULL OR notes_json != ?)',
+              [formulasJson, notesJson, cls.id, subj.id, ch.id, notesJson]
+            );
+          }
+        }
+      }
+    }
+
     // Load classes, subjects, chapters directly from MySQL into RAM cache
     const [clsRows] = await connPool.query('SELECT * FROM classes ORDER BY sort_order ASC, CAST(id AS UNSIGNED) ASC');
     const [subjRows] = await connPool.query('SELECT * FROM subjects ORDER BY sort_order ASC');
@@ -367,6 +407,7 @@ async function seedMySqlSchemaAndData(connPool) {
           title: ch.title,
           summary: ch.summary,
           formulas: JSON.parse(ch.formulas_json || '[]'),
+          notes: ch.notes_json ? JSON.parse(ch.notes_json) : null,
           questions: JSON.parse(ch.questions_json || '[]'),
           quiz: JSON.parse(ch.quiz_json || '[]'),
           hiData: ch.hi_json ? JSON.parse(ch.hi_json) : null

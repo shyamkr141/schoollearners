@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=20';
+} from './data/loader.js?v=21';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -1833,21 +1833,141 @@ function renderSolutionsTab(cls, subj, ch) {
   `;
 }
 
+function formatNoteInline(str) {
+  return escapeHtml(str)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
 function renderNotesTab(ch) {
+  const n = ch.notes;
+  if (!n) {
+    return `
+      <div class="notes-grid">
+        <div class="note-box">
+          <h3>${tx('Chapter Overview', 'अध्याय सारांश')}</h3>
+          <p style="margin:0;">${escapeHtml(ch.summary)}</p>
+        </div>
+        <div class="note-box">
+          <h3>${tx('Key Formulas, Concepts & Facts', 'प्रमुख सूत्र, अवधारणाएं और तथ्य')}</h3>
+          <ul class="formula-list">
+            ${(ch.formulas || [])
+              .map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`)
+              .join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
   return `
     <div class="notes-grid">
+      ${
+        n.openingQuote?.text
+          ? `<blockquote class="note-quote-box">
+              <p>${escapeHtml(n.openingQuote.text)}</p>
+              ${n.openingQuote.source ? `<footer>— ${escapeHtml(n.openingQuote.source)}</footer>` : ''}
+            </blockquote>`
+          : ''
+      }
+
       <div class="note-box">
         <h3>${tx('Chapter Overview', 'अध्याय सारांश')}</h3>
         <p style="margin:0;">${escapeHtml(ch.summary)}</p>
       </div>
-      <div class="note-box">
-        <h3>${tx('Key Formulas, Concepts & Facts', 'प्रमुख सूत्र, अवधारणाएं और तथ्य')}</h3>
-        <ul class="formula-list">
-          ${(ch.formulas || [])
-            .map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`)
-            .join('')}
-        </ul>
-      </div>
+
+      ${(n.sections || [])
+        .map(
+          (sec) => `
+          <section class="note-box note-section-box">
+            <h3>${escapeHtml(sec.title)}</h3>
+            ${
+              sec.image?.src
+                ? `<figure class="note-figure">
+                    <img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt || sec.title)}" loading="lazy" decoding="async" />
+                    ${sec.image.caption ? `<figcaption>${escapeHtml(sec.image.caption)}</figcaption>` : ''}
+                  </figure>`
+                : ''
+            }
+            <ul class="note-bullets">
+              ${(sec.points || []).map((pt) => `<li>${formatNoteInline(pt)}</li>`).join('')}
+            </ul>
+          </section>
+        `
+        )
+        .join('')}
+
+      ${
+        n.comparisonTable?.rows?.length
+          ? `<div class="note-box">
+              <h3>${escapeHtml(n.comparisonTable.title || tx('Quick Comparison', 'त्वरित तुलना'))}</h3>
+              <div class="table-scroll-wrap">
+                <table class="note-table">
+                  <thead>
+                    <tr>
+                      ${(n.comparisonTable.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${n.comparisonTable.rows
+                      .map(
+                        (row) => `
+                        <tr>
+                          ${row.map((cell, idx) => (idx === 0 ? `<th>${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`)).join('')}
+                        </tr>
+                      `
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`
+          : ''
+      }
+
+      ${
+        (n.timeline || []).length
+          ? `<div class="note-box">
+              <h3>${tx('Important Dates & Milestones', 'महत्वपूर्ण तिथियाँ और पड़ाव')}</h3>
+              <ul class="formula-list">
+                ${n.timeline
+                  .map((item) => `<li class="formula-item"><span class="formula-code">${escapeHtml(item)}</span></li>`)
+                  .join('')}
+              </ul>
+            </div>`
+          : ''
+      }
+
+      ${
+        (n.glossary || []).length
+          ? `<div class="note-box">
+              <h3>${tx('Key Terms & Glossary', 'प्रमुख शब्द और शब्दावली')}</h3>
+              <div class="glossary-grid">
+                ${n.glossary
+                  .map(
+                    (g) => `
+                    <div class="glossary-item">
+                      <strong>${escapeHtml(g.term)}</strong>
+                      <p>${escapeHtml(g.meaning)}</p>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : ''
+      }
+
+      ${
+        (n.takeaways || []).length
+          ? `<div class="note-box note-takeaways-box">
+              <h3>${tx('Quick Revision Recap (Before We Move On…)', 'त्वरित पुनरावृत्ति सारांश')}</h3>
+              <ul class="note-bullets">
+                ${n.takeaways.map((t) => `<li>${formatNoteInline(t)}</li>`).join('')}
+              </ul>
+            </div>`
+          : ''
+      }
     </div>
   `;
 }
@@ -1957,9 +2077,10 @@ function attachChapterEvents(cls, subj, ch) {
   const printBtn = document.getElementById('printChapterBtn');
   if (printBtn) {
     printBtn.addEventListener('click', () => {
-      ch.questions.forEach((q) => state.openSolutions.add(q.id));
-      state.activeTab = 'solutions';
-      render();
+      if (state.activeTab === 'solutions') {
+        ch.questions.forEach((q) => state.openSolutions.add(q.id));
+        render();
+      }
       setTimeout(() => window.print(), 50);
     });
   }
@@ -2279,6 +2400,11 @@ function init() {
     window.scrollTo(0, 0);
     render();
   });
+
+  const initialTab = new URLSearchParams(window.location.search).get('tab');
+  if (initialTab === 'notes' || initialTab === 'quiz' || initialTab === 'solutions') {
+    state.activeTab = initialTab;
+  }
 
   render();
 
