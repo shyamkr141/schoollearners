@@ -1208,7 +1208,7 @@ function renderChapterView(cls, subj, ch) {
             </div>
 
             ${
-              state.activeTab === 'solutions'
+              state.activeTab === 'solutions' && !isSocialSubject(subj)
                 ? `<button type="button" class="btn" id="expandAllBtn">${tx('Expand / Collapse All', 'सभी खोलें / बंद करें')}</button>`
                 : ''
             }
@@ -1412,11 +1412,15 @@ function renderSolutionsTab(cls, subj, ch) {
                       </button>
                     </div>
                     <h3 class="qa-question-text">${escapeHtml(label)}. ${escapeHtml(q.question)}</h3>
-                    <div class="qa-toggle-row">
-                      <button type="button" class="toggle-solution-btn" data-toggle-qid="${escapeHtml(q.id)}" data-social="${isSocial ? '1' : '0'}" aria-expanded="${isOpen}">
-                        ${isOpen ? hideBtnText : showBtnText}
-                      </button>
-                    </div>
+                    ${
+                      isSocial
+                        ? ''
+                        : `<div class="qa-toggle-row">
+                            <button type="button" class="toggle-solution-btn" data-toggle-qid="${escapeHtml(q.id)}" data-social="0" aria-expanded="${isOpen}">
+                              ${isOpen ? hideBtnText : showBtnText}
+                            </button>
+                          </div>`
+                    }
                   </div>
                   <div class="qa-solution-body" ${isOpen ? '' : 'hidden'}>
                     ${renderSolutionBody(q, subj)}

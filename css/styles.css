@@ -1613,6 +1613,10 @@ button {
   gap: 14px;
 }
 
+.qa-solution-body[hidden] {
+  display: none;
+}
+
 .solution-concept-box {
   background: var(--brand-orange-soft);
   border: 1px solid color-mix(in srgb, var(--brand-orange) 28%, transparent);
