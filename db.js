@@ -361,9 +361,10 @@ async function seedMySqlSchemaAndData(connPool) {
           if (ch.notes) {
             const notesJson = JSON.stringify(ch.notes);
             const formulasJson = JSON.stringify(ch.formulas || []);
+            const quizJson = JSON.stringify(ch.quiz || []);
             await connPool.query(
-              'UPDATE chapters SET formulas_json = ?, notes_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (notes_json IS NULL OR notes_json != ?)',
-              [formulasJson, notesJson, cls.id, subj.id, ch.id, notesJson]
+              'UPDATE chapters SET formulas_json = ?, notes_json = ?, quiz_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (notes_json IS NULL OR notes_json != ? OR quiz_json != ?)',
+              [formulasJson, notesJson, quizJson, cls.id, subj.id, ch.id, notesJson, quizJson]
             );
           }
         }
