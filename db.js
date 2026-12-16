@@ -81,7 +81,16 @@ function extractNotesText(notes) {
   if (!notes) return '';
   const parts = [notes.openingQuote?.text, ...(notes.timeline || []), ...(notes.takeaways || [])];
   for (const s of notes.sections || []) {
-    parts.push(s.title, ...(s.points || []));
+    parts.push(s.title, s.intro, s.definition?.term, s.definition?.text, ...(s.points || []));
+    if (s.reviseBox) parts.push(s.reviseBox.question, s.reviseBox.answer);
+    for (const sub of s.subsections || []) {
+      parts.push(sub.heading, ...(sub.points || []), sub.quote?.text);
+      if (sub.table) {
+        parts.push(...(sub.table.headers || []));
+        for (const r of sub.table.rows || []) parts.push(...r);
+      }
+      for (const st of sub.miniStories || []) parts.push(st.title, st.text);
+    }
   }
   if (notes.comparisonTable) {
     parts.push(notes.comparisonTable.title, ...(notes.comparisonTable.headers || []));

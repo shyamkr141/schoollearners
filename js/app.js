@@ -1881,17 +1881,102 @@ function renderNotesTab(ch) {
           (sec) => `
           <section class="note-box note-section-box">
             <h3>${escapeHtml(sec.title)}</h3>
+            ${sec.intro ? `<p class="note-intro">${formatNoteInline(sec.intro)}</p>` : ''}
             ${
               sec.image?.src
                 ? `<figure class="note-figure">
-                    <img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt || sec.title)}" loading="lazy" decoding="async" />
+                    <img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt || sec.title)}" width="1100" height="619" loading="lazy" decoding="async" />
                     ${sec.image.caption ? `<figcaption>${escapeHtml(sec.image.caption)}</figcaption>` : ''}
                   </figure>`
                 : ''
             }
-            <ul class="note-bullets">
-              ${(sec.points || []).map((pt) => `<li>${formatNoteInline(pt)}</li>`).join('')}
-            </ul>
+            ${
+              sec.definition?.term
+                ? `<div class="note-def-box">
+                    <span class="note-def-badge">${tx('Definition', 'परिभाषा')}</span>
+                    <div><strong>${escapeHtml(sec.definition.term)}:</strong> ${formatNoteInline(sec.definition.text)}</div>
+                  </div>`
+                : ''
+            }
+            ${
+              (sec.points || []).length
+                ? `<ul class="note-bullets">
+                    ${sec.points.map((pt) => `<li>${formatNoteInline(pt)}</li>`).join('')}
+                  </ul>`
+                : ''
+            }
+            ${(sec.subsections || [])
+              .map(
+                (sub) => `
+                <div class="note-subsec">
+                  ${sub.heading ? `<h4>${escapeHtml(sub.heading)}</h4>` : ''}
+                  ${
+                    (sub.points || []).length
+                      ? `<ul class="note-bullets">
+                          ${sub.points.map((pt) => `<li>${formatNoteInline(pt)}</li>`).join('')}
+                        </ul>`
+                      : ''
+                  }
+                  ${
+                    sub.table?.rows?.length
+                      ? `<div class="table-scroll-wrap" style="margin-top:10px;">
+                          <table class="note-table">
+                            <thead>
+                              <tr>
+                                ${(sub.table.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join('')}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              ${sub.table.rows
+                                .map(
+                                  (row) => `
+                                  <tr>
+                                    ${row.map((cell, idx) => (idx === 0 ? `<th>${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`)).join('')}
+                                  </tr>
+                                `
+                                )
+                                .join('')}
+                            </tbody>
+                          </table>
+                        </div>`
+                      : ''
+                  }
+                  ${
+                    (sub.miniStories || []).length
+                      ? `<div class="note-stories-grid">
+                          ${sub.miniStories
+                            .map(
+                              (st) => `
+                              <div class="note-story-card">
+                                <strong>${escapeHtml(st.title)}</strong>
+                                <p>${formatNoteInline(st.text)}</p>
+                              </div>
+                            `
+                            )
+                            .join('')}
+                        </div>`
+                      : ''
+                  }
+                  ${
+                    sub.quote?.text
+                      ? `<blockquote class="note-quote-inline">
+                          <p>${escapeHtml(sub.quote.text)}</p>
+                          ${sub.quote.source ? `<footer>— ${escapeHtml(sub.quote.source)}</footer>` : ''}
+                        </blockquote>`
+                      : ''
+                  }
+                </div>
+              `
+              )
+              .join('')}
+            ${
+              sec.reviseBox?.question
+                ? `<div class="note-revise-box">
+                    <p class="note-revise-q">💡 ${formatNoteInline(sec.reviseBox.question)}</p>
+                    <p class="note-revise-a"><strong>${tx('Ans:', 'उत्तर:')}</strong> ${formatNoteInline(sec.reviseBox.answer)}</p>
+                  </div>`
+                : ''
+            }
           </section>
         `
         )

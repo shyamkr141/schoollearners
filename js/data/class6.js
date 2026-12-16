@@ -550,113 +550,271 @@ export const class6Data = {
             },
             sections: [
               {
-                title: '1. One Trunk, Many Branches (Cultural Heritage)',
+                title: '1. The Richness of Indian Culture',
+                intro: 'Indian culture is several thousand years old. Like a giant ancient banyan tree, it has deep shared roots, one strong trunk, and many colourful branches.',
                 image: {
                   src: '/images/notes/c6-ss-ch7-banyan-roots.jpg',
-                  alt: 'Banyan tree diagram illustrating India’s Cultural Roots: Vedas, Indus-Sarasvati, and Tribal roots feeding Shared Core Dharma, Truth, Ahimsa',
-                  caption: 'Fig 1: Like an ancient banyan tree, India’s shared cultural trunk supports diverse traditions and schools of thought.'
+                  alt: 'Banyan tree diagram illustrating India’s Cultural Roots',
+                  caption: 'Fig 1: India’s shared cultural trunk nourishes diverse branches like art, science, yoga, Buddhism, and Jainism.'
                 },
-                points: [
-                  '**Banyan Tree Metaphor:** Indian culture is several millennia old — deep roots (ancient traditions) nurture one common trunk, from which many branches grow (**art, literature, science, medicine, governance, yoga, and schools of thought**).',
-                  '**Schools of Thought:** Groups of thinkers or spiritual seekers who share similar ideas about human life and the universe.',
-                  '**Deep Origins:** Some cultural roots go all the way back to the **Indus / Harappan / Sindhu-Sarasvatī civilisation**.'
-                ]
+                subsections: [
+                  {
+                    heading: 'Roots, Trunk & Branches',
+                    points: [
+                      '**Deep Roots:** Shared ancient traditions, including early influences from the **Indus / Harappan / Sindhu-Sarasvatī Civilisation**.',
+                      '**One Common Trunk:** Core Indian values like **truth, dharma, karma, and respect for life**.',
+                      '**Many Branches:** Diverse expressions such as **art, literature, science, medicine, religion, governance, and martial arts**.'
+                    ]
+                  }
+                ],
+                definition: {
+                  term: 'Schools of Thought',
+                  text: 'Groups of thinkers or spiritual seekers who share similar ideas about human life, society, and the world.'
+                }
               },
               {
-                title: '2. The Vedas & Vedic Society',
+                title: '2. The Vedas and Vedic Culture',
+                intro: 'The Vedas are India’s oldest sacred texts and among the most ancient texts in the world. For centuries, they were preserved purely by word of mouth.',
                 image: {
                   src: '/images/notes/c6-ss-ch7-vedas-gurukul.jpg',
-                  alt: 'Ancient Indian Gurukul with a rishi and rishika teaching students by a river with sacred fire and palm-leaf scrolls',
-                  caption: 'Fig 2: Vedic hymns composed by rishis and rishikas were passed down orally across generations.'
+                  alt: 'Ancient Gurukul where a rishi and rishika teach students beside a river with sacred fire and palm-leaf scrolls',
+                  caption: 'Fig 2: Rishis and rishikas taught Vedic hymns orally in open-air learning centres long before they were written down.'
                 },
-                points: [
-                  '**Meaning & Four Vedas:** *"Veda"* comes from the Sanskrit root **vid** (knowledge). The four Vedas are **Ṛig Veda** (oldest), **Yajur Veda**, **Sāma Veda**, and **Atharva Veda**.',
-                  '**Oral Heritage:** Thousands of hymns composed in early Sanskrit in the **Sapta Sindhava** region by **rishis** (male sages) and **rishikas** (female sages) were memorised and passed down orally for **100–200 generations** (**UNESCO Intangible Heritage, 2008**).',
-                  '**Cosmic Order & Unity:** Deities like *Indra, Agni, Varuṇa, Sarasvatī,* and *Uṣhas* sustained **ṛitam** (truth and cosmic order). Famous teaching: **“ekam sat viprā bahudhā vadanti”** (*Truth is one; the wise call it by many names*).',
-                  '**Vedic Society:** Organised into clans called **janas** (e.g., *Bharatas, Purus, Kurus*) with rulers (**rājā**), assemblies (**sabhā** and **samiti**), and varied professions (farmers, weavers, potters, carpenters, healers, priests).'
-                ]
+                definition: {
+                  term: 'Veda (from Sanskrit "vid")',
+                  text: 'Means "knowledge" (related to vidyā). The Vedas contain thousands of hymns, prayers, poems, and songs.'
+                },
+                subsections: [
+                  {
+                    heading: 'The Four Vedas',
+                    table: {
+                      headers: ['No.', 'Veda', 'Key Focus'],
+                      rows: [
+                        ['1', 'Ṛig Veda', 'Oldest of all four Vedas; contains over a thousand hymns praising deities and cosmic order.'],
+                        ['2', 'Yajur Veda', 'Contains ritual formulas and prayers used during yajñas (sacred offerings).'],
+                        ['3', 'Sāma Veda', 'Musical chants and melodies derived mainly from Rigvedic hymns.'],
+                        ['4', 'Atharva Veda', 'Everyday hymns, healing practices, and practical wisdom.']
+                      ]
+                    }
+                  },
+                  {
+                    heading: 'How Were the Vedas Preserved?',
+                    points: [
+                      '**Oral Tradition:** Hymns were memorised and chanted across **100–200 generations** with almost no mistakes before ever being written down.',
+                      '**Where & When:** Composed in the **Sapta Sindhava** region (northwest Subcontinent). Scholars estimate the **Ṛig Veda** dates roughly between the **5th and 2nd millennium BCE**.',
+                      '**UNESCO Honour (2008):** Recognised Vedic chanting as a *“Masterpiece of the Oral and Intangible Heritage of Humanity.”*'
+                    ]
+                  },
+                  {
+                    heading: 'Rishis, Deities & Vedic Values',
+                    points: [
+                      '**Composers:** Composed in early **Sanskrit** by **rishis** (male sages) and **rishikas** (female sages).',
+                      '**Deities & Ṛitam:** Addressed to **Indra, Agni, Varuṇa, Mitra, Sarasvatī,** and **Uṣhas**, who sustained **ṛitam** (*truth and harmony in the cosmos*).',
+                      '**One Supreme Reality:** Early seers saw all deities as forms of one truth — **“ekam sat viprā bahudhā vadanti”** (*Reality is one; the wise call it by many names*).'
+                    ],
+                    quote: {
+                      text: '“Come together, speak together; common be your mind, may your thoughts agree… United be your purpose, united your heart!”',
+                      source: 'Final Mantras of the Ṛig Veda (Call for Unity)'
+                    }
+                  },
+                  {
+                    heading: 'Early Vedic Society',
+                    points: [
+                      '**Janas (Clans):** Organised into over 30 clans such as the **Bharatas, Purus, Kurus, Yadus,** and **Turvaśhas**.',
+                      '**Governance Clues:** Texts mention **rājā** (ruler/king) and collective assemblies called **sabhā** and **samiti**.',
+                      '**Occupations:** Farmers, weavers, potters, builders, carpenters, healers, dancers, barbers, and priests.'
+                    ]
+                  }
+                ],
+                reviseBox: {
+                  question: 'Quick Check: Who composed the Vedic hymns, and why did UNESCO honour Vedic chanting in 2008?',
+                  answer: 'Vedic hymns were composed orally in early Sanskrit by male sages (rishis) and female sages (rishikas). In 2008, UNESCO recognised Vedic chanting for its extraordinary oral preservation across 100–200 generations with minimal alterations.'
+                }
               },
               {
-                title: '3. Upanishads, Vedanta & Yoga',
-                points: [
-                  '**From Rituals to Inquiry:** Early Vedic prayers and **yajñas** (fire offerings to *Agni*) grew complex over time, leading thinkers to ask deeper inner questions in the **Upaniṣhads**.',
-                  '**Core Ideas:** Introduced **rebirth**, **karma** (actions and their results), **ātman** (immortal individual Self), and **brahman** (one divine essence behind everything — distinct from god Brahmā).',
-                  '**Vedanta & Yoga:** Key mantras **“aham brahmāsmi”** (*I am divine*) and **“tat tvam asi”** (*You are That*) express interconnectedness (**“sarve bhavantu sukhinaḥ”** — *May all beings be happy*). **Yoga** developed methods to realise *brahman* within; together these shaped **Hinduism**.',
-                  '**Famous Upanishadic Seekers:** **Śhvetaketu** learned from his father Rishi Uddālaka Āruṇi (banyan seed & clay analogy); **Nachiketa** questioned **Yama** (god of death) about the immortal *ātman*; rishika **Gārgī** debated Rishi Yājñavalkya on *brahman* in King Janaka’s court.'
+                title: '3. Vedic Schools, Upanishads & Yoga',
+                intro: 'Over time, Vedic rituals (yajñas) became more complex. Later thinkers shifted focus inward to explore deeper questions about the soul, universe, and truth.',
+                subsections: [
+                  {
+                    heading: 'Key Ideas of the Upanishads & Vedanta',
+                    points: [
+                      '**Yajña (Yagya):** Daily fire offerings (especially to **Agni**) and community rituals for wellbeing.',
+                      '**Karma & Rebirth:** The Upaniṣhads introduced **karma** (*our actions and their consequences*) and **rebirth** (*taking birth again and again*).',
+                      '**Brahman & Ātman:** **Vedanta** teaches that everything in the universe comes from one divine essence (**brahman**, distinct from god Brahmā), and the immortal soul inside every being (**ātman**) is one with it.',
+                      '**Famous Mantras & Yoga:** **“Aham brahmāsmi”** (*I am brahman*), **“Tat tvam asi”** (*You are That*), and the prayer **“Sarve bhavantu sukhinaḥ”** (*May all creatures be happy*). **Yoga** emerged to help realise *brahman* within; together these schools shaped **Hinduism**.'
+                    ]
+                  },
+                  {
+                    heading: '3 Famous Upanishadic Stories (Spirit of Questioning)',
+                    miniStories: [
+                      {
+                        title: '1. Śhvetaketu & the Banyan Seed (Chhāndogya Upaniṣhad)',
+                        text: 'When Śhvetaketu returned proud after 12 years at a gurukula, his father Rishi Uddālaka Āruṇi showed him that just as an invisible essence inside a tiny banyan seed grows a huge tree (and one clay makes many pots), invisible brahman underlies everything: “You are That, Śhvetaketu.”'
+                      },
+                      {
+                        title: '2. Nachiketa & Yama (Kaṭha Upaniṣhad)',
+                        text: 'Sent by his father to Yama (god of death), young Nachiketa persistently asked what happens after death. Pleased by his courage, Yama revealed that the ātman (Self) is neither born nor dies — it is immortal.'
+                      },
+                      {
+                        title: '3. Gārgī & Yājñavalkya (Bṛihadāraṇyaka Upaniṣhad)',
+                        text: 'At King Janaka’s philosophical debate, rishika Gārgī asked fearless questions about the universe until renowned sage Yājñavalkya explained how brahman makes rivers, seasons, and everything possible — showing women’s equal voice in inquiry.'
+                      }
+                    ]
+                  }
                 ]
               },
               {
                 title: '4. Buddhism & Jainism (1st Millennium BCE)',
+                intro: 'Around the 6th century BCE, new schools of thought arose that did not accept the authority of the Vedas. Instead, they focused on inner discipline, non-violence, and ending human suffering.',
                 image: {
                   src: '/images/notes/c6-ss-ch7-buddha-jainism.jpg',
-                  alt: 'Split textbook illustration: Siddhartha Gautama meditating under the Bodhi tree on the left, and a deer with a lioness resting peacefully on the right representing Ahimsa',
-                  caption: 'Fig 3: Both Buddhism and Jainism placed inner discipline and Ahimsa (non-violence) at the heart of life.'
+                  alt: 'Siddhartha Gautama meditating under the Bodhi tree on the left, and a deer with a lioness resting peacefully on the right',
+                  caption: 'Fig 3: Buddhism and Jainism both championed Ahimsa (non-violence), self-discipline, and compassion for all beings.'
                 },
-                points: [
-                  '**New Questioning Movements:** Around the 6th century BCE, Buddhism and Jainism emerged without accepting Vedic authority, focusing on ending suffering through personal ethics.',
-                  '**Buddhism (Siddhārtha Gautama, ~560 BCE):** Born in **Lumbini** (Nepal), left his palace at 29 after seeing old age, sickness, death, and an ascetic. Meditated under a **pipal tree at Bodh Gaya** (Bihar) to become the **Buddha** (*awakened one*).',
-                  '**Buddha’s Teachings:** Identified **avidyā (ignorance)** and **attachment** as causes of suffering; taught **ahimsa** (*non-hurting*) and inner purity; founded the **Sangha** (*bhikṣhus* & *bhikṣhuṇīs*). **Jātaka tales** (like the selfless **monkey-king** at Bharhut) share these values.',
-                  '**Jainism (Vardhamāna Mahāvīra, early 6th c. BCE):** Born near **Vaiśhālī** (Bihar), left home at 30, practised 12 years of discipline to become **Mahāvīra** (*great hero*). *Jain* comes from **jina** (*conqueror* of ignorance and attachment).',
-                  '**Three Jain Pillars:** **Ahimsa** (non-violence in action and thought), **Anekāntavāda** (*truth has many aspects*), and **Aparigraha** (*non-possession / detachment*), stressing that all living beings are interdependent (illustrated by the **Rohineya** story).',
-                  '**Monasteries & Caves:** Buddhist and Jain monks and nuns travelled widely and lived in rock-cut caves such as **Ellora Caves** (Maharashtra, 6th–10th centuries CE, shared by Hindu, Buddhist, and Jain caves).'
-                ]
+                subsections: [
+                  {
+                    heading: 'Buddhism — Life & Teachings of the Buddha',
+                    points: [
+                      '**Birth & Awakening:** Prince **Siddhārtha Gautama** (born ~**560 BCE** in **Lumbini**, Nepal) left palace life at age **29** after seeing an old man, a sick man, a dead body, and a calm ascetic.',
+                      '**Enlightenment:** After meditating under a **pipal tree at Bodh Gaya** (Bihar), he realised **avidyā (ignorance)** and **attachment** cause human suffering — becoming the **Buddha** (*the awakened one*).',
+                      '**Core Message:** Taught **ahimsa** (*non-hurting*) and sincere inner discipline over outward rituals.',
+                      '**The Sangha:** Founded a community of **bhikṣhus** (monks) and **bhikṣhuṇīs** (nuns) who spread his teachings across India and Asia.'
+                    ],
+                    quote: {
+                      text: '“Not by water is one made pure, though many people may bathe here [in sacred rivers]. But one is pure in whom truth and dharma reside. Conquering oneself is greater than conquering a thousand men on the battlefield a thousand times.”',
+                      source: 'Saying of the Buddha'
+                    }
+                  },
+                  {
+                    heading: 'Jainism — Mahāvīra & the Three Pillars',
+                    points: [
+                      '**Life of Mahāvīra:** Prince **Vardhamāna** (born early 6th century BCE near **Vaiśhālī**, Bihar) left home at **30**, practised 12 years of strict discipline, and attained supreme wisdom — becoming **Mahāvīra** (*great hero*).',
+                      '**Meaning of "Jain":** Comes from **jina** (*conqueror*) — conquering inner ignorance and attachment, not enemies.',
+                      '**Interdependence:** Jainism teaches that all living beings, even microscopic organisms, depend on one another and deserve kindness.'
+                    ],
+                    table: {
+                      headers: ['Core Principle', 'Meaning in Simple Words'],
+                      rows: [
+                        ['Ahimsa', 'Non-violence in action AND thought — never harming or hating any living creature.'],
+                        ['Anekāntavāda', '“Not just one aspect” — truth has many viewpoints; no single statement holds the entire truth.'],
+                        ['Aparigraha', 'Non-possession — detaching from material greed and keeping only what is truly needed.']
+                      ]
+                    }
+                  },
+                  {
+                    heading: 'Moral Stories & Rock-Cut Caves',
+                    miniStories: [
+                      {
+                        title: 'Buddhist Jātaka Tale: The Selfless Monkey-King (Bharhut)',
+                        text: 'Born as a monkey-king in a former life, the Buddha used his own body as a bridge across a river so his troop could escape a king’s soldiers. Moved by his sacrifice, the human king learned a ruler’s true duty.'
+                      },
+                      {
+                        title: 'Jain Story of Transformation: Rohineya',
+                        text: 'Rohineya, a clever burglar, remembered a few lines from Mahāvīra’s sermon, confessed his crimes, returned stolen wealth, and became a monk — showing everyone deserves a second chance through right thinking and action.'
+                      }
+                    ],
+                    points: [
+                      '**Monasteries & Caves:** Buddhist and Jain monks and nuns travelled widely and meditated in rock-cut caves such as the **Ellora Caves** (Maharashtra, 6th–10th centuries CE, home to Hindu, Buddhist, and Jain caves).'
+                    ]
+                  }
+                ],
+                reviseBox: {
+                  question: 'Quick Check: Name the three core teachings of Jainism and what "Jina" means.',
+                  answer: 'The three core teachings are Ahimsa (non-violence), Anekāntavāda (many-sided truth), and Aparigraha (non-possession). "Jina" means conqueror — one who conquers inner ignorance and attachments.'
+                }
               },
               {
                 title: '5. Chārvāka School & Shared Cultural Trunk',
-                points: [
-                  '**Chārvāka (Lokāyata) School:** An ancient materialist school believing only the physical world exists and there is no life after death. Though it faded over time, it shows India’s openness to diverse ideas.',
-                  '**Common Shared Roots:** Despite differences, Vedic, Buddhist, and Jain traditions shared **dharma**, **karma**, **rebirth**, mental discipline, and the goal of ending ignorance and suffering.'
+                intro: 'Ancient India encouraged open debate — even materialist philosophies existed alongside spiritual traditions.',
+                subsections: [
+                  {
+                    heading: 'Chārvāka (Lokāyata) & Common Ground',
+                    points: [
+                      '**Chārvāka School:** Taught that only the physical, material world exists and there is no life after death. Though it later faded, it proves people were free to choose their own worldview.',
+                      '**The Shared Trunk:** Despite differences, **Vedic, Buddhist, and Jain** traditions shared four big ideas: **dharma** (*duty/right conduct*), **karma**, **rebirth**, and **ending ignorance and suffering**.'
+                    ]
+                  }
                 ]
               },
               {
                 title: '6. Folk and Tribal Roots',
+                intro: 'India’s cultural roots are preserved not only in texts like the Vedas, but also in rich oral folk and tribal traditions passed down through daily life.',
                 image: {
                   src: '/images/notes/c6-ss-ch7-folk-tribal.jpg',
-                  alt: 'Indian folk and tribal art landscape showing sacred mountains, forest, winding river, Sun and Moon, and people celebrating around a sacred tree',
-                  caption: 'Fig 4: Folk and tribal traditions revere mountains, forests, rivers, and trees as sacred, enriching Indian culture.'
+                  alt: 'Indian folk and tribal art landscape showing sacred mountains, forest, river, Sun and Moon, and community celebration',
+                  caption: 'Fig 4: Folk and tribal communities hold mountains, forests, rivers, and trees sacred — deeply enriching Indian culture.'
                 },
-                points: [
-                  '**Oral & Community Traditions:** Alongside texts, India’s culture was shaped by **folk** (common people) and **tribal** (*janjāti*) oral traditions. A **tribe** is a close-knit clan sharing common descent, language, culture, and no private property.',
-                  '**Scale (2011 Census):** India officially had **705 tribes** (~**104 million people**). Old 19th-century biased labels like *"primitive"* have been discarded.',
-                  '**Sacred Nature & Deities:** Mountains, rivers, trees, and animals are held sacred—e.g., **Toda** tribals (Nilgiris) revere 30+ mountain peaks; Arunachal tribes worship **Donyipolo** (Sun-Moon); central India worships **Khandoba**; **Munda & Santhal** tribes worship **Singbonga**.',
-                  '**Two-Way Exchange:** Deities like **Lord Jagannath** (Puri) and mother-goddesses have tribal origins, while tribes adopted Hindu epics (*Rāmāyaṇa* & *Mahābhārata*). Sociologist **André Béteille** emphasised this lifelong **mutual enrichment**.'
-                ]
+                definition: {
+                  term: 'Tribe (Janjāti)',
+                  text: 'A close-knit group of families or clans sharing common descent, language, and culture, living under a chief with no private property. Ancient India simply called them forest or mountain janas.'
+                },
+                subsections: [
+                  {
+                    heading: 'Tribes in India & Changing Views',
+                    points: [
+                      '**2011 Census:** India officially recorded **705 tribes** with about **104 million people** (more than Australia and the UK combined).',
+                      '**Modern Respect:** Old 19th-century biased labels like *“primitive”* have been discarded as scholars recognised the depth of tribal knowledge and art.'
+                    ]
+                  },
+                  {
+                    heading: 'Sacred Nature & Two-Way Exchange',
+                    points: [
+                      '**Nature Worship:** Mountains, rivers, trees, animals, and sacred stones are seen as conscious and divine. For example, **Toda tribals** (Nilgiris, Tamil Nadu) revere over **30 mountain peaks** and avoid pointing fingers at them.',
+                      '**Mutual Enrichment:** Tribal deities like **Lord Jagannath** (Puri) and **mother-goddesses** entered Hinduism, while tribes adopted Hindu deities and created local versions of the **Rāmāyaṇa** and **Mahābhārata**.',
+                      '**André Béteille’s Insight:** The Indian sociologist highlighted that Hinduism shaped tribal beliefs, and tribal religions equally shaped Hinduism from its earliest phase.'
+                    ],
+                    table: {
+                      headers: ['Supreme Deity', 'Community / Region', 'Significance'],
+                      rows: [
+                        ['Donyipolo', 'Tribes of Arunachal Pradesh', 'Combined Sun and Moon form revered as supreme god.'],
+                        ['Khandoba', 'Parts of Central India', 'A higher divinity worshipped across regions.'],
+                        ['Singbonga', 'Munda & Santhal (Eastern India)', 'Supreme creator deity who created the whole world.']
+                      ]
+                    }
+                  }
+                ],
+                reviseBox: {
+                  question: 'Quick Check: How did folk/tribal traditions and Hinduism influence each other?',
+                  answer: 'Through continuous two-way exchange: deities like Lord Jagannath and mother-goddesses have tribal roots, while tribes created local versions of the Ramayana and Mahabharata — all grounded in shared reverence for sacred nature.'
+                }
               }
             ],
             comparisonTable: {
-              title: 'Quick Comparison: Major Schools of Thought',
+              title: 'Exam Revision Table: Vedic Tradition vs Buddhism vs Jainism',
               headers: ['Feature', 'Vedic / Vedanta', 'Buddhism', 'Jainism'],
               rows: [
-                ['Founder / Source', 'Rishis & Rishikas (Vedas, Upanishads)', 'Siddhārtha Gautama (The Buddha)', 'Vardhamāna Mahāvīra (and earlier Tīrthaṅkaras)'],
-                ['View on Vedas', 'Accepts authority of the Vedas', 'Does not accept Vedic authority', 'Does not accept Vedic authority'],
-                ['Core Principles', 'Ṛitam, Brahman & Ātman, Karma, Yoga', 'End avidyā & attachment, Ahimsa, Inner discipline', 'Ahimsa, Anekāntavāda, Aparigraha'],
-                ['Key Terms / Places', 'Sapta Sindhava, Sabhā-Samiti, Tat Tvam Asi', 'Bodh Gaya, Sangha, Jātaka Tales', 'Vaiśhālī, Jina, Interdependence']
+                ['Founder / Seers', 'Rishis & Rishikas (Vedas, Upanishads)', 'Siddhārtha Gautama (The Buddha)', 'Vardhamāna Mahāvīra'],
+                ['Vedic Authority', 'Accepts authority of the Vedas', 'Does not accept Vedic authority', 'Does not accept Vedic authority'],
+                ['Main Teachings', 'Ṛitam, Brahman & Ātman, Karma, Yoga', 'Overcome avidyā & attachment; Ahimsa & inner discipline', 'Ahimsa, Anekāntavāda, Aparigraha'],
+                ['Key Terms / Texts', '4 Vedas, Sabhā-Samiti, Tat Tvam Asi', 'Bodh Gaya, Sangha, Jātaka Tales', 'Vaiśhālī, Jina, Interdependence']
               ]
             },
             timeline: [
               '5th–2nd Millennium BCE: Ṛig Veda hymns composed in Sapta Sindhava & transmitted orally',
-              'Early 1st Millennium BCE: Upaniṣhads, Vedanta, and Yoga take shape',
-              'c. 560 BCE / Early 6th c. BCE: Births of Siddhārtha Gautama (Lumbini) & Mahāvīra (Vaiśhālī)',
-              '6th–10th Centuries CE: Hindu, Buddhist & Jain rock-cut caves carved at Ellora',
-              '2008 CE: UNESCO recognises Vedic chanting as Intangible Heritage of Humanity'
+              'Early 1st Millennium BCE: Upaniṣhads, Vedanta, and Yoga emerge from Vedic roots',
+              'c. 560 BCE / Early 6th c. BCE: Births of Siddhārtha Gautama (Lumbini) & Mahāvīra (near Vaiśhālī)',
+              '6th–10th Centuries CE: Rock-cut Hindu, Buddhist & Jain caves carved at Ellora (Maharashtra)',
+              '2008 CE: UNESCO recognises Vedic chanting as Intangible Cultural Heritage of Humanity'
             ],
             glossary: [
               { term: 'Veda (vid)', meaning: 'Knowledge; India’s four oldest sacred texts (Ṛig, Yajur, Sāma, Atharva).' },
               { term: 'Ṛitam', meaning: 'Truth and cosmic order in human life and the universe.' },
+              { term: 'Jana', meaning: 'Clan or social group in early Vedic society (e.g., Bharatas, Kurus).' },
               { term: 'Ātman & Brahman', meaning: 'Individual immortal Self (ātman) and one supreme divine essence (brahman).' },
-              { term: 'Karma & Rebirth', meaning: 'Law of actions and their results, linked to taking birth again and again.' },
+              { term: 'Karma & Rebirth', meaning: 'Actions and their results, linked to taking birth again and again.' },
+              { term: 'Ascetic', meaning: 'Someone who practises strict discipline to reach higher consciousness.' },
               { term: 'Ahimsa', meaning: 'Non-violence and non-hurting in both action and thought.' },
               { term: 'Anekāntavāda', meaning: 'Jain principle that truth has many sides and viewpoints.' },
               { term: 'Aparigraha', meaning: 'Non-possession; limiting oneself to what is truly needed.' },
               { term: 'Sangha', meaning: 'Buddhist community of monks (bhikṣhus) and nuns (bhikṣhuṇīs).' },
-              { term: 'Tribe (Janjāti)', meaning: 'Close-knit community sharing descent, language, culture, and reverence for nature.' },
-              { term: 'Chārvāka (Lokāyata)', meaning: 'Ancient materialist school believing only the physical world exists.' }
+              { term: 'Chārvāka (Lokāyata)', meaning: 'Ancient materialist school believing only the physical world exists.' },
+              { term: 'Tribe (Janjāti)', meaning: 'Close-knit community sharing descent, language, culture, and sacred bond with nature.' }
             ],
             takeaways: [
-              'The Vedas, India’s earliest texts, gave rise to Vedanta and Yoga.',
-              'Buddhism and Jainism departed from Vedic authority and highlighted ahimsa, inner discipline, and ending ignorance.',
-              'Across different schools, shared values like dharma, karma, and overcoming suffering form one common trunk.',
-              'Folk and tribal traditions regard nature as sacred and continuously enriched wider Indian culture.'
+              '**Vedas & Upanishads:** India’s earliest texts gave rise to Vedanta (*ātman = brahman*) and Yoga.',
+              '**Buddhism & Jainism:** Departed from Vedic authority and highlighted *ahimsa*, inner discipline, and ending ignorance.',
+              '**Shared Trunk:** Despite differences, all three traditions shared *dharma, karma, rebirth*, and overcoming suffering.',
+              '**Folk & Tribal Roots:** Sacred reverence for nature and continuous two-way cultural exchange enriched Indian civilisation.'
             ]
           },
           questions: [

@@ -1629,6 +1629,128 @@ button {
   border-bottom: none;
 }
 
+.note-intro {
+  margin: 0 0 12px;
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 0.96rem;
+}
+
+.note-def-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.note-def-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.note-subsec {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.note-subsec:first-of-type {
+  margin-top: 12px;
+}
+
+.note-subsec h4 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.note-quote-inline {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+}
+
+.note-quote-inline p {
+  margin: 0 0 4px;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.note-quote-inline footer {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.note-stories-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.note-story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.note-story-card strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.note-story-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.note-revise-box {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+}
+
+.note-revise-q {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--primary);
+}
+
+.note-revise-a {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
 @media (max-width: 720px) {
   .glossary-grid {
     grid-template-columns: 1fr;
