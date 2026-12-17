@@ -1,4 +1,9 @@
 const SITE_URL = 'https://schoollearners.in';
+const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-banner.jpg`;
+
+function getLastMod() {
+  return new Date().toISOString().slice(0, 10);
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -15,10 +20,10 @@ function formatNoteInline(str) {
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
-function breadcrumbLd(items) {
+function makeBreadcrumbNode(pageUrl, items) {
   return {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
     itemListElement: items.map((b, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
@@ -26,6 +31,95 @@ function breadcrumbLd(items) {
       item: `${SITE_URL}${b.path === '/' ? '/' : b.path}`
     }))
   };
+}
+
+function makeFaqNode(pageUrl, qaList) {
+  if (!qaList || !qaList.length) return null;
+  return {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: qaList.slice(0, 15).map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  };
+}
+
+function buildGraph({ path, type = 'WebPage', name, description, inLanguage = 'en-IN', image = DEFAULT_OG_IMAGE, crumbs, extraNodes = [] }) {
+  const cleanUrl = `${SITE_URL}${path === '/' ? '/' : path}`;
+  const lastMod = getLastMod();
+  const webPage = {
+    '@type': type,
+    '@id': `${cleanUrl}#webpage`,
+    url: cleanUrl,
+    name,
+    description,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    inLanguage,
+    datePublished: '2026-01-15',
+    dateModified: lastMod,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: image
+    },
+    ...(crumbs?.length ? { breadcrumb: { '@id': `${cleanUrl}#breadcrumb` } } : {})
+  };
+
+  const graph = [webPage];
+  if (crumbs?.length) graph.push(makeBreadcrumbNode(cleanUrl, crumbs));
+  for (const node of extraNodes) {
+    if (node) graph.push(node);
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph
+  };
+}
+
+function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes, medium = 'en') {
+  const chCount = (subj.chapters || []).length;
+  if (medium === 'hi') {
+    return [
+      {
+        question: `${cls.name} ${subj.name} की नवीनतम NCERT पाठ्यपुस्तक कौन सी है?`,
+        answer: `CBSE ${cls.name} ${subj.name} के लिए नवीनतम NCERT पाठ्यपुस्तक "${subj.book}" है, जिसमें कुल ${chCount} अध्याय शामिल हैं।`
+      },
+      {
+        question: `क्या ${cls.name} ${subj.name} के सभी ${chCount} अध्यायों के NCERT समाधान यहाँ निःशुल्क हैं?`,
+        answer: `हाँ, School Learners पर ${cls.name} ${subj.name} के सभी ${chCount} अध्यायों के ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर बिल्कुल मुफ्त उपलब्ध हैं।`
+      },
+      {
+        question: `क्या ${cls.name} ${subj.name} के नोट्स और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`,
+        answer: `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर अध्याय नोट्स और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
+      },
+      {
+        question: `${cls.name} ${subj.name} परीक्षा की तैयारी सबसे अच्छे तरीके से कैसे करें?`,
+        answer: `प्रत्येक अध्याय के NCERT प्रश्न-उत्तर हल करने के बाद संक्षिप्त रिवीजन नोट्स दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
+      }
+    ];
+  }
+  return [
+    {
+      question: `Which is the latest NCERT textbook for ${cls.name} ${subj.name}?`,
+      answer: `The latest CBSE-prescribed textbook for ${cls.name} ${subj.name} is ${subj.book}, covering ${chCount} chapters.`
+    },
+    {
+      question: `Are NCERT Solutions for all ${chCount} chapters of ${cls.name} ${subj.name} free on School Learners?`,
+      answer: `Yes, all ${chCount} chapters of ${cls.name} ${subj.name} with ${totalQuestions}+ step-by-step solved exercise and in-text questions are 100% free with no login required.`
+    },
+    {
+      question: `Do you also provide ${cls.name} ${subj.name} Revision Notes and Practice MCQs?`,
+      answer: `Yes, every chapter includes quick revision notes, key concepts/formulas${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
+    },
+    {
+      question: `Can I study ${cls.name} ${subj.name} NCERT Solutions in Hindi Medium as well?`,
+      answer: `Yes, use the EN / हिं switch in the header at any time to study in English or Hindi Medium across mobile and desktop.`
+    }
+  ];
 }
 
 function renderSsrGallery(items = [], cols = 3) {
@@ -153,6 +247,11 @@ function renderSsrSolutions(ch) {
   if (!qs.length) {
     return `<div class="empty-state">NCERT exercise solutions for this chapter are being updated.</div>`;
   }
+  const formulasHtml = (ch.formulas || []).length
+    ? `<section class="note-box"><h2>Key Concepts &amp; Formulas — ${escapeHtml(ch.title)}</h2><ul class="formula-list">${ch.formulas
+        .map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`)
+        .join('')}</ul></section>`
+    : '';
   return `
     <div class="qa-list">
       ${qs
@@ -164,21 +263,46 @@ function renderSsrSolutions(ch) {
               <h2 class="qa-question-text">${escapeHtml(q.question)}</h2>
             </div>
             <div class="qa-body">
+              ${q.concept ? `<div class="concept-box"><strong>Key Concept:</strong> ${escapeHtml(q.concept)}</div>` : ''}
               ${q.answer ? `<div class="final-answer-box"><strong>Answer:</strong> ${escapeHtml(q.answer)}</div>` : ''}
               ${
+                (q.parts || []).length
+                  ? `<ul class="qa-parts-list">${q.parts
+                      .map(
+                        (p) =>
+                          `<li><strong>${escapeHtml(p.label || '')}</strong> ${escapeHtml(p.question || '')}${p.answer ? ` — <em>${escapeHtml(p.answer)}</em>` : ''}</li>`
+                      )
+                      .join('')}</ul>`
+                  : ''
+              }
+              ${
                 (q.trueFalse || []).length
-                  ? `<ul>${q.trueFalse.map((t) => `<li>${escapeHtml(t.statement)} — <strong>${t.isTrue ? 'True' : 'False'}</strong></li>`).join('')}</ul>`
+                  ? `<ul>${q.trueFalse
+                      .map(
+                        (t) =>
+                          `<li>${escapeHtml(t.statement)} — <strong>${t.isTrue ? 'True' : 'False'}</strong>${t.explanation ? ` (${escapeHtml(t.explanation)})` : ''}</li>`
+                      )
+                      .join('')}</ul>`
                   : ''
               }
               ${
                 (q.steps || []).length
-                  ? `<div class="solution-steps-rich">${q.steps.map((s) => `<div class="step-card"><strong>${escapeHtml(s.title || '')}</strong><p>${escapeHtml(s.text || '')}</p></div>`).join('')}</div>`
+                  ? `<div class="solution-steps-rich">${q.steps
+                      .map((s) =>
+                        typeof s === 'string'
+                          ? `<div class="step-card"><p>${formatNoteInline(s)}</p></div>`
+                          : `<div class="step-card">${s.title ? `<strong>${escapeHtml(s.title)}</strong>` : ''}${s.text ? `<p>${formatNoteInline(s.text)}</p>` : ''}${
+                              (s.math || []).length ? `<div class="step-math">${s.math.map((m) => `<code>${escapeHtml(m)}</code>`).join(' ')}</div>` : ''
+                            }</div>`
+                      )
+                      .join('')}</div>`
                   : ''
               }
             </div>
           </article>`
         )
         .join('')}
+      ${formulasHtml}
     </div>
   `;
 }
@@ -206,35 +330,35 @@ function renderSsrQuiz(ch) {
   `;
 }
 
-function buildFaqSchema(qaList) {
-  if (!qaList.length) return null;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: qaList.slice(0, 15).map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer
-      }
-    }))
-  };
-}
-
 function buildSsrView(cleanPath, db, medium = 'en') {
   const parts = cleanPath.split('/').filter(Boolean);
   const catalog = db.getCatalogPayload(medium);
+  const langCode = medium === 'hi' ? 'hi-IN' : 'en-IN';
+  const homeLabel = medium === 'hi' ? 'होम' : 'Home';
 
   // Home
   if (cleanPath === '/' || cleanPath === '/index.html') {
+    const homeFaqs = [
+      {
+        question: 'Are NCERT Solutions on School Learners completely free?',
+        answer: 'Yes, 100% free. All step-by-step NCERT Solutions, illustrated chapter revision notes, key formulas, and practice MCQs for Classes 6 to 10 require zero signup.'
+      },
+      {
+        question: 'Which CBSE classes and subjects are covered on School Learners?',
+        answer: 'School Learners covers CBSE Classes 6, 7, 8, 9, and 10 across Mathematics, Science, Social Science (History, Geography, Civics, Economics), English, and Hindi.'
+      },
+      {
+        question: 'Can I switch between English Medium and Hindi Medium?',
+        answer: 'Yes, use the EN / हिं switch in the top navigation bar at any time to read NCERT chapters, notes, and quizzes in Hindi or English Medium.'
+      }
+    ];
     const html = `
       <div class="container">
         <section class="hero-section">
-          <h1>Learn Smarter, Score Higher in CBSE Exams</h1>
-          <p>Free step-by-step NCERT Solutions, illustrated revision notes, key formulas, and practice MCQs for CBSE Class 6, 7, 8, 9, and 10.</p>
+          <h1>NCERT Solutions, Notes &amp; MCQs for CBSE Class 6 to 10</h1>
+          <p>Free step-by-step NCERT Solutions, illustrated revision notes, key formulas, and CBSE practice MCQs for Class 6, 7, 8, 9, and 10 in English &amp; Hindi Medium.</p>
           <div class="hero-actions">
-            ${catalog.classes.map((c) => `<a href="/class/${escapeHtml(c.id)}" class="btn">${escapeHtml(c.name)} NCERT</a>`).join(' ')}
+            ${catalog.classes.map((c) => `<a href="/class/${escapeHtml(c.id)}" class="btn">${escapeHtml(c.name)} NCERT Solutions</a>`).join(' ')}
           </div>
         </section>
         <section>
@@ -247,7 +371,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           </ul>
         </section>
         <section>
-          <h2>Popular Chapters</h2>
+          <h2>Popular NCERT Chapters</h2>
           <ul>
             ${(catalog.featured || [])
               .map(
@@ -257,9 +381,44 @@ function buildSsrView(cleanPath, db, medium = 'en') {
               .join('')}
           </ul>
         </section>
+        <section class="seo-faq-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            ${homeFaqs
+              .map(
+                (item) =>
+                  `<details class="faq-item"><summary>${escapeHtml(item.question)}</summary><div class="faq-answer"><p>${escapeHtml(item.answer)}</p></div></details>`
+              )
+              .join('')}
+          </div>
+        </section>
       </div>
     `;
-    return { status: 200, html, schemas: [] };
+    const classItemList = {
+      '@type': 'ItemList',
+      name: 'CBSE Classes 6 to 10 NCERT Solutions',
+      itemListElement: catalog.classes.map((c, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${c.name} NCERT Solutions`,
+        url: `${SITE_URL}/class/${c.id}`
+      }))
+    };
+    return {
+      status: 200,
+      html,
+      schemas: [
+        buildGraph({
+          path: '/',
+          type: 'CollectionPage',
+          name: 'NCERT Solutions for Class 6 to 10 (CBSE) | School Learners',
+          description: 'Free step-by-step NCERT Solutions, illustrated chapter revision notes, key formulas, and CBSE practice MCQs for Class 6 to 10.',
+          inLanguage: langCode,
+          crumbs: [{ name: homeLabel, path: '/' }],
+          extraNodes: [classItemList, makeFaqNode(`${SITE_URL}/`, homeFaqs)]
+        })
+      ]
+    };
   }
 
   // Static pages
@@ -277,7 +436,15 @@ function buildSsrView(cleanPath, db, medium = 'en') {
     return {
       status: 200,
       html: `<div class="container"><article class="chapter-content-card"><h1>${titles[cleanPath]}</h1><p>${bodies[cleanPath]}</p></article></div>`,
-      schemas: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: titles[cleanPath], path: cleanPath }])]
+      schemas: [
+        buildGraph({
+          path: cleanPath,
+          name: titles[cleanPath],
+          description: bodies[cleanPath],
+          inLanguage: langCode,
+          crumbs: [{ name: homeLabel, path: '/' }, { name: titles[cleanPath], path: cleanPath }]
+        })
+      ]
     };
   }
 
@@ -295,24 +462,44 @@ function buildSsrView(cleanPath, db, medium = 'en') {
     const ordered = [...catalog.classes].sort((a, b) => Number(b.id) - Number(a.id));
     const html = `
       <div class="container">
-        <nav class="breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(meta.title)}</span></nav>
+        <nav class="breadcrumb"><a href="/">${homeLabel}</a> / <span>${escapeHtml(meta.title)}</span></nav>
         <h1>${escapeHtml(meta.title)}</h1>
         <p>${escapeHtml(meta.desc)}</p>
         ${ordered
           .map(
             (c) => `
             <section class="note-box">
-              <h2><a href="/class/${escapeHtml(c.id)}">${escapeHtml(c.name)}</a></h2>
+              <h2><a href="/class/${escapeHtml(c.id)}">${escapeHtml(c.name)} NCERT Solutions</a></h2>
               <ul>${c.subjects.map((s) => `<li><a href="/class/${escapeHtml(c.id)}/${escapeHtml(s.id)}">${escapeHtml(c.name)} ${escapeHtml(s.name)} (${escapeHtml(s.book)})</a></li>`).join('')}</ul>
             </section>`
           )
           .join('')}
       </div>
     `;
+    const subjItemList = {
+      '@type': 'ItemList',
+      name: meta.title,
+      itemListElement: ordered.flatMap((c) => c.subjects.map((s) => ({ cls: c, subj: s }))).map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${item.cls.name} ${item.subj.name} NCERT Solutions`,
+        url: `${SITE_URL}/class/${item.cls.id}/${item.subj.id}`
+      }))
+    };
     return {
       status: 200,
       html,
-      schemas: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: meta.title, path: cleanPath }])]
+      schemas: [
+        buildGraph({
+          path: cleanPath,
+          type: 'CollectionPage',
+          name: meta.title,
+          description: meta.desc,
+          inLanguage: langCode,
+          crumbs: [{ name: homeLabel, path: '/' }, { name: meta.title, path: cleanPath }],
+          extraNodes: [subjItemList]
+        })
+      ]
     };
   }
 
@@ -323,27 +510,53 @@ function buildSsrView(cleanPath, db, medium = 'en') {
 
     // Class overview
     if (!parts[2]) {
+      const classUrl = `/class/${cls.id}`;
       const html = `
         <div class="container">
-          <nav class="breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(cls.name)}</span></nav>
+          <nav class="breadcrumb"><a href="/">${homeLabel}</a> / <span>${escapeHtml(cls.name)}</span></nav>
           <h1>${escapeHtml(cls.name)} NCERT Solutions, Notes &amp; MCQs</h1>
           <p>${escapeHtml(cls.tagline)}</p>
           ${cls.subjects
             .map(
               (s) => `
               <section class="note-box">
-                <h2><a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.book)})</a></h2>
+                <h2><a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}">${escapeHtml(cls.name)} ${escapeHtml(s.name)} NCERT Solutions (${escapeHtml(s.book)})</a></h2>
                 <p>${escapeHtml(s.description)}</p>
-                <ul>${s.chapters.slice(0, 6).map((ch) => `<li><a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}">Ch ${ch.number}: ${escapeHtml(ch.title)}</a></li>`).join('')}</ul>
+                <ul>${s.chapters
+                  .map(
+                    (ch) =>
+                      `<li><a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}">Ch ${ch.number}: ${escapeHtml(ch.title)}</a> — <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}/notes">Notes</a></li>`
+                  )
+                  .join('')}</ul>
               </section>`
             )
             .join('')}
         </div>
       `;
+      const subjListNode = {
+        '@type': 'ItemList',
+        name: `${cls.name} Subjects`,
+        itemListElement: cls.subjects.map((s, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: `${cls.name} ${s.name} NCERT Solutions (${s.book})`,
+          url: `${SITE_URL}/class/${cls.id}/${s.id}`
+        }))
+      };
       return {
         status: 200,
         html,
-        schemas: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: cls.name, path: `/class/${cls.id}` }])]
+        schemas: [
+          buildGraph({
+            path: classUrl,
+            type: 'CollectionPage',
+            name: `NCERT Solutions for ${cls.name} — All Subjects & Notes`,
+            description: cls.tagline,
+            inLanguage: langCode,
+            crumbs: [{ name: homeLabel, path: '/' }, { name: cls.name, path: classUrl }],
+            extraNodes: [subjListNode]
+          })
+        ]
       };
     }
 
@@ -352,38 +565,97 @@ function buildSsrView(cleanPath, db, medium = 'en') {
 
     // Subject overview
     if (!parts[3]) {
+      const subjPath = `/class/${cls.id}/${subj.id}`;
+      const totalQuestions = subj.chapters.reduce((acc, ch) => acc + (ch.questionsCount || 0), 0);
+      const totalQuizzes = subj.chapters.reduce((acc, ch) => acc + (ch.quizCount || 0), 0);
+      const faqs = buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes, medium);
+
+      const seoIntro =
+        medium === 'hi'
+          ? `यहाँ ${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} अध्यायों के नवीनतम CBSE पाठ्यक्रम पर आधारित ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर, चित्र सहित रिवीजन नोट्स और ${totalQuizzes}+ अभ्यास MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में निःशुल्क उपलब्ध हैं।`
+          : `Access complete step-by-step NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) covering all ${subj.chapters.length} chapters, ${totalQuestions}+ solved textbook & exercise Q&As, illustrated revision notes, and ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}practice MCQs aligned with the latest CBSE 2026-27 syllabus.`;
+
       const html = `
         <div class="container">
-          <nav class="breadcrumb"><a href="/">Home</a> / <a href="/class/${escapeHtml(cls.id)}">${escapeHtml(cls.name)}</a> / <span>${escapeHtml(subj.name)}</span></nav>
-          <h1>${escapeHtml(cls.name)} ${escapeHtml(subj.name)} NCERT Solutions &amp; Notes</h1>
-          <p>${escapeHtml(subj.book)} — ${escapeHtml(subj.description)}</p>
+          <nav class="breadcrumb"><a href="/">${homeLabel}</a> / <a href="/class/${escapeHtml(cls.id)}">${escapeHtml(cls.name)}</a> / <span>${escapeHtml(subj.name)}</span></nav>
+          <section class="seo-hub-intro">
+            <h1>${medium === 'hi' ? `${escapeHtml(cls.name)} ${escapeHtml(subj.name)} NCERT समाधान — ${escapeHtml(subj.book)}` : `NCERT Solutions for ${escapeHtml(cls.name)} ${escapeHtml(subj.name)} — ${escapeHtml(subj.book)}`}</h1>
+            <p class="seo-hub-lead">${escapeHtml(seoIntro)}</p>
+            <div class="seo-hub-stats">
+              <span class="pill-tag primary">${subj.chapters.length} Chapters</span>
+              <span class="pill-tag">${totalQuestions}+ Solved Q&amp;As</span>
+              ${totalQuizzes > 0 ? `<span class="pill-tag">${totalQuizzes}+ Practice MCQs</span>` : ''}
+              <span class="pill-tag">English &amp; हिंदी Medium</span>
+            </div>
+          </section>
           <div class="chapter-list">
             ${subj.chapters
               .map(
                 (ch) => `
                 <article class="note-box">
-                  <h2><a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(ch.id)}">Chapter ${ch.number}: ${escapeHtml(ch.title)}</a></h2>
+                  <h2><a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}">Chapter ${ch.number}: ${escapeHtml(ch.title)}</a></h2>
                   <p>${escapeHtml(ch.summary)}</p>
                   <div>
-                    <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(ch.id)}">NCERT Solutions</a> •
-                    <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(ch.id)}/notes">Notes &amp; Formulas</a>
-                    ${ch.quizCount > 0 ? ` • <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(ch.id)}/quiz">Practice Quiz (${ch.quizCount} MCQs)</a>` : ''}
+                    <a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}">NCERT Solutions (${ch.questionsCount || 0})</a> •
+                    <a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}/notes">Notes &amp; Formulas</a>
+                    ${ch.quizCount > 0 ? ` • <a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}/quiz">Practice Quiz (${ch.quizCount} MCQs)</a>` : ''}
                   </div>
                 </article>`
               )
               .join('')}
           </div>
+          <section class="seo-faq-section">
+            <h2>${medium === 'hi' ? `${escapeHtml(cls.name)} ${escapeHtml(subj.name)} — अक्सर पूछे जाने वाले प्रश्न` : `Frequently Asked Questions — ${escapeHtml(cls.name)} ${escapeHtml(subj.name)} NCERT Solutions`}</h2>
+            <div class="faq-list">
+              ${faqs
+                .map(
+                  (f) =>
+                    `<details class="faq-item"><summary>${escapeHtml(f.question)}</summary><div class="faq-answer"><p>${escapeHtml(f.answer)}</p></div></details>`
+                )
+                .join('')}
+            </div>
+          </section>
         </div>
       `;
+
+      const courseNode = {
+        '@type': 'Course',
+        '@id': `${SITE_URL}${subjPath}#course`,
+        name: `NCERT Solutions for ${cls.name} ${subj.name}`,
+        description: seoIntro,
+        educationalLevel: cls.name,
+        inLanguage: langCode,
+        isAccessibleForFree: true,
+        provider: { '@id': `${SITE_URL}/#organization` }
+      };
+      const chapterListNode = {
+        '@type': 'ItemList',
+        name: `${cls.name} ${subj.name} Chapter List`,
+        itemListElement: subj.chapters.map((ch, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: `Chapter ${ch.number}: ${ch.title} NCERT Solutions`,
+          url: `${SITE_URL}${subjPath}/${ch.id}`
+        }))
+      };
+
       return {
         status: 200,
         html,
         schemas: [
-          breadcrumbLd([
-            { name: 'Home', path: '/' },
-            { name: cls.name, path: `/class/${cls.id}` },
-            { name: subj.name, path: `/class/${cls.id}/${subj.id}` }
-          ])
+          buildGraph({
+            path: subjPath,
+            type: 'CollectionPage',
+            name: `NCERT Solutions for ${cls.name} ${subj.name} (${subj.book})`,
+            description: seoIntro,
+            inLanguage: langCode,
+            crumbs: [
+              { name: homeLabel, path: '/' },
+              { name: cls.name, path: `/class/${cls.id}` },
+              { name: subj.name, path: subjPath }
+            ],
+            extraNodes: [courseNode, chapterListNode, makeFaqNode(`${SITE_URL}${subjPath}`, faqs)]
+          })
         ]
       };
     }
@@ -398,12 +670,17 @@ function buildSsrView(cleanPath, db, medium = 'en') {
 
     const { chapter: ch } = payload;
     const baseChPath = `/class/${cls.id}/${subj.id}/${ch.id}`;
+    const currentPath = subTab === 'solutions' ? baseChPath : `${baseChPath}/${subTab}`;
+    const chIdx = subj.chapters.findIndex((item) => item.id === ch.id);
+    const prevCh = chIdx > 0 ? subj.chapters[chIdx - 1] : null;
+    const nextCh = chIdx >= 0 && chIdx < subj.chapters.length - 1 ? subj.chapters[chIdx + 1] : null;
+
     const tabHeading =
       subTab === 'notes'
-        ? `${ch.title} — Revision Notes`
+        ? `${cls.name} ${subj.name} Chapter ${ch.number} Notes: ${ch.title}`
         : subTab === 'quiz'
-        ? `${ch.title} — Practice Quiz MCQs`
-        : ch.title;
+        ? `${cls.name} ${subj.name} Chapter ${ch.number} MCQ Quiz: ${ch.title}`
+        : `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title}`;
 
     const bodyHtml =
       subTab === 'notes'
@@ -415,12 +692,12 @@ function buildSsrView(cleanPath, db, medium = 'en') {
     const html = `
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> / <a href="/class/${escapeHtml(cls.id)}">${escapeHtml(cls.name)}</a> / <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}">${escapeHtml(subj.name)}</a> / <span>Chapter ${ch.number}: ${escapeHtml(ch.title)}</span>
+          <a href="/">${homeLabel}</a> / <a href="/class/${escapeHtml(cls.id)}">${escapeHtml(cls.name)}</a> / <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}">${escapeHtml(subj.name)}</a> / <span>Chapter ${ch.number}: ${escapeHtml(ch.title)}</span>
         </nav>
         <article class="chapter-content-card">
           <div class="chapter-header">
             <div>
-              <div class="tag-row"><span class="pill-tag primary">${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</span> <span class="pill-tag">Chapter ${ch.number}</span></div>
+              <div class="tag-row"><span class="pill-tag primary">${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</span> <span class="pill-tag">Chapter ${ch.number}</span> <span class="pill-tag">${escapeHtml(subj.book)}</span></div>
               <h1>${escapeHtml(tabHeading)}</h1>
               <p class="chapter-subtitle">${escapeHtml(ch.summary)}</p>
             </div>
@@ -433,12 +710,16 @@ function buildSsrView(cleanPath, db, medium = 'en') {
             </div>
           </div>
           <div id="chapterTabPanel">${bodyHtml}</div>
+          <nav class="chapter-pager" aria-label="Chapter Navigation">
+            ${prevCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(prevCh.id)}${subTab !== 'solutions' ? `/${subTab}` : ''}" class="pager-btn">&larr; Ch ${prevCh.number}: ${escapeHtml(prevCh.title)}</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">All ${escapeHtml(subj.name)} Chapters</a>`}
+            ${nextCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(nextCh.id)}${subTab !== 'solutions' ? `/${subTab}` : ''}" class="pager-btn">Ch ${nextCh.number}: ${escapeHtml(nextCh.title)} &rarr;</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">Back to ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</a>`}
+          </nav>
         </article>
       </div>
     `;
 
     const crumbs = [
-      { name: 'Home', path: '/' },
+      { name: homeLabel, path: '/' },
       { name: cls.name, path: `/class/${cls.id}` },
       { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
       { name: `Chapter ${ch.number}: ${ch.title}`, path: baseChPath }
@@ -446,36 +727,59 @@ function buildSsrView(cleanPath, db, medium = 'en') {
     if (subTab === 'notes') crumbs.push({ name: 'Notes', path: `${baseChPath}/notes` });
     if (subTab === 'quiz') crumbs.push({ name: 'Practice Quiz', path: `${baseChPath}/quiz` });
 
-    const schemas = [breadcrumbLd(crumbs)];
+    const firstImg = (ch.notes?.sections || []).find((s) => s.image?.src)?.image?.src;
+    const chImageUrl = firstImg ? `${SITE_URL}${firstImg}` : DEFAULT_OG_IMAGE;
 
+    const learningResourceNode = {
+      '@type': ['LearningResource', 'Article'],
+      '@id': `${SITE_URL}${currentPath}#article`,
+      headline: tabHeading,
+      description: ch.summary,
+      educationalLevel: cls.name,
+      learningResourceType: subTab === 'notes' ? 'Study Notes' : subTab === 'quiz' ? 'Practice Quiz' : 'NCERT Textbook Solutions',
+      about: { '@type': 'Thing', name: `${cls.name} ${subj.name} — ${ch.title}` },
+      isPartOf: { '@type': 'Book', name: subj.book },
+      inLanguage: langCode,
+      datePublished: '2026-01-15',
+      dateModified: getLastMod(),
+      image: chImageUrl,
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      mainEntityOfPage: { '@id': `${SITE_URL}${currentPath}#webpage` }
+    };
+
+    const extraNodes = [learningResourceNode];
     if (subTab === 'solutions' && (ch.questions || []).length) {
-      const faq = buildFaqSchema(ch.questions.filter((q) => q.question && q.answer));
-      if (faq) schemas.push(faq);
+      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, ch.questions.filter((q) => q.question && q.answer));
+      if (faq) extraNodes.push(faq);
     } else if (subTab === 'notes') {
-      const firstImg = (ch.notes?.sections || []).find((s) => s.image?.src)?.image?.src;
-      schemas.push({
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: `${cls.name} ${subj.name} Chapter ${ch.number} Notes: ${ch.title}`,
-        description: ch.summary,
-        ...(firstImg ? { image: `${SITE_URL}${firstImg}` } : {}),
-        author: { '@type': 'Organization', name: 'School Learners' },
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        mainEntityOfPage: `${SITE_URL}${baseChPath}/notes`
-      });
       const reviseFaqs = (ch.notes?.sections || []).filter((s) => s.reviseBox?.question && s.reviseBox?.answer).map((s) => s.reviseBox);
-      const faq = buildFaqSchema(reviseFaqs);
-      if (faq) schemas.push(faq);
+      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, reviseFaqs);
+      if (faq) extraNodes.push(faq);
     } else if (subTab === 'quiz' && (ch.quiz || []).length) {
       const quizFaqs = ch.quiz.map((item) => ({
         question: item.q,
         answer: `${item.options?.[item.correct] || ''}${item.explanation ? ` — ${item.explanation}` : ''}`
       }));
-      const faq = buildFaqSchema(quizFaqs);
-      if (faq) schemas.push(faq);
+      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, quizFaqs);
+      if (faq) extraNodes.push(faq);
     }
 
-    return { status: 200, html, schemas };
+    return {
+      status: 200,
+      html,
+      schemas: [
+        buildGraph({
+          path: currentPath,
+          name: tabHeading,
+          description: ch.summary,
+          inLanguage: langCode,
+          image: chImageUrl,
+          crumbs,
+          extraNodes
+        })
+      ]
+    };
   }
 
   return {

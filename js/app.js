@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=33';
+} from './data/loader.js?v=34';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -305,12 +305,79 @@ function setMetaTag(selector, attr, value) {
   if (el && value) el.setAttribute(attr, value);
 }
 
-function updatePageSeo({ title, description, keywords, canonicalPath = '/', breadcrumbs = [] }) {
+function trimSeoText(str, maxLen = 158) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > Math.floor(maxLen * 0.65) ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-\s]+$/, '') + '…';
+}
+
+function buildSeoTitle(core, suffix = ' | School Learners', maxLen = 70) {
+  const full = `${core}${suffix}`;
+  if (full.length <= maxLen) return full;
+  const avail = maxLen - suffix.length;
+  if (avail < 25) return trimSeoText(full, maxLen);
+  return `${trimSeoText(core, avail).replace(/…$/, '')}${suffix}`;
+}
+
+function shortBookName(book = '') {
+  return String(book || '')
+    .replace(/^NCERT\s+Class\s+\d+\s+/i, '')
+    .replace(/\s*\(\d+\s*Chapters?\)/i, '')
+    .replace(/\s*—.*$/, '')
+    .trim();
+}
+
+function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes) {
+  const chCount = (subj.chapters || []).length;
+  if (state.medium === 'hi') {
+    return [
+      {
+        question: `${cls.name} ${subj.name} की नवीनतम NCERT पाठ्यपुस्तक कौन सी है?`,
+        answer: `CBSE ${cls.name} ${subj.name} के लिए नवीनतम NCERT पाठ्यपुस्तक "${subj.book}" है, जिसमें कुल ${chCount} अध्याय शामिल हैं।`
+      },
+      {
+        question: `क्या ${cls.name} ${subj.name} के सभी ${chCount} अध्यायों के NCERT समाधान यहाँ निःशुल्क हैं?`,
+        answer: `हाँ, School Learners पर ${cls.name} ${subj.name} के सभी ${chCount} अध्यायों के ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर बिल्कुल मुफ्त उपलब्ध हैं।`
+      },
+      {
+        question: `क्या ${cls.name} ${subj.name} के नोट्स और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`,
+        answer: `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर अध्याय नोट्स और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
+      },
+      {
+        question: `${cls.name} ${subj.name} परीक्षा की तैयारी सबसे अच्छे तरीके से कैसे करें?`,
+        answer: `प्रत्येक अध्याय के NCERT प्रश्न-उत्तर हल करने के बाद संक्षिप्त रिवीजन नोट्स दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
+      }
+    ];
+  }
+  return [
+    {
+      question: `Which is the latest NCERT textbook for ${cls.name} ${subj.name}?`,
+      answer: `The latest CBSE-prescribed textbook for ${cls.name} ${subj.name} is ${subj.book}, covering ${chCount} chapters.`
+    },
+    {
+      question: `Are NCERT Solutions for all ${chCount} chapters of ${cls.name} ${subj.name} free on School Learners?`,
+      answer: `Yes, all ${chCount} chapters of ${cls.name} ${subj.name} with ${totalQuestions}+ step-by-step solved exercise and in-text questions are 100% free with no login required.`
+    },
+    {
+      question: `Do you also provide ${cls.name} ${subj.name} Revision Notes and Practice MCQs?`,
+      answer: `Yes, every chapter includes quick revision notes, key concepts/formulas${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
+    },
+    {
+      question: `Can I study ${cls.name} ${subj.name} NCERT Solutions in Hindi Medium as well?`,
+      answer: `Yes, use the EN / हिंदी switch in the header at any time to study in English or Hindi Medium across mobile and desktop.`
+    }
+  ];
+}
+
+function updatePageSeo({ title, description, keywords, canonicalPath = '/', breadcrumbs = [], extraNodes = [] }) {
+  const safeDesc = description ? trimSeoText(description, 158) : '';
   if (title) document.title = title;
-  if (description) {
-    setMetaTag('meta[name="description"]', 'content', description);
-    setMetaTag('meta[property="og:description"]', 'content', description);
-    setMetaTag('meta[name="twitter:description"]', 'content', description);
+  if (safeDesc) {
+    setMetaTag('meta[name="description"]', 'content', safeDesc);
+    setMetaTag('meta[property="og:description"]', 'content', safeDesc);
+    setMetaTag('meta[name="twitter:description"]', 'content', safeDesc);
   }
   if (keywords) {
     setMetaTag('meta[name="keywords"]', 'content', keywords);
@@ -323,7 +390,7 @@ function updatePageSeo({ title, description, keywords, canonicalPath = '/', brea
   setMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
   setMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
 
-  if (breadcrumbs.length) {
+  if (breadcrumbs.length || extraNodes.length) {
     let ldEl = document.getElementById('dynamicJsonLd');
     if (!ldEl) {
       ldEl = document.createElement('script');
@@ -331,16 +398,34 @@ function updatePageSeo({ title, description, keywords, canonicalPath = '/', brea
       ldEl.id = 'dynamicJsonLd';
       document.head.appendChild(ldEl);
     }
-    ldEl.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs.map((b, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: b.name,
-        item: `${SITE_ORIGIN}${b.path === '/' ? '/' : b.path}`
-      }))
-    });
+    const graph = [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title || document.title,
+        description: safeDesc,
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        inLanguage: state.medium === 'hi' ? 'hi-IN' : 'en-IN',
+        ...(breadcrumbs.length ? { breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` } } : {})
+      }
+    ];
+    if (breadcrumbs.length) {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.name,
+          item: `${SITE_ORIGIN}${b.path === '/' ? '/' : b.path}`
+        }))
+      });
+    }
+    for (const n of extraNodes) {
+      if (n) graph.push(n);
+    }
+    ldEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   }
 }
 
@@ -505,12 +590,14 @@ function render() {
     state.activeTab = urlTab === 'notes' || urlTab === 'quiz' ? urlTab : 'solutions';
     const baseChPath = `/class/${cls.id}/${subj.id}/${ch.id}`;
     const seoCanonical = state.activeTab === 'solutions' ? baseChPath : `${baseChPath}/${state.activeTab}`;
+    const qCount = (ch.questions || []).length;
+    const quizCount = (ch.quiz || []).length;
     const seoTitle =
       state.activeTab === 'notes'
-        ? `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} Notes: ${ch.title} — School Learners`
+        ? buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} Notes: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} नोट्स: ${ch.title}`), ' | School Learners', 78)
         : state.activeTab === 'quiz'
-        ? `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} MCQ Quiz: ${ch.title} — School Learners`
-        : `NCERT Solutions for ${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number}: ${ch.title} — School Learners`;
+        ? buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} MCQ क्विज़: ${ch.title}`), ' | School Learners', 78)
+        : buildSeoTitle(tx(`NCERT Solutions ${cls.name} ${subj.name} Ch ${ch.number}: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number}: ${ch.title} — NCERT समाधान`), ' | School Learners', 80);
     const seoKeywords =
       state.activeTab === 'notes'
         ? `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, CBSE Revision Notes`
@@ -527,12 +614,29 @@ function render() {
     if (state.activeTab === 'notes') crumbs.push({ name: tx('Notes', 'नोट्स'), path: `${baseChPath}/notes` });
     if (state.activeTab === 'quiz') crumbs.push({ name: tx('Practice Quiz', 'अभ्यास क्विज़'), path: `${baseChPath}/quiz` });
 
+    const seoDesc =
+      state.activeTab === 'notes'
+        ? tx(`Illustrated revision notes, key definitions & quick summary for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के चित्र सहित नोट्स और सारांश।`)
+        : state.activeTab === 'quiz'
+        ? tx(`Practice ${quizCount > 0 ? `${quizCount} ` : ''}CBSE-pattern MCQs with instant answers for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title}.`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के ${quizCount > 0 ? `${quizCount} ` : ''}अभ्यास MCQ और उत्तर।`)
+        : tx(`${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}) NCERT Solutions with ${qCount} solved Q&As: ${ch.summary}`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के ${qCount} हल NCERT प्रश्न-उत्तर।`);
+
     updatePageSeo({
       title: seoTitle,
-      description: `${cls.name} ${subj.name} ${tx('Chapter', 'अध्याय')} ${ch.number} (${ch.title}): ${ch.summary}`,
+      description: seoDesc,
       keywords: seoKeywords,
       canonicalPath: seoCanonical,
-      breadcrumbs: crumbs
+      breadcrumbs: crumbs,
+      extraNodes: [
+        {
+          '@type': ['LearningResource', 'Article'],
+          headline: seoTitle.replace(/\s*\|\s*School Learners$/, ''),
+          description: trimSeoText(seoDesc, 158),
+          educationalLevel: cls.name,
+          isPartOf: { '@type': 'Book', name: subj.book },
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+        }
+      ]
     });
     app.innerHTML = renderChapterView(cls, subj, ch);
     attachChapterEvents(cls, subj, ch);
@@ -551,12 +655,12 @@ function render() {
   if (route.view === 'home') {
     updatePageSeo({
       title: tx(
-        'School Learners — Free CBSE & NCERT Solutions (Class 6 to 10)',
-        'School Learners — निःशुल्क CBSE व NCERT समाधान (कक्षा 6 से 10)'
+        'NCERT Solutions for Class 6 to 10 (CBSE) | School Learners',
+        'कक्षा 6 से 10 NCERT समाधान, नोट्स और क्विज़ | School Learners'
       ),
       description: tx(
-        'CBSE & NCERT Solutions, chapter revision notes, key formulas, and practice quizzes for Class 6, 7, 8, 9, and 10 across Maths, Science, Social Science, English, and Hindi.',
-        'कक्षा 6, 7, 8, 9 और 10 के लिए निःशुल्क NCERT समाधान, अध्याय सारांश, प्रमुख सूत्र और अभ्यास क्विज़।'
+        'Free step-by-step NCERT Solutions, illustrated chapter revision notes, key formulas, and CBSE practice MCQs for Class 6, 7, 8, 9 & 10 in English & Hindi Medium.',
+        'सीबीएसई कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के निःशुल्क NCERT समाधान, चित्र सहित अध्याय नोट्स, सूत्र और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।'
       ),
       canonicalPath: '/',
       breadcrumbs: [{ name: tx('Home', 'होम'), path: '/' }]
@@ -570,7 +674,7 @@ function render() {
     const topic = getResourceTopics()[route.topicId];
     if (!topic) return redirectHome();
     updatePageSeo({
-      title: `${topic.title} (${tx('Class 10 to 6', 'कक्षा 10 से 6')}) — School Learners`,
+      title: buildSeoTitle(`${topic.title} (${tx('Class 6–10', 'कक्षा 6–10')})`),
       description: topic.subtitle,
       canonicalPath: `/resource/${topic.id}`,
       breadcrumbs: [
@@ -587,7 +691,7 @@ function render() {
     const cls = getCatalogClassById(route.classId);
     if (!cls) return redirectHome();
     updatePageSeo({
-      title: `${cls.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learners`,
+      title: buildSeoTitle(tx(`NCERT Solutions for ${cls.name} — All Subjects & Notes`, `${cls.name} NCERT समाधान — सभी विषय और नोट्स`)),
       description: `${cls.name} ${tx('CBSE & NCERT Solutions, notes, and MCQs', 'CBSE व NCERT समाधान, नोट्स और अभ्यास क्विज़')}: ${cls.tagline}`,
       canonicalPath: `/class/${cls.id}`,
       breadcrumbs: [
@@ -603,14 +707,44 @@ function render() {
     const cls = getCatalogClassById(route.classId);
     const subj = getCatalogSubjectById(route.classId, route.subjectId);
     if (!cls || !subj) return redirectHome();
+    const bookShort = shortBookName(subj.book);
+    const bookParen = bookShort && !bookShort.toLowerCase().includes(subj.name.toLowerCase()) ? ` (${bookShort})` : '';
+    const totalQuestions = subj.chapters.reduce((acc, ch) => acc + (ch.questionsCount ?? ch.questions?.length ?? 0), 0);
+    const totalQuizzes = subj.chapters.reduce((acc, ch) => acc + (ch.quizCount ?? ch.quiz?.length ?? 0), 0);
+    const faqs = buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes);
+    const subjPath = `/class/${cls.id}/${subj.id}`;
+    const subjDesc = tx(
+      `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with revision notes & MCQs (EN/HI).`,
+      `${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
+    );
+
     updatePageSeo({
-      title: `${cls.name} ${subj.name} ${tx('NCERT Solutions', 'NCERT समाधान')} — School Learners`,
-      description: `${cls.name} ${subj.name} (${subj.book}): ${subj.description}`,
-      canonicalPath: `/class/${cls.id}/${subj.id}`,
+      title: buildSeoTitle(tx(`NCERT Solutions for ${cls.name} ${subj.name}${bookParen}`, `${cls.name} ${subj.name} NCERT समाधान (${bookShort || subj.book})`)),
+      description: subjDesc,
+      keywords: `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}`,
+      canonicalPath: subjPath,
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
         { name: cls.name, path: `/class/${cls.id}` },
-        { name: subj.name, path: `/class/${cls.id}/${subj.id}` }
+        { name: subj.name, path: subjPath }
+      ],
+      extraNodes: [
+        {
+          '@type': 'Course',
+          name: `NCERT Solutions for ${cls.name} ${subj.name}`,
+          description: trimSeoText(subjDesc, 158),
+          educationalLevel: cls.name,
+          isAccessibleForFree: true,
+          provider: { '@id': `${SITE_ORIGIN}/#organization` }
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer }
+          }))
+        }
       ]
     });
     app.innerHTML = renderSubjectView(cls, subj);
@@ -1441,6 +1575,10 @@ function renderClassView(cls) {
 }
 
 function renderSubjectView(cls, subj) {
+  const totalQuestions = subj.chapters.reduce((acc, ch) => acc + (ch.questionsCount ?? ch.questions?.length ?? 0), 0);
+  const totalQuizzes = subj.chapters.reduce((acc, ch) => acc + (ch.quizCount ?? ch.quiz?.length ?? 0), 0);
+  const faqs = buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes);
+
   return `
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1454,8 +1592,14 @@ function renderSubjectView(cls, subj) {
       <section class="class-hero-banner">
         <div>
           <span class="pill-tag primary">${escapeHtml(cls.name)} • ${escapeHtml(subj.book)}</span>
-          <h1>${subj.icon} ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</h1>
+          <h1>${subj.icon} ${tx(`NCERT Solutions for ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}`, `${escapeHtml(cls.name)} ${escapeHtml(subj.name)} NCERT समाधान`)}</h1>
           <p>${escapeHtml(subj.description)}</p>
+          <div class="seo-hub-stats" style="margin-top:12px;">
+            <span class="pill-tag">${subj.chapters.length} ${tx('Chapters', 'अध्याय')}</span>
+            <span class="pill-tag">${totalQuestions}+ ${tx('Solved Q&As', 'हल प्रश्न-उत्तर')}</span>
+            ${totalQuizzes > 0 ? `<span class="pill-tag">${totalQuizzes}+ ${tx('Practice MCQs', 'अभ्यास MCQ')}</span>` : ''}
+            <span class="pill-tag">${tx('English & हिंदी Medium', 'अंग्रेज़ी व हिंदी माध्यम')}</span>
+          </div>
         </div>
         <a href="/class/${cls.id}" class="btn">${tx(`← Back to ${cls.name}`, `← ${cls.name} पर वापस जाएं`)}</a>
       </section>
@@ -1488,6 +1632,21 @@ function renderSubjectView(cls, subj) {
           })
           .join('')}
       </div>
+
+      <section class="seo-faq-section">
+        <h2>${tx(`Frequently Asked Questions — ${escapeHtml(cls.name)} ${escapeHtml(subj.name)} NCERT Solutions`, `${escapeHtml(cls.name)} ${escapeHtml(subj.name)} — अक्सर पूछे जाने वाले प्रश्न`)}</h2>
+        <div class="faq-list">
+          ${faqs
+            .map(
+              (f, idx) => `
+              <details class="faq-item"${idx === 0 ? ' open' : ''}>
+                <summary>${escapeHtml(f.question)}</summary>
+                <div class="faq-answer"><p>${escapeHtml(f.answer)}</p></div>
+              </details>`
+            )
+            .join('')}
+        </div>
+      </section>
     </div>
   `;
 }

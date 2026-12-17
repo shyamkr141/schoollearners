@@ -69,15 +69,25 @@ function getMediumFromReq(req, queryParams) {
   return cookies.sl_medium === 'hi' ? 'hi' : 'en';
 }
 
-function injectSeoAndPayload(html, cleanPath, medium) {
+function injectSeoAndPayload(html, cleanPath, medium, queryMedium = null) {
   const meta = seoRoutes[cleanPath] || (cleanPath === '/' || cleanPath === '/index.html' ? seoRoutes['/'] : null);
   const ssr = buildSsrView(cleanPath, db, medium);
   let out = html;
 
+  if (medium === 'hi') {
+    out = out
+      .replace('<html lang="en"', '<html lang="hi"')
+      .replace(/(<meta property="og:locale" content=")[^"]*(" \/>)/, '$1hi_IN$2')
+      .replace(/(<meta property="og:locale:alternate" content=")[^"]*(" \/>)/, '$1en_IN$2');
+  }
+
   if (meta) {
-    const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
-    const safeTitle = escapeHtmlAttr(meta.title);
-    const safeDesc = escapeHtmlAttr(meta.description);
+    const activeMeta = medium === 'hi' && meta.hi ? { ...meta, ...meta.hi } : meta;
+    const baseCleanPath = cleanPath === '/index.html' ? '/' : cleanPath;
+    const baseUrl = `${SITE_URL}${baseCleanPath === '/' ? '/' : baseCleanPath}`;
+    const canonicalUrl = queryMedium === 'hi' ? `${baseUrl}?medium=hi` : baseUrl;
+    const safeTitle = escapeHtmlAttr(activeMeta.title);
+    const safeDesc = escapeHtmlAttr(activeMeta.description);
 
     out = out
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
@@ -89,23 +99,29 @@ function injectSeoAndPayload(html, cleanPath, medium) {
       .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${safeTitle}$2`)
       .replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, `$1${safeDesc}$2`);
 
-    if (meta.keywords) {
-      out = out.replace(/(<meta name="keywords" content=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(meta.keywords)}$2`);
+    if (activeMeta.keywords) {
+      out = out.replace(/(<meta name="keywords" content=")[^"]*(" \/>)/, `$1${escapeHtmlAttr(activeMeta.keywords)}$2`);
     }
     if (meta.noindex || ssr.status === 404) {
       out = out.replace(
         /(<meta name="robots" content=")[^"]*(" \/>)/,
         '$1noindex, follow$2'
       );
+    } else {
+      const hiUrl = `${baseUrl}?medium=hi`;
+      const hreflangTags = [
+        `<link rel="alternate" hreflang="en-IN" href="${escapeHtmlAttr(baseUrl)}" />`,
+        `<link rel="alternate" hreflang="hi-IN" href="${escapeHtmlAttr(hiUrl)}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(baseUrl)}" />`
+      ].join('\n  ');
+      out = out.replace('</head>', `  ${hreflangTags}\n</head>`);
     }
-    if (meta.ogImage) {
-      const safeImg = escapeHtmlAttr(meta.ogImage);
+    if (activeMeta.ogImage) {
+      const safeImg = escapeHtmlAttr(activeMeta.ogImage);
       out = out
         .replace(/(<meta name="twitter:card" content=")[^"]*(" \/>)/, '$1summary_large_image$2')
-        .replace(
-          '</head>',
-          `  <meta property="og:image" content="${safeImg}" />\n  <meta name="twitter:image" content="${safeImg}" />\n</head>`
-        );
+        .replace(/(<meta property="og:image" content=")[^"]*(" \/>)/, `$1${safeImg}$2`)
+        .replace(/(<meta name="twitter:image" content=")[^"]*(" \/>)/, `$1${safeImg}$2`);
     }
   } else if (ssr.status === 404) {
     out = out
@@ -320,7 +336,7 @@ async function handleRequest(req, res) {
 
     try {
       const html = getIndexTemplate();
-      const rendered = injectSeoAndPayload(html, cleanPath, medium);
+      const rendered = injectSeoAndPayload(html, cleanPath, medium, urlObj.searchParams.get('medium'));
       const out = Buffer.from(rendered.html, 'utf8');
       sendCompressedOrRaw(
         req,
