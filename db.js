@@ -359,17 +359,18 @@ async function seedMySqlSchemaAndData(connPool) {
     }
     console.log('MySQL seed complete!');
   } else {
-    // Sync structured notes, quiz, and Hindi translations from JS modules into existing DB rows
+    // Sync title, summary, questions, structured notes, quiz, and Hindi translations from JS modules into existing DB rows
     for (const cls of store.classes) {
       for (const subj of cls.subjects) {
         for (const ch of subj.chapters) {
           if (ch.notes) {
             const notesJson = JSON.stringify(ch.notes);
             const formulasJson = JSON.stringify(ch.formulas || []);
+            const questionsJson = JSON.stringify(ch.questions || []);
             const quizJson = JSON.stringify(ch.quiz || []);
             await connPool.query(
-              'UPDATE chapters SET formulas_json = ?, notes_json = ?, quiz_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (notes_json IS NULL OR notes_json != ? OR quiz_json != ?)',
-              [formulasJson, notesJson, quizJson, cls.id, subj.id, ch.id, notesJson, quizJson]
+              'UPDATE chapters SET title = ?, summary = ?, formulas_json = ?, notes_json = ?, questions_json = ?, quiz_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (notes_json IS NULL OR notes_json != ? OR questions_json != ? OR quiz_json != ? OR summary != ?)',
+              [ch.title, ch.summary, formulasJson, notesJson, questionsJson, quizJson, cls.id, subj.id, ch.id, notesJson, questionsJson, quizJson, ch.summary]
             );
           }
           if (ch.hiData) {

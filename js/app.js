@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=31';
+} from './data/loader.js?v=32';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
