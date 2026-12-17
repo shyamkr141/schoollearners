@@ -1788,9 +1788,222 @@ button {
   color: var(--text);
 }
 
+/* NCERT Book-Inspired Visual Upgrades */
+.note-scroll-banner {
+  margin: 0;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(245, 224, 179, 0.34), rgba(254, 243, 199, 0.24));
+  border: 1px solid rgba(180, 130, 50, 0.35);
+  border-left: 6px solid #c27803;
+  border-right: 6px solid #c27803;
+  text-align: center;
+}
+
+.note-scroll-banner.compact {
+  margin-top: 12px;
+  padding: 14px 18px;
+}
+
+.note-scroll-banner p {
+  margin: 0 0 6px;
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--text);
+}
+
+.note-scroll-banner footer {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.note-gallery {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+
+.note-gallery-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.note-gallery-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.note-gallery-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.note-gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+  height: auto;
+}
+
+.note-gallery-card figcaption {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.note-dontmiss-box {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-left: 4px solid #d97706;
+}
+
+.note-dontmiss-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #b45309;
+  margin-bottom: 4px;
+}
+
+[data-theme="dark"] .note-dontmiss-badge {
+  color: #fbbf24;
+}
+
+.note-dontmiss-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.note-margin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.note-margin-card {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(225, 29, 72, 0.06);
+  border: 1px solid rgba(225, 29, 72, 0.22);
+  border-left: 3px solid #e11d48;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.note-margin-card strong {
+  display: block;
+  color: #be123c;
+  font-size: 0.86rem;
+  margin-bottom: 2px;
+}
+
+[data-theme="dark"] .note-margin-card strong {
+  color: #fda4af;
+}
+
+.note-margin-card span {
+  color: var(--text-muted);
+}
+
+.note-story-card.has-img {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.note-story-thumb {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.note-story-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  height: auto;
+}
+
+.note-timeline-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+  position: relative;
+}
+
+.note-timeline-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid #d97706;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-timeline-era {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+[data-theme="dark"] .note-timeline-era {
+  color: #fbbf24;
+}
+
+.note-timeline-event {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
 @media (max-width: 720px) {
-  .glossary-grid {
+  .glossary-grid,
+  .note-margin-grid,
+  .note-gallery-2,
+  .note-story-card.has-img {
     grid-template-columns: 1fr;
+  }
+
+  .note-gallery-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .note-gallery-3 .note-gallery-card figcaption {
+    font-size: 0.7rem;
+    padding: 5px 6px;
   }
 }
 

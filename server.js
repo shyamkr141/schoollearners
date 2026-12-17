@@ -234,7 +234,7 @@ async function handleRequest(req, res) {
   }
 
   if (cleanPath === '/api/catalog') {
-    return sendJson(req, res, 200, db.getCatalogPayload(medium), 'public, max-age=300');
+    return sendJson(req, res, 200, db.getCatalogPayload(medium), 'no-cache, must-revalidate');
   }
 
   if (cleanPath.startsWith('/api/chapter/')) {
@@ -242,7 +242,7 @@ async function handleRequest(req, res) {
     if (segs.length === 3) {
       const payload = db.getChapterPayload(segs[0], segs[1], segs[2], medium);
       if (!payload) return sendJson(req, res, 404, { error: 'Chapter not found' });
-      return sendJson(req, res, 200, payload, 'public, max-age=3600');
+      return sendJson(req, res, 200, payload, 'no-cache, must-revalidate');
     }
     return sendJson(req, res, 400, { error: 'Invalid chapter path' });
   }

@@ -80,11 +80,16 @@ function extractStepsText(steps = []) {
 function extractNotesText(notes) {
   if (!notes) return '';
   const parts = [notes.openingQuote?.text, ...(notes.timeline || []), ...(notes.takeaways || [])];
+  for (const h of notes.heroGallery || []) parts.push(h.caption);
+  for (const v of notes.visualTimeline || []) parts.push(v.era, v.event);
   for (const s of notes.sections || []) {
-    parts.push(s.title, s.intro, s.definition?.term, s.definition?.text, ...(s.points || []));
+    parts.push(s.title, s.intro, s.definition?.term, s.definition?.text, s.dontMiss?.text, ...(s.points || []));
+    for (const m of s.marginTerms || []) parts.push(m.term, m.meaning);
+    for (const g of s.gallery || []) parts.push(g.caption);
     if (s.reviseBox) parts.push(s.reviseBox.question, s.reviseBox.answer);
     for (const sub of s.subsections || []) {
       parts.push(sub.heading, ...(sub.points || []), sub.quote?.text);
+      for (const g of sub.gallery || []) parts.push(g.caption);
       if (sub.table) {
         parts.push(...(sub.table.headers || []));
         for (const r of sub.table.rows || []) parts.push(...r);
@@ -354,7 +359,7 @@ async function seedMySqlSchemaAndData(connPool) {
     }
     console.log('MySQL seed complete!');
   } else {
-    // Sync structured notes from JS modules into existing DB rows when newly added/updated
+    // Sync structured notes, quiz, and Hindi translations from JS modules into existing DB rows
     for (const cls of store.classes) {
       for (const subj of cls.subjects) {
         for (const ch of subj.chapters) {
@@ -365,6 +370,13 @@ async function seedMySqlSchemaAndData(connPool) {
             await connPool.query(
               'UPDATE chapters SET formulas_json = ?, notes_json = ?, quiz_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (notes_json IS NULL OR notes_json != ? OR quiz_json != ?)',
               [formulasJson, notesJson, quizJson, cls.id, subj.id, ch.id, notesJson, quizJson]
+            );
+          }
+          if (ch.hiData) {
+            const hiJson = JSON.stringify(ch.hiData);
+            await connPool.query(
+              'UPDATE chapters SET hi_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (hi_json IS NULL OR hi_json != ?)',
+              [hiJson, cls.id, subj.id, ch.id, hiJson]
             );
           }
         }

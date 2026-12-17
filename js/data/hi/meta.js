@@ -129,6 +129,7 @@ export function applyChapterTranslation(ch, chHi, medium = 'en') {
     title: chHi.title || ch.title,
     summary: chHi.summary || ch.summary,
     formulas: chHi.formulas || ch.formulas,
+    notes: chHi.notes || ch.notes || null,
     questions: localizedQuestions,
     quiz: localizedQuiz,
     isTranslated: true

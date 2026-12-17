@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=21';
+} from './data/loader.js?v=31';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -1874,6 +1874,24 @@ function formatNoteInline(str) {
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
+function renderNoteGallery(items = [], cols = 3) {
+  if (!items.length) return '';
+  return `
+    <div class="note-gallery note-gallery-${cols}">
+      ${items
+        .map(
+          (item) => `
+          <figure class="note-gallery-card">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt || item.caption || '')}" width="${item.w || 680}" height="${item.h || 520}" loading="lazy" decoding="async" />
+            ${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}
+          </figure>
+        `
+        )
+        .join('')}
+    </div>
+  `;
+}
+
 function renderNotesTab(ch) {
   const n = ch.notes;
   if (!n) {
@@ -1899,10 +1917,18 @@ function renderNotesTab(ch) {
     <div class="notes-grid">
       ${
         n.openingQuote?.text
-          ? `<blockquote class="note-quote-box">
+          ? `<blockquote class="note-quote-box note-scroll-banner">
               <p>${escapeHtml(n.openingQuote.text)}</p>
               ${n.openingQuote.source ? `<footer>— ${escapeHtml(n.openingQuote.source)}</footer>` : ''}
             </blockquote>`
+          : ''
+      }
+
+      ${
+        (n.heroGallery || []).length
+          ? `<div class="note-hero-strip">
+              ${renderNoteGallery(n.heroGallery, n.heroGallery.length === 2 ? 2 : 3)}
+            </div>`
           : ''
       }
 
@@ -1920,16 +1946,41 @@ function renderNotesTab(ch) {
             ${
               sec.image?.src
                 ? `<figure class="note-figure">
-                    <img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt || sec.title)}" width="1100" height="619" loading="lazy" decoding="async" />
+                    <img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt || sec.title)}" width="${sec.image.w || 1100}" height="${sec.image.h || 619}" loading="lazy" decoding="async" />
                     ${sec.image.caption ? `<figcaption>${escapeHtml(sec.image.caption)}</figcaption>` : ''}
                   </figure>`
                 : ''
             }
+            ${(sec.gallery || []).length ? renderNoteGallery(sec.gallery, sec.gallery.length === 2 ? 2 : 3) : ''}
             ${
               sec.definition?.term
                 ? `<div class="note-def-box">
                     <span class="note-def-badge">${tx('Definition', 'परिभाषा')}</span>
                     <div><strong>${escapeHtml(sec.definition.term)}:</strong> ${formatNoteInline(sec.definition.text)}</div>
+                  </div>`
+                : ''
+            }
+            ${
+              sec.dontMiss?.text
+                ? `<div class="note-dontmiss-box">
+                    <span class="note-dontmiss-badge">📌 ${escapeHtml(sec.dontMiss.label || tx("Don't Miss Out", 'ध्यान रखें'))}</span>
+                    <p>${formatNoteInline(sec.dontMiss.text)}</p>
+                  </div>`
+                : ''
+            }
+            ${
+              (sec.marginTerms || []).length
+                ? `<div class="note-margin-grid">
+                    ${sec.marginTerms
+                      .map(
+                        (m) => `
+                        <div class="note-margin-card">
+                          <strong>${escapeHtml(m.term)}</strong>
+                          <span>${formatNoteInline(m.meaning)}</span>
+                        </div>
+                      `
+                      )
+                      .join('')}
                   </div>`
                 : ''
             }
@@ -1976,15 +2027,25 @@ function renderNotesTab(ch) {
                         </div>`
                       : ''
                   }
+                  ${(sub.gallery || []).length ? renderNoteGallery(sub.gallery, sub.gallery.length === 2 ? 2 : 3) : ''}
                   ${
                     (sub.miniStories || []).length
                       ? `<div class="note-stories-grid">
                           ${sub.miniStories
                             .map(
                               (st) => `
-                              <div class="note-story-card">
-                                <strong>${escapeHtml(st.title)}</strong>
-                                <p>${formatNoteInline(st.text)}</p>
+                              <div class="note-story-card ${st.image ? 'has-img' : ''}">
+                                ${
+                                  st.image
+                                    ? `<div class="note-story-thumb">
+                                        <img src="${escapeHtml(st.image)}" alt="${escapeHtml(st.title)}" width="680" height="520" loading="lazy" decoding="async" />
+                                      </div>`
+                                    : ''
+                                }
+                                <div class="note-story-body">
+                                  <strong>${escapeHtml(st.title)}</strong>
+                                  <p>${formatNoteInline(st.text)}</p>
+                                </div>
                               </div>
                             `
                             )
@@ -1994,8 +2055,8 @@ function renderNotesTab(ch) {
                   }
                   ${
                     sub.quote?.text
-                      ? `<blockquote class="note-quote-inline">
-                          <p>${escapeHtml(sub.quote.text)}</p>
+                      ? `<blockquote class="${sub.quote.style === 'scroll' ? 'note-scroll-banner compact' : 'note-quote-inline'}">
+                          <p>${formatNoteInline(sub.quote.text)}</p>
                           ${sub.quote.source ? `<footer>— ${escapeHtml(sub.quote.source)}</footer>` : ''}
                         </blockquote>`
                       : ''
@@ -2046,7 +2107,24 @@ function renderNotesTab(ch) {
       }
 
       ${
-        (n.timeline || []).length
+        (n.visualTimeline || []).length
+          ? `<div class="note-box">
+              <h3>${tx('Historical Timeline', 'ऐतिहासिक समयरेखा')}</h3>
+              <div class="note-timeline-track">
+                ${n.visualTimeline
+                  .map(
+                    (item) => `
+                    <div class="note-timeline-step">
+                      <span class="note-timeline-era">${escapeHtml(item.era)}</span>
+                      <span class="note-timeline-dot" aria-hidden="true"></span>
+                      <p class="note-timeline-event">${formatNoteInline(item.event)}</p>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : (n.timeline || []).length
           ? `<div class="note-box">
               <h3>${tx('Important Dates & Milestones', 'महत्वपूर्ण तिथियाँ और पड़ाव')}</h3>
               <ul class="formula-list">
@@ -2081,7 +2159,7 @@ function renderNotesTab(ch) {
       ${
         (n.takeaways || []).length
           ? `<div class="note-box note-takeaways-box">
-              <h3>${tx('Quick Revision Recap (Before We Move On…)', 'त्वरित पुनरावृत्ति सारांश')}</h3>
+              <h3>${tx('Quick Revision Recap (Before We Move On…)', 'आगे बढ़ने से पहले… (त्वरित पुनरावृत्ति)')}</h3>
               <ul class="note-bullets">
                 ${n.takeaways.map((t) => `<li>${formatNoteInline(t)}</li>`).join('')}
               </ul>
