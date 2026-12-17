@@ -115,109 +115,2763 @@ export const class6Data = {
           id: 'ch1',
           number: 1,
           title: 'The Wonderful World of Science',
-          summary: 'Science as curiosity, asking why, exploring nature, food, water, materials, and space.',
-          formulas: ['Science = Observing + Questioning + Testing + Discovering'],
-          questions: [{ id: 'c6-s-1-q1', exercise: 'Curiosity Ch 1 • Practice', question: 'What is the most important quality to become a good scientist?', steps: ['Curiosity—asking "why" and "how" about things around us and testing ideas carefully.'], answer: 'Curiosity and careful observation.' }],
-          quiz: [{ q: 'Which attitude drives scientific discovery?', options: ['Curiosity', 'Fear', 'Ignoring questions', 'Haste'], correct: 0, explanation: 'Curiosity motivates questions and discovery.' }]
+          summary: 'Science as curiosity and joyful exploration, asking how and why, the unending jigsaw puzzle of knowledge, exploring Earth, life, food, water, materials, and the five-step scientific method.',
+          formulas: [
+            'Curiosity = Observing surroundings + Asking "Why?" and "How?" + Testing ideas step by step',
+            'Scientific Method (5 Steps): 1. Observe -> 2. Ask a Question -> 3. Guess (Hypothesis) -> 4. Test by Experiment/Observation -> 5. Analyse Results',
+            'New discoveries add pieces to Science’s unending jigsaw puzzle—and sometimes move older pieces to better places'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“After all, to be a wise person, you must be a ‘whys’ person!”',
+              source: 'NCERT Class 6 Science (Curiosity) — Chapter 1'
+            },
+            sections: [
+              {
+                title: '1. What Is Science? — Driven by Curiosity',
+                intro: 'From childhood, we ask questions about everything around us—from tiny grains of sand and blooming flowers to shining stars in the night sky. **Science** is a way of thinking, observing, and doing things to understand the world we live in and uncover the secrets of the universe.',
+                image: {
+                  src: '/images/notes/c6-sci-ch1-mountains.jpg',
+                  alt: 'Lush green mountainous region explored through scientific curiosity',
+                  caption: 'Science is everywhere—from towering mountains and deep oceans to stars in outer space and cooking in your kitchen.'
+                },
+                definition: {
+                  term: 'Science & Curiosity',
+                  text: 'Science is not just memorising facts or figures; it is a joyful adventure driven by **curiosity** (the urge to ask why and how), careful **observation**, and step-by-step investigation.'
+                },
+                marginTerms: [
+                  { term: 'Curiosity (जिज्ञासा)', meaning: 'A strong desire to observe carefully, wonder, and find out how and why things happen.' },
+                  { term: 'Jigsaw Puzzle Analogy', meaning: 'Every discovery adds a new piece to science’s endless puzzle; new findings can even relocate old pieces.' }
+                ],
+                points: [
+                  'Science connects ideas across nature: whether studying a blade of grass, a kitchen pressure cooker, or distant galaxies.',
+                  'Every answer leads to new questions, so there is no end to what humankind can discover.',
+                  'Scientific discoveries rarely happen alone—scientists across the world work in teams and share findings.'
+                ]
+              },
+              {
+                title: '2. What We Explore in Class 6 Curiosity',
+                intro: 'Our journey begins on **Planet Earth**, the only known planet that supports life, with an environment we must protect. Across this book, every chapter explores connected wonders of our everyday world and beyond.',
+                image: {
+                  src: '/images/notes/c6-sci-ch1-ocean.jpg',
+                  alt: 'Underwater view of colourful corals and marine life in the ocean',
+                  caption: 'Earth hosts extraordinary biodiversity in forests, deserts, coasts, and deep oceans.'
+                },
+                subsections: [
+                  {
+                    heading: 'Themes We Uncover Step by Step',
+                    points: [
+                      '**Living World & Growth:** Plants and animals thrive in diverse habitats—a seed grows into a plant, and a caterpillar transforms into a butterfly.',
+                      '**Food & Nutrition:** Diverse Indian cuisines fuel our growth; we ask what ingredients and nutrients make food healthy.',
+                      '**Materials & Separation:** Paper, metal keys, plastic rulers, magnets, and clothes—what are objects made of and how do we separate mixtures?',
+                      '**Water, Heat & Beyond Earth:** How rain forms, how ice melts and water boils, how temperature is measured, and mysteries of the Sun, Moon, and stars.'
+                    ]
+                  }
+                ],
+                dontMiss: {
+                  title: 'Earth Needs Protection',
+                  text: 'Earth is our shared home and the only known planet with liquid water, air, and diverse habitats supporting life—studying nature helps us care for and protect its environment.'
+                }
+              },
+              {
+                title: '3. The Scientific Method in Daily Life',
+                intro: 'You already use science without even noticing! Suppose your **pen stops writing**. First you notice it stopped, ask why, guess the ink finished, open the pen to check the refill, and if it still has ink, form a new guess (perhaps the ink dried up) and test again.',
+                image: {
+                  src: '/images/notes/c6-sci-ch1-caterpillar.jpg',
+                  alt: 'A green caterpillar feeding on a leaf in nature',
+                  caption: 'Watching a caterpillar grow or a seed sprout sparks questions about life processes and nutrition.'
+                },
+                comparisonTable: {
+                  headers: ['Step', 'What You Do', 'Example (Pen Stops / Flat Tyre)'],
+                  rows: [
+                    ['1. Observe', 'Notice something interesting or puzzling', 'Pen stops writing / Bicycle tyre looks flat'],
+                    ['2. Wonder & Question', 'Ask "Why?" or "How?"', 'Why did my pen stop? / Where did the air escape?'],
+                    ['3. Guess (Hypothesis)', 'Propose a possible explanation', 'Maybe the ink is finished / A puncture in the tube'],
+                    ['4. Test', 'Check via experiment or careful observation', 'Open refill to check ink / Dip tube in water to see bubbles'],
+                    ['5. Analyse Results', 'Conclude if the guess explained the problem', 'If refill is full, test the next guess (dried nib)']
+                  ]
+                },
+                miniStories: [
+                  {
+                    title: 'Everyday Scientists Around Us',
+                    text: 'A cook wondering why **dal spilled out of a pressure cooker** (too much water?), a **bicycle mechanic** locating where air leaked from a flat tyre, and an **electrician** testing whether a bulb or switch is faulty all follow the scientific method!'
+                  }
+                ],
+                reviseBox: {
+                  question: 'Why does a cook or bicycle mechanic work like a scientist?',
+                  answer: 'Because they **observe a problem**, ask a question, make a smart guess, test it systematically, and analyse what happened to solve it!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Science', meaning: 'A systematic way of thinking, observing, questioning, and experimenting to understand the natural world and universe.' },
+              { term: 'Curiosity', meaning: 'The eagerness to learn and ask "Why?" and "How?" about surroundings.' },
+              { term: 'Observation', meaning: 'Paying close attention to details around us using our senses or instruments.' },
+              { term: 'Scientific Method', meaning: 'A step-by-step process of observing, questioning, guessing, testing, and analysing results to find reliable answers.' },
+              { term: 'Experiment', meaning: 'A careful test carried out to check whether a guess or prediction is true.' }
+            ],
+            takeaways: [
+              'Science is driven by **curiosity**—never stop asking "Why?" and "How?".',
+              'Scientific knowledge grows like a giant, unending **jigsaw puzzle** where new discoveries sometimes rearrange older ideas.',
+              'The five steps of the **scientific method** are: Observe, Question, Guess, Test, and Analyse.',
+              'Cooks, bicycle mechanics, electricians, and students all act like **scientists** when they solve everyday problems step by step.',
+              'Working together with friends and classmates makes scientific exploration more effective and joyful.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-1-q1',
+              exercise: 'Curiosity Ch 1 • Core Concept (What is Science?)',
+              question: 'What is Science, and why is "Curiosity" chosen as the title of this Class 6 Science textbook?',
+              steps: [
+                'Science is a way of thinking, observing, and doing things to understand our world and uncover secrets of the universe.',
+                'The most important quality to explore and learn science well is curiosity—asking "how" and "why" about things around us—which inspired the book title Curiosity.'
+              ],
+              answer: 'Science is a systematic way of observing, thinking, and experimenting to understand the world; "Curiosity" is its title because asking "why" and "how" begins every scientific discovery.'
+            },
+            {
+              id: 'c6-s-1-q2',
+              exercise: 'Curiosity Ch 1 • Concept Check',
+              question: 'Why is Science compared to a giant and unending jigsaw puzzle?',
+              steps: [
+                'Every new discovery adds another piece to our understanding, just like adding pieces to a jigsaw puzzle.',
+                'Unlike a normal puzzle, there is no final boundary—each piece of knowledge sparks fresh questions, and sometimes new evidence shifts an old piece to a better place.'
+              ],
+              answer: 'Because every discovery adds to knowledge endlessly, raises new questions, and occasionally corrects earlier understanding.'
+            },
+            {
+              id: 'c6-s-1-q3',
+              exercise: 'Curiosity Ch 1 • Scientific Method',
+              question: 'List the five step-by-step stages of the scientific method given in Chapter 1, using the example of a pen that stops writing.',
+              steps: [
+                '1. Observe: Notice the pen suddenly stops writing.',
+                '2. Ask a question: "Why did my pen stop writing?"',
+                '3. Guess a possible answer: Perhaps the ink in the refill is finished.',
+                '4. Test the guess: Open the pen and inspect the refill.',
+                '5. Analyse results: If empty, the guess was right; if ink remains, form and test a second guess (such as dried ink at the nib).'
+              ],
+              answer: 'Observe -> Question -> Guess -> Test through experiment/observation -> Analyse results.'
+            },
+            {
+              id: 'c6-s-1-q4',
+              exercise: 'Activity 1.1 • Let us think and write',
+              question: 'Write about a similar everyday problem you tried to solve and the steps you followed.',
+              steps: [
+                'Problem observed: My torch did not light up when I pressed the switch.',
+                'Question & first guess: Why is the torch not glowing? Perhaps the batteries are drained.',
+                'Test & analysis: Replaced old cells with fresh ones, keeping the positive/negative ends aligned—still no light? Next guess: maybe the bulb/switch contact is loose. Tightening the cap made the torch glow!'
+              ],
+              answer: 'Sample answer: Checking why a torch fails to glow by testing batteries first and then the bulb contact.'
+            },
+            {
+              id: 'c6-s-1-q5',
+              exercise: 'Activity 1.2 • Let us think and write',
+              question: 'Describe a daily life situation where someone around you follows the scientific method.',
+              steps: [
+                'A cook noticing that dal overflowed from the pressure cooker asks why it happened—guessing either too much water was added or the flame was too high.',
+                'Similarly, a bicycle repairer submerges an inflated tyre tube in water to look for escaping air bubbles and pinpoint the exact puncture, or an electrician tests the bulb and switch separately.'
+              ],
+              answer: 'A bicycle mechanic dipping a tube in water to locate air bubbles (puncture) or a cook adjusting water/heat after dal spills out.'
+            },
+            {
+              id: 'c6-s-1-q6',
+              exercise: 'Activity 1.3 • Let us think and write',
+              question: 'If you have to ask "Why?" about something in nature, what question would you ask and how would you try to find the answer?',
+              steps: [
+                'Question example: "Why do stars shine brightly in clear rural skies but look faint in cities?" or "How does a potted plant bend toward sunlight near a window?"',
+                'Plan to investigate: Observe a potted plant placed near a window for 7 days, note stem direction daily, rotate the pot, and discuss findings with friends and my teacher.'
+              ],
+              answer: 'Pick a keen observation (e.g., plant bending toward sunlight), record changes over days, test by rotating the pot, and discuss results.'
+            },
+            {
+              id: 'c6-s-1-q7',
+              exercise: 'Curiosity Ch 1 • Book Overview',
+              question: 'What major themes of Earth and beyond does Class 6 Curiosity invite us to explore?',
+              steps: [
+                'Living variety on Earth (how plants and animals grow, survive, and adapt in different habitats).',
+                'Food and Indian cuisines (components of food and nutrition) and water (states of water, rain, hot and cold, temperature).',
+                'Everyday materials, magnets, measurement of length and motion, separation methods, natural treasures, and outer space (Sun, Moon, stars).'
+              ],
+              answer: 'Life on Earth, food & nutrition, everyday materials & separation, water & temperature, magnets, motion, natural resources, and space.'
+            }
+          ],
+          quiz: [
+            { q: 'Which quality is highlighted as most important for learning science and gives this Class 6 textbook its title?', options: ['Rote memorisation', 'Curiosity', 'Speed', 'Silence'], correct: 1, explanation: 'Curiosity—asking "Why?" and "How?"—drives scientific discovery and is the title of the textbook.' },
+            { q: 'In Chapter 1, science is compared to an unending:', options: ['Race track', 'Jigsaw puzzle', 'Traffic signal', 'Calendar'], correct: 1, explanation: 'Every discovery adds a new piece to science’s giant, unending jigsaw puzzle.' },
+            { q: 'What is the very first step of the scientific method explained in Chapter 1?', options: ['Memorising formulas', 'Observing something interesting or puzzling', 'Writing a textbook', 'Buying lab glassware'], correct: 1, explanation: 'The scientific method starts by observing something interesting or that we do not understand.' },
+            { q: 'When your pen stops writing and you open it to check whether the refill is empty, which step of the scientific method are you performing?', options: ['Testing your guess', 'Ignoring the problem', 'Publishing results', 'Asking a friend to buy a pen'], correct: 0, explanation: 'Checking the refill tests your first guess (that the ink finished).' },
+            { q: 'If you open the pen and find the refill still has ink, what should you do next according to the scientific method?', options: ['Give up', 'Make a new guess (like dried ink) and test it', 'Throw away the notebook', 'Stop observing'], correct: 1, explanation: 'When a guess is disproved by testing, scientists propose a new guess and test again.' },
+            { q: 'How does the chapter describe a bicycle mechanic finding a puncture or an electrician checking a faulty bulb?', options: ['Acting like a scientist using the scientific method', 'Just guessing blindly', 'Avoiding experiments', 'Following superstitions'], correct: 0, explanation: 'Anyone who observes, guesses, and tests answers systematically works like a scientist.' },
+            { q: 'According to Chapter 1, which planet is the only known planet that supports life?', options: ['Mars', 'Venus', 'Earth', 'Jupiter'], correct: 2, explanation: 'Earth is our home planet and the only known planet supporting life.' },
+            { q: 'Why do scientists across the world often work in teams?', options: ['Science is forbidden alone', 'Discovering and solving problems together brings diverse ideas and fun', 'Teams avoid asking questions', 'Only teams are allowed to observe'], correct: 1, explanation: 'Scientific discoveries rarely happen alone; teamwork helps solve bigger mysteries.' },
+            { q: 'Which statement best reflects the closing message of Chapter 1 ("To be a wise person, you must be a ‘whys’ person")?', options: ['Never ask questions in class', 'Always question and explore "why" things happen', 'Only read answers at the back', 'Limit questions only to Earth'], correct: 1, explanation: 'Asking "Why?" and "How?" builds wisdom and scientific understanding.' },
+            { q: 'When we discover more in science, what do we notice about ideas across different topics (like food, water, materials, and space)?', options: ['They are completely unrelated', 'They are all connected to one another', 'Old discoveries are always useless', 'Water only exists in oceans'], correct: 1, explanation: 'As we discover more, we realise that ideas across different branches of science are connected.' }
+          ]
         },
         {
           id: 'ch2',
           number: 2,
           title: 'Diversity in the Living World',
-          summary: 'Grouping plants (herbs, shrubs, trees, venation) and animals, monocots vs dicots, and habitats & adaptations.',
-          formulas: ['Parallel venation → Fibrous root (Monocots) | Reticulate venation → Taproot (Dicots)'],
-          questions: [{ id: 'c6-s-2-q1', exercise: 'Curiosity Ch 2 • Practice', question: 'How are camels adapted to survive in hot deserts?', steps: ['Long legs keep body away from hot sand, wide padded feet prevent sinking, hump stores fat, and they excrete very little urine.'], answer: 'Long legs, padded feet, fat-storing hump, and minimal water loss.' }],
-          quiz: [{ q: 'Which leaf venation is paired with taproots?', options: ['Parallel venation', 'Reticulate venation', 'No venation', 'Spiral venation'], correct: 1, explanation: 'Dicot plants generally have reticulate venation and taproots.' }]
+          summary: 'Biodiversity on nature walks, grouping plants (herbs, shrubs, trees, climbers, creepers), leaf venation and root types, monocots vs dicots, animal movements, Indian wildlife conservation, and adaptations across terrestrial and aquatic habitats.',
+          formulas: [
+            'Reticulate venation <-> Taproot <-> Dicot seed (2 cotyledons: e.g., Chickpea/Kidney bean/Hibiscus/Sadabahar)',
+            'Parallel venation <-> Fibrous roots <-> Monocot seed (1 cotyledon: e.g., Wheat/Maize/Grass/Banana)',
+            'Herbs (short, soft green stem) | Shrubs (medium, multiple hard brown stems near base) | Trees (tall, thick woody trunk, high branches)',
+            'Habitat Types: Terrestrial (Deserts, Mountains, Forests, Grasslands) | Aquatic (Ponds, Lakes, Rivers, Oceans) | Amphibians (Land & Water: Frog)'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Large trees give shade to others while standing themselves in the scorching sun; their fruits too are for others, not for themselves—like good human beings.”',
+              source: 'Subhashita (Sanskrit Verse) — NCERT Class 6 Science Chapter 2'
+            },
+            sections: [
+              {
+                title: '1. Exploring Biodiversity During a Nature Walk',
+                intro: 'Science teacher **Sulekha** invites **Dr Raghu** (a scientist) and **Maniram Chacha** (an elderly expert who mimics bird calls and knows local plants) to guide students on a morning **nature walk**. Students observe varied plant smells, stems, leaf arrangements, bird chirps, butterflies, and monkeys—experiencing **biodiversity** without harming any living creature.',
+                image: {
+                  src: '/images/notes/c6-sci-ch2-naturewalk.jpg',
+                  alt: 'Students with teacher, Dr Raghu and Maniram chacha observing plants and birds during a nature walk',
+                  caption: 'Activity 2.1: A nature walk reveals how plants and animals depend on one another within a habitat.'
+                },
+                definition: {
+                  term: 'Biodiversity & Interdependence',
+                  text: '**Biodiversity** is the variety of plants and animals found in a particular region. Every member plays a role: trees give birds food and shelter, while animals help disperse plant seeds.'
+                },
+                marginTerms: [
+                  { term: 'Grouping (समूहीकरण)', meaning: 'Arranging plants, animals, or objects into groups based on common features so they are easier to study.' },
+                  { term: 'Biodiversity (जैव विविधता)', meaning: 'The variety of all plants, animals, and living organisms present in a specific area.' }
+                ]
+              },
+              {
+                title: '2. Grouping Plants: Stems, Leaves, Roots & Seeds',
+                intro: 'Plants can be grouped by **height and stem nature** (herbs, shrubs, trees, climbers, creepers), **leaf venation** (reticulate vs parallel), **root system** (taproot vs fibrous root), and **seed cotyledons** (dicots vs monocots).',
+                image: {
+                  src: '/images/notes/c6-sci-ch2-tree-herb.jpg',
+                  alt: 'Comparison of tree, shrub, and herb plants based on height and stem',
+                  caption: 'Fig. 2.3: Mango (Tree), Rose (Shrub), and Tomato (Herb) show distinct height, stem hardness, and branching patterns.'
+                },
+                comparisonTable: {
+                  headers: ['Feature', 'Herbs (Tomato)', 'Shrubs (Rose / Hibiscus)', 'Trees (Mango / Neem)'],
+                  rows: [
+                    ['Height', 'Small / short', 'Medium height', 'Very tall'],
+                    ['Stem Type', 'Green, soft & tender', 'Brown, woody, hard (thinner than trees)', 'Thick, brown, hard woody trunk'],
+                    ['Branching', 'Few or no woody branches', 'Many branches arise close to the ground', 'Branches appear high above the ground']
+                  ]
+                },
+                subsections: [
+                  {
+                    heading: 'Climbers, Creepers, Venation, Roots & Seeds',
+                    points: [
+                      '**Climbers & Creepers:** Plants with weak stems that climb with support are **climbers** (e.g., money plant, pea), while weak-stemmed plants spreading along the ground are **creepers** (e.g., pumpkin, watermelon).',
+                      '**Leaf Venation:** Thin lines on leaves are **veins**, and their pattern is **venation**. A net-like web on both sides of the midrib is **reticulate venation** (hibiscus, rose, mustard, chickpea); straight side-by-side veins are **parallel venation** (banana, grass, wheat, lemongrass).',
+                      '**Root Types:** A single thick main root with smaller side roots is a **taproot** (mustard, hibiscus, radish, gram, sadabahar). A bunch of similar-sized thin roots growing from the base of the stem is a **fibrous root** (grass, wheat, maize, lemongrass).',
+                      '**Seed Connection (Dicots vs Monocots):** Seeds splitting into two halves have two **cotyledons** (**dicots**, e.g., gram, kidney beans) and usually show **reticulate venation + taproot**. Seeds with one cotyledon (**monocots**, e.g., maize, wheat) usually show **parallel venation + fibrous roots**.'
+                    ]
+                  }
+                ],
+                image2: null
+              },
+              {
+                title: '3. How Leaf Venation Predicts Roots & Seeds',
+                intro: 'By looking closely at a fallen leaf, you can usually predict what type of roots grow underground and whether its seed has one or two cotyledons!',
+                image: {
+                  src: '/images/notes/c6-sci-ch2-leaf-venation.jpg',
+                  alt: 'Hibiscus leaf showing net-like reticulate venation compared with parallel venation',
+                  caption: 'Fig. 2.4: Reticulate venation (left, hibiscus) pairs with taproots; parallel venation pairs with fibrous roots.'
+                },
+                comparisonTable: {
+                  headers: ['Plant Group', 'Seed Cotyledons', 'Typical Leaf Venation', 'Typical Root System', 'Examples'],
+                  rows: [
+                    ['Dicotyledons (Dicots)', '2 cotyledons', 'Reticulate (net-like)', 'Taproot', 'Chickpea (chana), Rajma, Mustard, Hibiscus, Sadabahar, Radish'],
+                    ['Monocotyledons (Monocots)', '1 cotyledon', 'Parallel', 'Fibrous roots', 'Wheat, Maize, Grass, Lemongrass, Banana']
+                  ]
+                },
+                miniStories: [
+                  {
+                    title: 'Know Indian Scientists: Janaki Ammal & Salim Ali',
+                    text: '**Janaki Ammal (1897–1984)** was a pioneering Indian botanist who documented India’s plant biodiversity, cross-bred high-yielding sugarcane hybrids, and led the Save Silent Valley movement in Kerala (awarded Padma Shri in 1977). **Salim Ali (1896–1987)**, the Birdman of India, documented Indian birds across habitats in a 10-book series, helped preserve Bharatpur Bird Sanctuary and Silent Valley (awarded Padma Vibhushan in 1976).'
+                  }
+                ]
+              },
+              {
+                title: '4. Grouping Animals, Habitats & Adaptations',
+                intro: 'Animals can be grouped by how they move (walk, fly, swim, crawl, hop), what they eat, or where they live. The natural home where a plant or animal lives is its **habitat**, and special body features helping survival there are **adaptations**.',
+                subsections: [
+                  {
+                    heading: 'Adaptations Across Diverse Regions',
+                    points: [
+                      '**Hot Desert (Rajasthan) vs Cold Desert (Ladakh):** **Cactus** stores water in thick fleshy stems and reduces leaves to spines. Hot-desert **camels** have long legs, wide padded feet (won’t sink in sand), store food in one hump, excrete thick dung & little urine; cold-desert Ladakh camels have shorter legs, two humps (shrink in winter), and long winter hair.',
+                      '**High Mountains (Nilgiris & Himalayas):** **Deodar** trees have a conical shape and sloping branches so snow slides off easily. Nilgiri **Rhododendron** grows shorter with smaller leaves to resist strong mountain winds, whereas Sikkim Himalayan rhododendrons grow taller.',
+                      '**Aquatic Habitats & Amphibians:** **Fish** have streamlined bodies and fins for swimming in ponds, rivers, and oceans. **Frogs** have webbed hind feet for swimming and strong legs for land—animals living both on land and in water are **amphibians**.'
+                    ]
+                  },
+                  {
+                    heading: 'Conservation: Project Tiger, Sacred Groves & Protected Species',
+                    points: [
+                      'Habitat destruction causes loss of food and shelter, declining **biodiversity** (e.g., Bengal Tiger, Cheetah, Great Indian Bustard).',
+                      'Government initiatives include **Project Tiger (1973)**, **Cheetah Reintroduction Project (2022)**, and protected areas for Great Indian Bustards in Gujarat, Rajasthan, and Maharashtra.',
+                      '**Sacred Groves** are undisturbed community-protected forest patches (like in the Western Ghats) packed with medicinal plants where hunting and tree felling are forbidden.'
+                    ]
+                  }
+                ],
+                reviseBox: {
+                  question: 'A student pulls up a plant with parallel veins on its narrow leaves. Is it likely to have a taproot or fibrous roots, and is it monocot or dicot?',
+                  answer: 'It will almost certainly have **fibrous roots** and be a **monocot** (one cotyledon), just like grass, wheat, or lemongrass!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Biodiversity', meaning: 'Variety of plants and animals found in a specific region.' },
+              { term: 'Herbs / Shrubs / Trees', meaning: 'Plant groups sorted by height, stem tenderness/woodiness, and branching location.' },
+              { term: 'Venation (Reticulate & Parallel)', meaning: 'Pattern of veins on a leaf blade—net-like (reticulate) or running side-by-side (parallel).' },
+              { term: 'Taproot & Fibrous Root', meaning: 'Taproot has one main primary root with lateral roots; fibrous roots form thin clusters from the stem base.' },
+              { term: 'Dicot & Monocot', meaning: 'Plants whose seeds have two cotyledons (dicots) versus one cotyledon (monocots).' },
+              { term: 'Habitat & Adaptation', meaning: 'Habitat is the natural home of an organism; adaptation is a special feature enabling survival in that habitat.' },
+              { term: 'Amphibian', meaning: 'An animal (such as a frog) that can live both on land and in water.' },
+              { term: 'Sacred Groves', meaning: 'Undisturbed forest patches protected strictly by local communities, rich in native and medicinal biodiversity.' }
+            ],
+            takeaways: [
+              '**Grouping** living organisms by shared features makes studying nature simpler and reveals patterns.',
+              'Plants fall into **herbs, shrubs, trees, climbers, and creepers** based on stem thickness, woodiness, and branching.',
+              '**Dicots** pair two cotyledons with **reticulate venation** and **taproots**; **monocots** pair one cotyledon with **parallel venation** and **fibrous roots**.',
+              '**Adaptations** match the **habitat**: camels for deserts, conical deodar for snowy mountains, streamlined fish for water, and webbed-footed frogs as amphibians.',
+              'Protecting forests, **sacred groves**, and wildlife projects (like **Project Tiger 1973**) safeguards biodiversity.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-2-q1',
+              exercise: 'Let us enhance our learning • Q1',
+              question: 'Here are two types of seeds—(a) Wheat and (b) Kidney beans. What differences do you find among the roots and leaf venation of their plants?',
+              steps: [
+                '(a) Wheat is a monocotyledon (single cotyledon): its plant develops fibrous roots and leaves with parallel venation.',
+                '(b) Kidney beans (rajma) are dicotyledons (two cotyledons): their plant develops a taproot system and leaves with net-like reticulate venation.'
+              ],
+              answer: 'Wheat has fibrous roots and parallel venation; kidney beans have a taproot and reticulate venation.'
+            },
+            {
+              id: 'c6-s-2-q2',
+              exercise: 'Let us enhance our learning • Q2',
+              question: 'Group the following animals based on their habitats: Horse, Dolphin, Frog, Sheep, Crocodile, Squirrel, Whale, Earthworm, Pigeon, Tortoise — Aquatic (A), Terrestrial (B), Both land and water (C).',
+              steps: [
+                'Group A (Aquatic — live in water): Dolphin, Whale.',
+                'Group B (Terrestrial — live on land): Horse, Sheep, Squirrel, Earthworm, Pigeon.',
+                'Group C (Both land and water): Frog (amphibian), Crocodile, Tortoise (Note: some land tortoises stay terrestrial while aquatic turtles/tortoises enter both).'
+              ],
+              answer: 'A (Aquatic): Dolphin, Whale | B (Terrestrial): Horse, Sheep, Squirrel, Earthworm, Pigeon | C (Both): Frog, Crocodile, Tortoise.'
+            },
+            {
+              id: 'c6-s-2-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'Manu’s mother told him that radish is a kind of root. Examine a radish and write what type of root it is. What type of venation would you observe in the leaves of the radish plant?',
+              steps: [
+                'A radish has one thick swollen main root with fine side rootlets growing off it, so it is a taproot.',
+                'Because plants with taproots normally show net-like leaf veins, radish leaves display reticulate venation.'
+              ],
+              answer: 'Radish is a taproot, and its leaves have reticulate venation.'
+            },
+            {
+              id: 'c6-s-2-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'Compare a mountain goat and a goat found in the plains. Point out similarities and differences between them and give reasons for these differences.',
+              steps: [
+                'Similarities: Both are plant-eating mammals (herbivores) with four legs, hooves, horns, and tails.',
+                'Differences: A mountain goat has thick long white/dense fur for extreme cold and specially cushioned/gripping hooves to climb steep rocky slopes, whereas a plains goat has a shorter thin coat suited to warm temperatures and lives on flat ground.',
+                'Reason: These differences are adaptations developed over generations to survive each animal’s specific habitat and climate.'
+              ],
+              answer: 'Both are four-legged herbivores, but mountain goats have thick warm fur and strong gripping hooves adapted to cold steep cliffs, unlike short-haired plains goats.'
+            },
+            {
+              id: 'c6-s-2-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Group the following animals into two groups based on any feature other than habitat or movement: cow, cockroach, pigeon, bat, tortoise, whale, fish, grasshopper, lizard.',
+              steps: [
+                'Grouping by Presence of Backbone (Vertebrates vs Invertebrates): Group 1 (With backbone): Cow, Pigeon, Bat, Tortoise, Whale, Fish, Lizard. Group 2 (Without backbone): Cockroach, Grasshopper.',
+                'Alternative grouping by Body Covering (Feathers/Hair/Scales/Exoskeleton) or Diet (Herbivore/Carnivore/Omnivore) is also valid!'
+              ],
+              answer: 'With backbone: Cow, Pigeon, Bat, Tortoise, Whale, Fish, Lizard | Without backbone: Cockroach, Grasshopper.'
+            },
+            {
+              id: 'c6-s-2-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'As the population grows, forests are being cut down to meet needs. How can this affect our surroundings and how can we address this challenge?',
+              steps: [
+                'Effects: Cutting forests destroys natural habitats of plants and animals, lowers biodiversity, reduces rainfall/oxygen & shade, and causes soil erosion.',
+                'Solutions: Plant native trees (afforestation/reforestation), conserve sacred groves and protected sanctuaries, reuse/recycle paper and wood products, and support sustainable development.'
+              ],
+              answer: 'Deforestation destroys habitats, reduces biodiversity, and worsens climate/soil erosion; we address it via afforestation, protecting sanctuaries & sacred groves, and reducing wood/paper waste.'
+            },
+            {
+              id: 'c6-s-2-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'Analyse the flowchart: Plant -> Does it have leaves? -> Yes -> Does it have reticulate venation? -> Yes (A) / No (B). Give examples of A and B.',
+              steps: [
+                'A represents a plant with leaves showing reticulate venation (mostly dicots with taproots): Examples—Hibiscus, Rose, Mango, Chickpea, Mustard.',
+                'B represents a plant with leaves that do NOT have reticulate venation (i.e., parallel venation, mostly monocots): Examples—Grass, Wheat, Maize, Banana, Lemongrass.'
+              ],
+              answer: 'A (Reticulate venation): Hibiscus, Mango, Rose, Mustard | B (Parallel venation): Wheat, Grass, Banana, Maize.'
+            },
+            {
+              id: 'c6-s-2-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'Raj argues with Sanjay that "Gudhal (hibiscus) plant is a shrub." What questions can Sanjay ask for clarification?',
+              steps: [
+                '1. "How tall is the gudhal plant—is it shorter than a tree and of medium height?"',
+                '2. "Does it have hard, woody brown stems branching closely near the ground rather than a single thick trunk?"',
+                'If the answer to both is yes, then hibiscus is indeed a shrub!'
+              ],
+              answer: 'Sanjay can ask: (1) Is it of medium height (not tall like a tree)? (2) Do multiple hard woody stems branch out close to the ground?'
+            },
+            {
+              id: 'c6-s-2-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Based on the table (Group A: Dicot, Taproot; Group B: Monocot, Fibrous roots), give examples for each group and state what other similarities plants of Group A and Group B share.',
+              steps: [
+                'Examples of Group A (Dicot, Taproot): Chickpea (gram), Kidney bean (rajma), Pea, Sadabahar, Mustard.',
+                'Examples of Group B (Monocot, Fibrous roots): Wheat, Maize, Rice, Grass, Lemongrass.',
+                '(a) Other similarity in Group A: All plants in Group A generally have reticulate (net-like) venation in their leaves.',
+                '(b) Other similarity in Group B: All plants in Group B generally have parallel venation in their leaves.'
+              ],
+              answer: 'Group A (Rajma, Chickpea, Mustard) also shares reticulate leaf venation; Group B (Wheat, Maize, Grass) also shares parallel leaf venation.'
+            },
+            {
+              id: 'c6-s-2-q10',
+              exercise: 'Let us enhance our learning • Q10',
+              question: 'Compare the labelled feet of a duck with a pigeon’s feet. What difference do you observe, and which activity does this help the duck perform?',
+              steps: [
+                'Observation: A duck has skin stretched between its toes, forming webbed feet, whereas a pigeon has unwebbed separated toes for perching and walking.',
+                'Function: Webbed feet act like flat paddles, helping the duck push against water efficiently and swim easily in ponds and lakes.'
+              ],
+              answer: 'Ducks have webbed feet (unlike a pigeon’s unwebbed toes), which act like paddles to help them swim efficiently in water.'
+            },
+            {
+              id: 'c6-s-2-q11',
+              exercise: 'Curiosity Ch 2 • Exam Extra',
+              question: 'How are camels of the hot Rajasthan desert different from camels of cold Ladakh?',
+              steps: [
+                'Hot-desert camel (Rajasthan): Long legs keep the body high above hot sand, wide cushioned hooves prevent sinking, and it has one fat-storing hump.',
+                'Cold-desert camel (Ladakh): Shorter legs suited to rocky mountain terrain, two humps (that shrink in winter when food is scarce), and thick long hair from head to neck for warmth.'
+              ],
+              answer: 'Rajasthan camels have long legs and 1 hump for hot sand; Ladakh camels have shorter legs, thick long winter hair, and 2 humps.'
+            }
+          ],
+          quiz: [
+            { q: 'Which Sanskrit quote opens Chapter 2 ("Diversity in the Living World")?', options: ['Truth alone triumphs', 'Trees give shade and fruit to others while bearing the scorching sun themselves', 'Knowledge is wealth', 'Health is ultimate wealth'], correct: 1, explanation: 'The Subhashita compares generous people to trees that bear the sun to give shade and fruits to others.' },
+            { q: 'Plants with green, soft, tender stems and small heights (like tomato) are classified as:', options: ['Trees', 'Shrubs', 'Herbs', 'Climbers'], correct: 2, explanation: 'Herbs are short plants with soft, green, non-woody stems.' },
+            { q: 'A hibiscus (gudhal) or rose plant has hard woody brown stems branching near the ground. It is a:', options: ['Herb', 'Shrub', 'Creeper', 'Moss'], correct: 1, explanation: 'Shrubs have medium height and multiple woody stems emerging close to the base.' },
+            { q: 'A plant shows parallel leaf venation (like wheat, banana, or lemongrass). Its roots and seed are most likely:', options: ['Taproot and Dicot', 'Fibrous roots and Monocot', 'Taproot and Monocot', 'Fibrous roots and Dicot'], correct: 1, explanation: 'Monocots (1 cotyledon) typically show parallel leaf venation paired with fibrous roots.' },
+            { q: 'Who is renowned as the "Birdman of India" and wrote a landmark 10-book series on birds of the Indian Subcontinent?', options: ['Coluthur Gopalan', 'Salim Ali', 'Janaki Ammal', 'C.V. Raman'], correct: 1, explanation: 'Salim Ali (1896–1987) is celebrated as the Birdman of India.' },
+            { q: 'Janaki Ammal played an important role in preserving which ecological region in Kerala and studying which crop?', options: ['Gir Forest & Cotton', 'Silent Valley & Sugarcane', 'Thar Desert & Millets', 'Sundarbans & Rice'], correct: 1, explanation: 'Botanist Janaki Ammal worked on sugarcane varieties and helped lead the Save Silent Valley movement.' },
+            { q: 'Why do Deodar trees on snowy mountains have conical shapes and sloping branches?', options: ['To attract birds', 'So heavy snow slides off easily without breaking branches', 'To float on ponds', 'To absorb moonlight'], correct: 1, explanation: 'Conical shapes and sloping branches let snow slide right off.' },
+            { q: 'Which feature is an adaptation of a frog (amphibian) for swimming?', options: ['One fat hump', 'Webbed hind feet', 'Conical woody trunk', 'Spines instead of leaves'], correct: 1, explanation: 'Webbed hind feet push water cleanly while swimming, while strong hind legs also let frogs leap on land.' },
+            { q: 'In which year did the Government of India launch "Project Tiger" to protect the declining Bengal Tiger population?', options: ['1947', '1973', '1999', '2022'], correct: 1, explanation: 'Project Tiger began in 1973 (and Cheetah Reintroduction Project in 2022).' },
+            { q: 'What are "Sacred Groves"?', options: ['Artificial glass greenhouses', 'Undisturbed forest patches protected by local communities', 'Desert sand dunes', 'Commercial timber farms'], correct: 1, explanation: 'Sacred groves are community-protected forest patches where hunting and logging are forbidden.' }
+          ]
         },
         {
           id: 'ch3',
           number: 3,
           title: 'Mindful Eating: A Path to a Healthy Body',
-          summary: 'Major nutrients (carbohydrates, fats, proteins, vitamins, minerals), food tests, dietary fibres, balanced diet, and millets.',
-          formulas: ['Starch + Iodine → Blue-black', 'Deficiency of Vitamin C → Scurvy | Vitamin D → Rickets'],
-          questions: [{ id: 'c6-s-3-q1', exercise: 'Curiosity Ch 3 • Practice', question: 'Name the nutrients which mainly give energy and those needed for body growth.', steps: ['Energy-giving: Carbohydrates and Fats.', 'Body-building (growth): Proteins.'], answer: 'Energy: Carbohydrates & Fats; Growth: Proteins.' }],
-          quiz: [{ q: 'Deficiency of Iodine causes which disease?', options: ['Scurvy', 'Goitre', 'Rickets', 'Anaemia'], correct: 1, explanation: 'Iodine deficiency causes swelling of the thyroid gland (Goitre).' }]
+          summary: 'Regional culinary diversity and changing cooking tools, major nutrients (carbohydrates, fats, proteins, vitamins, minerals), food tests (starch, fat, protein), deficiency diseases, roughage, water, balanced diet vs junk food, millets, FSSAI fortification, and food miles.',
+          formulas: [
+            'Energy-giving Nutrients: Carbohydrates (glucose, starch) & Fats | Body-building: Proteins',
+            'Food Tests: Starch + Iodine -> Blue-Black | Fat -> Oily translucent patch on paper | Protein + CuSO4 (2 drops) + NaOH (10 drops) -> Violet',
+            'Deficiency Diseases: Vit A -> Loss of vision (night blindness) | Vit B1 -> Beriberi | Vit C -> Scurvy | Vit D -> Rickets | Calcium -> Bone/tooth decay | Iodine -> Goitre | Iron -> Anaemia',
+            'Food Miles = Total distance travelled by a food item from producer (farm) to consumer (plate)'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Ko’ruk? Hitabhuk, mitabhuk, ritubhuk — Who is healthy? One who eats wholesome food, in moderate quantity, suited to season, time, and place.”',
+              source: 'Sanskrit Subhashita & Annena Jatani Jivanti — NCERT Ch 3'
+            },
+            sections: [
+              {
+                title: '1. Regional Food Diversity & Changing Cooking Practices',
+                intro: 'In Sanskrit, **annena jātāni jivanti** means "food gives life to living beings." Across India, traditional foods depend on locally grown crops, climate, and soil—for example **makki di roti & sarson da saag** (Punjab), **idli, dosa & ragi mudde** (Karnataka), and **eromba & kangsoi** (Manipur). Culinary tools have also shifted from traditional **chulhas** and **sil-battas** (stone grinders) to modern gas stoves and electrical grinders due to technology and transport.',
+                image: {
+                  src: '/images/notes/c6-sci-ch3-agariyas.jpg',
+                  alt: 'Agariya salt farmers collecting sea salt in Little Rann of Kutch, Gujarat',
+                  caption: 'Agariyas work for eight months in extreme heat in the Little Rann of Kutch to harvest common salt from seawater.'
+                },
+                marginTerms: [
+                  { term: 'Culinary Practices', meaning: 'Methods and tools used to prepare and cook food (traditional chulha/sil-batta vs gas stove/mixer).' },
+                  { term: 'Fortification', meaning: 'Adding extra nutrients during food processing (e.g., iodine in iodised salt) regulated by FSSAI.' }
+                ]
+              },
+              {
+                title: '2. Nutrients, Roughage, Water & Deficiency Diseases',
+                intro: 'Food contains five major **nutrients**—**carbohydrates, fats, proteins, vitamins, and minerals**—along with **dietary fibres (roughage)** and **water**. **Dr Poshita** reminds students that **Health is the Ultimate Wealth**!',
+                image: {
+                  src: '/images/notes/c6-sci-ch3-vitamins.jpg',
+                  alt: 'Fruits, citrus foods, whole grains, dairy, and mushrooms showing sources of Vitamins A, B1, C, and D',
+                  caption: 'Fig. 3.6: Protective nutrients—Vitamins A, B1, C, and D—strengthen immunity and prevent deficiency diseases.'
+                },
+                comparisonTable: {
+                  headers: ['Component / Vitamin / Mineral', 'Main Role / Function', 'Key Food Sources', 'Deficiency Disease & Symptoms'],
+                  rows: [
+                    ['Carbohydrates (Glucose, Starch)', 'Primary & instant energy', 'Wheat, rice, potato, banana, sugar', 'Tiredness, low energy'],
+                    ['Fats (Plant & Animal)', 'Stored energy, warmth (e.g., laddoos, polar bears)', 'Ghee, oils, butter, walnuts, groundnuts', 'Low stored energy reserves'],
+                    ['Proteins', 'Body-building, growth & muscle repair', 'Pulses, soya bean, peas, milk, paneer, eggs, fish', 'Stunted growth & weak repair'],
+                    ['Vitamin A', 'Keeps eyes and skin healthy', 'Papaya, carrot, mango, milk', 'Loss of vision / Night blindness (poor dim-light vision)'],
+                    ['Vitamin B1', 'Heart health & body functions', 'Whole grains, legumes, seeds, paneer', 'Beriberi (swelling/tingling in feet, breathing trouble)'],
+                    ['Vitamin C', 'Helps fight diseases (heat-sensitive!)', 'Amla, orange, lemon, guava, green chilli', 'Scurvy (bleeding gums, slow wound healing)'],
+                    ['Vitamin D', 'Helps absorb calcium for bones/teeth', 'Sunlight exposure, fish, eggs, butter, mushrooms', 'Rickets (soft and bent bones)'],
+                    ['Calcium', 'Strong bones and teeth', 'Milk, curd, cheese, paneer, ragi', 'Bone and tooth decay'],
+                    ['Iodine', 'Supports physical & mental growth', 'Iodised salt, seaweed, singhada', 'Goitre (swollen front of neck)'],
+                    ['Iron', 'Vital component of blood', 'Green leafy vegetables, beetroot, pomegranate', 'Anaemia (weakness, shortness of breath)']
+                  ]
+                },
+                subsections: [
+                  {
+                    heading: 'Roughage, Water & Vitamin C Care',
+                    points: [
+                      '**Roughage (Dietary Fibre):** Found in green leafy vegetables, wholegrains, fruits, and pulses; provides no nutrients but prevents **constipation** by removing undigested food.',
+                      '**Water:** Helps absorb nutrients and removes wastes through sweat and urine.',
+                      '**Washing & Cooking Tip:** Wash uncut whole fruits/vegetables first—washing after peeling/cutting or overheating destroys heat-sensitive **Vitamin C**!'
+                    ]
+                  }
+                ],
+                miniStories: [
+                  {
+                    title: 'Two Landmark Discoveries & Dr Coluthur Gopalan',
+                    text: 'In 1746, Scottish physician **James Lind** cured sailors’ **scurvy** using lemons and oranges (Vitamin C). In the 1960s, Indian scientists linked Himalayan **goitre** to iodine-poor soil and introduced **iodised salt**. And **Coluthur Gopalan (1918–2019)** analysed over 500 Indian foods, helping launch India’s **Mid-Day Meal / PM POSHAN** scheme!'
+                  }
+                ]
+              },
+              {
+                title: '3. Simple Food Tests, Balanced Diet, Millets & Food Miles',
+                intro: 'Scientists test food items for starch, fat, and protein using simple lab checks—and we can compare food labels (e.g., high-protein **roasted chana** vs high-fat/low-fibre **potato wafers**) to avoid **junk foods**.',
+                image: {
+                  src: '/images/notes/c6-sci-ch3-gopalan.jpg',
+                  alt: 'Portrait of nutrition pioneer Dr Coluthur Gopalan who analysed over 500 Indian foods',
+                  caption: 'Know a Scientist: Dr Coluthur Gopalan (1918–2019) shaped India’s nutrition research and PM POSHAN school meal programme.'
+                },
+                comparisonTable: {
+                  headers: ['Test For', 'Reagent / Material Used', 'Positive Result', 'Sample Positive Foods'],
+                  rows: [
+                    ['Starch (a carbohydrate)', '2–3 drops dilute Iodine solution', 'Blue-black colour', 'Potato, boiled rice, bread (Note: plain sugar stays unchanged!)'],
+                    ['Fats', 'Wrap & press in paper, let dry', 'Oily translucent patch', 'Peanuts, butter, coconut, oil'],
+                    ['Proteins', 'Paste + water + 2 drops CuSO4 + 10 drops Caustic soda (NaOH)', 'Violet colour', 'Boiled gram, soya bean, peanuts, peas']
+                  ]
+                },
+                subsections: [
+                  {
+                    heading: 'Millets (Nutri-Cereals), Fortification & Food Miles',
+                    points: [
+                      '**Balanced Diet:** Includes all nutrients, roughage, and water in the right proportions—requirements vary by age, physical activity, gender, and health.',
+                      '**Millets (Shree Anna / Nutri-cereals):** Native grains like **jowar, bajra, ragi, and sanwa (barnyard millet)** thrive in varied climates and are rich in iron, calcium, vitamins, and dietary fibre.',
+                      '**FSSAI & Food Miles:** **FSSAI** regulates food quality in India. **Food miles** is the total distance food travels from farm to plate; eating locally grown seasonal food reduces transport cost, pollution, and waste!'
+                    ]
+                  }
+                ],
+                reviseBox: {
+                  question: 'Why does boiled rice turn blue-black with iodine solution, whereas sugar water does not?',
+                  answer: 'Because iodine turns **blue-black** only with **starch**. While both starch and sugar are carbohydrates, **sugar** is a simple carbohydrate and **not a starch**!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Nutrients', meaning: 'Food components (carbohydrates, fats, proteins, vitamins, minerals) that give energy, support growth/repair, and protect against disease.' },
+              { term: 'Roughage (Dietary Fibre)', meaning: 'Indigestible plant fibre that aids bowel movement and prevents constipation.' },
+              { term: 'Balanced Diet', meaning: 'A diet providing all essential nutrients, roughage, and water in right amounts for healthy growth.' },
+              { term: 'Deficiency Disease', meaning: 'A disorder caused by lacking a specific vitamin or mineral over a long time (e.g., scurvy, rickets, goitre, anaemia).' },
+              { term: 'Junk Food', meaning: 'Food high in calories, sugar, and fats but poor in proteins, vitamins, minerals, and fibre.' },
+              { term: 'Millets (Nutri-cereals)', meaning: 'Small native Indian grains (jowar, bajra, ragi, sanwa) rich in minerals, vitamins, and fibre.' },
+              { term: 'Food Miles', meaning: 'The total distance travelled by a food item from its farm/producer to the consumer’s plate.' }
+            ],
+            takeaways: [
+              '**Carbohydrates & Fats** give energy; **Proteins** build and repair tissues; **Vitamins & Minerals** protect against diseases.',
+              '**Food tests:** Iodine -> **Blue-black** (starch); Paper -> **Oily patch** (fat); CuSO4 + NaOH -> **Violet** (protein).',
+              '**Vitamin D** needs sunlight to help absorb **calcium** for bones; **iodised salt** prevents goitre; **Vitamin C** prevents scurvy.',
+              'Eating **millets**, fresh whole fruits/vegetables, and local seasonal foods builds health while cutting **food miles** and wastage.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-3-q1',
+              exercise: 'Let us enhance our learning • Q1',
+              question: 'Pick the odd one out and give reasons: (i) Jowar, Bajra, Ragi, Chana  (ii) Kidney beans, Green gram, Soya bean, Rice.',
+              steps: [
+                '(i) Odd one out: Chana (chickpea). Jowar, bajra, and ragi are millets (nutri-cereals), whereas chana is a pulse/legume.',
+                '(ii) Odd one out: Rice. Kidney beans, green gram, and soya bean are protein-rich pulses/beans, whereas rice is a carbohydrate-rich cereal grain.'
+              ],
+              answer: '(i) Chana (it is a pulse; others are millets). (ii) Rice (it is a cereal grain rich in carbohydrates; others are protein-rich pulses).'
+            },
+            {
+              id: 'c6-s-3-q2',
+              exercise: 'Let us enhance our learning • Q2',
+              question: 'Discuss traditional versus modern culinary practices in India.',
+              steps: [
+                'Traditional practices: Cooking over firewood/coal on a chulha, grinding spices manually on a stone sil-batta, churning buttermilk by hand, and using earthen pots—more physical labour and slower preparation.',
+                'Modern practices: Cooking on clean LPG gas stoves or induction cookers, grinding in electric mixers, and storing food in refrigerators—faster, cleaner, and less physically tiring due to better technology and transport.'
+              ],
+              answer: 'Traditional cooking used chulha stoves and stone sil-battas manually, while modern kitchens use gas stoves and electric grinders for speed and convenience.'
+            },
+            {
+              id: 'c6-s-3-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'A teacher says that good food may act as medicine. Ravi is curious about this statement and has some questions for his teacher. List at least two questions that he can ask.',
+              steps: [
+                'Question 1: "Which everyday foods help protect us from illnesses like colds or bleeding gums without taking pills?"',
+                'Question 2: "How do protective nutrients like vitamins and minerals help a sick person recover faster?"',
+                '(Bonus: "Can eating vitamin-A or iron-rich foods actually cure night blindness or weakness/anaemia?")'
+              ],
+              answer: 'Example questions: (1) How do protective nutrients help prevent or cure diseases? (2) Which specific foods cure deficiency disorders like scurvy or goitre?'
+            },
+            {
+              id: 'c6-s-3-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'Not all delicious foods are necessarily healthy, while not all nutritious foods are always enjoyable. Share your thoughts along with a few examples.',
+              steps: [
+                'Tasty junk foods like potato wafers, deep-fried samosas, sugary pastries, and carbonated soft drinks contain excess fats and sugars with very low fibre, vitamins, or proteins—eating them often harms health.',
+                'Conversely, highly nutritious items such as boiled spinach, bitter gourd (karela), sprouted pulses, or plain millet porridge may taste plain to some children, yet they supply vital iron, proteins, and dietary fibre.'
+              ],
+              answer: 'Chips and sodas taste good but lack nutrients and cause obesity; plain greens, sprouts, or karela may seem less tasty but build strong immunity and health.'
+            },
+            {
+              id: 'c6-s-3-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Medu does not eat vegetables but enjoys biscuits, noodles, and white bread. He often has stomach ache and constipation. What changes should he make in his diet to get rid of these problems? Explain your answer.',
+              steps: [
+                'Cause: Biscuits, noodles, and white bread are made from refined flour (maida) with excess sugar/fat and almost zero dietary fibre (roughage).',
+                'Recommended change: Include green leafy vegetables, fresh whole fruits, wholegrains, pulses, nuts, and drink plenty of water daily.',
+                'Why it works: Dietary fibre (roughage) adds bulk to food and helps smooth passage of undigested waste, relieving constipation and stomach pain.'
+              ],
+              answer: 'He should replace refined junk food with fibre-rich vegetables, whole fruits, wholegrains, pulses, and plenty of water so roughage relieves constipation.'
+            },
+            {
+              id: 'c6-s-3-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'Reshma had trouble seeing things in dim light. Her doctor prescribed a vitamin supplement and diet changes. (i) Which deficiency disease is she suffering from? (ii) Which food component may be lacking? (iii) Suggest any four food items she should include.',
+              steps: [
+                '(i) Deficiency disease: Loss of vision / Night blindness.',
+                '(ii) Lacking nutrient: Vitamin A.',
+                '(iii) Four helpful food items: Papaya, carrot, mango, and milk (or green leafy vegetables).'
+              ],
+              answer: '(i) Night blindness (loss of vision); (ii) Vitamin A; (iii) Papaya, carrot, mango, and milk.'
+            },
+            {
+              id: 'c6-s-3-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'You are provided: (i) Canned fruit juice, (ii) Fresh fruit juice, (iii) Fresh fruit. Which one would you prefer and why?',
+              steps: [
+                'Preferred choice: (iii) Fresh fruit.',
+                'Reason: Fresh whole fruit retains heat-sensitive vitamins like Vitamin C (often reduced in canned juice), contains natural dietary fibre/roughage (lost when juiced), and has zero added sugar or artificial preservatives.'
+              ],
+              answer: 'Fresh fruit, because it preserves vitamins, avoids added sugar/preservatives, and provides vital dietary fibre (roughage) missing in juice.'
+            },
+            {
+              id: 'c6-s-3-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'Gourav fractured his leg. The doctor first gave calcium tablets, and on the second visit added Vitamin D syrup. Refer to Fig. 3.5 and answer: (i) Why calcium tablets? (ii) Why Vitamin D syrup? (iii) What question arises about the doctor’s choice?',
+              steps: [
+                '(i) Calcium keeps bones healthy and helps repair the fractured leg bone.',
+                '(ii) Vitamin D helps the body absorb calcium effectively for strong bone formation and healing.',
+                '(iii) Question that arises: "Was my body unable to absorb calcium properly without enough Vitamin D or sunlight on the first visit?"'
+              ],
+              answer: '(i) Calcium strengthens and repairs bones; (ii) Vitamin D helps the body absorb calcium; (iii) Why can’t the body use calcium well without Vitamin D?'
+            },
+            {
+              id: 'c6-s-3-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Sugar is an example of carbohydrates. Sugar tested with iodine solution does not change to blue-black colour. What can be a possible reason?',
+              steps: [
+                'Carbohydrates exist in different forms such as sugars (glucose, cane sugar) and starch.',
+                'Iodine solution specifically tests for the presence of starch (giving a blue-black colour), not simple sugars—so sugar does not react to turn blue-black.'
+              ],
+              answer: 'Iodine tests specifically for starch; sugar is a simple carbohydrate, not starch, so it does not turn blue-black.'
+            },
+            {
+              id: 'c6-s-3-q10',
+              exercise: 'Let us enhance our learning • Q10',
+              question: 'What do you think of Raman’s statement, "All starches are carbohydrates but not all carbohydrates are starches"? Describe an activity to test your answer.',
+              steps: [
+                'Raman’s statement is completely correct: starch is one type of carbohydrate, while simple sugars (like glucose or table sugar) are also carbohydrates without being starch.',
+                'Test activity: Place a piece of boiled potato/rice (starch) in Dish A and a spoonful of cane sugar/glucose (sugar carbohydrate) in Dish B. Add 2–3 drops of dilute iodine solution to both.',
+                'Observation: Dish A turns blue-black (starch present), while Dish B stays yellowish-brown (no starch, even though sugar is a carbohydrate).'
+              ],
+              answer: 'Raman is right. Add iodine drops to boiled potato and to sugar: potato turns blue-black (starch carbohydrate) while sugar does not (non-starch carbohydrate).'
+            },
+            {
+              id: 'c6-s-3-q11',
+              exercise: 'Let us enhance our learning • Q11',
+              question: 'While using iodine in the laboratory, a few drops fell on Mishti’s socks and her teacher’s saree. Drops on the saree turned blue-black while socks stayed unchanged. What could be the reason?',
+              steps: [
+                'Cotton sarees are traditionally stiffened by dipping them in rice starch (kalaf / starch solution) before ironing.',
+                'Iodine reacted with the starch coating on the teacher’s saree and turned blue-black, whereas Mishti’s socks contained no starch.'
+              ],
+              answer: 'The teacher’s cotton saree was starched (e.g., with rice starch), turning blue-black with iodine, while the socks had no starch.'
+            },
+            {
+              id: 'c6-s-3-q12',
+              exercise: 'Let us enhance our learning • Q12',
+              question: 'Why are millets considered a healthy choice of food? Can eating just millets suffice for the nutritional requirements of the body? Discuss.',
+              steps: [
+                'Why healthy: Millets (jowar, bajra, ragi, sanwa) are called nutri-cereals because they provide carbohydrates, minerals like iron and calcium, vitamins, and plenty of dietary fibre.',
+                'Can millets alone suffice? No—even nutritious millets cannot supply every nutrient in balanced quantities (for instance, high protein, fats, and Vitamin C/D need pulses, dairy/eggs, oils, fruits, and fresh vegetables).'
+              ],
+              answer: 'Millets provide rich fibre, vitamins, iron, and calcium, but a balanced diet still needs pulses, fruits, vegetables, and fats alongside them.'
+            },
+            {
+              id: 'c6-s-3-q13',
+              exercise: 'Let us enhance our learning • Q13',
+              question: 'You are given a sample of a solution. How would you check the possibility of it being an iodine solution?',
+              steps: [
+                'Take a starchy food item such as a cut slice of raw/boiled potato, bread, or boiled rice on a clean dish.',
+                'Put 2–3 drops of the given liquid sample onto the food with a dropper. If the spot turns blue-black, the sample is likely an iodine solution.'
+              ],
+              answer: 'Put 2–3 drops of the sample onto a cut potato or boiled rice; turning blue-black indicates iodine solution.'
+            }
+          ],
+          quiz: [
+            { q: 'Which nutrient test produces a blue-black colour when added to boiled rice or potato?', options: ['Paper press test', 'Dilute iodine solution (Starch test)', 'Copper sulfate + caustic soda (Protein test)', 'Lemon juice test'], correct: 1, explanation: 'Dilute iodine solution turns blue-black in the presence of starch.' },
+            { q: 'In Activity 3.7, what colour indicates the presence of proteins when copper sulfate and caustic soda are added to a food paste?', options: ['Blue-black', 'Oily white', 'Violet', 'Bright green'], correct: 2, explanation: 'A violet colour indicates protein presence.' },
+            { q: 'Which Scottish physician discovered in 1746 that lemons and oranges cure scurvy (bleeding gums)?', options: ['Coluthur Gopalan', 'James Lind', 'Salim Ali', 'Archimedes'], correct: 1, explanation: 'James Lind showed citrus fruits (Vitamin C) cure scurvy.' },
+            { q: 'Swelling at the front of the neck (Goitre) is caused by the deficiency of which mineral?', options: ['Iron', 'Calcium', 'Iodine', 'Phosphorus'], correct: 2, explanation: 'Iodine deficiency leads to goitre; adding iodine created iodised salt.' },
+            { q: 'Weak, soft, and bent bones (Rickets) result from lacking which vitamin needed to absorb calcium?', options: ['Vitamin A', 'Vitamin B1', 'Vitamin C', 'Vitamin D'], correct: 3, explanation: 'Vitamin D helps the body absorb calcium for healthy bones; its lack causes rickets.' },
+            { q: 'Which vitamin can be lost easily when cut fruits/vegetables are washed repeatedly or overcooked at high heat?', options: ['Vitamin D', 'Vitamin C', 'Calcium', 'Starch'], correct: 1, explanation: 'Vitamin C is water-soluble and easily destroyed by high cooking heat.' },
+            { q: 'Who initiated nutrition research in India, analysed over 500 Indian foods, and contributed to the Mid-Day Meal (PM POSHAN) programme?', options: ['Coluthur Gopalan', 'Janaki Ammal', 'Homi Bhabha', 'Salim Ali'], correct: 0, explanation: 'Dr Coluthur Gopalan led nutrition surveys and food analysis leading to the Mid-Day Meal scheme.' },
+            { q: 'Why does eating dietary fibre (roughage) relieve constipation?', options: ['It gives instant glucose energy', 'It adds bulk to help remove undigested food smoothly', 'It turns food blue-black', 'It replaces water in blood'], correct: 1, explanation: 'Roughage provides no nutrients itself but ensures smooth passage of undigested food and stools.' },
+            { q: 'Jowar, bajra, ragi, and sanwa belong to which group of nutrition-rich native Indian grains?', options: ['Junk foods', 'Millets (Nutri-cereals)', 'Fortified sweets', 'Oils and fats'], correct: 1, explanation: 'Millets are hardy native nutri-cereals rich in vitamins, iron, calcium, and fibre.' },
+            { q: 'Which government agency regulates food quality and standards in India (including food fortification)?', options: ['ISRO', 'FSSAI', 'Survey of India', 'NCERT'], correct: 1, explanation: 'FSSAI (Food Safety and Standards Authority of India) regulates food quality.' }
+          ]
         },
         {
           id: 'ch4',
           number: 4,
           title: 'Exploring Magnets',
-          summary: 'Magnetic vs non-magnetic materials, North & South poles, directional property (compass), attraction & repulsion.',
-          formulas: ['Like poles repel (N–N, S–S) | Unlike poles attract (N–S)', 'Freely suspended magnet aligns North–South'],
-          questions: [{ id: 'c6-s-4-q1', exercise: 'Curiosity Ch 4 • Practice', question: 'How can you find directions using a bar magnet if its poles are unmarked?', steps: ['Suspend the magnet freely from its middle with a thread; it comes to rest along the North–South direction.'], answer: 'Suspend it freely; it aligns along the North–South direction.' }],
-          quiz: [{ q: 'Which of these is a magnetic material?', options: ['Wood', 'Plastic', 'Iron', 'Glass'], correct: 2, explanation: 'Iron, nickel, and cobalt are magnetic materials.' }]
+          summary: 'Natural lodestones vs artificial magnets, magnetic and non-magnetic materials, poles of a magnet in inseparable pairs, Earth as a magnet, magnetic compass & ancient Indian matsya-yantra, attraction vs repulsion, magnetising a needle, and magnet safety.',
+          formulas: [
+            'Magnetic Materials: Iron, Nickel, Cobalt (and certain steel alloys) | Non-magnetic: Wood, Plastic, Rubber, Glass, Copper',
+            'Poles always exist in North–South pairs (impossible to isolate a single pole by breaking a magnet)',
+            'Law of Poles: Like poles REPEL (N–N, S–S) | Unlike poles ATTRACT (N–S)',
+            'Repulsion is the sure test of a magnet (since an iron bar can also be attracted by both poles)'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Store me properly in pairs with unlike poles on the same side, wood in between, and soft iron keepers across the ends.”',
+              source: 'NCERT Class 6 Curiosity — Chapter 4 Magnet Care'
+            },
+            sections: [
+              {
+                title: '1. Natural Lodestones to Magnetic & Non-Magnetic Materials',
+                intro: 'While writing a story about ancient spice-trade sailors from Kerala caught in a cloudy storm, **Reshma** discovers how sailors found directions using a **magnetic compass**. Naturally occurring magnets used long ago were rocks called **lodestones**, while modern laboratory bar, U-shaped, cylindrical, disc, and ring magnets are **artificial magnets**.',
+                image: {
+                  src: '/images/notes/c6-sci-ch4-magnets.jpg',
+                  alt: 'Exploring Magnets diagram showing opposite poles attracting, like poles repelling, a magnetic compass, and magnetic vs non-magnetic materials',
+                  caption: 'Opposites attract (N–S) while like poles repel (N–N), and compass needles align along North–South.'
+                },
+                definition: {
+                  term: 'Magnetic vs Non-Magnetic Materials',
+                  text: 'Materials attracted towards a magnet—such as **iron, nickel, cobalt**, and steel—are **magnetic materials**. Materials NOT attracted—such as **wood, rubber, plastic, glass, paper, and copper**—are **non-magnetic materials**.'
+                },
+                marginTerms: [
+                  { term: 'Lodestone (चुंबक पत्थर)', meaning: 'Naturally occurring magnetic rock discovered in ancient times and used by early navigators.' },
+                  { term: 'Poles of a Magnet', meaning: 'The two ends (North and South) where a magnet’s pulling strength is strongest.' }
+                ]
+              },
+              {
+                title: '2. Magnetic Poles Always Occur in Pairs',
+                intro: 'Sprinkling iron filings on a bar magnet shows almost all filings clinging thickly to the two ends—the **North pole** and **South pole**—and very few in the middle. Regardless of whether a magnet is bar-, U-, disc-, ring-, or sphere-shaped, poles **always exist in N–S pairs**.',
+                image: {
+                  src: '/images/notes/c6-sci-ch4-shapes.jpg',
+                  alt: 'Bar magnet, disc magnet, cylindrical magnet, ring magnet, and spherical magnet all having paired N and S poles',
+                  caption: 'NCERT More to Know: Magnets come in many shapes (bar, disc, cylindrical, ring, spherical), yet every piece keeps both N and S poles.'
+                },
+                dontMiss: {
+                  title: 'Can You Get a Single-Pole Magnet?',
+                  text: 'No! Even if you break a bar magnet into tiny pieces, every single broken fragment instantly becomes a complete magnet with its own **North pole** and **South pole**.'
+                }
+              },
+              {
+                title: '3. Finding Directions, Compass & Matsya-Yantra',
+                intro: 'Suspend a bar magnet freely from its middle using a thread: it always settles along the **North–South direction** because **Earth itself behaves like a giant magnet**! Note that an ordinary unmagnetised iron bar rests in any random direction.',
+                subsections: [
+                  {
+                    heading: 'Magnetic Compass & Ancient Indian Matsya-Yantra',
+                    points: [
+                      '**Magnetic Compass:** A small circular glass-covered box containing a freely rotating magnetised needle (north end usually painted **red**) balanced over a directional dial.',
+                      '**Homemade Water Compass (Activity 4.4):** Stroke an iron sewing needle **30–40 times in one direction** with one pole of a bar magnet, push it horizontally through a cork, and float it on water—the needle aligns North–South!',
+                      '**Matsya-Yantra (Machchh-Yantra):** Long before modern dial compasses, Indian mariners navigated seas using a **fish-shaped magnetised iron piece floating in a vessel of oil**.'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '4. Attraction, Repulsion, Non-Magnetic Penetration & Care',
+                intro: 'Bringing **like poles** (N–N or S–S) near each other causes **repulsion** (pushing apart); bringing **unlike poles** (N–S) together causes **attraction** (pulling together). Furthermore, a magnet still deflects a compass needle right through **wood, cardboard, thin plastic, or glass**—showing magnetic effect passes through non-magnetic materials!',
+                comparisonTable: {
+                  headers: ['Situation', 'Observation', 'What It Proves'],
+                  rows: [
+                    ['N pole near N pole / S near S', 'Pushes away (Repulsion)', 'Like poles repel; sure test to identify a true magnet!'],
+                    ['N pole near S pole', 'Pulls together (Attraction)', 'Unlike poles attract'],
+                    ['Bar magnet near unmagnetised iron bar', 'Both ends of iron bar get attracted', 'Attraction alone cannot distinguish a magnet from plain iron'],
+                    ['Wood/cardboard/glass placed between magnet & compass', 'Compass needle still deflects normally', 'Magnetic effect acts through non-magnetic materials']
+                  ]
+                },
+                subsections: [
+                  {
+                    heading: 'Do’s & Don’ts for Keeping Magnets Safe',
+                    points: [
+                      '**Never** heat a magnet, drop it on hard floors, hammer it, or keep it right next to mobile phones or remote controls.',
+                      '**Safe Storage:** Keep bar magnets in pairs with **unlike poles on the same side**, separated by a **wooden block** in between and **soft iron strips** placed across their ends.'
+                    ]
+                  }
+                ],
+                reviseBox: {
+                  question: 'You have two identical grey metal bars: one is a magnet and one is ordinary iron. Both attract each other—how do you tell which one is the magnet without any other tool?',
+                  answer: 'Either test **repulsion** (only two magnets can repel!) or **suspend one bar freely by a thread**—only the true magnet always settles in the **North–South direction**.'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Lodestone', meaning: 'A naturally occurring magnetic iron ore known since ancient times.' },
+              { term: 'Magnetic Materials', meaning: 'Materials attracted by a magnet, such as iron, nickel, and cobalt.' },
+              { term: 'Non-Magnetic Materials', meaning: 'Materials not attracted by a magnet, such as wood, plastic, glass, rubber, and copper.' },
+              { term: 'Magnetic Poles (N & S)', meaning: 'The two regions of strongest attraction on a magnet, always occurring together in North–South pairs.' },
+              { term: 'Magnetic Compass', meaning: 'A navigation instrument whose freely pivoted magnetic needle aligns along North–South.' },
+              { term: 'Matsya-Yantra', meaning: 'Ancient Indian marine compass featuring a magnetised fish-shaped iron piece floating in oil.' }
+            ],
+            takeaways: [
+              '**Iron, nickel, and cobalt** are magnetic; wood, plastic, glass, and copper are non-magnetic.',
+              'Poles (**North & South**) concentrate maximum pull and **always occur in pairs**.',
+              'A freely suspended magnet aligns **North–South** because Earth acts like a giant magnet.',
+              '**Like poles repel** and **unlike poles attract**; **repulsion** is the sure test for a magnet.',
+              'Magnetic effects pass freely through **non-magnetic barriers** (wood, glass, plastic, water).'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-4-q1',
+              exercise: 'Let us enhance our learning • Q1 (Fill in the blanks)',
+              question: 'Fill in the blanks: (i) Unlike poles of two magnets ___ each other, whereas like poles ___ each other. (ii) Materials attracted towards a magnet are called ___. (iii) The needle of a magnetic compass rests along the ___ direction. (iv) A magnet always has ___ poles.',
+              steps: [
+                '(i) Unlike poles (N–S) attract; like poles (N–N, S–S) repel.',
+                '(ii) Materials pulled by a magnet are magnetic materials.',
+                '(iii) A compass needle aligns along the north–south direction.',
+                '(iv) Poles always exist in pairs, so a magnet always has two poles.'
+              ],
+              answer: '(i) attract, repel | (ii) magnetic materials | (iii) north–south | (iv) two'
+            },
+            {
+              id: 'c6-s-4-q2',
+              exercise: 'Let us enhance our learning • Q2 (True or False)',
+              question: 'State whether the following statements are True (T) or False (F).',
+              trueFalse: [
+                { statement: '(i) A magnet can be broken into pieces to obtain a single pole.', isTrue: false, explanation: 'False — Poles always exist in pairs; even tiny pieces have both N and S poles.' },
+                { statement: '(ii) Similar poles of a magnet repel each other.', isTrue: true, explanation: 'True — N–N and S–S repel each other.' },
+                { statement: '(iii) Iron filings mostly stick in the middle of a bar magnet when it is brought near them.', isTrue: false, explanation: 'False — Maximum iron filings stick near the two ends (poles), not the middle.' },
+                { statement: '(iv) A freely suspended bar magnet always aligns with the north-south direction.', isTrue: true, explanation: 'True — Earth’s magnetic field aligns suspended magnets along N–S.' }
+              ],
+              answer: '(i) False, (ii) True, (iii) False, (iv) True'
+            },
+            {
+              id: 'c6-s-4-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'Complete the missing poles or interactions between two magnets: (a) N – N -> ?  (b) N – ___ -> Attraction  (c) S – N -> ?  (d) ___ – S -> Repulsion.',
+              steps: [
+                'Row 1 (N – N): Like poles -> Repulsion.',
+                'Row 2 (N – ___ = Attraction): Opposite pole attracts N -> S.',
+                'Row 3 (S – N): Unlike poles -> Attraction.',
+                'Row 4 (___ – S = Repulsion): Like pole repels S -> S.'
+              ],
+              answer: '(a) Repulsion | (b) S | (c) Attraction | (d) S'
+            },
+            {
+              id: 'c6-s-4-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'Atharv rolled a bar magnet (ends labelled Position A and C, middle Position B) over a heap of steel U-clips (Fig. 4.15). Which observation in Table 4.3 is likely? (i) A:10, B:2, C:10  (ii) A:10, B:10, C:2  (iii) A:2, B:10, C:10  (iv) A:10, B:10, C:10.',
+              steps: [
+                'Magnetic strength in a bar magnet is maximum at its two end poles (Position A and Position C) and weakest in the middle (Position B).',
+                'Therefore, positions A and C attract many steel clips (10 each), while the centre B attracts very few (2).'
+              ],
+              answer: 'Option (i) Position A: 10, Position B: 2, Position C: 10.'
+            },
+            {
+              id: 'c6-s-4-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Reshma bought three identical metal bars—two were magnets and one was just a piece of iron. How will she identify which two are magnets without using any other material?',
+              steps: [
+                'She should label the bars 1, 2, and 3 and bring both ends of Bar 1 near both ends of Bar 2 and Bar 3 one by one.',
+                'Two magnets will attract at one end and repel at the other end when flipped! Any pair showing repulsion MUST be the two magnets.',
+                'The remaining bar whose ends are attracted by BOTH poles of the other two (and never repels either) is the plain iron bar.'
+              ],
+              answer: 'Test pairs end-to-end: the two bars that repel each other when like poles face are the magnets; the iron bar never repels—it gets attracted from both ends.'
+            },
+            {
+              id: 'c6-s-4-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'You are given an unmarked magnet. How can you find its poles with the help of another magnet whose poles are marked?',
+              steps: [
+                'Bring the marked North pole (N) of the known magnet slowly near one end of the unmarked magnet.',
+                'If the end is repelled (pushed away), that end is the North pole (like poles repel); if it is strongly attracted, check by bringing N to the other end to confirm repulsion, so the attracted end is the South pole (S).'
+              ],
+              answer: 'Bring the marked N pole near one end: repulsion confirms it as the North pole, while attraction confirms it as the South pole.'
+            },
+            {
+              id: 'c6-s-4-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'A bar magnet has no markings. How would you find out near which end its North pole is located without using another magnet?',
+              steps: [
+                'Tie a light thread at the exact middle of the bar magnet and suspend it freely from a wooden support so it rotates horizontally without obstructions.',
+                'Once it comes to rest, identify geographical North (for instance, facing towards where the Sun rises is East, so North is to your left).',
+                'The end of the magnet pointing towards geographical North is its North-seeking pole (North pole), and the opposite end is its South pole.'
+              ],
+              answer: 'Suspend the magnet freely by a thread tied at its middle; the end pointing towards geographical North when at rest is its North pole.'
+            },
+            {
+              id: 'c6-s-4-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'If Earth is itself a magnet, can you guess the poles of Earth’s magnet by looking at the direction of a magnetic compass?',
+              steps: [
+                'The North pole of a compass needle always points towards geographical North.',
+                'Since unlike magnetic poles attract each other, the geographical North must contain Earth’s magnetic South-like pole (attracting the needle’s North pole), and geographical South acts like Earth’s magnetic North pole.'
+              ],
+              answer: 'Yes—because unlike poles attract and a compass’s North pole points geographically North, Earth behaves as if its magnetic South pole is near geographical North and magnetic North pole near geographical South.'
+            },
+            {
+              id: 'c6-s-4-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'While a mechanic was repairing a gadget using a screwdriver, steel screws kept falling down. Suggest a way to solve his problem based on this chapter.',
+              steps: [
+                'Steel is a magnetic material! The mechanic can rub (stroke) a strong permanent magnet along the steel tip of his screwdriver 30–40 times in one direction.',
+                'Once magnetised (or by using a screwdriver with a magnetic tip), the screwdriver will attract and hold the steel screws securely without dropping them.'
+              ],
+              answer: 'Magnetise the tip of the steel screwdriver by stroking it with a permanent magnet (or use a magnetic-tip screwdriver) so screws stay attached.'
+            },
+            {
+              id: 'c6-s-4-q10',
+              exercise: 'Let us enhance our learning • Q10',
+              question: 'Two ring magnets X and Y sit on a wooden dowel (Fig. 4.16), and upper magnet X floats without touching magnet Y. What is the reason, and how can X touch Y without pushing either magnet?',
+              steps: [
+                'Reason: Like poles (e.g., N facing N or S facing S) of rings X and Y are facing each other, causing upward magnetic repulsion that balances X’s weight.',
+                'Solution without pushing: Lift ring magnet X, flip it upside down, and slip it back over the wooden rod. Now unlike poles face each other and X will attract and rest directly on Y.'
+              ],
+              answer: 'Like poles face each other causing repulsion; flip ring X upside down so unlike poles face and attract.'
+            },
+            {
+              id: 'c6-s-4-q11',
+              exercise: 'Let us enhance our learning • Q11',
+              question: 'Three bar magnets are stuck together on a table as shown in Fig. 4.17, where end 5 is given as N. Identify the polarity (N or S) at ends 1, 2, 3, 4, and 6.',
+              steps: [
+                'Bottom horizontal magnet: End 5 is N (given), so its opposite right end 6 must be S.',
+                'Vertical magnet sticking above end 5: Because opposite poles attract, bottom end 4 touching N (end 5) must be S, making its opposite top end 3 equal to N.',
+                'Top horizontal magnet sticking to top end 3: Right end 2 touching N (end 3) must be S, making its left end 1 equal to N.'
+              ],
+              answer: '1 = N, 2 = S, 3 = N, 4 = S, 6 = S.'
+            }
+          ],
+          quiz: [
+            { q: 'What were the naturally occurring magnetic rocks used by ancient sailors called?', options: ['Feldspar', 'Lodestones', 'Marble', 'Granite'], correct: 1, explanation: 'Lodestones are naturally occurring magnets discovered in ancient times.' },
+            { q: 'Which set contains ONLY magnetic materials?', options: ['Iron, Nickel, Cobalt', 'Iron, Copper, Plastic', 'Cobalt, Wood, Rubber', 'Nickel, Glass, Aluminium'], correct: 0, explanation: 'Iron, nickel, and cobalt are the three common magnetic metals.' },
+            { q: 'If a bar magnet is broken into 3 smaller pieces, how many total poles are created across all 3 pieces?', options: ['3 poles', '4 poles', '6 poles (3 N–S pairs)', 'Only 2 poles'], correct: 2, explanation: 'Every broken piece becomes a complete magnet with both North and South poles.' },
+            { q: 'What was the ancient Indian navigation device called that used a magnetised fish-shaped iron piece floating in oil?', options: ['Jantar Mantar', 'Matsya-yantra', 'Gnomon', 'Astrolabe'], correct: 1, explanation: 'Indian sailors used the matsya-yantra (machchh-yantra) for sea navigation.' },
+            { q: 'In Activity 4.2, where do most iron filings cling on a bar magnet?', options: ['Uniformly everywhere', 'At the exact middle only', 'Near the two end poles', 'Only on the top face'], correct: 2, explanation: 'Magnetic force is strongest at the two poles near the ends.' },
+            { q: 'Which property gives a 100% sure test to prove an object is a magnet and not an ordinary iron bar?', options: ['Attraction', 'Repulsion', 'Shiny surface', 'Weight'], correct: 1, explanation: 'Both magnets and plain iron attract a magnet, but ONLY another magnet can repel it.' },
+            { q: 'If you place a thin wooden board or glass sheet between a magnet and a compass needle, what happens?', options: ['Magnetic force disappears completely', 'Compass needle still deflects normally', 'Magnet turns into copper', 'Glass melts'], correct: 1, explanation: 'Magnetic effects pass smoothly through non-magnetic materials like wood, cardboard, plastic, and glass.' },
+            { q: 'How many times should you stroke an iron needle in ONE direction with a magnet pole to make a homemade compass needle?', options: ['1–2 times', '30–40 times', 'Only by shaking', 'By heating it red hot'], correct: 1, explanation: 'Stroking 30–40 times in the same direction without swapping poles magnetises the needle.' },
+            { q: 'Which action can damage a magnet and weaken its magnetism?', options: ['Keeping soft iron across ends', 'Heating, hammering, or dropping it', 'Storing with wood spacer', 'Floating it on cork'], correct: 1, explanation: 'Heating, dropping, or hammering weakens magnetism; keep magnets away from phones too.' },
+            { q: 'How should bar magnets be stored safely in pairs?', options: ['Like poles facing together directly', 'Unlike poles on the same side with wood in between and soft iron across ends', 'Inside boiling water', 'Next to a speaker or remote'], correct: 1, explanation: 'Store magnets in pairs with N next to S, a wooden spacer between, and soft iron pieces across ends.' }
+          ]
         },
         {
           id: 'ch5',
           number: 5,
           title: 'Measurement of Length and Motion',
-          summary: 'SI unit of length (metre), accurate ruler use, curved line measurement, and types of motion (linear, circular, oscillatory).',
-          formulas: ['1 km = 1000 m | 1 m = 100 cm | 1 cm = 10 mm'],
-          questions: [{ id: 'c6-s-5-q1', exercise: 'Curiosity Ch 5 • Practice', question: 'Express 3.5 metres in centimetres and millimetres.', steps: ['3.5 m × 100 = 350 cm.', '350 cm × 10 = 3500 mm.'], answer: '350 cm; 3500 mm' }],
-          quiz: [{ q: 'Motion of a swing or pendulum is an example of:', options: ['Rectilinear motion', 'Oscillatory motion', 'Random motion', 'Rotational only'], correct: 1, explanation: 'To-and-fro motion about a mean position is oscillatory motion.' }]
+          summary: 'Need for standard units vs body parts (handspan, angula), SI unit of length (metre) and km/cm/mm conversions, accurate ruler reading (parallax & broken-zero scales), curved-line measurement, reference point, rest vs motion, and linear, circular, oscillatory & periodic motion.',
+          formulas: [
+            '1 kilometre (km) = 1000 metres (m) | 1 metre (m) = 100 centimetres (cm) | 1 centimetre (cm) = 10 millimetres (mm)',
+            '1 mm = 0.1 cm | 1 inch = 2.54 cm | SI unit of length = metre (m)',
+            'Broken-zero scale rule: True Length = Final Reading − Initial Full-Mark Reading (e.g., 10.4 cm − 1.0 cm = 9.4 cm)',
+            'Motion = Change in position of an object with respect to a fixed reference point over time'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“When distance is stated with respect to a fixed object or point, that fixed point is called a reference point.”',
+              source: 'NCERT Class 6 Curiosity — Chapter 5'
+            },
+            sections: [
+              {
+                title: '1. From Handspans & Ancient Units to the SI Metre',
+                intro: 'Eleven-year-old **Deepa** from Haryana and her friends **Anish, Hardeep, Padma, and Tasneem** measure their classroom table using their **handspans (balisht)**—only to get different answers (from slightly under 13 to 14 handspans) because everyone’s hand size differs! Ancient India also used **angula (finger width)**, **dhanusa**, and **yojana**, while Harappan excavations unearthed ruled scales.',
+                image: {
+                  src: '/images/notes/c6-sci-ch5-handspan.jpg',
+                  alt: 'Students measuring classroom table using handspans (balisht) showing why body-part units differ',
+                  caption: 'Fig. 5.1: Body-part units like handspan (balisht), foot, or stride vary from person to person—creating confusion.'
+                },
+                definition: {
+                  term: 'Standard SI Unit of Length — Metre (m)',
+                  text: 'To avoid confusion across countries, the **International System of Units (SI)** defines the **metre (m)** as the standard unit of length. Larger distances use **kilometre (km = 1000 m)** and tiny lengths use **centimetre (cm = 0.01 m)** and **millimetre (mm = 0.1 cm)**.'
+                },
+                marginTerms: [
+                  { term: 'Unit & Magnitude', meaning: 'Every measurement needs two parts: a number and a unit (e.g., 15 cm), written with a space and no plural "s" (write 7 m, never 7 ms/m.).' },
+                  { term: 'Tactile Scales', meaning: 'Visually challenged students use special scales with raised markings that can be felt by touch.' }
+                ]
+              },
+              {
+                title: '2. Reading Scales Accurately & Measuring Curves',
+                intro: 'Accurate measurement depends on choosing the right instrument (a 15-cm scale for pencils, a flexible tailor’s tape for tree girth/chest) and following three golden rules with a ruler.',
+                image: {
+                  src: '/images/notes/c6-sci-ch5-scale.jpg',
+                  alt: 'Measuring length with a scale whose zero end is broken by starting from 1.0 cm and subtracting',
+                  caption: 'Fig. 5.6: If the zero mark is broken, start at any clear full mark (e.g., 1.0 cm) and subtract it from the end reading.'
+                },
+                subsections: [
+                  {
+                    heading: 'Three Rules + Curved-Line Technique',
+                    points: [
+                      '**1. Align Tightly:** Place the scale straight along and touching the object’s length—never tilted.',
+                      '**2. Avoid Parallax Error:** Keep your eye **vertically directly above** the reading mark (Position B), not slanted from left or right.',
+                      '**3. Broken-Zero Scale:** If zero is chipped, start at **1.0 cm** and subtract: e.g., end at 10.4 cm -> Length = 10.4 − 1.0 = **9.4 cm**.',
+                      '**Curved Lines (Fig. 5.8):** Measure arches or curved edges using a **flexible measuring tape** or trace with a **thread** and then straighten the thread along a metre scale!'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '3. Reference Point, Rest vs Motion & Types of Motion',
+                intro: 'Friends debate whether a garden or school is closer—each right from their own house! When they use a single **reference point** (like the bus stand, or Delhi 70 km / 60 km milestones), everyone agrees. Inside a moving bus, Deepa sees seated passengers as **at rest** relative to the bus, yet **in motion** relative to outside trees!',
+                comparisonTable: {
+                  headers: ['Type of Motion', 'Definition', 'Everyday Examples'],
+                  rows: [
+                    ['Linear (Rectilinear) Motion', 'Object moves along a straight line', 'Car on a straight road, dropping an eraser/apple, Republic Day march-past'],
+                    ['Circular Motion', 'Object moves along a circular path around a centre', 'Whirling a stone on a thread, merry-go-round, tip of clock hand / fan blade'],
+                    ['Oscillatory Motion', 'Object moves back and forth (to and fro) about a fixed mean position', 'Playground swing, simple pendulum, vibrating metal strip pressed on a table']
+                  ]
+                },
+                dontMiss: {
+                  title: 'Periodic Motion',
+                  text: 'Any motion that repeats its path after fixed intervals of time is **periodic**. Both **circular motion** and **oscillatory motion** are periodic in nature!'
+                },
+                reviseBox: {
+                  question: 'A carpenter measures a plank using a ruler with a damaged zero edge: left end aligns with 2.0 cm and right end with 16.8 cm. What is the plank’s true length?',
+                  answer: 'True length = 16.8 cm − 2.0 cm = **14.8 cm** (or **148 mm**).'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Unit', meaning: 'A fixed standard quantity used to express measurements (e.g., metre, centimetre, kilometre).' },
+              { term: 'SI Unit', meaning: 'International System of Units; the SI unit of length is metre (m).' },
+              { term: 'Reference Point', meaning: 'A fixed point or object with respect to which distance or motion is measured.' },
+              { term: 'Motion & Rest', meaning: 'An object is in motion if its position changes over time relative to a reference point; otherwise it is at rest.' },
+              { term: 'Linear / Circular / Oscillatory', meaning: 'Motion along a straight line (linear), along a circle (circular), or to-and-fro about a mean position (oscillatory).' },
+              { term: 'Periodic Motion', meaning: 'Motion repeating itself after equal intervals of time.' }
+            ],
+            takeaways: [
+              'Standard **SI units** avoid human body-part differences: **1 km = 1000 m**, **1 m = 100 cm**, **1 cm = 10 mm**.',
+              'Hold the eye **directly above the mark** when reading a scale; subtract the starting mark if zero is broken.',
+              'Use a **thread or flexible tape** for curved lines; symbol names stay lowercase with no plural "s" (e.g., 5 m, 10 cm).',
+              'Rest and motion depend on your chosen **reference point**.',
+              'Main motion types are **linear** (straight line), **circular** (circle), and **oscillatory** (to and fro); circular and oscillatory motions are **periodic**.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-5-q1',
+              exercise: 'Let us enhance our learning • Q1 (Table 5.5 Match)',
+              question: 'Match the lengths in Column I with suitable units from Column II (centimetre, kilometre, metre, millimetre): (a) Distance between Delhi and Lucknow  (b) Thickness of a coin  (c) Length of an eraser  (d) Length of school ground.',
+              steps: [
+                '(a) Distance between cities Delhi and Lucknow -> kilometre (very large distance).',
+                '(b) Thickness of a thin coin -> millimetre (very small thickness).',
+                '(c) Length of an eraser -> centimetre (handheld everyday object).',
+                '(d) Length of a school playground -> metre.'
+              ],
+              answer: 'Delhi–Lucknow: kilometre | Coin thickness: millimetre | Eraser: centimetre | School ground: metre.'
+            },
+            {
+              id: 'c6-s-5-q2',
+              exercise: 'Let us enhance our learning • Q2 (True or False)',
+              question: 'Read the following statements and mark True (T) or False (F).',
+              trueFalse: [
+                { statement: '(i) The motion of a car moving on a straight road is an example of linear motion.', isTrue: true, explanation: 'True — Moving along a straight path is linear motion.' },
+                { statement: '(ii) Any object which is changing its position with respect to a reference point with time is said to be in motion.', isTrue: true, explanation: 'True — That is the definition of motion.' },
+                { statement: '(iii) 1 km = 100 cm.', isTrue: false, explanation: 'False — 1 km = 1000 m = 100,000 cm (while 1 m = 100 cm).' }
+              ],
+              answer: '(i) True, (ii) True, (iii) False'
+            },
+            {
+              id: 'c6-s-5-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'Which of the following is NOT a standard unit of measuring length? (i) millimetre  (ii) centimetre  (iii) kilometre  (iv) handspan.',
+              steps: [
+                'Millimetre (mm), centimetre (cm), and kilometre (km) are standard SI metric units with fixed exact lengths worldwide.',
+                'Handspan varies from person to person depending on hand size, so it is non-standard.'
+              ],
+              answer: '(iv) handspan'
+            },
+            {
+              id: 'c6-s-5-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'Search for different scales or measuring tapes at your home and school. Find out the smallest value that can be measured using each of these scales.',
+              steps: [
+                'Plastic / steel 15-cm and 30-cm school rulers: Each 1 cm division has 10 equal parts, so smallest value = 1 mm (0.1 cm).',
+                'Tailor’s measuring tape (1.5 m): Usually has 1 mm (0.1 cm) smallest divisions on the cm side.',
+                'Long 1-metre wooden/metal cloth shop rod or mason’s tape: Commonly 1 mm or 0.5 cm / 1 cm depending on scale markings.'
+              ],
+              answer: '15-cm / 30-cm school scales and tailor’s tapes measure down to 1 mm (0.1 cm); long cloth rods often mark 0.5 cm or 1 cm.'
+            },
+            {
+              id: 'c6-s-5-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Suppose the distance between your school and home is 1.5 km. Express it in metres.',
+              steps: [
+                'We know 1 km = 1000 m.',
+                'Therefore, 1.5 km = 1.5 × 1000 m = 1500 m.'
+              ],
+              answer: '1500 m'
+            },
+            {
+              id: 'c6-s-5-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'How would you measure the length of the curved part of the base of a glass tumbler or bottle and record it?',
+              steps: [
+                'Wrap a flexible thread or a tailor’s measuring tape snugly once around the circular base of the tumbler/bottle.',
+                'Mark with ink/thumb where the thread completes one full round.',
+                'Stretch the marked length of thread straight along a 15-cm or 30-cm ruler and record the reading (e.g., ~22.0 cm for a standard bottle).'
+              ],
+              answer: 'Wrap a thread neatly around the curved base, mark the overlap point, straighten it on a ruler, and read the circumference (e.g., 21–23 cm).'
+            },
+            {
+              id: 'c6-s-5-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'Measure the height of your friend and express it in (i) metres, (ii) centimetres, and (iii) millimetres.',
+              steps: [
+                'Stand your friend barefoot with heels and back touching a flat wall; lightly mark the top of their head using a flat ruler held horizontally and measure from the floor.',
+                'Suppose the measured height is 145 cm.',
+                '(i) In metres: 145 ÷ 100 = 1.45 m. (ii) In centimetres: 145 cm. (iii) In millimetres: 145 × 10 = 1450 mm.'
+              ],
+              answer: 'Sample height: 1.45 m = 145 cm = 1450 mm (use your friend’s actual measured height).'
+            },
+            {
+              id: 'c6-s-5-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'Estimate how many identical coins placed edge-to-edge lengthwise cover the chosen side of a notebook, then verify using a 15-cm scale.',
+              steps: [
+                'Sample estimate: Roughly 8–10 ₹5 coins placed edge to edge.',
+                'Measurement: Suppose one notebook side measures 20.0 cm and the diameter of one coin is 2.3 cm (23 mm).',
+                'Check: 20.0 ÷ 2.3 ≈ 8.7 -> 8 coins plus a small remaining gap of ~1.6 cm (about 8–9 coins depending on coin/notebook size).'
+              ],
+              answer: 'Sample verification: Notebook length (~20 cm) ÷ coin diameter (~2.3–2.5 cm) gives ~8–9 coins placed without gaps.'
+            },
+            {
+              id: 'c6-s-5-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Give two examples each for linear, circular, and oscillatory motion.',
+              steps: [
+                'Linear motion: (1) A car moving along a straight highway; (2) A ripe fruit falling vertically from a tree.',
+                'Circular motion: (1) A child riding on a merry-go-round; (2) The tip of a ceiling fan’s blade or a stone whirled on a string.',
+                'Oscillatory motion: (1) A child swinging on a park swing; (2) The bob of a pendulum clock swinging to and fro.'
+              ],
+              answer: 'Linear: Straight-moving car, falling apple | Circular: Merry-go-round, rotating fan tip | Oscillatory: Park swing, pendulum.'
+            },
+            {
+              id: 'c6-s-5-q10',
+              exercise: 'Let us enhance our learning • Q10 (Table 5.6)',
+              question: 'Make a list of three everyday objects each whose lengths are easiest to express in (a) mm, (b) cm, and (c) m.',
+              steps: [
+                'Measured in mm: Thickness of a ₹5 coin, nib width of a ballpoint pen, thickness of a mobile phone glass protector.',
+                'Measured in cm: Length of a pencil, width of a textbook, length of a toothbrush or eraser.',
+                'Measured in m: Height of a classroom wall, length of a cricket pitch / badminton court, height of a mango tree.'
+              ],
+              answer: 'mm: Coin thickness, pen nib, staple pin | cm: Pencil, notebook, ruler | m: Room height, tree height, playground.'
+            },
+            {
+              id: 'c6-s-5-q11',
+              exercise: 'Let us enhance our learning • Q11 (Fig. 5.19)',
+              question: 'A ball starts from point A and escapes through point F on the rollercoaster track (Fig. 5.19). Identify the types of motion and corresponding portions of the track.',
+              steps: [
+                'Portion A to B (straight downward ramp): Linear motion.',
+                'Portion B -> C -> D -> E (circular loop): Circular motion.',
+                'Portion E to F (straight horizontal exit rail): Linear motion.'
+              ],
+              answer: 'A to B: Linear motion | B -> C -> D -> E (the loop): Circular motion | E to F: Linear motion.'
+            },
+            {
+              id: 'c6-s-5-q12',
+              exercise: 'Let us enhance our learning • Q12',
+              question: 'Tasneem wants to make a metre scale using plywood, paper, cloth, stretchable rubber, or steel. Which of these should she NOT use and why?',
+              steps: [
+                'She should definitely NOT use stretchable rubber (or flexible cloth/thin flimsy paper).',
+                'Reason: A stretchable rubber strip changes its length whenever pulled or bent, and cloth/thin paper can wrinkle, sag, or tear—giving inaccurate measurements. Rigid steel or flat plywood keeps a fixed constant length.'
+              ],
+              answer: 'She should not use stretchable rubber (nor flimsy paper/cloth), because stretching or folding alters its length and gives wrong measurements.'
+            },
+            {
+              id: 'c6-s-5-q13',
+              exercise: 'Let us enhance our learning • Q13',
+              question: 'Design a simple card game on conversion of units of length to play with friends.',
+              steps: [
+                'Create 24 matching pairs of cards: half carry lengths like "2.5 km", "150 cm", "45 mm", "0.8 m", and the other half carry their converted values like "2500 m", "1.5 m", "4.5 cm", "80 cm".',
+                'Shuffle and deal cards (or lay them face down as a Memory Match grid). Players take turns matching equivalent length cards—whoever pairs the most correct conversions wins!'
+              ],
+              answer: 'Make paired conversion cards (e.g., 1.5 km <-> 1500 m, 250 cm <-> 2.5 m, 35 mm <-> 3.5 cm) and play as a Memory Match or Snap game.'
+            }
+          ],
+          quiz: [
+            { q: 'Why did Deepa and her four friends get different numbers of handspans (balisht) for the exact same classroom table?', options: ['The table kept shrinking', 'Everyone’s handspan size differs', 'Light bent the ruler', 'Wood expands every minute'], correct: 1, explanation: 'Body-part units like handspan, foot, or angula vary from person to person.' },
+            { q: 'What is the SI (International System) unit of length?', options: ['Kilometre', 'Centimetre', 'Metre', 'Foot'], correct: 2, explanation: 'Metre (symbol m) is the standard SI unit of length.' },
+            { q: 'How many millimetres make 5 centimetres?', options: ['5 mm', '50 mm', '500 mm', '0.5 mm'], correct: 1, explanation: 'Since 1 cm = 10 mm, 5 cm = 5 × 10 = 50 mm.' },
+            { q: 'When reading a ruler whose zero end is broken, one end of a comb aligns at 2.0 cm and the other at 14.6 cm. What is the comb’s length?', options: ['14.6 cm', '16.6 cm', '12.6 cm', '2.0 cm'], correct: 2, explanation: 'Length = 14.6 cm − 2.0 cm = 12.6 cm.' },
+            { q: 'While reading a scale measurement, where should your eye be positioned?', options: ['Slanted from the left', 'Directly vertically above the mark', 'Slanted from the right', 'From underneath the table'], correct: 1, explanation: 'Keeping the eye directly above the mark avoids parallax reading error.' },
+            { q: 'How is 15 metres written properly following scientific symbol conventions?', options: ['15 ms.', '15 M', '15 m', '15m.'], correct: 2, explanation: 'Leave a space after the number, use lowercase m, and never add a plural "s" or period mid-sentence.' },
+            { q: 'Which two instruments best measure the length of a curved arch or girth of a tree?', options: ['15-cm wooden ruler only', 'Flexible measuring tape or a thread + ruler', 'Fixed metal rod only', 'Thermometer'], correct: 1, explanation: 'Flexible tapes or a thread straightened against a metre scale measure curved lengths accurately.' },
+            { q: 'Padma rides a bus past milestones reading "Delhi 70 km" and then "Delhi 60 km". Here, Delhi acts as the:', options: ['Circular path', 'Reference point', 'Broken scale', 'Non-standard unit'], correct: 1, explanation: 'A fixed location used to describe position and distance is called a reference point.' },
+            { q: 'Motion of a plucked stretched guitar string or a pressed metal strip vibrating up and down is:', options: ['Linear motion', 'Circular motion', 'Oscillatory motion', 'Random walk'], correct: 2, explanation: 'To-and-fro / up-and-down motion about a fixed position is oscillatory motion.' },
+            { q: 'Which types of motion are naturally periodic (repeat their path after fixed intervals)?', options: ['Only linear motion', 'Circular and oscillatory motions', 'Straight free fall', 'Random zig-zag motion'], correct: 1, explanation: 'Both circular and oscillatory motions repeat regularly, making them periodic.' }
+          ]
         },
         {
           id: 'ch6',
           number: 6,
           title: 'Materials Around Us',
-          summary: 'Grouping materials by appearance (lustre), hardness, solubility, floating/sinking, and transparency (transparent, translucent, opaque).',
-          formulas: ['Transparent: Clear view (glass) | Translucent: Partial (oiled paper) | Opaque: Blocks light (wood)'],
-          questions: [{ id: 'c6-s-6-q1', exercise: 'Curiosity Ch 6 • Practice', question: 'Differentiate between soluble and insoluble substances with examples.', steps: ['Soluble substances dissolve completely in water (salt, sugar); insoluble substances do not dissolve (sand, chalk powder).'], answer: 'Soluble dissolve in water (salt); insoluble do not (sand).' }],
-          quiz: [{ q: 'Which of these floats on water?', options: ['Iron nail', 'Stone', 'Dry wood block', 'Coin'], correct: 2, explanation: 'Wood has lower density than water and floats.' }]
+          summary: 'Materials making everyday objects, Harappan terracotta pottery heritage, classification by properties (lustre, hardness, transparency: transparent/translucent/opaque, solubility & homemade ORS), mass and volume, matter, and Ayurveda’s 20 gunas.',
+          formulas: [
+            'Matter = Anything that occupies space (has Volume) and has Mass',
+            'SI Unit of Mass = kilogram (kg) [also g] | SI Unit of Volume = cubic metre (m^3) [1 m^3 = 1000 L; also L, mL]',
+            'Light Visibility: Transparent (clear: glass, water, air) | Translucent (hazy: butter paper, frosted glass) | Opaque (blocked: wood, metal)',
+            'Homemade ORS (1 Litre boiled & cooled water) = 6 teaspoons sugar + 1/2 teaspoon common salt'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Guru manda hima snigdha śhlakṣhaṇa sāndra mṛidu sthirāḥ; Guṇāḥ sasūkṣhma viśhadāḥ viṁśatiḥ sa viparyayāḥ.”',
+              source: 'Aṣhṭānga Hṛidaya (Sūtra Sthāna 1.18) — 20 Properties (Guṇas) of Matter in Ayurveda'
+            },
+            sections: [
+              {
+                title: '1. Objects, Materials & Classification',
+                intro: 'Science teacher **Madam Vidya** asks **Ghulan** and **Sheeta** what everyday things like notebooks, pens, keys, and cups are made of. Any substance used to create an object is a **material** (wood, glass, plastic, metal, clay). One object can combine multiple materials (a pen uses plastic, metal, and ink), and one material can make many objects. Sorting objects by shared properties is called **classification**—just like kitchen utensils or grocery aisles!',
+                image: {
+                  src: '/images/notes/c6-sci-ch6-materials.jpg',
+                  alt: 'Materials Around Us infographic showing Transparent vs Translucent vs Opaque light passage and Soluble vs Insoluble substances in water',
+                  caption: 'Key properties used to classify materials include light passage (transparency) and behaviour in water (solubility).'
+                },
+                miniStories: [
+                  {
+                    title: '7,000+ Years of Indian Pottery & Metallurgy Heritage',
+                    text: 'The ancient text **Rasaratnasamuchchaya (10.3)** notes that crucibles (**mūṣhā**) used to melt substances were crafted from **clay and iron**. Earliest Indian pottery from **Lahuradewa** and **Mehrgarh** dates back **7,000–8,000 years**, evolving into wheel-turned **Sindhu-Sarasvati (Harappan) terracotta** (2600–1900 BCE) coated in slips and baked in kilns!'
+                  }
+                ]
+              },
+              {
+                title: '2. Comparing Key Properties of Materials',
+                intro: 'We pick a material to suit an object’s **purpose**—we cannot use cloth for a water tumbler or paper for a cooking pan! Scientists classify materials using **lustre, hardness, transparency, and solubility**.',
+                comparisonTable: {
+                  headers: ['Property', 'Categories', 'Clear Definitions & Everyday Examples'],
+                  rows: [
+                    ['Appearance', 'Lustrous vs Non-lustrous', 'Lustrous have shiny surfaces—mostly metals (iron, copper, gold; sometimes dull outside due to air/moisture, shiny on fresh cuts). Non-lustrous lack shine (paper, wood, rubber). Note: polished plastic/wax shines without being metal!'],
+                    ['Touch / Feel', 'Hard vs Soft', 'Soft materials compress or scratch easily (sponge, eraser, candle wax). Hard ones resist scratching/compression (iron, stone, brick). Note: rubber is harder than sponge yet softer than iron (relative property).'],
+                    ['Seeing Through', 'Transparent / Translucent / Opaque', 'Transparent (glass, water, air, cellophane): see clearly | Translucent (frosted glass, butter paper): see dimly | Opaque (wood, cardboard, metals): cannot see at all.'],
+                    ['Mixing in Water', 'Soluble vs Insoluble', 'Soluble dissolve completely (sugar, salt, glucose, vinegar, honey, oxygen gas in water!). Insoluble do not dissolve (sand, chalk powder, sawdust, mustard oil floats in a separate layer).']
+                  ]
+                },
+                dontMiss: {
+                  title: 'Oxygen Gas Dissolves in Water & Make Your Own ORS!',
+                  text: 'Dissolved **oxygen gas** in water keeps aquatic fish and plants alive! Meanwhile, if commercial **ORS (Oral Rehydration Solution)** packets aren’t available during dehydration, mix **6 teaspoons sugar + ½ teaspoon common salt in 1 litre of boiled & cooled water**.'
+                }
+              },
+              {
+                title: '3. Mass, Volume, Matter & Ayurveda’s 20 Guṇas',
+                intro: 'In Activity 6.8, half-filled paper cups of **water, sand, and pebbles** have the same volume yet weigh differently—measuring **mass**. And school bags kept on classroom chairs prevent sitting because bags occupy **space (volume)**!',
+                definition: {
+                  term: 'Matter, Mass & Volume',
+                  text: 'Anything that **occupies space** and **has mass** is **matter** (even invisible **air** is matter!). **Mass** (SI unit: **kg**, written without "s" like 7 kg—never 7 kgs) measures quantity of matter; **volume** (units: **m³, L, mL**; **1 m³ = 1000 L**) measures space occupied.'
+                },
+                subsections: [
+                  {
+                    heading: 'Ayurveda’s 10 Opposite Pairs (20 Guṇas)',
+                    points: [
+                      'Just as modern science classifies matter, Ayurveda’s **Aṣhṭānga Hṛidaya** classifies all physical matter, food, environment, and living bodies using **20 guṇas (10 opposite pairs)**:',
+                      'Pairs include **guru (heavy) / laghu (light)**, **manda (slow) / tīkṣhṇa (fast)**, **hima (cold) / uṣhṇa (hot)**, **snigdha (unctuous) / rukṣha (dry)**, **śhlakṣhaṇa (smooth) / khara (rough)**, **sāndra (solid) / drava (liquid)**, **mṛidu (soft) / kaṭhina (hard)**, **sthira (stable) / khāla (moving)**, **sūkṣhma (subtle) / sthūla (gross)**, and **viśhada (non-slimy) / picchhila (slimy)**.'
+                    ]
+                  }
+                ],
+                reviseBox: {
+                  question: 'An empty closed bottle holds air. Does air count as matter?',
+                  answer: 'Yes! Air **occupies space** inside the bottle/tyre and **has mass** (a filled football weighs slightly more than a deflated one), so air is **matter**.'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Material & Classification', meaning: 'Any substance used to make an object; classification is grouping things by shared properties.' },
+              { term: 'Lustrous', meaning: 'Having a shiny surface (characteristic of freshly cut metals).' },
+              { term: 'Hard / Soft', meaning: 'Hard materials resist compression or scratching; soft materials compress or scratch easily.' },
+              { term: 'Transparent / Translucent / Opaque', meaning: 'Allowing clear view (transparent), hazy partial view (translucent), or blocking view completely (opaque).' },
+              { term: 'Soluble / Insoluble', meaning: 'Dissolving completely in water (soluble, e.g., salt) vs staying separate (insoluble, e.g., sand, oil).' },
+              { term: 'Matter, Mass & Volume', meaning: 'Matter has mass (measured in kg/g) and occupies space called volume (measured in m^3, L, mL).' },
+              { term: 'ORS', meaning: 'Oral Rehydration Solution used to treat dehydration (6 tsp sugar + 1/2 tsp salt in 1 L safe water).' }
+            ],
+            takeaways: [
+              'Objects are made of **materials** chosen for their properties and purpose; **classification** sorts them systematically.',
+              'Materials differ in **lustre**, **hardness**, **transparency** (transparent/translucent/opaque), and **solubility**.',
+              'Water dissolves essential **oxygen gas** for aquatic animals and plants.',
+              '**Matter** is anything with **mass** (SI unit: **kg**) and **volume** (SI unit: **m^3**; **1 m^3 = 1000 L**).',
+              'Write SI symbols cleanly without periods or plural "s": e.g., **7 kg**, **500 mL**, **2 m^3**.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-6-q1',
+              exercise: 'Let us enhance our learning • Q1',
+              question: 'Visit your kitchen and observe how your parents have organised various edibles. Can you suggest a better sorting method?',
+              steps: [
+                'Parents typically group spices together, pulses/grains on another shelf, oils/ghee nearby, and snacks separately.',
+                'Improvement suggestion: Store staples (grains, pulses, sugar, spices) in labelled transparent airtight glass or food-grade jars arranged by daily frequency of use—so everything is visible at a glance and stays fresh.'
+              ],
+              answer: 'Group items by category (spices, pulses, snacks) in clearly labelled transparent airtight jars sorted by how often they are used.'
+            },
+            {
+              id: 'c6-s-6-q2',
+              exercise: 'Let us enhance our learning • Q2',
+              question: 'Unscramble the letters (Column I) and match with their properties (Column II): (i) TREMAT  (ii) ULBSLEO  (iii) TNERPASNART  (iv) ERUSTL.',
+              steps: [
+                '(i) TREMAT -> MATTER -> (b) Occupies space and has mass.',
+                '(ii) ULBSLEO -> SOLUBLE -> (d) Mixes completely in water.',
+                '(iii) TNERPASNART -> TRANSPARENT -> (a) Objects can be seen clearly through it.',
+                '(iv) ERUSTL -> LUSTRE -> (c) Shiny surface.'
+              ],
+              answer: '(i) MATTER -> Occupies space and has mass | (ii) SOLUBLE -> Mixes completely in water | (iii) TRANSPARENT -> See clearly through it | (iv) LUSTRE -> Shiny surface.'
+            },
+            {
+              id: 'c6-s-6-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'The containers used to store materials in shops and at home are usually transparent. Give reasons for this.',
+              steps: [
+                'Transparent glass or plastic jars allow shopkeepers, customers, and family members to clearly see what is stored inside without opening every lid.',
+                'It also makes it easy to check how much quantity remains and spot spoilage quickly.'
+              ],
+              answer: 'Transparent containers let people easily see what item is inside and how much quantity remains without opening every jar.'
+            },
+            {
+              id: 'c6-s-6-q4',
+              exercise: 'Let us enhance our learning • Q4 (True or False + Corrections)',
+              question: 'State whether the statements below are True [T] or False [F], and correct any False statement.',
+              trueFalse: [
+                { statement: '(i) Wood is translucent while glass is opaque.', isTrue: false, explanation: 'False — Wood is opaque while glass is transparent.' },
+                { statement: '(ii) Aluminium foil has lustre while an eraser does not.', isTrue: true, explanation: 'True — Aluminium is a lustrous metal while rubber eraser is non-lustrous.' },
+                { statement: '(iii) Sugar dissolves in water whereas sawdust does not.', isTrue: true, explanation: 'True — Sugar is soluble in water; sawdust is insoluble.' },
+                { statement: '(iv) An apple is a matter because it occupies no space and has mass.', isTrue: false, explanation: 'False — An apple is matter because it DOES occupy space (has volume) and has mass.' }
+              ],
+              answer: '(i) False (Wood is opaque, glass is transparent) | (ii) True | (iii) True | (iv) False (Apple occupies space AND has mass).'
+            },
+            {
+              id: 'c6-s-6-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Which chair materials (from wood, iron, plastic, bamboo, cement, stones) best fulfil each property: (i) Hardness  (ii) Lightweight  (iii) Warm/not too cold in winter  (iv) Easy to clean & stays new-looking?',
+              steps: [
+                '(i) Hardness (does not bend/shake): Wood, iron, cement, stone.',
+                '(ii) Lightweight (easy to lift/move): Plastic, bamboo.',
+                '(iii) Does not feel freezing in winter: Wood, bamboo, plastic.',
+                '(iv) Easy to clean & looks new after long use: Plastic (or painted/stainless steel/wood with polish).'
+              ],
+              answer: '(i) Wood, iron, cement, stone | (ii) Plastic, bamboo | (iii) Wood, bamboo, plastic | (iv) Plastic (and sealed/polished metal or wood).'
+            },
+            {
+              id: 'c6-s-6-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'Which materials will you choose for containers collecting: (i) food waste, (ii) broken glass, and (iii) wastepaper? State the properties considered.',
+              steps: [
+                '(i) Food waste: Thick leak-proof washable plastic or stainless steel—needs to be waterproof, corrosion-resistant, and easy to rinse.',
+                '(ii) Broken glass: Strong thick metal or heavy-duty rigid plastic puncture-resistant bin—must not tear or get pierced by sharp edges.',
+                '(iii) Wastepaper: Cardboard box, bamboo basket, or light plastic bin—paper is dry and light, so lightweight breathable containers suffice.'
+              ],
+              answer: '(i) Plastic/steel (waterproof & washable) | (ii) Thick rigid plastic/metal (strong & puncture-proof) | (iii) Cardboard/bamboo/light plastic (lightweight).'
+            },
+            {
+              id: 'c6-s-6-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'Air is all around us yet does not stop us from seeing each other, whereas a wooden door blocks view. It is because air is ___ and wood is ___. (i) transparent, opaque (ii) translucent, transparent (iii) opaque, translucent (iv) transparent, translucent.',
+              steps: [
+                'We see clearly through air -> air is transparent.',
+                'We cannot see through wood at all -> wood is opaque.'
+              ],
+              answer: '(i) transparent, opaque'
+            },
+            {
+              id: 'c6-s-6-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'Material X feels rigid/does not change shape when pressed and dissolves completely in water; Material Y easily changes shape when pressed and remains unchanged in water. What can X and Y be? Are they hard or soft?',
+              steps: [
+                'Material X resists pressing (does not deform) -> X is HARD. Since it dissolves in water, X can be rock salt, crystal sugar (mishri), or alum.',
+                'Material Y easily changes shape when pressed -> Y is SOFT. Since it stays insoluble in water, Y can be a sponge, rubber eraser, soft clay, or wax.'
+              ],
+              answer: 'X is HARD & soluble (e.g., rock salt / mishri crystal); Y is SOFT & insoluble (e.g., sponge, rubber, or clay).'
+            },
+            {
+              id: 'c6-s-6-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Who am I? Identify: (a) I have lustre. (b) I can be easily compressed. (c) I am hard and soluble in water. (d) You cannot see clearly through me. (e) I have mass and volume but you cannot see me. Also make one riddle of your own.',
+              steps: [
+                '(a) Lustrous -> Metal (e.g., gold, copper, steel, aluminium).',
+                '(b) Easily compressed -> Sponge or soft rubber.',
+                '(c) Hard and soluble -> Sugar crystals (rock candy / mishri) or rock salt.',
+                '(d) Cannot see clearly through me -> Translucent (butter paper / frosted glass) or Opaque (wood).',
+                '(e) Has mass and volume yet invisible -> Air.',
+                '(ii) Sample own riddle: "Fish depend on me dissolved in water, and you breathe me every second—who am I?" -> Oxygen gas!'
+              ],
+              answer: '(a) Copper/Gold/Steel | (b) Sponge | (c) Rock salt / Crystal sugar | (d) Butter paper / Frosted glass | (e) Air.'
+            },
+            {
+              id: 'c6-s-6-q10',
+              exercise: 'Let us enhance our learning • Q10',
+              question: 'Using vinegar, honey, mustard oil, water, glucose, and wheat flour, make (a) two soluble pairs and (b) two insoluble pairs.',
+              steps: [
+                'Two soluble pairs (one dissolves/mixes completely in the other): (1) Glucose in water; (2) Vinegar (or honey) in water.',
+                'Two insoluble pairs (do not mix/dissolve): (1) Mustard oil in water (forms separate layer); (2) Wheat flour in water (stays cloudy and settles).'
+              ],
+              answer: 'Soluble pairs: (Glucose + water), (Vinegar + water) or (Honey + water) | Insoluble pairs: (Mustard oil + water), (Wheat flour + water).'
+            }
+          ],
+          quiz: [
+            { q: 'What do we call any substance that occupies space and has mass?', options: ['Lustre', 'Matter', 'Translucent', 'Mixture'], correct: 1, explanation: 'Anything that has mass and occupies space (volume) is defined as matter.' },
+            { q: 'Which pair correctly shows a transparent, a translucent, and an opaque object in order?', options: ['Wood, Glass, Butter paper', 'Window glass, Frosted glass, Wooden door', 'Air, Steel, Water', 'Frosted glass, Air, Brick'], correct: 1, explanation: 'Window glass lets light through clearly (transparent), frosted glass dimly (translucent), and wood blocks it (opaque).' },
+            { q: 'In the ancient text Aṣhṭānga Hṛidaya, how many opposite pairs (total guṇas) describe physical matter in Ayurveda?', options: ['5 pairs (10 guṇas)', '10 pairs (20 guṇas)', '3 pairs (6 guṇas)', '12 pairs (24 guṇas)'], correct: 1, explanation: 'Ayurveda describes 20 guṇas arranged as 10 pairs of opposite properties.' },
+            { q: 'Why do aquatic fish and plants need water’s solubility property to survive?', options: ['Water dissolves wood', 'Oxygen gas dissolves in water for respiration', 'Water melts rocks', 'Sand dissolves in oceans'], correct: 1, explanation: 'Gases like oxygen dissolve in water, enabling aquatic life to breathe.' },
+            { q: 'How can you make homemade ORS (Oral Rehydration Solution) in 1 litre of boiled and cooled water?', options: ['1 tsp salt + 1 tsp oil', '6 teaspoons sugar + 1/2 teaspoon common salt', 'Chalk powder + lemon', '6 teaspoons salt + 1 teaspoon sugar'], correct: 1, explanation: 'NCERT notes 6 tsp sugar + 1/2 tsp salt per 1 litre of boiled cooled water.' },
+            { q: 'Which statement about metals and lustre is TRUE?', options: ['All shiny objects are metals', 'Some metals look dull outside due to air and moisture, shining on fresh cut surfaces', 'Plastic has metallic lustre naturally', 'Paper is always lustrous'], correct: 1, explanation: 'Air and moisture dull some metal surfaces, while freshly cut faces shine.' },
+            { q: 'What happens when mustard oil is stirred into water and left undisturbed?', options: ['It dissolves completely like sugar', 'It does not mix and forms a separate layer on top', 'It turns blue-black', 'It freezes instantly'], correct: 1, explanation: 'Oil is immiscible/insoluble in water and forms a separate top layer.' },
+            { q: 'How many litres equal 1 cubic metre (1 m³)?', options: ['10 L', '100 L', '1000 L', '500 mL'], correct: 2, explanation: '1 cubic metre (1 m³) equals 1000 litres (1000 L).' },
+            { q: 'Which writing format strictly follows SI symbol rules?', options: ['7 kgs and 500 ml.', '7 kg and 500 mL', '7Kg and 500 ML', '7 k.g. and 500 m.l.'], correct: 1, explanation: 'Use a space after numbers, lowercase kg, capital L in mL, and no plural "s" or period.' },
+            { q: 'According to Rasaratnasamuchchaya (10.3), which two materials were used to make crucibles (mūṣhā)?', options: ['Paper and wax', 'Clay and iron', 'Glass and plastic', 'Copper and rubber'], correct: 1, explanation: 'Clay and iron were combined to craft heat-resistant crucibles.' }
+          ]
         },
         {
           id: 'ch7',
           number: 7,
           title: 'Temperature and its Measurement',
-          summary: 'Clinical vs laboratory thermometers, Celsius, Fahrenheit & Kelvin scales, and safe thermometer reading.',
-          formulas: ['Normal human body temperature = 37.0°C (98.6°F)', 'K = °C + 273.15'],
-          questions: [{ id: 'c6-s-7-q1', exercise: 'Curiosity Ch 7 • Practice', question: 'Why should a clinical thermometer not be used to measure the temperature of boiling water?', steps: ['A clinical thermometer only measures between 35°C and 42°C; boiling water (100°C) can break it.'], answer: 'Its range (35°C–42°C) is too low for boiling water (100°C).' }],
-          quiz: [{ q: 'What is normal human body temperature on the Celsius scale?', options: ['35°C', '37°C', '40°C', '98.6°C'], correct: 1, explanation: '37°C (equivalent to 98.6°F).' }]
+          summary: 'Limitations of sense of touch, temperature and thermometers, clinical (digital vs mercury & infrared) vs laboratory thermometers (-10°C to 110°C), Celsius, Fahrenheit, and Kelvin scales, reading rules, melting/boiling constant temperatures, and Anna Mani.',
+          formulas: [
+            'Normal human body temperature = 37.0 °C = 98.6 °F (armpit readings are ~0.5 °C to 1 °C lower)',
+            'SI Unit of temperature = kelvin (K) | Conversion: K = °C + 273.15 | Absolute zero = -273.15 °C (0 K)',
+            'Laboratory thermometer typical range = -10 °C to 110 °C (read while bulb remains dipped and upright)',
+            'Least count = Temperature difference between 2 major marks ÷ Number of small divisions between them'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Wrong measurements are worse than no measurements at all.”',
+              source: 'Anna Mani (Weather Woman of India) — NCERT Class 6 Science Chapter 7'
+            },
+            sections: [
+              {
+                title: '1. Hot or Cold? Why Sense of Touch Can Mislead',
+                intro: 'In Shillong, **Phiban** uses a thermometer rather than just touching her brother **Lambok’s** forehead to check for fever. In **Activity 7.1**, dipping one hand in **warm water (A)** and the other in **ice-cold water (C)**, then placing both into **tap water (B)** makes the exact same tap water feel **cool** to the right hand and **warm** to the left hand! Hence we need a reliable measure called **temperature**.',
+                image: {
+                  src: '/images/notes/c6-sci-ch7-thermometer.jpg',
+                  alt: 'Measuring warm water temperature with a laboratory thermometer held vertically with eye level aligned to liquid column',
+                  caption: 'Fig. 7.4: Hold a laboratory thermometer vertically—bulb dipped without touching the beaker—and align your eye level with the column.'
+                },
+                definition: {
+                  term: 'Temperature & Thermometers',
+                  text: '**Temperature** is a reliable measure of how hot or cold a body is (higher temperature = hotter body). Devices measuring temperature are **thermometers**: **clinical thermometers** measure human body temperature, while **laboratory thermometers** measure liquids and wider ranges.'
+                },
+                marginTerms: [
+                  { term: 'Digital Clinical Thermometer', meaning: 'Battery-powered thermometer with heat sensors replacing toxic mercury thermometers; safer and easy to read.' },
+                  { term: 'Infrared Thermometer', meaning: 'Non-contact clinical thermometer (widely used in COVID-19) measuring temperature from a distance.' }
+                ]
+              },
+              {
+                title: '2. Clinical Thermometer & Three Temperature Scales',
+                intro: 'Human body temperature normally stays between **35 °C and 42 °C**, with healthy average **37.0 °C (98.6 °F)** (varying slightly with age, activity, or time of day; armpit readings read **0.5 °C–1 °C lower** than under the tongue). Before digital thermometers, India knew fever affects pulse rate, though pulse alone is unreliable.',
+                image: {
+                  src: '/images/notes/c6-sci-ch7-boiling.jpg',
+                  alt: 'Measuring temperature of boiling water with a clamped vertical laboratory thermometer',
+                  caption: 'Activity 7.6: Temperature stays constant while ice melts and while pure water boils (e.g., ~98 °C in high-altitude Shillong).'
+                },
+                comparisonTable: {
+                  headers: ['Scale Name', 'Unit Name & Symbol', 'Key Values & Grammar Rules'],
+                  rows: [
+                    ['Celsius scale', 'degree Celsius (°C)', 'Normal body: 37.0 °C | Typical lab range: -10 °C to 110 °C'],
+                    ['Fahrenheit scale', 'degree Fahrenheit (°F)', 'Normal body: 98.6 °F (rarely used in modern science)'],
+                    ['Kelvin scale (SI Unit)', 'kelvin (K)', 'K = °C + 273.15 | Notice: NO degree sign (°) is written with K; lowercase "kelvin", capital "K", space after number!']
+                  ]
+                },
+                subsections: [
+                  {
+                    heading: 'Reading & Care Rules for Digital & Lab Thermometers',
+                    points: [
+                      '**Clinical:** Wash tip with soap and water before/after use without wetting the digital display; do not hold by the tip.',
+                      '**Laboratory (-10 °C to 110 °C):** Usually filled with red-coloured **alcohol** or mercury. Never hold by the bulb; hold **vertically** inside water without touching the bottom or walls of the beaker.',
+                      '**Crucial Rule:** Read a laboratory thermometer **while the bulb is still immersed**, because the liquid column falls immediately once lifted out into air!'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '3. Weather Air Temperature & Anna Mani ("Weather Woman of India")',
+                intro: 'Wall **room thermometers** and weather station sensors track daily **maximum and minimum air temperatures** for weather forecasts. **Activity 7.6** also proves water stays at a constant temperature while melting or boiling.',
+                image: {
+                  src: '/images/notes/c6-sci-ch7-annamani.jpg',
+                  alt: 'Portrait of pioneering Indian meteorologist Anna Mani holding weather instruments',
+                  caption: 'Anna Mani (1918–2001): Designed Indian weather-measuring instruments and championed wind & solar energy.'
+                },
+                miniStories: [
+                  {
+                    title: 'Anna Mani (1918–2001) & Absolute Zero',
+                    text: 'Called the **"Weather Woman of India"**, **Anna Mani** built precision meteorological instruments in India and pioneered wind and solar energy measurements. Scientists also discovered there is a lowest possible temperature in the universe—**absolute zero** at **-273.15 °C (0 K)**—even though high temperatures (like the Sun’s **15 million °C** core) have no upper limit!'
+                  }
+                ],
+                reviseBox: {
+                  question: 'Why did Phiban and her Shillong classmates record boiling water around 98.0 °C instead of 100 °C, and why can’t you read a lab thermometer after taking it out of soup?',
+                  answer: 'Shillong is at high altitude (or students varied slightly in reading technique), while pure water stays steady during boiling; and a lab thermometer has **no kink** to hold the liquid column, so the level drops immediately upon removal!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Temperature', meaning: 'A reliable measure of the hotness or coldness of an object.' },
+              { term: 'Clinical vs Laboratory Thermometer', meaning: 'Clinical measures human body temperature (35–42 °C); Laboratory measures wider ranges (-10 °C to 110 °C) while immersed.' },
+              { term: 'Celsius / Fahrenheit / Kelvin', meaning: 'The three temperature scales (°C, °F, K); kelvin (K) is the SI unit of temperature.' },
+              { term: 'Absolute Zero', meaning: 'The lowest scientifically achievable temperature, near -273.15 °C (0 K).' }
+            ],
+            takeaways: [
+              'Touch is unreliable for judging hotness/coldness—measure **temperature** with a **thermometer**.',
+              'Healthy average human body temperature is **37.0 °C (98.6 °F)**; digital thermometers avoid toxic mercury.',
+              '**kelvin (K)** is the SI unit of temperature (**K = °C + 273.15**, no degree symbol before K).',
+              'Read a **laboratory thermometer** vertically **while still immersed**, without touching the container walls or bottom.',
+              'During melting of ice and boiling of water, temperature remains constant.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-7-q1',
+              exercise: 'Let us enhance our learning • Q1',
+              question: 'The normal temperature of a healthy human being is close to ___. (i) 98.6 °C  (ii) 37.0 °C  (iii) 32.0 °C  (iv) 27.0 °C.',
+              steps: ['On the Celsius scale, average normal healthy human body temperature is 37.0 °C (which equals 98.6 °F).'],
+              answer: '(ii) 37.0 °C'
+            },
+            {
+              id: 'c6-s-7-q2',
+              exercise: 'Let us enhance our learning • Q2',
+              question: '37 °C is the same temperature as ___. (i) 97.4 °F  (ii) 97.6 °F  (iii) 98.4 °F  (iv) 98.6 °F.',
+              steps: ['37.0 °C on the Celsius scale corresponds exactly to 98.6 °F on the Fahrenheit scale.'],
+              answer: '(iv) 98.6 °F'
+            },
+            {
+              id: 'c6-s-7-q3',
+              exercise: 'Let us enhance our learning • Q3 (Fill in the blanks)',
+              question: 'Fill in the blanks: (i) The hotness or coldness of a system is determined by its ___. (ii) The temperature of ice-cold water cannot be measured by a ___ thermometer. (iii) The unit of temperature is degree ___.',
+              steps: [
+                '(i) Temperature measures hotness or coldness reliably.',
+                '(ii) Clinical thermometers do not go down to 0 °C (their scale is limited to roughly 35 °C–42 °C), so they cannot measure ice-cold water.',
+                '(iii) Since "degree" precedes the blank, it refers to Celsius (or Fahrenheit).'
+              ],
+              answer: '(i) temperature | (ii) clinical | (iii) Celsius (or Fahrenheit)'
+            },
+            {
+              id: 'c6-s-7-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'The range of a laboratory thermometer is usually ___. (i) 10 °C to 100 °C  (ii) -10 °C to 110 °C  (iii) 32 °C to 45 °C  (iv) 35 °C to 42 °C.',
+              steps: ['Standard school laboratory thermometers measure from -10 °C below freezing up to 110 °C above boiling water.'],
+              answer: '(ii) -10 °C to 110 °C'
+            },
+            {
+              id: 'c6-s-7-q5',
+              exercise: 'Let us enhance our learning • Q5 (Fig. 7.6)',
+              question: 'Four students measured water temperature using a laboratory thermometer as shown in Fig. 7.6. Who followed the correct way?',
+              steps: [
+                'Student 1 held the thermometer tilted.',
+                'Student 2 let the bulb touch the bottom of the beaker.',
+                'Student 3 held the thermometer vertically upright with its bulb fully immersed in water without touching the bottom or walls.',
+                'Student 4 held the bulb up in air above the water level.'
+              ],
+              answer: '(iii) Student 3'
+            },
+            {
+              id: 'c6-s-7-q6',
+              exercise: 'Let us enhance our learning • Q6 (Fig. 7.7)',
+              question: 'How do you mark 14 °C, 17 °C, and 7.5 °C correctly on the three thermometers drawn in Fig. 7.7?',
+              steps: [
+                'First thermometer (14 °C): There are 10 divisions between 10 and 20 (each = 1 °C), so shade the column up to 4 small marks above 10 °C.',
+                'Second thermometer (17 °C): There are 10 divisions between 10 and 20 (each = 1 °C), so shade up to 7 small marks above 10 °C (3 below 20 °C).',
+                'Third thermometer (7.5 °C): Between 0 and 10 there are 20 small divisions (each = 0.5 °C!), so shade up to 15 small marks above 0 °C (or 5 small marks below 10 °C).'
+              ],
+              answer: '14 °C -> 4 divisions above 10 (each = 1 °C); 17 °C -> 7 divisions above 10 (each = 1 °C); 7.5 °C -> 15 small marks above 0 (each = 0.5 °C).'
+            },
+            {
+              id: 'c6-s-7-q7',
+              exercise: 'Let us enhance our learning • Q7 (Fig. 7.8)',
+              question: 'Observe the thermometer in Fig. 7.8 and answer: (i) What type of thermometer is it? (ii) What is its reading? (iii) What is the smallest value it can measure?',
+              steps: [
+                '(i) The scale extends from -10 °C past 40 °C, so it is a laboratory thermometer.',
+                '(ii) Counting from 20 °C upwards: the column stands at the 6th small mark past 20 -> 26 °C.',
+                '(iii) Between 0 °C and 10 °C there are 10 equal divisions -> 10 ÷ 10 = 1 °C per division.'
+              ],
+              answer: '(i) Laboratory thermometer | (ii) 26 °C | (iii) 1 °C'
+            },
+            {
+              id: 'c6-s-7-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'A laboratory thermometer is not used to measure our body temperature. Give a reason.',
+              steps: [
+                'A laboratory thermometer must be read while its bulb remains in contact with the object—its liquid level begins dropping immediately once removed from the mouth.',
+                'Additionally, it is large, fragile, and harder to read precisely in tenths of a degree around 37 °C compared to a digital clinical thermometer.'
+              ],
+              answer: 'Its liquid level falls immediately once taken out of the mouth, so it cannot be read after removal (and is fragile/less convenient for body checks).'
+            },
+            {
+              id: 'c6-s-7-q9',
+              exercise: 'Let us enhance our learning • Q9 (Table 7.4 — Vaishnavi)',
+              question: 'From Vaishnavi’s 3-day fever chart (Table 7.4): (i) What was her highest recorded temperature? (ii) On which day and time? (iii) On which day did her temperature return to normal?',
+              steps: [
+                '(i) Scanning all readings across Days One, Two, and Three, the maximum value is 40.0 °C.',
+                '(ii) On Day One at 7 pm, her temperature reached 40.0 °C.',
+                '(iii) On Day Three (especially 4 pm: 37.0 °C, settling cleanly around 36.6 °C–37.2 °C), her temperature returned to normal.'
+              ],
+              answer: '(i) 40.0 °C | (ii) Day One at 7 pm | (iii) Day Three.'
+            },
+            {
+              id: 'c6-s-7-q10',
+              exercise: 'Let us enhance our learning • Q10 (Fig. 7.9)',
+              question: 'If you have to measure 22.5 °C accurately, which of the three thermometers (a), (b), or (c) in Fig. 7.9 will you use? Explain.',
+              steps: [
+                'Check the smallest division (least count) of each between 20 °C and 30 °C (difference = 10 °C):',
+                'Thermometer (a) has 10 divisions -> 1 °C per division (cannot show .5 precisely).',
+                'Thermometer (b) has 20 divisions -> 10 ÷ 20 = 0.5 °C per division (can clearly read 22.5 °C!).',
+                'Thermometer (c) has 5 divisions -> 10 ÷ 5 = 2 °C per division.'
+              ],
+              answer: 'Thermometer (b), because it has 20 divisions per 10 °C so each small division measures 0.5 °C, allowing exact reading of 22.5 °C.'
+            },
+            {
+              id: 'c6-s-7-q11',
+              exercise: 'Let us enhance our learning • Q11 (Fig. 7.10)',
+              question: 'The temperature shown by the thermometer in Fig. 7.10 is ___. (i) 28.0 °C  (ii) 27.5 °C  (iii) 26.5 °C  (iv) 25.3 °C.',
+              steps: [
+                'Between 25 °C and 30 °C (5 °C gap) there are 10 equal divisions -> each small tick = 0.5 °C.',
+                'Counting ticks past 25 °C: 25.5, 26.0, 26.5, 27.0, 27.5 °C — the red column stops exactly at 27.5 °C.'
+              ],
+              answer: '(ii) 27.5 °C'
+            },
+            {
+              id: 'c6-s-7-q12',
+              exercise: 'Let us enhance our learning • Q12',
+              question: 'A laboratory thermometer has 50 divisions between 0 °C and 100 °C. What does each division measure?',
+              steps: [
+                'Total temperature span = 100 °C - 0 °C = 100 °C.',
+                'Value of 1 division = 100 °C ÷ 50 = 2 °C.'
+              ],
+              answer: '2 °C per division'
+            },
+            {
+              id: 'c6-s-7-q13',
+              exercise: 'Let us enhance our learning • Q13',
+              question: 'How would you draw the scale portion between 10 °C and 20 °C where the smallest division reads 0.5 °C?',
+              steps: [
+                'Total span between 10 °C and 20 °C is 10 °C.',
+                'Number of small divisions needed = 10 ÷ 0.5 = 20 equal intervals.',
+                'Draw major long ticks at 10, 15, and 20, medium ticks at 11, 12, 13, 14, 16, 17, 18, 19, and shorter half-way ticks at every .5 °C mark.'
+              ],
+              answer: 'Divide the space between 10 °C and 20 °C into 20 equal intervals so each small mark represents 0.5 °C.'
+            },
+            {
+              id: 'c6-s-7-q14',
+              exercise: 'Let us enhance our learning • Q14',
+              question: 'Komal tells you that she has a fever of 101 degrees. Does she mean it on the Celsius scale or Fahrenheit scale?',
+              steps: [
+                'Normal human body temperature is 37 °C (98.6 °F), and fever cannot reach 101 °C (water boils at ~100 °C and humans cannot survive above ~42 °C!).',
+                'On the Fahrenheit scale, 101 °F is just slightly above 98.6 °F, indicating a moderate fever.'
+              ],
+              answer: 'Fahrenheit scale (101 °F), because human body temperature normally stays between 35 °C and 42 °C (never 101 °C).'
+            }
+          ],
+          quiz: [
+            { q: 'What happens in Activity 7.1 when you dip your warm-water hand and ice-water hand together into tap water?', options: ['Both hands feel the exact same coolness', 'Warm-water hand feels cool while ice-water hand feels warm', 'Tap water turns to ice', 'Both hands go numb instantly'], correct: 1, explanation: 'Touch depends on prior temperature, proving touch alone is unreliable.' },
+            { q: 'Why are mercury clinical thermometers being replaced by digital thermometers?', options: ['Mercury is too cheap', 'Mercury is extremely toxic and hard to dispose of if broken', 'Digital thermometers measure boiling oil', 'Mercury freezes at room temperature'], correct: 1, explanation: 'Digital thermometers use safe heat sensors instead of toxic mercury.' },
+            { q: 'Which non-contact clinical thermometers were widely used during COVID-19 to reduce infection risk?', options: ['Laboratory alcohol thermometers', 'Infrared thermometers', 'Sand clocks', 'Barometers'], correct: 1, explanation: 'Infrared thermometers measure body temperature from a distance without contact.' },
+            { q: 'What is the SI unit of temperature?', options: ['degree Celsius (°C)', 'degree Fahrenheit (°F)', 'kelvin (K)', 'joule (J)'], correct: 2, explanation: 'kelvin (symbol K, without a degree sign) is the SI unit of temperature.' },
+            { q: 'How do you convert 25 °C into Kelvin?', options: ['25 + 100 = 125 K', '25 + 273.15 = 298.15 K', '273.15 - 25 = 248.15 K', '25 × 1.8 = 45 K'], correct: 1, explanation: 'Temperature in K = Temperature in °C + 273.15.' },
+            { q: 'Which Indian scientist, known as the "Weather Woman of India", invented weather instruments and championed wind & solar energy?', options: ['Janaki Ammal', 'Anna Mani', 'Kalpana Chawla', 'Tessy Thomas'], correct: 1, explanation: 'Anna Mani (1918–2001) is known as the Weather Woman of India.' },
+            { q: 'Why must a laboratory thermometer be read WHILE still immersed in the liquid?', options: ['Otherwise light bends the glass', 'The liquid level begins dropping as soon as it is taken out', 'It explodes above 50 °C', 'It needs stirring while reading'], correct: 1, explanation: 'Removing the bulb into cooler air makes the liquid column immediately fall.' },
+            { q: 'What is the normal temperature range marked on a standard school laboratory thermometer?', options: ['35 °C to 42 °C', '-10 °C to 110 °C', '0 °C to 50 °C', '90 °F to 110 °F'], correct: 1, explanation: 'Lab thermometers commonly cover -10 °C to 110 °C.' },
+            { q: 'During the boiling of pure water or melting of ice, what happens to its temperature?', options: ['Keeps rising rapidly', 'Keeps falling', 'Remains constant', 'Becomes negative'], correct: 2, explanation: 'Temperature stays steady throughout melting of ice and boiling of water.' },
+            { q: 'What is the lowest scientifically possible temperature called "absolute zero"?', options: ['0 °C', '-100 °C', '-273.15 °C (0 K)', '-37 °C'], correct: 2, explanation: 'Absolute zero is close to -273.15 °C (0 kelvin).' }
+          ]
         },
         {
           id: 'ch8',
           number: 8,
           title: 'A Journey through States of Water',
-          summary: 'Solid (ice), liquid (water), gas (water vapour), evaporation, condensation, cooling by earthen pots, and the water cycle.',
-          formulas: ['Melting: Solid → Liquid | Evaporation: Liquid → Gas | Condensation: Gas → Liquid'],
-          questions: [{ id: 'c6-s-8-q1', exercise: 'Curiosity Ch 8 • Practice', question: 'Why do water droplets appear on the outer surface of a glass containing ice-cold water?', steps: ['Water vapour present in warm surrounding air cools down on touching the cold glass surface and condenses into liquid droplets.'], answer: 'Water vapour in air condenses on the cold outer surface of the glass.' }],
-          quiz: [{ q: 'Changing of water vapour back into liquid water on cooling is called:', options: ['Evaporation', 'Condensation', 'Melting', 'Sublimation'], correct: 1, explanation: 'Gas turning to liquid is condensation.' }]
+          summary: 'Three states of water (ice, liquid water, invisible water vapour), phase changes (melting, freezing, evaporation, condensation), factors affecting evaporation rate, cooling by evaporation (matka, surahi, pot-in-pot cooler), cloud formation around dust, and the water cycle.',
+          formulas: [
+            'Solid (Ice) <--Freezing / Melting--> Liquid (Water) <--Condensation / Evaporation--> Gas (Water Vapour)',
+            'Faster Evaporation: Higher Temperature (Sunlight) + Larger Exposed Surface Area + Faster Air Movement (Wind) + Lower Humidity',
+            'Humidity = Amount of water vapour present in the air (high on rainy days -> slower evaporation)',
+            'Cooling Effect: Liquid water absorbs heat from surroundings/skin/matka while evaporating, making them cool'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“If it does not rain well, even the mighty ocean will be drained.”',
+              source: 'Thirukkural — NCERT Class 6 Science Chapter 8'
+            },
+            sections: [
+              {
+                title: '1. Three States of Water & Phase Transitions',
+                intro: 'Siblings **Aavi** and **Thirav** debate whether ice and liquid water are the same substance—melting an ice cube in a cup proves they are **two states of water**! Adding water disappearing from a steel plate (**evaporation**) reveals the third **gaseous state: water vapour** (invisible in air; visible white "steam" contains tiny condensed water droplets).',
+                image: {
+                  src: '/images/notes/c6-sci-ch8-watercycle.jpg',
+                  alt: 'States of Water & The Water Cycle diagram illustrating Melting, Freezing, Evaporation, Condensation around dust, Rain & Snow, and Groundwater',
+                  caption: 'Water cycles continuously through evaporation, cloud condensation around dust, rain/snow, rivers, and groundwater.'
+                },
+                comparisonTable: {
+                  headers: ['State of Water', 'Shape & Volume', 'Flow / Spread', 'Change Process & Examples'],
+                  rows: [
+                    ['Solid (Ice)', 'Fixed shape and fixed volume', 'Does not flow or spread', 'Melts to liquid on heating; Freezes from liquid on cooling'],
+                    ['Liquid (Water)', 'Takes container shape; fixed volume', 'Flows and spreads while volume stays constant', 'Evaporates continuously even at room temperature (drying clothes, sweat)'],
+                    ['Gas (Water Vapour)', 'No fixed shape; fills all space', 'Spreads across entire available space (invisible)', 'Condenses back to liquid droplets on cooling (dew, cold glass tumbler, AWG machines)']
+                  ]
+                },
+                dontMiss: {
+                  title: 'Proving Cold-Glass Droplets Come from Air, Not Seepage!',
+                  text: 'In **Activity 8.4**, Aavi and Thirav cover a half-filled iced glass, mark the inner water level, and weigh it on a digital balance for 30 minutes: **weight INCREASES** while the **inside water level stays UNCHANGED**, proving droplets come from **condensation of atmospheric water vapour**, not seepage! **Atmospheric Water Generators (AWGs)** use this exact principle.'
+                }
+              },
+              {
+                title: '2. What Makes Water Evaporate Faster or Slower?',
+                intro: 'In **Activities 8.7 & 8.8**, spreading water on a wide plate dries far faster than in a narrow bottle cap, and placing water in bright **sunlight** dries faster than in **shade**. Likewise, clothes dry faster on a **windy day** and slower on a **humid rainy day**!',
+                image: {
+                  src: '/images/notes/c6-sci-ch8-evaporation.jpg',
+                  alt: 'Experiment comparing water evaporation in direct sunlight versus shade',
+                  caption: 'Activity 8.8: Water evaporates faster under warm sunlight than in shade; wider area and strong wind also speed it up.'
+                },
+                subsections: [
+                  {
+                    heading: 'Four Factors Controlling Evaporation Speed',
+                    points: [
+                      '**1. Exposed Surface Area:** Spreading water over a larger surface area (plate vs bottle cap) exposes more liquid to air -> faster evaporation.',
+                      '**2. Temperature / Sunlight:** Higher temperature supplies heat -> faster evaporation.',
+                      '**3. Air Movement (Wind / Fan):** Moving air blows humid air away from wet surfaces -> clothes/sweat dry faster under a fan!',
+                      '**4. Humidity:** High moisture already in the air (rainy day) slows evaporation down.'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '3. Cooling Effect, Cloud Formation & Water Cycle',
+                intro: 'Why is drinking water in an earthen **matka** or **surahi** noticeably cooler than in a steel pot? Tiny pores let water seep through clay and evaporate—absorbing heat and producing a natural **cooling effect**!',
+                image: {
+                  src: '/images/notes/c6-sci-ch8-surahi.jpg',
+                  alt: 'Traditional clay surahi earthen vessel keeping drinking water cool via evaporation',
+                  caption: 'Fig. 8.8: Clay vessels (matka, surahi) and electricity-free pot-in-pot coolers chill contents through evaporative cooling.'
+                },
+                subsections: [
+                  {
+                    heading: 'How Clouds Form Clouds & Rain (Activity 8.10)',
+                    points: [
+                      'Water vapour is **lighter than air**, so it rises high into the cool atmosphere.',
+                      'In **Activity 8.10**, adding smoke from burnt newspaper inside a squeezed plastic bottle provides **tiny invisible dust particles**, around which water vapour **condenses** to create visible haze/clouds!',
+                      'Millions of tiny droplets merge into heavy drops falling as **rain** (or hail/snow). Rivers and underground **groundwater** return water back to the oceans—completing the **water cycle**.'
+                    ]
+                  }
+                ],
+                reviseBox: {
+                  question: 'Why does sitting under a ceiling fan after playing outside feel cool, even though the fan does not refrigerate room air?',
+                  answer: 'Moving air speeds up **evaporation of sweat** from your skin; evaporating sweat absorbs heat from your body, giving a strong **cooling effect**!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Evaporation', meaning: 'Conversion of liquid water into water vapour (occurs continuously even at room temperature).' },
+              { term: 'Condensation', meaning: 'Conversion of water vapour (gas) back into liquid droplets upon cooling.' },
+              { term: 'Melting & Freezing', meaning: 'Solid turning to liquid (melting on heating) and liquid turning to solid (freezing on cooling).' },
+              { term: 'Humidity', meaning: 'The amount of water vapour present in the air.' },
+              { term: 'Water Cycle', meaning: 'Continuous circulation of water between Earth’s surface and the atmosphere via evaporation, condensation, rain/snow, and flow back to oceans.' }
+            ],
+            takeaways: [
+              'Ice, liquid water, and invisible water vapour are **three interconvertible states** of the same substance.',
+              '**Condensation** creates droplets outside an iced glass, morning dew on grass, and clouds around **dust particles**.',
+              'Evaporation speeds up with **wider surface area, heat/sunlight, wind**, and **low humidity**.',
+              'Evaporation creates a **cooling effect**—used in **matka, surahi, pot-in-pot coolers**, and sanitiser/sweat evaporation.',
+              'Freshwater is scarce compared to salty oceans—conserve water and prevent pollution.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-8-q1',
+              exercise: 'Let us enhance our learning • Q1',
+              question: 'Which of the following best describes condensation? (i) Conversion of water into vapour  (ii) Liquid into gaseous state  (iii) Formation of clouds from tiny droplets  (iv) Conversion of water vapour into its liquid state.',
+              steps: ['Condensation is specifically the phase change of gas (water vapour) cooling back into liquid state (water droplets).'],
+              answer: '(iv) The conversion of water vapour into its liquid state.'
+            },
+            {
+              id: 'c6-s-8-q2',
+              exercise: 'Let us enhance our learning • Q2',
+              question: 'Identify in which of the given processes evaporation is very important: (i) Colouring with (a) crayons (b) water colours (c) acrylic colours (d) pencil colours; (ii) Writing on paper with (a) pencil (b) ink pen (c) ball point pen.',
+              steps: [
+                '(i) Water colours (b) (and water-based acrylics when thinned) dry because the water mixed in them evaporates into the air, leaving pigment on paper; crayons and pencil colours are dry solids.',
+                '(ii) Ink pen (b) uses liquid ink that dries on paper through evaporation of its water/solvent.'
+              ],
+              answer: '(i) Water colours (and water-based acrylic paints) | (ii) Ink pen'
+            },
+            {
+              id: 'c6-s-8-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'We see green plastic grass at many places. Space around natural grass feels cooler than space around plastic grass. Why?',
+              steps: [
+                'Natural living grass plants continuously absorb water from soil and release water vapour from leaves (transpiration/evaporation), and moist soil underneath evaporates water too.',
+                'Evaporation absorbs heat from surrounding air, cooling the space near natural grass; dry plastic grass cannot hold or evaporate moisture and warms up under sunlight.'
+              ],
+              answer: 'Natural grass and its moist soil release water that evaporates and absorbs surrounding heat (evaporative cooling), whereas dry plastic grass cannot.'
+            },
+            {
+              id: 'c6-s-8-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'Give examples of liquids other than water that evaporate.',
+              steps: [
+                'Hand sanitiser (alcohol) evaporates very fast on hands, leaving a cooling feel.',
+                'Other examples: Petrol, nail polish remover (acetone), perfume/spirit, kerosene, and milk (water content evaporates).'
+              ],
+              answer: 'Hand sanitiser (alcohol), perfume, acetone (nail polish remover), petrol, and spirit.'
+            },
+            {
+              id: 'c6-s-8-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Fans move air around, creating a cooling sensation, yet fans are used to dry wet clothes even though evaporation needs heat. Explain.',
+              steps: [
+                'As wet clothes evaporate water, a thin humid layer of air saturated with water vapour forms just above the fabric, slowing down further drying.',
+                'A fan blows away this humid air continuously and brings drier air across the cloth—increasing air movement speeds up evaporation rapidly without needing higher room heat.'
+              ],
+              answer: 'Moving air from a fan sweeps away moist vapour near the cloth and brings drier air, greatly speeding up evaporation even at normal room temperature.'
+            },
+            {
+              id: 'c6-s-8-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'Why is drain sludge left in heaps beside the drain for 3–4 days before transporting it as manure? Explain how this reduces cost and improves safety.',
+              steps: [
+                'Leaving wet sludge out in sun and air for 3–4 days lets most of its water evaporate away.',
+                'Cost reduction: Drying makes the sludge much lighter and less bulky, cutting transport fuel and trips.',
+                'Safety: Dry sludge stops dripping messy/germ-laden liquid, is far easier and cleaner to shovel, and reduces foul odour and microbial spread.'
+              ],
+              answer: 'Water evaporates over 3–4 days, making sludge lighter/smaller (cheaper to transport) and drier/safer without dripping contaminated water.'
+            },
+            {
+              id: 'c6-s-8-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'Identify household activities involving evaporation and explain how knowing about evaporation helps in daily life.',
+              steps: [
+                'Household examples: Drying washed clothes on a clothesline, drying freshly mopped floors, drying wet hair, making papad/pickles/dried chillies in sunlight, boiling down milk/tea, cooling water in an earthen matka.',
+                'Daily usefulness: We spread clothes out fully under sun/wind (wider surface area + airflow = fast drying), switch on fans after mopping, and use matkas or pot-in-pot coolers for natural electricity-free cooling.'
+              ],
+              answer: 'Activities: Drying clothes, mopped floors, sweat, sun-drying pickles/grains, cooling matkas. Knowing evaporation helps us spread surfaces wide and use sunlight/wind effectively.'
+            },
+            {
+              id: 'c6-s-8-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'How is water present in the solid state in nature?',
+              steps: [
+                'Water occurs naturally in the solid state as snow, ice sheets, glaciers on high mountain peaks (like the Himalayas) and polar ice caps (Arctic & Antarctica), frost, and hailstones.'
+              ],
+              answer: 'As snow, mountain glaciers, polar ice caps, frost, and hailstones.'
+            },
+            {
+              id: 'c6-s-8-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Reflect on the statement: "Water is our responsibility before it is our right." Share your thoughts.',
+              steps: [
+                'While oceans cover two-thirds of Earth, ocean water is salty and only a tiny fraction of accessible freshwater (rivers, lakes, groundwater) supports all humans, animals, and plants.',
+                'With rising populations, overusing or polluting rivers with plastics and waste causes acute scarcity. Therefore, every person has a duty to prevent leaks, conserve water, harvest rainwater, and keep water bodies clean before claiming the right to use it.'
+              ],
+              answer: 'Freshwater is scarce and easily polluted; saving every drop, preventing leaks, and keeping rivers trash-free ensures clean water remains available for everyone and nature.'
+            },
+            {
+              id: 'c6-s-8-q10',
+              exercise: 'Let us enhance our learning • Q10',
+              question: 'The seat of a two-wheeler parked in the hot sun has become very hot. How can you cool it down?',
+              steps: [
+                'Park or move the two-wheeler into the shade, or place a wet cloth/wipe lightly with water and wait/fan it.',
+                'Reason: When water on the seat evaporates, it absorbs heat directly from the hot seat surface, cooling it down rapidly.'
+              ],
+              answer: 'Move it into shade and wipe or place a damp cloth on the seat so evaporating water absorbs heat and cools it down.'
+            }
+          ],
+          quiz: [
+            { q: 'Why do water droplets appear on the outside of a glass holding ice-cold lemonade?', options: ['Ice melts right through the glass wall', 'Water vapour in warm air condenses on the cold outer surface', 'Lemon juice splashes upwards', 'Glass turns into water'], correct: 1, explanation: 'Invisible water vapour in surrounding air cools upon touching the cold glass and condenses into liquid droplets.' },
+            { q: 'How did Aavi and Thirav prove in Activity 8.4 that outer droplets came from air rather than seeping through the glass?', options: ['The water level dropped to zero', 'Total weight on the balance INCREASED while the marked inside level stayed unchanged', 'Glass broke', 'Ice turned green'], correct: 1, explanation: 'Adding extra weight from outside condensation while inside level stays unchanged proves air is the source.' },
+            { q: 'Which machine mimics cold-glass condensation to produce drinking water from humid air?', options: ['Threshing machine', 'Atmospheric Water Generator (AWG)', 'Magnetic separator', 'Winnowing supa'], correct: 1, explanation: 'AWGs cool humid air to condense water vapour into potable liquid water.' },
+            { q: 'In Activity 8.7 & 8.8, which setup evaporates water the FASTEST?', options: ['Narrow bottle cap in shade', 'Wide open plate in warm sunlight and breeze', 'Closed jar in dark fridge', 'Narrow cap on a rainy day'], correct: 1, explanation: 'Larger surface area, higher temperature (sunlight), wind, and low humidity accelerate evaporation.' },
+            { q: 'Why is drinking water stored in an earthen matka or surahi cooler than water in a stainless steel pot?', options: ['Clay creates ice inside', 'Tiny pores let water seep out and evaporate, absorbing heat (cooling effect)', 'Steel heats water electrically', 'Surahi blocks oxygen'], correct: 1, explanation: 'Continuous evaporation through porous clay withdraws heat from the vessel and cools the water.' },
+            { q: 'In Activity 8.10, why was smoke from burnt newspaper needed inside the plastic bottle to form visible haze/clouds?', options: ['Newspaper turned blue', 'Smoke added tiny invisible dust particles around which water vapour condensed', 'Smoke melted the bottle', 'Bottle needed more weight'], correct: 1, explanation: 'Water vapour condenses easily around tiny suspended dust/smoke particles to form cloud droplets.' },
+            { q: 'Why does water vapour rise upward in the atmosphere to form clouds?', options: ['Water vapour is heavier than rocks', 'Water vapour is lighter than air', 'Gravity pushes steam up', 'Wind only blows upward'], correct: 1, explanation: 'Like balloons filled with light gas, water vapour is lighter than air and rises.' },
+            { q: 'What is "humidity"?', options: ['Temperature of ice', 'Amount of water vapour present in the air', 'Speed of wind', 'Saltiness of ocean water'], correct: 1, explanation: 'Humidity measures the water vapour content in air; high humidity on rainy days slows evaporation.' },
+            { q: 'Which statement correctly contrasts ice, liquid water, and water vapour?', options: ['Only ice has fixed volume', 'Liquid water takes container shape while keeping volume fixed; vapour spreads into the entire space', 'Vapour has a fixed shape', 'All three flow equally'], correct: 1, explanation: 'Solids keep shape & volume; liquids take container shape with fixed volume; gases spread throughout space.' },
+            { q: 'What happens when hand sanitiser is rubbed onto your palms and evaporates quickly?', options: ['Palms feel hot', 'Palms feel cool due to evaporative cooling', 'Water freezes into snow', 'Palms turn violet'], correct: 1, explanation: 'Rapid evaporation absorbs heat from your skin, causing a cool sensation.' }
+          ]
         },
         {
           id: 'ch9',
           number: 9,
           title: 'Methods of Separation in Everyday Life',
-          summary: 'Handpicking, threshing, winnowing, sieving, sedimentation, decantation, filtration, evaporation, and magnetic separation.',
-          formulas: ['Winnowing separates lighter husk from heavier grain using wind', 'Evaporation recovers dissolved salt from seawater'],
-          questions: [{ id: 'c6-s-9-q1', exercise: 'Curiosity Ch 9 • Practice', question: 'How will you separate a mixture of sand and salt dissolved in water?', steps: ['1. Filter the mixture to remove insoluble sand on filter paper.', '2. Heat/evaporate the filtrate to recover solid salt.'], answer: 'Filtration to separate sand, followed by evaporation to recover salt.' }],
-          quiz: [{ q: 'Which method separates lighter chaff/husk from heavier grains using wind?', options: ['Sieving', 'Winnowing', 'Filtration', 'Decantation'], correct: 1, explanation: 'Winnowing uses air/wind to blow away lighter husk.' }]
+          summary: 'Need for separation during Malli and Valli’s Bharat ki Yatra: handpicking, threshing & mechanical threshers, winnowing with a soop, sieving, evaporation & seawater salt pans (Dandi March, Sambhar Lake), sedimentation & decantation, filtration (cloth, filter paper, residue vs filtrate), churning, and magnetic separation.',
+          formulas: [
+            'Handpicking (size/colour/shape difference, small impurity) | Threshing (beating stalks to loosen grain) | Winnowing (wind/air separates lighter husk from heavy grain)',
+            'Sieving (different solid particle sizes) | Magnetic Separation (attracts iron/magnetic parts out of non-magnetic mix)',
+            'Sedimentation (heavy insoluble solid settles) -> Decantation (pouring off top liquid/separated oil) -> Filtration (fine pores trap Residue; clear Filtrate passes through)',
+            'Evaporation (heats liquid away to recover dissolved solid like salt) | Churning (extracts lighter butter floating on buttermilk)'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Sadhu aisa chahiye jaisa soop subhay; saar saar ko gahi rahai thotha dei uday — Like a winnowing basket, the wise keep what is valuable and let chaff blow away.”',
+              source: 'Sant Kabir — NCERT Class 6 Science Chapter 9'
+            },
+            sections: [
+              {
+                title: '1. Solid–Solid Separation: Handpicking, Threshing, Winnowing & Sieving',
+                intro: 'Siblings **Malli** and **Valli** travel across India—from Haryana’s wheat fields to Ahmedabad’s Sabarmati Ashram, Puducherry, Madhya Pradesh, and Shillong—discovering everyday **separation methods** that either remove unwanted impurities (like stones in rice or mud in water) or collect two useful components (like **butter and buttermilk**)!',
+                image: {
+                  src: '/images/notes/c6-sci-ch9-separation.jpg',
+                  alt: 'Four-panel textbook diagram illustrating Winnowing with supa, Sieving bran from flour, Filtration with funnel & conical flask, and Evaporation of salt solution',
+                  caption: 'Four classic separation techniques matched to particle weight, particle size, insolubility, and dissolved solids.'
+                },
+                comparisonTable: {
+                  headers: ['Method', 'Mixture / Property Used', 'Real-Life Example from NCERT Ch 9'],
+                  rows: [
+                    ['Handpicking', 'Small amount of solid differing in size, colour, or shape', 'Picking stones out of wheat/rice; setting aside whole black pepper from pulao'],
+                    ['Threshing', 'Grains attached to dried harvested crop stalks', 'Beating wheat stalks on wooden logs (modern machines called threshers do threshing + winnowing together!)'],
+                    ['Winnowing', 'Heavier & lighter solid components separated by wind/blowing', 'Farmer pouring threshed grain from a bamboo soop; blowing peanut skins off roasted peanuts'],
+                    ['Sieving', 'Solids differing in particle size relative to sieve holes', 'Sifting coarse wheat bran from fine flour (meethi puri); separating pebbles from construction sand']
+                  ]
+                }
+              },
+              {
+                title: '2. Solid–Liquid & Liquid–Liquid Methods: Evaporation, Decantation & Filtration',
+                intro: 'At **Sabarmati Ashram** (famous for Mahatma Gandhi’s **Dandi March / Namak Satyagraha**), Malli and Valli learn how common salt is harvested by **evaporating seawater** in shallow solar pits (just like Rajasthan’s **Sambhar Lake**). Later in Puducherry, **Dada** shows how tea leaves can settle (**sedimentation**), be poured gently (**decantation**), or be caught completely in a strainer (**filtration**)!',
+                subsections: [
+                  {
+                    heading: 'Comparing Sedimentation, Decantation, Filtration & Evaporation',
+                    points: [
+                      '**Evaporation:** Recovers a dissolved solid (like salt from salt water) by boiling or sun-drying liquid away—also used in **Ayurveda** to shade-dry medicinal herbs safely.',
+                      '**Sedimentation & Decantation:** Letting heavy insoluble solids (mud, tea leaves, washed dal/rice water) settle down (**sedimentation**), then tilting to pour off clear liquid or separate **oil floating on water** (**decantation**).',
+                      '**Filtration:** Pouring through pores/mesh (**tea strainer, muslin cloth, cotton, charcoal, sand, or folded filter paper cone in a funnel**). Undissolved mud stays as **residue** on filter paper; clear liquid collecting in the flask is **filtrate**!',
+                      '**Did You Know?** Tea bags shifted from soft silk cloth -> muslin/gauze -> fine **filter paper** today! And sadly, fishing nets acting like giant filters also trap plastic bottles and wrappers polluting rivers.'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '3. Churning, Magnetic Separation & Multi-Step Mixtures',
+                intro: 'In Madhya Pradesh, a dhaba painting shows **churning** curd with a big **mathni** so lighter butter floats atop leftover buttermilk. Finally in Shillong, a carpenter uses a magnet (**magnetic separation**) to pull dropped iron nails cleanly out of sawdust—just like **industrial crane magnets** pull scrap iron from heaps for recycling!',
+                dontMiss: {
+                  title: 'Separating Multi-Component Mixtures (Smart Order!)',
+                  text: 'Need to separate **iron nails, sand, black pepper, stones, common salt, and water**? (1) Magnet pulls iron nails; (2) Handpick stones/black pepper (or sieve); (3) Stir remainder in water—sand settles; filter to trap sand as residue; (4) Evaporate salt-water filtrate to crystallise pure salt!'
+                },
+                reviseBox: {
+                  question: 'Valli wants to winnow rice from husk inside a completely closed room with zero wind. How can you help her?',
+                  answer: 'Either take the bamboo **soop** outdoors into natural breeze, or switch on a **table/pedestal fan** to create steady moving air across the falling mixture!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Handpicking & Threshing', meaning: 'Picking visible solids by hand vs beating harvested stalks to release grains.' },
+              { term: 'Winnowing', meaning: 'Using wind or blown air with a bamboo tray (soop) to blow away lighter husk from heavier grain.' },
+              { term: 'Sieving', meaning: 'Separating fine particles from coarse ones using holes of a specific size in a sieve.' },
+              { term: 'Sedimentation & Decantation', meaning: 'Allowing heavy insoluble particles to settle at the bottom, then pouring off the upper liquid layer.' },
+              { term: 'Filtration (Residue & Filtrate)', meaning: 'Separating fine insoluble solids through porous paper/cloth; trapped solid is residue and clean liquid below is filtrate.' },
+              { term: 'Churning & Magnetic Separation', meaning: 'Agitating curd to separate lighter butter, and using magnets to lift magnetic iron items out of mixtures.' }
+            ],
+            takeaways: [
+              'Separation removes unwanted impurities OR collects multiple useful substances.',
+              '**Handpicking** (visible difference), **threshing** (beating stalks), **winnowing** (wind + weight), and **sieving** (particle size) handle solid mixtures.',
+              '**Evaporation** recovers dissolved salt; **sedimentation/decantation** works for heavy settled solids or layered **oil & water**.',
+              '**Filtration** through fine pores (filter paper/cloth) separates fine insoluble particles cleanly as **residue** and **filtrate**.',
+              '**Churning** extracts butter from curd; **magnetic separation** extracts iron nails or scrap iron.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-9-q1',
+              exercise: 'Let us enhance our learning • Q1',
+              question: 'What purpose does handpicking serve in the process of separation? (i) Filtration  (ii) Sorting  (iii) Evaporation  (iv) Decantation.',
+              steps: ['Handpicking removes or sorts out visible unwanted particles (like stones from grains) by difference in size, colour, or shape.'],
+              answer: '(ii) Sorting'
+            },
+            {
+              id: 'c6-s-9-q2',
+              exercise: 'Let us enhance our learning • Q2',
+              question: 'Which substances are commonly separated using the churning method? (i) Oil from water  (ii) Sand from water  (iii) Cream from milk / Butter from curd  (iv) Oxygen from air.',
+              steps: ['Churning curd (or milk) with a mathni makes the lighter butter/cream float to the top so it separates from buttermilk/skimmed milk.'],
+              answer: '(iii) Cream from milk (butter from curd)'
+            },
+            {
+              id: 'c6-s-9-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'Which factor is usually essential for filtration? (i) Apparatus size  (ii) Presence of air  (iii) Pore size  (iv) Temperature of mixture.',
+              steps: ['Filtration works only if the filter pores are smaller than the solid particles to be trapped while letting liquid pass through.'],
+              answer: '(iii) Pore size'
+            },
+            {
+              id: 'c6-s-9-q4',
+              exercise: 'Let us enhance our learning • Q4 (True or False + Corrections)',
+              question: 'State with reasons whether these statements are True [T] or False [F], and correct any False statements.',
+              trueFalse: [
+                { statement: '(i) Salt can be separated from salt solution by keeping it under the Sun.', isTrue: true, explanation: 'True — Water evaporates under sunlight, leaving solid salt crystals behind.' },
+                { statement: '(ii) Handpicking should be used only when the quantity of one component is less.', isTrue: true, explanation: 'True — Handpicking is practical only when undesirable impurities are present in small amounts.' },
+                { statement: '(iii) A mixture of puffed rice and rice grains can be separated by threshing.', isTrue: false, explanation: 'False — Light puffed rice and heavier rice grains are separated by winnowing, not threshing.' },
+                { statement: '(iv) A mixture of mustard oil and lemon water can be separated by decantation.', isTrue: true, explanation: 'True — Oil floats as a separate top layer over water and can be poured off carefully by decantation.' },
+                { statement: '(v) Sieving is used to separate a mixture of rice flour and water.', isTrue: false, explanation: 'False — Filtration (using fine cloth or filter paper) separates fine insoluble rice flour from liquid water, whereas sieving separates dry solids of different sizes.' }
+              ],
+              answer: '(i) True, (ii) True, (iii) False (use winnowing), (iv) True, (v) False (use filtration/sedimentation-decantation).'
+            },
+            {
+              id: 'c6-s-9-q5',
+              exercise: 'Let us enhance our learning • Q5 (Match Columns)',
+              question: 'Match each mixture in Column I with its method in Column II: (i) Gram flour + black gram  (ii) Chalk powder + water  (iii) Corn + potatoes  (iv) Iron powder + sawdust  (v) Oil + water.',
+              steps: [
+                '(i) Gram flour (fine) + whole black gram (big) -> (d) Sieving.',
+                '(ii) Fine chalk powder + water -> (e) Filtration.',
+                '(iii) Large pieces of corn + potatoes -> (a) Handpicking.',
+                '(iv) Magnetic iron powder + sawdust -> (b) Magnetic separation.',
+                '(v) Immiscible oil + water layers -> (c) Decantation.'
+              ],
+              answer: '(i)-Sieving | (ii)-Filtration | (iii)-Handpicking | (iv)-Magnetic separation | (v)-Decantation.'
+            },
+            {
+              id: 'c6-s-9-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'In what situations would you use decantation instead of filtration to separate solids from liquids?',
+              steps: [
+                'Use decantation when the insoluble solid particles are heavy enough to settle quickly at the bottom on standing—such as washing mud/dust off rice or pulses before cooking, or heavy sand/coarse gravel in water.',
+                'Decantation is quick and needs no filter paper or cloth when complete clarity isn’t required or when coarse solids settle cleanly.'
+              ],
+              answer: 'When heavy insoluble solids (like rice/pulses during washing or coarse sand) settle rapidly at the bottom, letting clear water pour off gently.'
+            },
+            {
+              id: 'c6-s-9-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'Can you relate the presence of nasal hair to any separation process?',
+              steps: [
+                'Yes—nasal hair relates closely to filtration!',
+                'Just as filter paper or cloth mesh traps mud while letting clean water pass, tiny hairs and mucus inside our nostrils trap dust particles and allergens from inhaled air so cleaner air enters our lungs.'
+              ],
+              answer: 'Filtration—nasal hairs act like a biological filter trapping dust and foreign particles before inhaled air reaches the lungs.'
+            },
+            {
+              id: 'c6-s-9-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'During the COVID-19 pandemic, everyone wore masks. What material are they generally made of, and what is their role?',
+              steps: [
+                'Material: Layered woven cotton/muslin cloth or non-woven melt-blown polypropylene fabric with microscopic pores.',
+                'Role: They work as fine filters over the nose and mouth—letting air pass freely while blocking respiratory droplets, dust, and airborne microbes/viruses from entering or spreading.'
+              ],
+              answer: 'Made of multi-layered cotton or fine non-woven fabric, masks act as filters trapping infectious droplets and dust while letting air through.'
+            },
+            {
+              id: 'c6-s-9-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Outline a stepwise procedure to separate each component from a mixture of potatoes, salt, and sawdust.',
+              steps: [
+                'Step 1 (Handpicking): Pick out the large potatoes directly by hand (or coarse sieve).',
+                'Step 2 (Add water & Stir): Pour the remaining salt + sawdust mix into a beaker of water and stir—salt dissolves completely while sawdust floats/remains insoluble.',
+                'Step 3 (Filtration): Pour the mixture through a funnel lined with filter paper (or fine cloth) to trap sawdust as residue and collect salty water as filtrate.',
+                'Step 4 (Evaporation): Heat the salt-water filtrate in a china dish/pan until all water evaporates, recovering dry salt!'
+              ],
+              answer: '1. Handpick potatoes -> 2. Dissolve salt+sawdust in water -> 3. Filter to obtain sawdust -> 4. Evaporate filtrate to get salt.'
+            },
+            {
+              id: 'c6-s-9-q10',
+              exercise: 'Let us enhance our learning • Q10 (Intelligent Leela)',
+              question: 'Choose the right options in the "Intelligent Leela" story and suggest an alternate title.',
+              steps: [
+                'Selections in order: (1) thirsty -> (2) water -> (3) unfit -> (4) filtered -> (5) muslin cloth -> (6) boiled -> (7) cooling -> (8) filtered -> (9) fit.',
+                'Explanation: First remove suspended mud using fine pores of muslin cloth, boil 10 minutes to kill germs, let it cool, and filter once more for clean safe drinking water.',
+                'Suggested title: "How Leela Purified Muddy Water" or "Clean Water with Simple Science".'
+              ],
+              answer: 'thirsty, water, unfit, filtered, muslin cloth, boiled, cooling, filtered, fit | Alternate Title: "Clean Water with Simple Science".'
+            }
+          ],
+          quiz: [
+            { q: 'Sant Kabir’s couplet at the start of Chapter 9 compares wise saints to a:', options: ['Magnetic crane', 'Winnowing basket (Soop)', 'China dish', 'Tea strainer'], correct: 1, explanation: 'Just as a soop keeps heavy grain and lets light husk blow away, the wise keep virtues.' },
+            { q: 'Why does threshing precede winnowing on wheat farms?', options: ['Beating stalks loosens grains first, then wind separates lighter husk from heavy grain', 'Winnowing freezes wheat first', 'Threshing boils seawater', 'Sieving magnetises wheat'], correct: 0, explanation: 'Threshing frees grain+husk from stalks; winnowing then separates light chaff from grain using wind.' },
+            { q: 'What machine performs BOTH threshing and winnowing simultaneously on modern farms?', options: ['Mathni', 'Thresher', 'Conical flask', 'Filter press'], correct: 1, explanation: 'Threshers separate grains from stalks and chaff simultaneously.' },
+            { q: 'During filtration in a lab funnel, what is the muddy solid trapped on the filter paper called?', options: ['Filtrate', 'Residue', 'Condensate', 'Brine'], correct: 1, explanation: 'The trapped solid is called residue, while the clear liquid passing through is filtrate.' },
+            { q: 'How do traditional coastal pans—and Sambhar Lake in Rajasthan—recover common salt from brine?', options: ['Magnetic separation', 'Churning', 'Solar evaporation in shallow pits', 'Handpicking'], correct: 2, explanation: 'Sunlight and air evaporate water from shallow seawater/salt-lake pits, leaving salt behind.' },
+            { q: 'Which method easily separates a mixture of mustard oil floating on water?', options: ['Winnowing', 'Decantation', 'Threshing', 'Sieving'], correct: 1, explanation: 'After settling into two separate layers, the top oil layer can be poured off via decantation.' },
+            { q: 'Which material was originally used to make early tea bags before gauze and modern filter paper?', options: ['Plastic foil', 'Soft cloth like silk', 'Iron mesh', 'Charcoal blocks'], correct: 1, explanation: 'Silk held tea leaves without falling apart in hot water before paper replaced it.' },
+            { q: 'Why do industrial recyclers mount powerful magnets on cranes?', options: ['To evaporate water from trash', 'To pull scrap iron articles from mixed waste heaps for recycling', 'To winnow plastic wrappers', 'To sieve sand'], correct: 1, explanation: 'Magnetic separation efficiently recovers iron scrap for reuse.' },
+            { q: 'To separate iron nails mixed with sawdust in a carpenter’s shop, what is fastest?', options: ['Evaporating sawdust', 'Moving a magnet through the sawdust', 'Churning in water', 'Boiling in a china dish'], correct: 1, explanation: 'Nails are magnetic and stick instantly to a magnet, leaving non-magnetic sawdust behind.' },
+            { q: 'When washing uncooked rice or pulses in a bowl, which two separation steps do you use as you tilt out cloudy water?', options: ['Threshing & Winnowing', 'Sedimentation & Decantation', 'Evaporation & Condensation', 'Magnetic separation'], correct: 1, explanation: 'Heavier rice/dal settles down (sedimentation), and dusty water is poured off gently (decantation).' }
+          ]
         },
         {
           id: 'ch10',
           number: 10,
           title: 'Living Creatures: Exploring their Characteristics',
-          summary: 'Characteristics of living beings (growth, nutrition, respiration, response to stimuli, excretion, reproduction) and seed germination.',
-          formulas: ['Seed germination needs Water, Air (Oxygen), and suitable Warmth'],
-          questions: [{ id: 'c6-s-10-q1', exercise: 'Curiosity Ch 10 • Practice', question: 'Name three essential conditions required for a seed to germinate.', steps: ['1. Water (moisture) to soften the seed coat and activate enzymes.', '2. Air (oxygen) for respiration.', '3. Suitable warmth/temperature.'], answer: 'Water, air (oxygen), and suitable warmth.' }],
-          quiz: [{ q: 'Folding of Mimosa (touch-me-not) leaves when touched shows which living characteristic?', options: ['Excretion', 'Response to stimuli', 'Photosynthesis', 'Germination'], correct: 1, explanation: 'Plants respond to touch stimuli.' }]
+          summary: 'Essential characteristics of living beings (movement, nutrition, growth, respiration, excretion, response to stimuli, reproduction, death), seed germination conditions (water, air, soil), root & shoot tropisms and Jagadish Chandra Bose’s crescograph, bean life cycle, mosquito life cycle, and frog metamorphosis.',
+          formulas: [
+            'Living Traits: Nutrition + Growth + Movement + Respiration + Excretion + Response to Stimuli + Reproduction + Death',
+            'Seed Germination Essentials: Right Moisture/Water (softens seed coat) + Air in soil pores (respiration) [Most seeds do NOT need light to sprout, though seedlings need sunlight later]',
+            'Tropism: Plant Roots grow DOWNWARDS (into soil) | Plant Shoots grow UPWARDS and bend TOWARDS light',
+            'Mosquito Stages: Egg -> Larva -> Pupa -> Adult | Frog Stages: Spawn/Eggs -> Embryo -> Tadpole -> Froglet -> Adult Frog'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Jagadish Chandra Bose built the crescograph to record how plants sense and respond to light, heat, electricity, and gravity.”',
+              source: 'Know a Scientist — NCERT Class 6 Science Chapter 10'
+            },
+            sections: [
+              {
+                title: '1. What Sets Living Beings Apart from Non-Living Things?',
+                intro: '**Avadhi** and **Aayush** spot stationary snail shells during a morning walk and learn that a shell can be home to a living snail! Unlike a moving car, **every living being** must show ALL shared life characteristics: **nutrition, growth, movement, respiration (breathing), excretion, response to stimuli, reproduction, and eventual death**.',
+                image: {
+                  src: '/images/notes/c6-sci-ch10-mimosa.jpg',
+                  alt: 'Touch-me-not (Mimosa pudica / chhui-mui) plant folding leaflets in response to touch stimulus',
+                  caption: 'Response to stimuli: Touch-me-not (chhui-mui) folds leaves when touched, while insectivorous Drosera traps insects with sticky hairs!'
+                },
+                comparisonTable: {
+                  headers: ['Life Characteristic', 'In Animals & Humans', 'In Plants'],
+                  rows: [
+                    ['Movement', 'Walk, swim, fly, crawl from place to place', 'Do not walk, yet flowers open, climbers twine, insectivorous Drosera snaps hairs'],
+                    ['Respiration & Nutrition', 'Inhale oxygen & eat food to grow', 'Take air via leaf stomata; most make food in sunlight (Drosera catches insects!)'],
+                    ['Excretion', 'Remove wastes via sweat (salt patches!) and urine', 'Release excess water/minerals as tiny droplets on grass/rose leaf margins'],
+                    ['Response to Stimuli', 'Pull foot away from a thorn or hand from hot tea', 'Mimosa (chhui-mui) folds on touch; Amla leaves fold at sunset'],
+                    ['Reproduction', 'Give birth or lay eggs (continuity of kind)', 'Produce seeds in flowers/fruits that sprout into a new generation']
+                  ]
+                },
+                marginTerms: [
+                  { term: 'Stimulus (उद्दीपन)', meaning: 'Any external event (touch, heat, thorn, light, gravity) prompting an instant living response.' },
+                  { term: 'Death', meaning: 'When a once-living organism permanently stops life processes even when food, air, and water are available (e.g., a cut wooden log is now non-living!).' }
+                ]
+              },
+              {
+                title: '2. Seed Germination & How Roots/Shoots Orient Growth',
+                intro: 'Is a dry seed living? Yes—its dormant tiny **embryo** comes alive when watered! In **Activity 10.2**, bean seeds sprout best in **Pot D (moist soil + sunlight)** AND **Pot C (moist soil + dark)**, fail in **Pot A (no water)**, and rot/fail in **Pot B (waterlogged -> soil air blocked!)**. After sprouting, **Activity 10.3** tests how shoots and roots grow.',
+                image: {
+                  src: '/images/notes/c6-sci-ch10-phototropism.jpg',
+                  alt: 'Bean seedlings showing upright growth in full sunlight, upward shoot/downward root even when inverted, and shoot bending toward hole of light in dark box',
+                  caption: 'Activity 10.3: Even when flipped upside down, roots always bend downwards and shoots bend upwards—and curve towards one-sided light!'
+                },
+                subsections: [
+                  {
+                    heading: 'Germination Rules & Sir J.C. Bose',
+                    points: [
+                      '**Water:** Softens the outer **seed coat** so the tiny **embryo** can emerge and grow.',
+                      '**Air & Loose Soil:** Air trapped in soil spaces fuels seed **respiration** (flooded Pot B suffocates seeds!) and lets delicate roots penetrate easily.',
+                      '**Light Exceptions (Do You Know?):** Bean seeds germinate in dark OR light, **Coleus/Petunia** need light (cover lightly), whereas **Calendula/Zinnia** need darkness (cover deeply with soil!).',
+                      '**Jagadish Chandra Bose (1858–1937):** Invented the **crescograph**, proving plants measure growth and respond sensitively to **light, heat, electricity, and gravity**!'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '3. Life Cycles: Bean Plant, Mosquito & Frog Metamorphosis',
+                intro: 'From germination through flowering, fruiting pods, seed dispersal, and drying (**plant life cycle**), living organisms pass through remarkable stages. **Mosquitoes** and **silk moths** (**KVIC** produces silk from pupa cocoons!) undergo four **complete insect life-cycle stages**, while **frogs** transform from aquatic tadpoles to amphibious adults!',
+                image: {
+                  src: '/images/notes/c6-sci-ch10-froglifecycle.jpg',
+                  alt: 'Four stages of a frog life cycle in a pond: jelly-like spawn eggs, tailed tadpoles, two-legged tadpoles/froglet, and adult frog',
+                  caption: 'Fig. 10.8: Frog life cycle—Stage I Spawn/Eggs -> Stage II Tadpole (tail for swimming) -> Stage III Froglet -> Stage IV Adult Frog (land & water).'
+                },
+                dontMiss: {
+                  title: 'Stopping Mosquitoes (Malaria, Dengue & Chikungunya)',
+                  text: 'Female mosquitoes lay eggs on **stagnant water** (coolers, flowerpots, puddles). **Larvae and pupae** must swim up to the water surface to **breathe air**. Spraying a thin film of **kerosene oil** blocks air contact, suffocating larvae and pupae before they become adults!'
+                },
+                reviseBox: {
+                  question: 'How would Avadhi prove which comes first in stagnant water—mosquito larva or pupa?',
+                  answer: 'Separate 4–5 **larvae** into Cup 1 and **pupae** into Cup 2 with puddle water: she observes Cup 1 **larvae transforming into pupae**, while Cup 2 **pupae emerge directly into adult mosquitoes** first!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Respiration & Excretion', meaning: 'Respiration uses oxygen (plants via stomata) to release energy; excretion removes metabolic wastes (sweat, urine, leaf droplets).' },
+              { term: 'Stimulus & Response', meaning: 'External trigger causing a reaction (e.g., Mimosa folding on touch; shoot bending towards light).' },
+              { term: 'Germination', meaning: 'Sprouting of a seed’s embryo into a seedling under sufficient moisture, air, and favourable warmth.' },
+              { term: 'Crescograph', meaning: 'Sensitive instrument built by J.C. Bose to measure tiny plant growth and responses to stimuli.' },
+              { term: 'Spawn, Tadpole & Froglet', meaning: 'Jelly-like frog egg cluster (spawn), aquatic tailed larva (tadpole), and transitional young frog (froglet).' }
+            ],
+            takeaways: [
+              'Living beings move, feed, grow, respire, excrete, respond to **stimuli**, reproduce, and die.',
+              '**Germination** needs moisture (water) and soil air; loose soil supplies air spaces for roots.',
+              '**Roots always grow downwards**, while **shoots grow upwards** and bend toward sunlight.',
+              '**Mosquito & Silk Moth:** 4 stages—**Egg -> Larva -> Pupa -> Adult**; blocking stagnant-water surface air stops mosquitoes.',
+              '**Frog:** **Spawn/Egg -> Embryo -> Tadpole (with tail) -> Froglet -> Adult Frog** (shifting from water to water+land).'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-10-q1',
+              exercise: 'Let us enhance our learning • Q1',
+              question: 'List the similarities and differences in the life cycles of plants and animals.',
+              steps: [
+                'Similarities: Both start tiny (a seed/embryo or egg/newborn), pass through distinct growth and mature reproductive stages, produce offspring/next-generation seeds to continue their kind, and eventually age and die.',
+                'Differences: Plants stay fixed in soil and produce flowers/fruits/seeds continuously before drying, whereas animals move about and species like mosquitoes and frogs undergo dramatic body-form changes (larva/pupa or aquatic tadpole to adult).'
+              ],
+              answer: 'Both show birth/germination -> growth -> reproduction -> death; however, plants form seeds while mobile animals like frogs/mosquitoes often show dramatic larval metamorphosis.'
+            },
+            {
+              id: 'c6-s-10-q2',
+              exercise: 'Let us enhance our learning • Q2 (Data Table)',
+              question: 'Analyse the table of Growth and Respiration combinations: (1) Grow: No, Respire: No  (2) Grow: No, Respire: Yes  (3) Grow: Yes, Respire: No  (4) Grow: Yes, Respire: Yes. Give examples or explain if impossible.',
+              steps: [
+                '1. Grow: No, Respire: No -> Possible! Non-living things (e.g., pencil, rock, table, car).',
+                '2. Grow: No, Respire: Yes -> Possible for an adult organism that has reached its full height/size (e.g., a fully grown adult cow, human, or mature banyan tree no longer growing taller yet actively respiring; note: repairing cells slows while respiration never stops!).',
+                '3. Grow: Yes, Respire: No -> NOT possible in living beings! Real biological growth requires energy released through respiration—non-living objects cannot genuinely grow.',
+                '4. Grow: Yes, Respire: Yes -> Living young/developing organisms (e.g., human child, seedling, kitten).'
+              ],
+              answer: '(1) Rock/pencil | (2) Fully grown adult animal (stopped height growth, still respires) | (3) Impossible for living beings (growth requires energy from respiration) | (4) Child / germinating seed.'
+            },
+            {
+              id: 'c6-s-10-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'How can we use our knowledge of seed germination conditions for proper storage of grains and pulses?',
+              steps: [
+                'Seeds need moisture (water), air, and warmth to sprout (and moisture also invites mould/insects).',
+                'Therefore, grains and pulses should first be thoroughly sun-dried to remove moisture, then stored in clean, dry, airtight containers in a cool, dry place—preventing premature sprouting or spoilage.'
+              ],
+              answer: 'Dry grains and pulses completely and store them in cool, dry, airtight containers to prevent moisture/warmth from triggering sprouting or spoilage.'
+            },
+            {
+              id: 'c6-s-10-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'What is the advantage of having a tail in the tadpole stage (which disappears in the adult frog)?',
+              steps: [
+                'Unlike adult frogs (which have four strong legs and live on both land and water), tadpoles live completely submerged in water without legs at first.',
+                'A muscular tail helps the tadpole propel itself, balance, and swim swiftly in pond water to find food and escape predators.'
+              ],
+              answer: 'The tail helps legless aquatic tadpoles swim, steer, and escape predators efficiently in water.'
+            },
+            {
+              id: 'c6-s-10-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Charan says a wooden log is non-living because it cannot move; Charu says it is living because it came from trees. Evaluate both statements.',
+              steps: [
+                'Both have partial misunderstandings! Charu is wrong because a cut wooden log is dead/non-living—it no longer grows, respires, takes in water/nutrients, excretes, responds to stimuli, or reproduces even if placed in fertile soil.',
+                'Charan’s conclusion (non-living) is correct, though his reason alone ("cannot move") is insufficient—a living tree cannot walk from place to place either, yet is living because it grows, respires, and reproduces.'
+              ],
+              answer: 'A cut wooden log is non-living (dead), because it cannot grow, respire, reproduce, or respond to stimuli—though Charan’s single reason (lack of movement) also applies to living rooted trees.'
+            },
+            {
+              id: 'c6-s-10-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'What are the similarities and distinguishing features in the life cycles of a mosquito and a frog?',
+              steps: [
+                'Similarities: Both begin from eggs laid in/near water, pass through four major stages with dramatic changes in shape and habitat, and develop from aquatic early stages into adults that can survive outside water.',
+                'Distinguishing features: Mosquito passes through Egg -> Larva -> Pupa (dormant-looking cocoon-like stage) -> flying Adult Insect (air-breathing); Frog goes Spawn (jelly-clustered eggs) -> Embryo -> Tadpole -> Froglet -> Adult Amphibian (living in both water and land, with NO pupa stage).'
+              ],
+              answer: 'Similarities: Aquatic eggs/young stages transforming dramatically into adults. Differences: Mosquito has a Pupa stage and flying adult; Frog has Tadpole & Froglet stages (no pupa) becoming an amphibian.'
+            },
+            {
+              id: 'c6-s-10-q7',
+              exercise: 'Let us enhance our learning • Q7 (Fig. 10.9)',
+              question: 'A pot with a small seedling is kept lying horizontally on the ground (Fig. 10.9) with all suitable growth conditions. What happens to the shoot and root after one week, and why?',
+              steps: [
+                'Even though the pot lies horizontally, the shoot will bend UPWARDS (towards sunlight / away from gravity).',
+                'Meanwhile, the root tip will bend DOWNWARDS into the moist soil (towards gravity and water).',
+                'Reason: Plant shoots naturally grow upward toward light while roots naturally grow downward into soil.'
+              ],
+              answer: 'After one week, the shoot bends upwards toward light and the root bends downwards into soil, regardless of the pot’s horizontal tilt.'
+            },
+            {
+              id: 'c6-s-10-q8',
+              exercise: 'Let us enhance our learning • Q8 (Fig. 10.10)',
+              question: 'Tara and Vijay set up three bean seeds oriented sideways, upside-down, and upright in soil (Fig. 10.10). What are they trying to test, and how will they know they are right?',
+              steps: [
+                'Goal: They want to investigate whether placing a seed in different orientations (upright, inverted, horizontal) changes the direction in which roots and shoots grow.',
+                'Observation confirming their conclusion: After a few days of watering, even in the inverted and horizontal setups, all three roots bend downwards into soil and all three shoots curve upwards towards light—proving root/shoot direction depends on gravity & light, not seed placement angle.'
+              ],
+              answer: 'They are testing whether seed orientation changes root/shoot growth direction; seeing roots always turn downwards and shoots turn upwards in all 3 containers confirms their finding.'
+            },
+            {
+              id: 'c6-s-10-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Design an experiment to check if temperature affects seed germination.',
+              steps: [
+                '1. Soak 15 identical bean/moong seeds and divide them equally into 3 identical pots with equally moist soil (5 seeds each).',
+                '2. Keep Pot 1 inside a cold refrigerator (~4 °C), Pot 2 at pleasant room temperature (~25–30 °C), and Pot 3 in a very hot spot (>45–50 °C or gently heated sun-box) while keeping moisture identical.',
+                '3. Observe daily for 7–10 days and count how many seeds germinate in each pot—finding maximum sprouting at moderate room warmth.'
+              ],
+              answer: 'Keep three identically moist seed pots at cold (fridge), warm (room temperature), and very hot temperatures; compare sprouting count after a week.'
+            }
+          ],
+          quiz: [
+            { q: 'Why does the touch-me-not (Mimosa / chhui-mui) plant fold its leaves immediately when touched?', options: ['Excretion of salts', 'Response to a touch stimulus', 'Water freezing inside leaves', 'Seed germination'], correct: 1, explanation: 'Touch acts as a stimulus causing plants like Mimosa to fold leaves rapidly.' },
+            { q: 'How do insectivorous plants such as Drosera obtain extra nutrition?', options: ['Cooking starch on sunny rocks', 'Trapping insects on sticky saucer-leaf hairs', 'Pulling up soil iron with magnets', 'Drinking rainwater only'], correct: 1, explanation: 'Drosera has saucer-shaped leaves with sticky hairs that curl inward to trap insects.' },
+            { q: 'Through which tiny pores on leaf surfaces do plants breathe/take air in and out for respiration?', options: ['Stomata', 'Midrib', 'Seed coat', 'Pupa'], correct: 0, explanation: 'Stomata are tiny leaf pores allowing gas exchange for respiration.' },
+            { q: 'Which Indian scientist built the crescograph to record how plants sense and respond to stimuli?', options: ['Anna Mani', 'Jagadish Chandra Bose', 'Salim Ali', 'Coluthur Gopalan'], correct: 1, explanation: 'Sir J.C. Bose invented the crescograph to show plant sensitivity to light, heat, electricity, and gravity.' },
+            { q: 'In Activity 10.2, why did bean seeds in waterlogged Pot B (completely submerged under excess water) fail to germinate?', options: ['Too much sunlight', 'Excess water blocked air spaces needed for seed respiration', 'Seeds froze', 'Pot B had no soil'], correct: 1, explanation: 'Germinating seeds need air from soil spaces; excess water drives out air.' },
+            { q: 'Which garden flower seeds actually REQUIRE light (and fail to sprout if buried too deep) versus darkness?', options: ['Coleus/Petunia need light; Calendula/Zinnia need darkness', 'Both require boiling water', 'Beans only sprout under UV lamps', 'Neither needs moisture'], correct: 0, explanation: 'NCERT Do You Know notes Coleus/Petunia need light, while Calendula/Zinnia need dark cover.' },
+            { q: 'Why does pouring a thin layer of kerosene oil onto stagnant water kill mosquito larvae and pupae?', options: ['It burns the pond', 'It blocks surface air, preventing larvae/pupae from breathing', 'It freezes water into ice', 'It feeds tadpoles'], correct: 1, explanation: 'Larvae and pupae rise to the surface to inhale air; kerosene blocks air contact.' },
+            { q: 'What is the correct 4-stage sequence in the life cycle of both a mosquito and a silk moth?', options: ['Egg -> Tadpole -> Adult -> Pupa', 'Egg -> Larva -> Pupa -> Adult', 'Larva -> Egg -> Pupa -> Adult', 'Seed -> Shoot -> Flower -> Pod'], correct: 1, explanation: 'Insects like mosquitoes and silk moths go Egg -> Larva -> Pupa -> Adult.' },
+            { q: 'What is a jelly-like cluster of frog eggs found near pond edges called?', options: ['Froglet', 'Spawn', 'Pupa', 'Cotyledon'], correct: 1, explanation: 'A jelly-like mass of frog eggs is called spawn.' },
+            { q: 'If you place a sprouted bean seed upside-down on moist blotting paper (Activity 10.3), how do its root and shoot grow?', options: ['Root grows upward; shoot grows downward', 'Root bends downwards and shoot bends upwards', 'Both stop growing immediately', 'Both grow horizontally forever'], correct: 1, explanation: 'Regardless of seed orientation, roots bend downwards and shoots bend upwards.' }
+          ]
         },
         {
           id: 'ch11',
           number: 11,
           title: 'Nature’s Treasures',
-          summary: 'Air, water, sunlight, forests, soil & rocks, fossil fuels (coal, petroleum), and renewable vs non-renewable resources.',
-          formulas: ['Solar, Wind, Water = Renewable | Coal, Petroleum, Natural Gas = Non-renewable'],
-          questions: [{ id: 'c6-s-11-q1', exercise: 'Curiosity Ch 11 • Practice', question: 'Why should we conserve fossil fuels like coal and petroleum?', steps: ['They took millions of years to form, exist in limited quantities, and burning them causes air pollution.'], answer: 'They are limited, take millions of years to form, and cause pollution.' }],
-          quiz: [{ q: 'Which gas is essential for respiration in living beings?', options: ['Nitrogen', 'Oxygen', 'Argon', 'Neon'], correct: 1, explanation: 'Living organisms use oxygen for respiration.' }]
+          summary: 'Essential natural treasures experienced by Bhoomi and Surya at Ajji’s Western Ghats village: air composition (78% N2, 21% O2) & wind farms, limited freshwater & rainwater harvesting (Bawadi/Vav), Sun as Earth’s energy source, forests, Van Mahotsav & Chipko movement, soil, rocks & minerals, fossil fuels (coal, petroleum, CNG), and renewable vs non-renewable resources.',
+          formulas: [
+            'Composition of Air: 78% Nitrogen + 21% Oxygen + 1% Argon, CO2 & other gases',
+            'World Water Day: 22 March | Van Mahotsav: 1 week in July | Earth Day Wisdom: "Enough for need, not greed" (M.K. Gandhi)',
+            'Renewable Resources (replenished naturally within reasonable time): Air, Water, Forests, Sunlight',
+            'Non-Renewable Resources (limited, take millions of years): Coal, Petroleum (petrol/diesel/kerosene), Natural Gas (CNG), Rocks, Minerals, Soil'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Earth provides enough to satisfy every man’s need but not for every man’s greed.”',
+              source: 'Mahatma Gandhi — NCERT Class 6 Science Chapter 11'
+            },
+            sections: [
+              {
+                title: '1. Air (78% N2, 21% O2), Wind Energy & Freshwater',
+                intro: 'Visiting **Ajji’s** village in the **Western Ghats**, **Bhoomi and Surya** breathe fresh air (containing **78% nitrogen, 21% oxygen**, and **1% argon, carbon dioxide & other gases**) and build a paper **firki** rotated by moving air (**wind**). Giant **windmill farms** at **Muppandal (Tamil Nadu), Jaisalmer (Rajasthan), and Brahmanvel (Maharashtra)** convert wind into clean electricity.',
+                image: {
+                  src: '/images/notes/c6-sci-ch11-forests.jpg',
+                  alt: 'Village women encircling and hugging a large forest tree representing the Chipko movement',
+                  caption: 'People’s conservation: In the 1970s Chipko movement in Uttarakhand, local women hugged trees to prevent deforestation.'
+                },
+                subsections: [
+                  {
+                    heading: 'Precious Freshwater & Rainwater Harvesting',
+                    points: [
+                      'Water covers **two-thirds** of Earth, yet ocean water is salty—only a tiny accessible fraction in rivers, lakes, ponds, and wells is **freshwater**!',
+                      'Prevent waste and plastic pollution: turn off taps, fix leaks, and celebrate **World Water Day (22 March)**.',
+                      '**Traditional Stepwells:** Collect rainwater via **Bawadi** in Rajasthan (like Toorji ka Jhalra, Jodhpur) and **Vav** in Gujarat, storing rain plus seeping groundwater.'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '2. Solar Energy, Forests & Living Soil',
+                intro: 'When Surya asks whether a cow grazing grass gets energy from the Sun, Bhoomi rightly explains that **grass needs sunlight to grow, and cows eat grass**—making the **Sun the primary source of energy** for all life, solar cookers, solar heaters, and rooftop **solar panels**!',
+                subsections: [
+                  {
+                    heading: 'Forests, Chipko, Van Mahotsav & Soil Recycling',
+                    points: [
+                      '**Forests:** Provide food, oxygen, and animal habitats; tree roots anchor soil against erosion while decaying leaves recycle nutrients back into damp forest soil.',
+                      '**Conservation Milestones:** Week-long tree-planting festival **Van Mahotsav (every July)** and Uttarakhand’s **1970s Chipko movement**.',
+                      '**Soil, Rocks & Minerals:** Rocks break down over **thousands of years** by Sun, water, and organisms (with **earthworms** loosening soil!) to form fertile soil. **Slate** roofs houses, **laterite** cuts into bricks, and minerals yield metals (**iron, gold, copper, aluminium, cobalt** in mobile phones!).'
+                    ]
+                  }
+                ]
+              },
+              {
+                title: '3. Fossil Fuels vs Renewable & Non-Renewable Resources',
+                intro: 'Unlike villages, city air smells smoky due to vehicles burning **fossil fuels** (**petrol, diesel, kerosene from petroleum; coal; and natural gas / CNG**)—formed over **millions of years** from buried organisms.',
+                image: {
+                  src: '/images/notes/c6-sci-ch11-fuels.jpg',
+                  alt: 'Vehicles refuelling at a petrol, diesel, and CNG fuel station',
+                  caption: 'Fossil fuels like petrol and diesel take millions of years to form and release polluting smoke—motivating CNG and electric vehicles.'
+                },
+                comparisonTable: {
+                  headers: ['Resource Type', 'Replenishment Time', 'NCERT Examples', 'Human Impact & Wise Use'],
+                  rows: [
+                    ['Renewable Resources', 'Renewed/restored naturally within a reasonable time', 'Air, Sunlight, Wind, Water, Forests', 'Still need careful stewardship (avoid pollution & deforestation)'],
+                    ['Non-Renewable Resources', 'Limited stock; takes thousands to millions of years', 'Coal, Petroleum (petrol/diesel), Natural Gas (CNG/LPG), Minerals, Rocks, Soil', 'Exhaustible and smoky; walk, cycle, use public transport, electric vehicles & solar/wind']
+                  ]
+                },
+                reviseBox: {
+                  question: 'If petroleum, coal, and natural gas all come from ancient buried plants/organisms inside Earth, why must we treat them as non-renewable?',
+                  answer: 'Because nature takes **millions of years** to create them, whereas humans consume them in decades—so once exhausted, they cannot be replenished in a human lifetime!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Natural vs Human-Made Resources', meaning: 'Gifts provided directly by nature (air, water, sunlight, soil, coal) vs items made by humans (bulbs, bicycles, solar panels).' },
+              { term: 'Rainwater Harvesting (Bawadi / Vav)', meaning: 'Collecting and storing rainwater in tanks, rooftops, or traditional stepwells for future use.' },
+              { term: 'Chipko Movement & Van Mahotsav', meaning: '1970s tree-hugging movement in Uttarakhand and India’s annual July plantation festival protecting green cover.' },
+              { term: 'Fossil Fuels', meaning: 'Coal, petroleum, and natural gas formed over millions of years from buried ancient organisms and plants.' },
+              { term: 'Renewable vs Non-Renewable', meaning: 'Resources replenished naturally in reasonable time (air, water, forests) vs exhaustible limited stocks (coal, oil, minerals).' }
+            ],
+            takeaways: [
+              'Air is **78% nitrogen, 21% oxygen, 1% argon/CO2**; moving air (**wind**) powers windmill farms (Muppandal, Jaisalmer, Brahmanvel).',
+              'Freshwater is limited—save it with **rainwater harvesting** (**Bawadi / Vav**) and keep plastic out of rivers.',
+              'The **Sun** drives the water cycle, photosynthesis, food chains, solar panels, and solar cookers.',
+              'Forests prevent soil erosion (**Chipko**, **Van Mahotsav**); **rocks** take millions of years to yield minerals and soil.',
+              'Prefer **renewable energy**, walking, cycling, public transport, and EVs to conserve limited **fossil fuels** and cut air pollution.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-11-q1',
+              exercise: 'Let us enhance our learning • Q1 (Fig. 11.9)',
+              question: 'Unscramble the jumbled names (ocrk, refost, ndiw, atwre) to match the natural resources in Fig. 11.9 and classify each as renewable or non-renewable.',
+              steps: [
+                'Tap with flowing water -> atwre -> WATER (Renewable resource).',
+                'Windmill spinning -> ndiw -> WIND / Air (Renewable resource).',
+                'Trees and woods -> refost -> FOREST (Renewable resource).',
+                'Stone / rock -> ocrk -> ROCK (Non-renewable resource).'
+              ],
+              answer: 'WATER (atwre): Renewable | WIND (ndiw): Renewable | FOREST (refost): Renewable | ROCK (ocrk): Non-renewable.'
+            },
+            {
+              id: 'c6-s-11-q2',
+              exercise: 'Let us enhance our learning • Q2 (True or False + Corrections)',
+              question: 'State whether the following statements are True [T] or False [F], and correct any False statements.',
+              trueFalse: [
+                { statement: '(i) Nature has all the resources to meet human needs.', isTrue: true, explanation: 'True — As Gandhiji noted, Earth provides enough for need (though not greed!).' },
+                { statement: '(ii) Machines are a resource found in nature.', isTrue: false, explanation: 'False — Machines are human-made resources created using natural resources.' },
+                { statement: '(iii) Natural gas is a non-renewable resource.', isTrue: true, explanation: 'True — Like coal and petroleum, natural gas takes millions of years to form.' },
+                { statement: '(iv) Air is a renewable resource.', isTrue: true, explanation: 'True — Natural cycles continuously replenish air and oxygen.' }
+              ],
+              answer: '(i) True | (ii) False (Machines are human-made resources) | (iii) True | (iv) True.'
+            },
+            {
+              id: 'c6-s-11-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'Fill in the blanks: (i) Fuel commonly used in scooters or bikes: (a) Kerosene (b) Petrol (c) Diesel (d) LPG. (ii) Example of a renewable resource: (a) Coal (b) Water (c) Natural gas (d) Petrol.',
+              steps: [
+                '(i) Two-wheelers like scooters and motorcycles commonly run on Petrol.',
+                '(ii) Water is continuously renewed by the water cycle (renewable), unlike fossil fuels coal, natural gas, and petrol.'
+              ],
+              answer: '(i) (b) Petrol | (ii) (b) Water'
+            },
+            {
+              id: 'c6-s-11-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'Classify as renewable or non-renewable resources: coal, natural gas, forests, and minerals.',
+              steps: [
+                'Renewable resource: Forests (can regenerate with protection and tree-planting).',
+                'Non-renewable resources: Coal, natural gas, and minerals (limited stocks taking millions of years to form).'
+              ],
+              answer: 'Renewable: Forests | Non-renewable: Coal, natural gas, minerals.'
+            },
+            {
+              id: 'c6-s-11-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Why do we say that petroleum is a non-renewable resource?',
+              steps: [
+                'Petroleum formed deep underground from dead marine organisms and plants over millions of years under high heat and pressure.',
+                'Once extracted and burnt as petrol, diesel, or kerosene, its limited reserve cannot be replenished within a reasonable human timeframe.'
+              ],
+              answer: 'Because petroleum exists in limited quantities, took millions of years to form, and cannot be replenished quickly once used up.'
+            },
+            {
+              id: 'c6-s-11-q6',
+              exercise: 'Let us enhance our learning • Q6',
+              question: 'It is difficult to regrow forests. Justify this statement.',
+              steps: [
+                'A real natural forest is not just rows of saplings—it includes tall old trees, shrubs, herbs, insects, soil microbes, and rich humus built slowly over decades or centuries.',
+                'Deforestation also triggers heavy soil erosion and habitat loss, making natural forest regrowth take many decades even with dedicated planting.'
+              ],
+              answer: 'Forests are complex ecosystems taking decades to build rich soil and diverse tree canopies; once cut and eroded, restoring full biodiversity takes many years.'
+            },
+            {
+              id: 'c6-s-11-q7',
+              exercise: 'Let us enhance our learning • Q7',
+              question: 'List five daily activities where you use natural resources and suggest ways to reduce their use.',
+              steps: [
+                '1. Brushing/bathing (Water) -> Turn off tap while brushing; bathe with a bucket instead of a long shower.',
+                '2. Commuting to school (Petrol/Diesel) -> Walk, cycle, carpool, or use school/public buses.',
+                '3. Lights and fans at home (Coal-generated electricity) -> Switch off when leaving rooms and use natural daylight.',
+                '4. Writing on notebooks (Trees/Wood) -> Use both sides of paper and recycle scrap paper.',
+                '5. Cooking (LPG/Natural gas) -> Cover pots while cooking to save fuel.'
+              ],
+              answer: 'Save water with bucket baths/closed taps, walk/cycle short trips, turn off unused lights, use both paper sides, and cook with covered lids.'
+            },
+            {
+              id: 'c6-s-11-q8',
+              exercise: 'Let us enhance our learning • Q8',
+              question: 'List four activities that are possible due to the presence of air.',
+              steps: [
+                '1. Breathing / respiration by humans, animals, and plants.',
+                '2. Rotating windmills and firkis to pump water or generate electricity.',
+                '3. Flying kites, sailing boats, and gliding of birds/airplanes.',
+                '4. Burning fuels, seed/pollen dispersal by wind, and drying wet clothes.'
+              ],
+              answer: '(1) Breathing/respiration, (2) Turning windmills/firkis, (3) Birds/kites/airplanes flying, (4) Burning fuels and drying clothes.'
+            },
+            {
+              id: 'c6-s-11-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'How can you contribute towards enhancing the green cover of your locality?',
+              steps: [
+                'Plant native shade and fruit trees around homes, parks, and school yards during Van Mahotsav (monsoon).',
+                'Water and guard young saplings from stray grazing animals until established.',
+                'Reduce paper waste, make compost from kitchen leaves/peels, and join school eco-club awareness drives.'
+              ],
+              answer: 'Plant native saplings during Van Mahotsav, water and protect young trees, compost garden waste, and save paper.'
+            },
+            {
+              id: 'c6-s-11-q10',
+              exercise: 'Let us enhance our learning • Q10 (Illustration)',
+              question: 'In the given illustration, food is being cooked using a curved dish facing sunlight. (i) What type of energy is being used? (ii) Name one benefit and one drawback of using it for cooking.',
+              steps: [
+                '(i) Solar energy (heat and light energy from the Sun focused by a solar cooker).',
+                '(ii) Benefit: Clean, zero smoke/pollution, completely free, and renewable energy saving LPG/wood.',
+                '(ii) Drawback: Works slowly and cannot cook at night or on rainy/heavily cloudy days.'
+              ],
+              answer: '(i) Solar energy | (ii) Benefit: Free, renewable, zero smoke pollution; Drawback: Slow cooking and unusable at night or on cloudy days.'
+            },
+            {
+              id: 'c6-s-11-q11',
+              exercise: 'Let us enhance our learning • Q11',
+              question: 'Cutting down trees on a large scale impacts the quality of soil. Why do you think it is so?',
+              steps: [
+                'Tree roots hold topsoil tightly together; without roots, heavy rain and wind wash away the fertile upper soil layer (soil erosion).',
+                'Furthermore, fallen leaves decay to add vital organic nutrients (humus) back to soil—without trees, soil dries out and loses fertility.'
+              ],
+              answer: 'Without tree roots to bind soil and fallen leaves to enrich humus, wind and rain wash away fertile topsoil, degrading soil quality.'
+            },
+            {
+              id: 'c6-s-11-q12',
+              exercise: 'Let us enhance our learning • Q12',
+              question: 'Explain two ways in which human activities pollute the air, and propose one action to reduce air pollution.',
+              steps: [
+                'Two causes: (1) Exhaust smoke and carbon dioxide released by petrol/diesel vehicles and factories; (2) Burning coal, wood, crop stubble, or plastic waste.',
+                'Reduction action: Walk, cycle, use public transport or electric/CNG vehicles, and plant more trees along roads.'
+              ],
+              answer: 'Causes: Vehicle/factory fossil-fuel smoke and burning wood/garbage. Action: Use bicycles, public transport, or electric/CNG vehicles and plant trees.'
+            },
+            {
+              id: 'c6-s-11-q13',
+              exercise: 'Let us enhance our learning • Q13',
+              question: 'A family uses solar panels for electricity, a gas stove for cooking, and a windmill for pumping well water. What would happen if there were no sunlight for a week?',
+              steps: [
+                'Solar panels: Would stop generating electricity once backup batteries drain.',
+                'Gas stove (LPG/PNG): Would still cook normally because it burns stored fuel gas, not direct sunlight.',
+                'Windmill: Winds are driven by uneven solar heating of Earth, so prolonged lack of sunlight would eventually weaken winds too (though brief local wind might still turn it slightly).'
+              ],
+              answer: 'Solar panels stop producing power; the gas stove still works using stored fuel; and winds (driven by the Sun’s heat) would weaken, slowing the windmill.'
+            },
+            {
+              id: 'c6-s-11-q14',
+              exercise: 'Let us enhance our learning • Q14 (Flowchart)',
+              question: 'Fill up the blanks in the Natural Resources flowchart using: fossil fuels, forest, air, petroleum, coal, water, and non-renewable resource.',
+              steps: [
+                'Left branch from Natural Resources -> Non-renewable resource -> Fossil fuels -> [Coal], Natural gas, [Petroleum].',
+                'Right branch -> Renewable Resources -> [Air], [Water], [Forest].'
+              ],
+              answer: 'Left: non-renewable resource -> fossil fuels -> (coal, Natural gas, petroleum) | Right: Renewable Resources -> (air, water, forest).'
+            },
+            {
+              id: 'c6-s-11-q15',
+              exercise: 'Let us enhance our learning • Q15',
+              question: 'Increasing tree felling for industries and housing is taking place. Is it justified? Discuss.',
+              steps: [
+                'Unchecked large-scale felling of mature forests is NOT justified because it destroys wildlife habitats, worsens climate/global warming, lowers groundwater recharge, and causes soil erosion.',
+                'Balanced solution: Recycle paper/timber, use alternative eco-friendly building materials, plant multi-species compensatory forests, and harvest only sustainably managed timber.'
+              ],
+              answer: 'Large-scale unchecked felling is not justified; society should recycle wood/paper, use alternative materials, and pair essential use with strict reforestation.'
+            },
+            {
+              id: 'c6-s-11-q16',
+              exercise: 'Let us enhance our learning • Q16',
+              question: 'Propose a practical plan to reduce water use in your school and explain how it helps the environment.',
+              steps: [
+                '1. Install spring-loaded push taps or remind students in assembly to close taps tightly and report leaking pipes immediately.',
+                '2. Reuse leftover bottle water and washbasin overflow to water school garden plants.',
+                '3. Build rooftop rainwater harvesting pits to recharge school groundwater—reducing demand on municipal water and helping surrounding trees survive dry months.'
+              ],
+              answer: 'Fix leaks, install auto-shut taps, water gardens with leftover bottle water, and harvest rooftop rain to recharge local groundwater.'
+            }
+          ],
+          quiz: [
+            { q: 'What are the two most abundant gases in Earth’s air and their percentages?', options: ['Oxygen 78% and Nitrogen 21%', 'Nitrogen 78% and Oxygen 21%', 'Carbon dioxide 50% and Nitrogen 50%', 'Argon 78% and Oxygen 21%'], correct: 1, explanation: 'Air consists of 78% nitrogen, 21% oxygen, and 1% argon, carbon dioxide, and other gases.' },
+            { q: 'Which three major Indian wind farm locations are named in Chapter 11?', options: ['Muppandal (TN), Jaisalmer (RJ), Brahmanvel (MH)', 'Kochi, Shimla, Patna', 'Hanle, Bhopal, Pune', 'Jaipur, Chennai, Shillong'], correct: 0, explanation: 'NCERT highlights Muppandal, Jaisalmer, and Brahmanvel wind farms.' },
+            { q: 'What are traditional rainwater-harvesting stepwells called in Rajasthan and Gujarat respectively?', options: ['Firki and Surahi', 'Bawadi and Vav', 'Crescograph and Matka', 'Soop and Mathni'], correct: 1, explanation: 'Stepwells are known as Bawadi in Rajasthan (like Toorji ka Jhalra) and Vav in Gujarat.' },
+            { q: 'On which date is World Water Day observed every year?', options: ['5 June', '22 March', '23 August', '15 July'], correct: 1, explanation: 'World Water Day is celebrated on 22 March every year.' },
+            { q: 'How does a grazing cow ultimately get its energy from the Sun?', options: ['By glowing in the dark', 'Grass uses sunlight to make food, and cows eat the grass', 'Sunlight freezes water in cows', 'Cows use solar panels'], correct: 1, explanation: 'Sunlight powers plant photosynthesis, forming the base of all food chains.' },
+            { q: 'During which month is the week-long tree-planting festival "Van Mahotsav" celebrated in India?', options: ['January', 'April', 'July', 'December'], correct: 2, explanation: 'Van Mahotsav is celebrated during July (monsoon planting season).' },
+            { q: 'Which famous 1970s grassroots movement in Uttarakhand saw local women hugging trees to stop logging?', options: ['Dandi March', 'Chipko movement', 'Project Tiger', 'Silent Valley'], correct: 1, explanation: 'Women encircled and hugged trees in the 1970s Chipko movement.' },
+            { q: 'Which natural rock is traditionally cut into building blocks like bricks, while slate is used for roofing?', options: ['Granite', 'Laterite', 'Chalk', 'Diamond'], correct: 1, explanation: 'Slate is used for roofing and laterite is cut like bricks for construction.' },
+            { q: 'Which fuel—compressed form of natural gas—burns cleaner in city vehicles than petrol or diesel?', options: ['Kerosene', 'Coal', 'CNG', 'Firewood'], correct: 2, explanation: 'Compressed Natural Gas (CNG) causes far less smoke pollution than petrol or diesel.' },
+            { q: 'Who said, "Earth provides enough to satisfy every man’s need but not for every man’s greed"?', options: ['Anna Mani', 'Mahatma Gandhi', 'J.C. Bose', 'Dr Coluthur Gopalan'], correct: 1, explanation: 'M.K. Gandhi’s famous quote concludes Section 11.8 on conserving natural treasures.' }
+          ]
         },
         {
           id: 'ch12',
           number: 12,
           title: 'Beyond Earth',
-          summary: 'Stars, constellations (Ursa Major, Orion), the Sun, 8 planets of the Solar System, Moon, asteroids, comets, and Milky Way.',
-          formulas: ['Order of planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune'],
-          questions: [{ id: 'c6-s-12-q1', exercise: 'Curiosity Ch 12 • Practice', question: 'Why is Earth called a unique planet in the Solar System?', steps: ['Earth has moderate temperatures, liquid water, and an oxygen-rich atmosphere supporting diverse life.'], answer: 'Because it has liquid water, moderate temperature, and an atmosphere supporting life.' }],
-          quiz: [{ q: 'Which planet is known as the "Red Planet"?', options: ['Venus', 'Mars', 'Jupiter', 'Saturn'], correct: 1, explanation: 'Mars looks reddish due to iron oxide dust on its surface.' }]
+          summary: 'Stargazing in cloudless Nubra & Hanle Dark Sky Reserve (Ladakh), 88 IAU constellations (Orion, Canis Major/Sirius, Taurus, Ursa Major/Saptarishi, Ursa Minor/Dhruva Tara), Indian astronomy (nakshatras), sky watching & light pollution, Sun & 8 planets (Pluto dwarf planet), Moon & Chandrayaan-3 (23 Aug National Space Day), asteroids, Halley’s comet, Milky Way (Akasha Ganga), and exoplanets.',
+          formulas: [
+            '1 astronomical unit (au) ≈ 150 million km (Earth–Sun distance) | Nearest star after Sun: Proxima Centauri (~269,000 au)',
+            '8 Planets in order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune (Pluto = dwarf planet since IAU 2006)',
+            'Indian Names: Budha (Mercury), Shukra (Venus), Prithvi (Earth), Mangala (Mars), Brihaspati/Guru (Jupiter), Shani (Saturn)',
+            'Moon: ~3,84,000 km away, ~1/4 Earth diameter, ~27 days revolution | Chandrayaan-3 South Pole landing: 23 August 2023 (National Space Day)'
+          ],
+          notes: {
+            openingQuote: {
+              text: '“Keep observing the world around you, keep asking questions, and remember—this is just the beginning of our curiosity!”',
+              source: 'NCERT Class 6 Science (Curiosity) — Closing Message, Chapter 12'
+            },
+            sections: [
+              {
+                title: '1. Stars, Constellations & Navigating the Night Sky',
+                intro: 'In Ladakh’s clear cloudless **Nubra** valley, twins **Yangdol and Dorjay** gaze at thousands of stars that ancient caravans used for directions. Stars shine with their own light. In the early 20th century, the **International Astronomical Union (IAU)** officially divided the entire sky into **88 constellations**. In Indian astronomy, **nakṣhatra** denotes key stars or groups like **Ārdrā** (Betelgeuse in Orion), **Kṛittikā** (Pleiades), and **Rohiṇī** (Aldebaran in Taurus).',
+                image: {
+                  src: '/images/notes/c6-sci-ch12-constellations.jpg',
+                  alt: 'Constellations Orion, Taurus, and Canis Major containing the brightest night star Sirius',
+                  caption: 'Fig. 12.3: Follow Orion’s 3-star hunter belt eastwards in winter/spring (Dec–Apr) to locate Sirius, the night sky’s brightest star!'
+                },
+                subsections: [
+                  {
+                    heading: 'Locating Constellations & Reducing Light Pollution',
+                    points: [
+                      '**Orion (Dec–Apr after sunset):** Spot the 3 bright belt stars -> draw a straight line eastwards to **Sirius (Lubdhak)** in **Canis Major** (brightest night star!).',
+                      '**Big Dipper (Saptarishi in Ursa Major) & Pole Star (Dhruva Tara in Little Dipper/Ursa Minor):** In summer around 9 p.m., connect the 2 front cup stars of the Big Dipper and extend **5× that distance north** to find the nearly stationary **Pole Star** (not visible from the Southern Hemisphere!).',
+                      '**Tribal Star Lore & Hanle Observatory:** Central Indian tribes imagine Big Dipper’s 4 stars as "grandmother’s cot" with 3 thieves; Konkan fishers see a boat! Meanwhile, excessive artificial city **light pollution** hides faint stars—so India established the **Hanle Dark Sky Reserve (HDSR, Dec 2022)** atop **Mount Saraswati** housing the **Himalayan Chandra Telescope**!'
+                    ]
+                  }
+                ],
+                image2: null
+              },
+              {
+                title: '2. Finding Pole Star via Saptarishi (Big Dipper)',
+                intro: 'Wait half an hour in an open dark field away from tall buildings/lights for eyes to adjust, or use sky apps like **Sky Map** and **Stellarium** before using a telescope or binoculars.',
+                image: {
+                  src: '/images/notes/c6-sci-ch12-bigdipper.jpg',
+                  alt: 'Big Dipper (Saptarishi), Little Dipper, and stationary Pole Star (Dhruva Tara) in the north',
+                  caption: 'Fig. 12.4: Imagined lines connect the front two cup stars of Big Dipper (Ursa Major) straight north to Pole Star (Polaris).'
+                }
+              },
+              {
+                title: '3. Our Solar System, Moon, Comets, Milky Way & Beyond',
+                intro: 'Our **Sun** is an extremely hot ball of gases (~**100× Earth’s diameter**, **1 au = 150 million km** away) and our nearest star; its brightness hides other distant stars during daytime. Earth spins once in **24 hours** (rotation) and orbits the Sun in **~1 year** (revolution). Unlike twinkling stars, planets shine steadily by reflected sunlight!',
+                image: {
+                  src: '/images/notes/c6-sci-ch12-solarsystem.jpg',
+                  alt: 'Our Solar System showing the Sun, four rocky inner planets, asteroid belt, four giant ringed outer planets, and comets',
+                  caption: 'Fig. 12.7: Eight planets orbit the Sun in increasing distance—separated into inner rocky planets and outer giant planets by the Asteroid Belt.'
+                },
+                comparisonTable: {
+                  headers: ['Solar System Member', 'Order / Group', 'Key NCERT Facts'],
+                  rows: [
+                    ['Mercury (Budha), Venus (Shukra), Earth (Prithvi), Mars (Mangala)', 'Inner 4 Rocky Planets', 'Venus = Morning/Evening Star & hottest (heat-trapping atmosphere!); Earth = Blue Planet; Mars = Red Planet (reddish soil, 2 moons)'],
+                    ['Asteroid Belt', 'Between Mars & Jupiter', 'Rocky, irregular asteroids (sizes 10 m to ~500 km)'],
+                    ['Jupiter (Brihaspati), Saturn (Shani), Uranus, Neptune', 'Outer 4 Giant Planets', 'Much larger, mostly gas & ice, flat dust/rock rings, many moons'],
+                    ['Pluto', 'Beyond Neptune', 'Smaller than Earth’s Moon; reclassified by IAU (2006) as a DWARF PLANET'],
+                    ['Earth’s Moon & Chandrayaan', 'Natural Satellite (~3,84,000 km)', 'Orbits in ~27 days; 1/4 Earth diameter; cratered surface (no air/water). Chandrayaan-3 Vikram & Pragyan landed near Moon’s south pole on 23 Aug 2023 (National Space Day)!'],
+                    ['Comets (Dhumaketu)', 'Icy-rocky outer visitors', 'Frozen material evaporates near Sun forming bright tail (e.g., Halley’s Comet every 76 yrs, last seen 1986)']
+                  ]
+                },
+                dontMiss: {
+                  title: 'Milky Way (Akasha Ganga) & The Universe',
+                  text: 'Away from city lights, a faint milky band stretches north–south: our home **Milky Way Galaxy (Ākāśha Gangā)** holding millions to billions of stars. Beyond it lie countless other galaxies—scientists are searching **exoplanets** orbiting other stars for signs of extraterrestrial life!'
+                },
+                reviseBox: {
+                  question: 'Even though Mercury is closest to the Sun, why is Venus hotter than Mercury?',
+                  answer: 'Because Venus has a thick **atmosphere** that traps the Sun’s heat strongly, raising its surface temperature higher than airless Mercury!'
+                }
+              }
+            ],
+            glossary: [
+              { term: 'Constellation', meaning: 'One of 88 defined IAU sky regions often containing recognisable star patterns (Orion, Ursa Major).' },
+              { term: 'Pole Star (Polaris / Dhruva Tara)', meaning: 'Star in Little Dipper appearing nearly stationary in the North, guiding Northern-Hemisphere navigation.' },
+              { term: 'Light Pollution', meaning: 'Excessive artificial nighttime glow hiding stars in cities; preserved in Dark Sky Reserves like Hanle.' },
+              { term: 'Solar System & Revolution', meaning: 'The Sun, 8 planets, moons, asteroids, and comets; revolution is orbital movement around the Sun.' },
+              { term: 'Dwarf Planet & Asteroid', meaning: 'Small icy/rocky spherical body like Pluto (IAU 2006) vs irregular rocky objects mostly between Mars & Jupiter.' },
+              { term: 'Milky Way (Akasha Ganga)', meaning: 'Our home galaxy of billions of stars containing the entire Solar System.' }
+            ],
+            takeaways: [
+              'IAU defines **88 constellations**; locate **Pole Star** via Big Dipper (**Saptarishi**) and **Sirius** via **Orion’s** belt.',
+              'India’s **Hanle Dark Sky Reserve** in Ladakh houses the **Himalayan Chandra Telescope** on Mount Saraswati.',
+              '8 planets in order: **Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune** (**Pluto** = dwarf planet).',
+              'Unlike twinkling stars, **planets** shine steadily by reflected sunlight; **Venus** is brightest after Sun & Moon.',
+              'India’s **Chandrayaan-3** (23 Aug 2023 -> **National Space Day**) was first to soft-land near the **Moon’s south pole**.'
+            ]
+          },
+          questions: [
+            {
+              id: 'c6-s-12-q1',
+              exercise: 'Let us enhance our learning • Q1 (Match Column)',
+              question: 'Match Column I with Column II: (i) Satellite of Earth  (ii) Red planet  (iii) Constellation  (iv) Planet commonly called an evening star.',
+              steps: [
+                '(i) Satellite of Earth -> (d) Moon.',
+                '(ii) Red planet -> (c) Mars.',
+                '(iii) Constellation -> (a) Orion.',
+                '(iv) Planet commonly called an evening star -> (b) Venus.'
+              ],
+              answer: '(i)-Moon | (ii)-Mars | (iii)-Orion | (iv)-Venus.'
+            },
+            {
+              id: 'c6-s-12-q2',
+              exercise: 'Let us enhance our learning • Q2 (Letter Riddle)',
+              question: 'Solve the riddle: First letter in MAN not CAN; second in ACE & FAN; third in RAT not CAT; fourth in SUN not FUN — a planet moving around the Sun. Plus write two similar riddles.',
+              steps: [
+                'Letters: M (from MAN not CAN) + A (in ACE & FAN) + R (from RAT not CAT) + S (from SUN not FUN) = MARS!',
+                'Sample Riddle 1 (MOON): First in MAP not TAP (M), second & third in BOOK (O, O), fourth in SUN not BUS (N) -> Earth’s satellite = MOON.',
+                'Sample Riddle 2 (SUN): First in STAR not TAR (S), second in CUP not CAP (U), third in FAN not FAT (N) -> Closest star = SUN.'
+              ],
+              answer: 'MARS | Two sample riddles solve to MOON and SUN.'
+            },
+            {
+              id: 'c6-s-12-q3',
+              exercise: 'Let us enhance our learning • Q3',
+              question: 'Which of the following is NOT a member of our Solar System? (i) Sirius  (ii) Comets  (iii) Asteroids  (iv) Pluto.',
+              steps: [
+                'Comets, asteroids, and dwarf planet Pluto all revolve around our Sun and belong to our Solar System.',
+                'Sirius is a distant bright star in the Canis Major constellation far outside our Solar System.'
+              ],
+              answer: '(i) Sirius'
+            },
+            {
+              id: 'c6-s-12-q4',
+              exercise: 'Let us enhance our learning • Q4',
+              question: 'Which of the following is NOT a planet of the Sun? (i) Jupiter  (ii) Pluto  (iii) Neptune  (iv) Saturn.',
+              steps: ['Since the IAU redefinition in 2006, small icy Pluto is classified as a dwarf planet rather than one of the 8 major planets.'],
+              answer: '(ii) Pluto'
+            },
+            {
+              id: 'c6-s-12-q5',
+              exercise: 'Let us enhance our learning • Q5',
+              question: 'Which is the brighter star, the Pole Star or Sirius?',
+              steps: ['Sirius (in Canis Major) is the brightest star in the entire night sky, whereas the Pole Star is only moderately bright and requires dark skies to spot easily.'],
+              answer: 'Sirius is much brighter than the Pole Star.'
+            },
+            {
+              id: 'c6-s-12-q6',
+              exercise: 'Let us enhance our learning • Q6 (Fig. 12.12)',
+              question: 'Is the order of planets usually shown out of order in the scrambled Fig. 12.12? Write the correct increasing order of the eight planets from the Sun.',
+              steps: ['Starting nearest to the Sun and moving outward, the true sequence is: Mercury -> Venus -> Earth -> Mars -> Jupiter -> Saturn -> Uranus -> Neptune.'],
+              answer: 'Correct order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.'
+            },
+            {
+              id: 'c6-s-12-q7',
+              exercise: 'Let us enhance our learning • Q7 (Fig. 12.13)',
+              question: 'How do you identify the Big Dipper, Little Dipper, and Pole Star in a starry northern night sky (Fig. 12.13)?',
+              steps: [
+                '1. Spot the Big Dipper (Saptarishi): Seven prominent stars shaped like a long-handled water ladle/dipper (4 forming a bowl + 3 forming a curved handle).',
+                '2. Draw an imaginary straight line through the two front stars of the Big Dipper’s bowl and extend it ~5 times northwards -> it points straight to the Pole Star (Polaris).',
+                '3. Note that Polaris forms the very tip of the handle of the smaller Little Dipper.'
+              ],
+              answer: 'Locate Big Dipper’s 7 ladle stars -> extend the 2 front cup stars 5x north to find the Pole Star at the handle tip of the Little Dipper.'
+            },
+            {
+              id: 'c6-s-12-q8',
+              exercise: 'Let us enhance our learning • Q8 (Fig. 12.14)',
+              question: 'How do you connect Orion and locate the bright star Sirius in a winter night sky (Fig. 12.14)?',
+              steps: [
+                '1. First spot the three bright stars closely aligned in a short straight row (Orion’s belt), framed by four bright corner stars (two shoulders, two knees).',
+                '2. Trace an imaginary straight line along those three belt stars eastwards/downwards to reach Sirius, the dazzling star nearby in Canis Major.'
+              ],
+              answer: 'Connect Orion’s 3-star central belt and four corner stars, then extend the belt line eastwards to locate Sirius.'
+            },
+            {
+              id: 'c6-s-12-q9',
+              exercise: 'Let us enhance our learning • Q9',
+              question: 'Why do stars fade at dawn, remain invisible during daytime, and reappear at dusk?',
+              steps: [
+                'Stars are always present in space both day and night, far away in the sky.',
+                'During daytime, our much closer star—the Sun—floods Earth’s atmosphere with blinding sunlight, outshining all faint distant stars until sunset.'
+              ],
+              answer: 'Stars stay in the sky all day, but the nearby Sun’s intense daytime brightness overpowers their faint light until dusk.'
+            },
+            {
+              id: 'c6-s-12-q10',
+              exercise: 'Let us enhance our learning • Q10',
+              question: 'If you observe the Big Dipper 3–4 times over 2–3 hour intervals in a clear night while checking the Pole Star, does the Big Dipper appear to move?',
+              steps: [
+                'Yes! Because Earth rotates on its axis every 24 hours, the Big Dipper appears to revolve slowly anti-clockwise around the Pole Star over the night.',
+                'Meanwhile, the Pole Star remains almost stationary in the exact North direction because Earth’s northern axis points near it.'
+              ],
+              answer: 'Yes—the Big Dipper appears to sweep around the sky over hours due to Earth’s rotation, while the Pole Star stays nearly fixed due North.'
+            },
+            {
+              id: 'c6-s-12-q11',
+              exercise: 'Let us enhance our learning • Q11',
+              question: 'Think about the night sky and write a short poem or reflection celebrating stars, constellations, and India’s space exploration.',
+              steps: [
+                'Sample lines: "Across dark Nubra’s velvet dome, Saptarishi guides travellers home; From Dhruva Tara fixed and high, to Sirius sparkling in the sky; Eight circling worlds around our Sun, and Chandrayaan’s victory won!"'
+              ],
+              answer: 'Sample poem connecting Saptarishi, Pole Star, Sirius, the 8 planets, and India’s Chandrayaan exploration.'
+            }
+          ],
+          quiz: [
+            { q: 'Into how many official constellation sky regions did the International Astronomical Union (IAU) divide the sky?', options: ['12', '27', '88', '108'], correct: 2, explanation: 'IAU officially defined 88 constellations covering the entire celestial sphere.' },
+            { q: 'What are the traditional Indian names for the Big Dipper and the Pole Star?', options: ['Rohini and Krittika', 'Saptarishi and Dhruva Tara', 'Shukra and Shani', 'Sirius and Orion'], correct: 1, explanation: 'Big Dipper is called Saptarishi (in Ursa Major) and Pole Star is Dhruva Tara (in Ursa Minor).' },
+            { q: 'Which is the brightest star visible in the night sky, located near Orion inside Canis Major?', options: ['Polaris', 'Sirius', 'Proxima Centauri', 'Aldebaran'], correct: 1, explanation: 'Sirius is the brightest star in the night sky.' },
+            { q: 'In December 2022, India’s first official Dark Sky Reserve was notified around the Himalayan Chandra Telescope at:', options: ['Shillong, Meghalaya', 'Hanle, Ladakh', 'Mount Abu, Rajasthan', 'Ooty, Tamil Nadu'], correct: 1, explanation: 'Hanle Dark Sky Reserve (HDSR) lies in Hanle, Ladakh on Mount Saraswati.' },
+            { q: 'How does an observer distinguish a planet like Venus or Jupiter from stars with the naked eye?', options: ['Stars shine steadily; planets twinkle violently', 'Unlike stars, planets generally do not twinkle much', 'Planets only appear at noon', 'Planets look square'], correct: 1, explanation: 'Unlike twinkling stars, planets shine with a relatively steady light.' },
+            { q: 'Which four planets form the "inner rocky planets" nearest the Sun?', options: ['Jupiter, Saturn, Uranus, Neptune', 'Mercury, Venus, Earth, Mars', 'Mercury, Mars, Pluto, Saturn', 'Earth, Jupiter, Uranus, Neptune'], correct: 1, explanation: 'Mercury, Venus, Earth, and Mars are smaller inner planets with solid rocky surfaces.' },
+            { q: 'Between which two planets does the Asteroid Belt revolve around the Sun?', options: ['Earth and Mars', 'Mars and Jupiter', 'Jupiter and Saturn', 'Uranus and Neptune'], correct: 1, explanation: 'Most asteroids orbit in the Asteroid Belt between Mars and Jupiter.' },
+            { q: 'Why is 23 August celebrated as "National Space Day" in India?', options: ['Launch of Halley’s Comet', 'Chandrayaan-3 soft-landed near the Moon’s south pole on 23 August 2023', 'Pluto was renamed', 'Sun’s first eclipse'], correct: 1, explanation: 'Vikram lander and Pragyan rover of Chandrayaan-3 landed near the Moon’s south pole on 23 Aug 2023.' },
+            { q: 'How often does Halley’s Comet return close to the Sun and appear from Earth (last seen in 1986)?', options: ['Every 12 years', 'Every 27 days', 'Every 76 years', 'Every 200 years'], correct: 2, explanation: 'Halley’s Comet appears periodically once every ~76 years.' },
+            { q: 'What is our home galaxy—a faint luminous band seen across dark moonless skies—called in India?', options: ['Proxima Centauri', 'Milky Way Galaxy (Akasha Ganga)', 'Orion Belt', 'Dhumaketu'], correct: 1, explanation: 'Our Solar System resides inside the Milky Way Galaxy, known in India as Akasha Ganga.' }
+          ]
         }
       ]
     },
