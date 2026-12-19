@@ -181,7 +181,7 @@ function renderSsrNotes(ch, subj = null) {
       }
       ${(n.heroGallery || []).length ? `<div class="note-hero-strip">${renderSsrGallery(n.heroGallery, n.heroGallery.length === 2 ? 2 : 3)}</div>` : ''}
       <div class="note-box">
-        <h3>Chapter Overview</h3>
+        <h3>${isSumm ? 'Chapter Summary' : 'Chapter Overview'}</h3>
         <p>${escapeHtml(ch.summary)}</p>
       </div>
       ${(n.sections || [])
@@ -212,6 +212,11 @@ function renderSsrNotes(ch, subj = null) {
                 : ''
             }
             ${(sec.points || []).length ? `<ul class="note-bullets">${sec.points.map((pt) => `<li>${formatNoteInline(pt)}</li>`).join('')}</ul>` : ''}
+            ${
+              sec.comparisonTable?.rows?.length
+                ? `<div class="table-scroll-wrap"><table class="note-table"><thead><tr>${(sec.comparisonTable.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${sec.comparisonTable.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${escapeHtml(c)}</th>` : `<td>${escapeHtml(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`
+                : ''
+            }
             ${(sec.subsections || [])
               .map(
                 (sub) => `

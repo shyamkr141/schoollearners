@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=38';
+} from './data/loader.js?v=40';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -2815,7 +2815,7 @@ function renderNotesTab(ch, subj = null) {
       }
 
       <div class="note-box">
-        <h3>${tx('Chapter Overview', 'अध्याय सारांश')}</h3>
+        <h3>${isSumm ? tx('Chapter Summary', 'पाठ का सारांश') : tx('Chapter Overview', 'अध्याय सारांश')}</h3>
         <p style="margin:0;">${escapeHtml(ch.summary)}</p>
       </div>
 
@@ -2871,6 +2871,30 @@ function renderNotesTab(ch, subj = null) {
                 ? `<ul class="note-bullets">
                     ${sec.points.map((pt) => `<li>${formatNoteInline(pt)}</li>`).join('')}
                   </ul>`
+                : ''
+            }
+            ${
+              sec.comparisonTable?.rows?.length
+                ? `<div class="table-scroll-wrap" style="margin-top:10px;">
+                    <table class="note-table">
+                      <thead>
+                        <tr>
+                          ${(sec.comparisonTable.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join('')}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${sec.comparisonTable.rows
+                          .map(
+                            (row) => `
+                            <tr>
+                              ${row.map((cell, idx) => (idx === 0 ? `<th>${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`)).join('')}
+                            </tr>
+                          `
+                          )
+                          .join('')}
+                      </tbody>
+                    </table>
+                  </div>`
                 : ''
             }
             ${(sec.subsections || [])

@@ -1,5 +1,6 @@
 import { class6SocialHi } from './class6-social.js';
 import { class6ScienceHi } from './class6-science.js';
+import { class6EnglishHi } from './class6-english.js';
 import {
   CLASS_META_HI,
   SUBJECT_META_HI,
@@ -20,7 +21,8 @@ export {
 
 export const HI_SUBJECT_MODULES = {
   '6/social': class6SocialHi,
-  '6/science': class6ScienceHi
+  '6/science': class6ScienceHi,
+  '6/english': class6EnglishHi
 };
 
 export function localizeChapter(classId, subjectId, ch, medium = 'en') {

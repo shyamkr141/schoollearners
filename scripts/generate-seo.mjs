@@ -272,7 +272,9 @@ for (const cls of CLASSES) {
     const bookShort = cleanBookName(subj.book);
     const rawHiBook = cleanBookName(hiSubj.book)
       .replace(/^जिज्ञासा:\s*NCERT.*$/i, 'जिज्ञासा')
+      .replace(/^पूर्वी:\s*NCERT.*$/i, 'पूर्वी')
       .replace(/^समाज का अध्ययन:\s*/i, '')
+      .replace(/\s*:\s*NCERT.*$/i, '')
       .replace(/\s*व\s*.*$/, '')
       .trim();
     const hiBookShort = /[\u0900-\u097F]/.test(rawHiBook) ? rawHiBook : 'सभी अध्याय';

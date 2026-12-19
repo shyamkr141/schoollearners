@@ -1,3 +1,5 @@
+import { CLASS_6_ENGLISH_CHAPTERS } from './class6-english.js';
+
 export const class6Data = {
   id: '6',
   name: 'Class 6',
@@ -6236,54 +6238,8 @@ export const class6Data = {
       name: 'English',
       book: 'NCERT Class 6 Poorvi (5 Units • 16 Chapters)',
       icon: '📖',
-      description: 'All 5 Poorvi units covering Fables, Friendship, Nurturing Nature, Sports & Wellness, and Culture & Tradition.',
-      chapters: [
-        {
-          id: 'ch1',
-          number: 1,
-          title: 'Unit 1: Fables and Folk Tales (A Bottle of Dew & Rama to the Rescue)',
-          summary: 'Stories "A Bottle of Dew", "The Raven and the Fox", and "Rama to the Rescue" teaching hard work, alertness against flattery, and quick wit.',
-          formulas: ['Moral of "A Bottle of Dew": True wealth comes from hard work, not magic'],
-          questions: [{ id: 'c6-e-1-q1', exercise: 'Poorvi Unit 1 • A Bottle of Dew', question: 'How did Rama Natha learn the secret of turning things into gold?', steps: ['Sage Mahipati had him plant and tend bananas for six years; selling the rich harvest earned him gold coins, proving hard work creates wealth.'], answer: 'Through six years of hard work farming bananas and selling the crop.' }],
-          quiz: [{ q: 'In "The Raven and the Fox", how did the clever fox trick the raven?', options: ['By fighting him', 'By flattering his voice so he sang and dropped the food', 'By climbing the tree', 'By offering water'], correct: 1, explanation: 'Flattery made the raven open his beak to sing.' }]
-        },
-        {
-          id: 'ch2',
-          number: 2,
-          title: 'Unit 2: Friendship (The Unlikely Best Friends & The Chair)',
-          summary: 'Stories "The Unlikely Best Friends" (Gajaraj the elephant and Buntee the dog), poem "A Friend’s Prayer", and "The Chair".',
-          formulas: ['Theme: True friendship goes beyond differences in size or appearance'],
-          questions: [{ id: 'c6-e-2-q1', exercise: 'Poorvi Unit 2 • The Unlikely Best Friends', question: 'Why did Gajaraj refuse to eat when Buntee the dog was taken away?', steps: ['Gajaraj deeply missed his close companion Buntee and felt lonely until they were reunited.'], answer: 'Because he missed his dear friend Buntee and felt lonely.' }],
-          quiz: [{ q: 'In "The Chair", what magic property did Mario’s grandfather’s invisible chair have?', options: ['It could fly', 'Only true friends could keep Mario from falling', 'It turned gold', 'It played music'], correct: 1, explanation: 'True friends held him up, showing who genuinely cared.' }]
-        },
-        {
-          id: 'ch3',
-          number: 3,
-          title: 'Unit 3: Nurturing Nature (Neem Baba & Spices That Heal Us)',
-          summary: '"Neem Baba", "What a Bird Thought", and "Spices That Heal Us" exploring medicinal plants and care for nature.',
-          formulas: ['Neem, Turmeric (Haldi), Ginger, Cloves, Tulsi: Traditional healing gifts'],
-          questions: [{ id: 'c6-e-3-q1', exercise: 'Poorvi Unit 3 • Neem Baba', question: 'Why is the neem tree called a "wonder tree"?', steps: ['Every part of the neem tree—leaves, bark, twigs, seeds, and oil—has medicinal, antibacterial, and eco-friendly uses.'], answer: 'Every part of neem has medicinal and natural protective uses.' }],
-          quiz: [{ q: 'Which spice is commonly used to relieve toothache?', options: ['Cumin', 'Clove (Laung)', 'Mustard', 'Cardamom'], correct: 1, explanation: 'Clove oil helps soothe toothache.' }]
-        },
-        {
-          id: 'ch4',
-          number: 4,
-          title: 'Unit 4: Sports and Wellness (Change of Heart & Yoga: A Way of Life)',
-          summary: '"Change of Heart" (healthy sportsmanship), poem "The Winner", and "Yoga: A Way of Life".',
-          formulas: ['Yoga integrates physical postures (asanas), breathing (pranayama), and mindfulness'],
-          questions: [{ id: 'c6-e-4-q1', exercise: 'Poorvi Unit 4 • Change of Heart', question: 'What changed Prabhat’s attitude towards losing a game?', steps: ['Observing Surya enjoy playing badminton happily regardless of winning or losing taught Prabhat true sportsmanship.'], answer: 'Seeing Surya enjoy the game itself rather than worrying only about winning.' }],
-          quiz: [{ q: 'International Day of Yoga is celebrated every year on:', options: ['5 June', '21 June', '15 August', '2 October'], correct: 1, explanation: '21 June is celebrated globally as International Day of Yoga.' }]
-        },
-        {
-          id: 'ch5',
-          number: 5,
-          title: 'Unit 5: Culture and Tradition (Hamara Bharat & Ila Sachani)',
-          summary: '"Hamara Bharat—Incredible India!", "The Kites", inspiring artist "Ila Sachani: Embroidering Dreams With Her Feet", and "National War Memorial".',
-          formulas: ['Ila Sachani: Renowned Kathiawar embroidery artist from Bhavnagar, Gujarat'],
-          questions: [{ id: 'c6-e-5-q1', exercise: 'Poorvi Unit 5 • Ila Sachani', question: 'How did Ila Sachani overcome her physical challenge?', steps: ['Born without functioning hands, Ila learnt Kathiawar embroidery with her feet from her mother and grandmother, winning national acclaim.'], answer: 'She mastered intricate embroidery using her feet through determination and family support.' }],
-          quiz: [{ q: 'Which regional embroidery style is Ila Sachani famous for?', options: ['Chikankari', 'Kathiawar embroidery', 'Phulkari', 'Kantha'], correct: 1, explanation: 'She mastered Kathiawar embroidery of Gujarat.' }]
-        }
-      ]
+      description: 'All 16 chapters across 5 units of NCERT Class 6 Poorvi: Fables, Friendship, Nurturing Nature, Sports & Wellness, and Culture & Tradition.',
+      chapters: CLASS_6_ENGLISH_CHAPTERS
     },
     {
       id: 'hindi',
