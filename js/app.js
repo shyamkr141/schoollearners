@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=35';
+} from './data/loader.js?v=36';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -322,20 +322,50 @@ function trimSeoText(str, maxLen = 158) {
   return (lastSpace > Math.floor(maxLen * 0.65) ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-\s]+$/, '') + '…';
 }
 
-function buildSeoTitle(core, suffix = ' | School Learners', maxLen = 70) {
-  const full = `${core}${suffix}`;
-  if (full.length <= maxLen) return full;
-  const avail = maxLen - suffix.length;
-  if (avail < 25) return trimSeoText(full, maxLen);
-  return `${trimSeoText(core, avail).replace(/…$/, '')}${suffix}`;
+function cleanBookName(book = '') {
+  return String(book || '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/^NCERT\s+Class\s+\d+\s+/i, '')
+    .replace(/\s*—.*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function shortBookName(book = '') {
-  return String(book || '')
-    .replace(/^NCERT\s+Class\s+\d+\s+/i, '')
-    .replace(/\s*\(\d+\s*Chapters?\)/i, '')
-    .replace(/\s*—.*$/, '')
+function cleanChapterForTitle(title = '') {
+  return String(title || '')
+    .replace(/^(?:Unit|अध्याय|इकाई)\s*\d+\s*[:\-–]\s*/i, '')
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
+}
+
+function shortSubjectName(subj) {
+  if (!subj) return '';
+  if (subj.id === 'maths') return 'Maths';
+  if (subj.id === 'social') return 'SST';
+  return subj.name;
+}
+
+function trimTitleClean(str, maxLen = 64) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  let out = (lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-–—&\s(]+$/, '').trim();
+  const openCount = (out.match(/\(/g) || []).length;
+  const closeCount = (out.match(/\)/g) || []).length;
+  if (openCount > closeCount) {
+    out = out.replace(/\s*\([^)]*$/, '').trim();
+  }
+  return out;
+}
+
+function pickBestTitle(candidates, maxLen = 64) {
+  for (const c of candidates) {
+    const clean = String(c || '').replace(/\s+/g, ' ').trim();
+    if (clean && clean.length <= maxLen) return clean;
+  }
+  return trimTitleClean(candidates[candidates.length - 1], maxLen);
 }
 
 function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes) {
@@ -614,14 +644,51 @@ function render() {
     const seoCanonical = state.activeTab === 'solutions' ? baseChPath : state.activeTab === 'notes' ? `${baseChPath}/${notesSlug}` : `${baseChPath}/${state.activeTab}`;
     const qCount = (ch.questions || []).length;
     const quizCount = (ch.quiz || []).length;
+    const shortSubj = shortSubjectName(subj);
+    const cleanCh = cleanChapterForTitle(ch.title);
+    const tabWord = isSumm ? 'Summary' : 'Notes';
     const seoTitle =
       state.activeTab === 'notes'
-        ? isSumm
-          ? buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} Summary: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} सारांश: ${ch.title}`), ' | School Learners', 78)
-          : buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} Notes: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} नोट्स: ${ch.title}`), ' | School Learners', 78)
+        ? state.medium === 'hi'
+          ? pickBestTitle([
+              `${cls.name} ${subj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}: ${ch.title}`,
+              `${cls.name} ${subj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}: ${cleanCh}`,
+              `${cls.name} ${subj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}`
+            ], 64)
+          : pickBestTitle([
+              `${cls.name} ${subj.name} Ch ${ch.number} ${tabWord}: ${ch.title}`,
+              `${cls.name} ${subj.name} Ch ${ch.number} ${tabWord}: ${cleanCh}`,
+              `${cls.name} ${shortSubj} Ch ${ch.number} ${tabWord}: ${cleanCh}`,
+              `${cls.name} ${shortSubj} Chapter ${ch.number} ${tabWord}`
+            ], 64)
         : state.activeTab === 'quiz'
-        ? buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} MCQ क्विज़: ${ch.title}`), ' | School Learners', 78)
-        : buildSeoTitle(tx(`NCERT Solutions ${cls.name} ${subj.name} Ch ${ch.number}: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number}: ${ch.title} — NCERT समाधान`), ' | School Learners', 80);
+        ? state.medium === 'hi'
+          ? pickBestTitle([
+              `${cls.name} ${subj.name} पाठ ${ch.number} MCQ क्विज़: ${ch.title}`,
+              `${cls.name} ${subj.name} पाठ ${ch.number} MCQ क्विज़: ${cleanCh}`,
+              `${cls.name} ${subj.name} पाठ ${ch.number} MCQ क्विज़`
+            ], 64)
+          : pickBestTitle([
+              `${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${ch.title}`,
+              `${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${cleanCh}`,
+              `${cls.name} ${shortSubj} Ch ${ch.number} MCQ Quiz: ${cleanCh}`,
+              `${cls.name} ${shortSubj} Chapter ${ch.number} MCQ Quiz`
+            ], 64)
+        : state.medium === 'hi'
+        ? pickBestTitle([
+            `NCERT समाधान ${cls.name} ${subj.name} पाठ ${ch.number}: ${ch.title}`,
+            `NCERT समाधान ${cls.name} ${subj.name} पाठ ${ch.number}: ${cleanCh}`,
+            `${cls.name} ${subj.name} पाठ ${ch.number}: ${cleanCh}`,
+            `${cls.name} ${subj.name} पाठ ${ch.number} NCERT समाधान`
+          ], 64)
+        : pickBestTitle([
+            `NCERT Solutions for ${cls.name} ${subj.name} Ch ${ch.number}: ${ch.title}`,
+            `NCERT Solutions for ${cls.name} ${subj.name} Ch ${ch.number}: ${cleanCh}`,
+            `NCERT Solutions ${cls.name} ${shortSubj} Ch ${ch.number}: ${cleanCh}`,
+            `NCERT ${cls.name} ${shortSubj} Ch ${ch.number}: ${cleanCh}`,
+            `${cls.name} ${shortSubj} Ch ${ch.number} NCERT: ${cleanCh}`,
+            `NCERT Solutions for ${cls.name} ${shortSubj} Ch ${ch.number}`
+          ], 64);
     const seoKeywords =
       state.activeTab === 'notes'
         ? isSumm
@@ -683,12 +750,12 @@ function render() {
   if (route.view === 'home') {
     updatePageSeo({
       title: tx(
-        'NCERT Solutions for Class 6 to 10 (CBSE) | School Learners',
-        'कक्षा 6 से 10 NCERT समाधान, नोट्स और क्विज़ | School Learners'
+        'NCERT Solutions for Class 6 to 10 | All Subjects 2026-27',
+        'NCERT समाधान कक्षा 6 से 10 | सभी विषय 2026-27'
       ),
       description: tx(
-        'Free step-by-step NCERT Solutions, illustrated chapter revision notes, key formulas, and CBSE practice MCQs for Class 6, 7, 8, 9 & 10 in English & Hindi Medium.',
-        'सीबीएसई कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के निःशुल्क NCERT समाधान, चित्र सहित अध्याय नोट्स, सूत्र और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।'
+        'NCERT Solutions for Class 6, 7, 8, 9 & 10 offer clear, step-by-step textbook answers, revision notes, summaries & MCQs in English and Hindi Medium.',
+        'CBSE कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।'
       ),
       canonicalPath: '/',
       breadcrumbs: [{ name: tx('Home', 'होम'), path: '/' }]
@@ -701,8 +768,14 @@ function render() {
   if (route.view === 'resource') {
     const topic = getResourceTopics()[route.topicId];
     if (!topic) return redirectHome();
+    const resTitles = {
+      solutions: tx('NCERT Solutions for Class 6 to 10 | Subject Wise 2026-27', 'NCERT समाधान कक्षा 6 से 10 | विषय-वार 2026-27'),
+      notes: tx('CBSE Revision Notes & Summary (Class 6 to 10) 2026-27', 'CBSE रिवीजन नोट्स व पाठ सारांश (कक्षा 6–10) 2026-27'),
+      quiz: tx('NCERT Practice MCQs & Chapter Quizzes (Class 6 to 10)', 'NCERT अभ्यास MCQ क्विज़ (कक्षा 6 से 10) 2026-27'),
+      print: tx('Printable NCERT Solutions PDF (Class 6 to 10) | Free', 'प्रिंटेबल NCERT समाधान PDF (कक्षा 6 से 10) | निःशुल्क')
+    };
     updatePageSeo({
-      title: buildSeoTitle(`${topic.title} (${tx('Class 6–10', 'कक्षा 6–10')})`),
+      title: resTitles[topic.id] || `${topic.title} (Class 6 to 10)`,
       description: topic.subtitle,
       canonicalPath: `/resource/${topic.id}`,
       breadcrumbs: [
@@ -719,8 +792,11 @@ function render() {
     const cls = getCatalogClassById(route.classId);
     if (!cls) return redirectHome();
     updatePageSeo({
-      title: buildSeoTitle(tx(`NCERT Solutions for ${cls.name} — All Subjects & Notes`, `${cls.name} NCERT समाधान — सभी विषय और नोट्स`)),
-      description: `${cls.name} ${tx('CBSE & NCERT Solutions, notes, and MCQs', 'CBSE व NCERT समाधान, नोट्स और अभ्यास क्विज़')}: ${cls.tagline}`,
+      title: tx(`NCERT Solutions for ${cls.name} | All Subjects 2026-27`, `NCERT समाधान ${cls.name} | सभी विषय 2026-27`),
+      description: tx(
+        `NCERT Solutions for ${cls.name} offer clear, step-by-step textbook answers, revision notes, summaries & MCQs for 2026-27 exams.`,
+        `${cls.name} के लिए स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी माध्यम में।`
+      ),
       canonicalPath: `/class/${cls.id}`,
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
@@ -735,8 +811,14 @@ function render() {
     const cls = getCatalogClassById(route.classId);
     const subj = getCatalogSubjectById(route.classId, route.subjectId);
     if (!cls || !subj) return redirectHome();
-    const bookShort = shortBookName(subj.book);
-    const bookParen = bookShort && !bookShort.toLowerCase().includes(subj.name.toLowerCase()) ? ` (${bookShort})` : '';
+    const bookShort = cleanBookName(subj.book);
+    const rawHiBook = bookShort
+      .replace(/^जिज्ञासा:\s*NCERT.*$/i, 'जिज्ञासा')
+      .replace(/^समाज का अध्ययन:\s*/i, '')
+      .replace(/\s*व\s*.*$/, '')
+      .trim();
+    const hiBookShort = /[\u0900-\u097F]/.test(rawHiBook) ? rawHiBook : 'सभी अध्याय';
+    const hasDistinctBook = bookShort && !bookShort.toLowerCase().includes(subj.name.toLowerCase());
     const totalQuestions = subj.chapters.reduce((acc, ch) => acc + (ch.questionsCount ?? ch.questions?.length ?? 0), 0);
     const totalQuizzes = subj.chapters.reduce((acc, ch) => acc + (ch.quizCount ?? ch.quiz?.length ?? 0), 0);
     const faqs = buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes);
@@ -744,16 +826,33 @@ function render() {
     const isSumm = isSummarySubject(subj);
     const subjDesc = isSumm
       ? tx(
-          `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with summaries & MCQs (EN/HI).`,
-          `${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} पाठों के NCERT प्रश्न-उत्तर, सारांश (Summary) और क्विज़ हिंदी माध्यम में।`
+          `NCERT Solutions for ${cls.name} ${subj.name}${bookShort ? ` (${bookShort})` : ''} offer clear answers to all ${subj.chapters.length} chapters, summaries & MCQs for 2026-27.`,
+          `${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} पाठों के NCERT प्रश्न-उत्तर, सारांश और क्विज़ हिंदी माध्यम में।`
         )
       : tx(
-          `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with revision notes & MCQs (EN/HI).`,
+          `NCERT Solutions for ${cls.name} ${subj.name}${bookShort ? ` (${bookShort})` : ''} offer step-by-step answers to all ${subj.chapters.length} chapters, notes & MCQs for 2026-27.`,
           `${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
         );
+    const subjTitle =
+      state.medium === 'hi'
+        ? pickBestTitle([
+            `NCERT समाधान ${cls.name} ${subj.name} | ${hiBookShort} 2026-27`,
+            `NCERT समाधान ${cls.name} ${subj.name} | सभी अध्याय 2026-27`,
+            `NCERT समाधान ${cls.name} ${subj.name} | 2026-27`
+          ], 62)
+        : pickBestTitle([
+            ...(hasDistinctBook
+              ? [
+                  `NCERT Solutions for ${cls.name} ${subj.name} | ${bookShort} 2026-27`,
+                  `NCERT Solutions for ${cls.name} ${subj.name} | ${bookShort}`
+                ]
+              : []),
+            `NCERT Solutions for ${cls.name} ${subj.name} | All Chapters 2026-27`,
+            `NCERT Solutions for ${cls.name} ${subj.name} | 2026-27`
+          ], 62);
 
     updatePageSeo({
-      title: buildSeoTitle(tx(`NCERT Solutions for ${cls.name} ${subj.name}${bookParen}`, `${cls.name} ${subj.name} NCERT समाधान (${bookShort || subj.book})`)),
+      title: subjTitle,
       description: subjDesc,
       keywords: `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}`,
       canonicalPath: subjPath,

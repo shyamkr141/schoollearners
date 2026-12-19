@@ -19,20 +19,51 @@ function trimSeoText(str, maxLen = 158) {
   return (lastSpace > Math.floor(maxLen * 0.65) ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-\s]+$/, '') + '…';
 }
 
-function buildTitle(core, suffix = ' | School Learners', maxLen = 68) {
-  const full = `${core}${suffix}`;
-  if (full.length <= maxLen) return full;
-  const avail = maxLen - suffix.length;
-  if (avail < 25) return trimSeoText(full, maxLen);
-  return `${trimSeoText(core, avail).replace(/…$/, '')}${suffix}`;
+function cleanBookName(book = '') {
+  return String(book || '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/^NCERT\s+Class\s+\d+\s+/i, '')
+    .replace(/\s*—.*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function shortBookName(book = '') {
-  return String(book || '')
-    .replace(/^NCERT\s+Class\s+\d+\s+/i, '')
-    .replace(/\s*\(\d+\s*Chapters?\)/i, '')
-    .replace(/\s*—.*$/, '')
+function cleanChapterForTitle(title = '') {
+  return String(title || '')
+    .replace(/^(?:Unit|अध्याय|इकाई)\s*\d+\s*[:\-–]\s*/i, '')
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
+}
+
+function shortSubjectName(subj) {
+  if (!subj) return '';
+  if (subj.id === 'maths') return 'Maths';
+  if (subj.id === 'social') return 'SST';
+  return subj.name;
+}
+
+function trimTitleClean(str, maxLen = 62) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  let out = (lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-–—&\s(]+$/, '').trim();
+  // Never leave an unclosed parenthesis
+  const openCount = (out.match(/\(/g) || []).length;
+  const closeCount = (out.match(/\)/g) || []).length;
+  if (openCount > closeCount) {
+    out = out.replace(/\s*\([^)]*$/, '').trim();
+  }
+  return out;
+}
+
+function pickBestTitle(candidates, maxLen = 62) {
+  for (const c of candidates) {
+    const clean = String(c || '').replace(/\s+/g, ' ').trim();
+    if (clean && clean.length <= maxLen) return clean;
+  }
+  return trimTitleClean(candidates[candidates.length - 1], maxLen);
 }
 
 function xmlEscape(str) {
@@ -68,15 +99,15 @@ function addRoute(routePath, { title, description, keywords, ogImage, hi, noinde
 }
 
 addRoute('/', {
-  title: 'NCERT Solutions for Class 6 to 10 (CBSE) | School Learners',
+  title: 'NCERT Solutions for Class 6 to 10 | All Subjects 2026-27',
   description:
-    'Free step-by-step NCERT Solutions, illustrated chapter revision notes, key formulas, and CBSE practice MCQs for Class 6, 7, 8, 9 & 10 in English & Hindi Medium.',
+    'NCERT Solutions for Class 6, 7, 8, 9 & 10 offer clear, step-by-step textbook answers, revision notes, summaries & MCQs in English and Hindi Medium.',
   keywords:
-    'NCERT Solutions Class 6 to 10, CBSE Revision Notes, NCERT Practice Quiz MCQs, NCERT Solution Class 6 Science, Class 10 Maths NCERT Solutions, School Learners',
+    'NCERT Solutions Class 6 to 10, NCERT Solutions for Class 6, CBSE Revision Notes, NCERT Practice Quiz MCQs, Class 10 Maths NCERT Solutions, School Learners',
   hi: {
-    title: 'कक्षा 6 से 10 NCERT समाधान, नोट्स और क्विज़ | School Learners',
+    title: 'NCERT समाधान कक्षा 6 से 10 | सभी विषय 2026-27',
     description:
-      'सीबीएसई कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के निःशुल्क NCERT समाधान, चित्र सहित अध्याय नोट्स, सूत्र और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।'
+      'CBSE कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।'
   },
   changefreq: 'daily',
   priority: '1.0'
@@ -85,45 +116,45 @@ addRoute('/', {
 const resourceMeta = [
   {
     id: 'solutions',
-    title: 'NCERT Solutions Class 6 to 10 — Subject Hub | School Learners',
+    title: 'NCERT Solutions for Class 6 to 10 | Subject Wise 2026-27',
     description:
-      'Browse free CBSE NCERT Solutions for Classes 6, 7, 8, 9 & 10 across Maths, Science, Social Science, English & Hindi in English and Hindi Medium.',
+      'Browse free NCERT Solutions for Classes 6, 7, 8, 9 & 10 across Maths, Science, Social Science, English & Hindi in English and Hindi Medium.',
     keywords: 'NCERT Solutions Class 6 to 10, CBSE Textbook Solutions, Step by Step NCERT Q&A',
     hi: {
-      title: 'NCERT समाधान कक्षा 6 से 10 — सभी विषय | School Learners',
+      title: 'NCERT समाधान कक्षा 6 से 10 | विषय-वार 2026-27',
       description: 'कक्षा 6 से 10 के गणित, विज्ञान, सामाजिक विज्ञान, अंग्रेज़ी और हिंदी के स्टेप-बाय-स्टेप NCERT समाधान।'
     }
   },
   {
     id: 'notes',
-    title: 'CBSE Revision Notes & Formula Sheets (Class 6–10) | School Learners',
+    title: 'CBSE Revision Notes & Summary (Class 6 to 10) 2026-27',
     description:
-      'Illustrated chapter revision notes, timelines, diagrams, definitions, and key CBSE formulas for Class 6 to 10 quick exam preparation.',
-    keywords: 'CBSE Revision Notes Class 6 to 10, Illustrated NCERT Notes, Formula Sheets',
+      'Illustrated chapter revision notes, English & Hindi chapter summaries, definitions, and key CBSE formulas for Class 6 to 10 exam prep.',
+    keywords: 'CBSE Revision Notes Class 6 to 10, Chapter Summary Class 6 to 10, Formula Sheets',
     hi: {
-      title: 'CBSE रिवीजन नोट्स और महत्वपूर्ण बिंदु (कक्षा 6–10) | School Learners',
-      description: 'कक्षा 6 से 10 परीक्षा की तेज़ तैयारी के लिए चित्र सहित अध्याय नोट्स, परिभाषाएँ और मुख्य सूत्र।'
+      title: 'CBSE रिवीजन नोट्स व पाठ सारांश (कक्षा 6–10) 2026-27',
+      description: 'कक्षा 6 से 10 परीक्षा की तेज़ तैयारी के लिए चित्र सहित अध्याय नोट्स, सारांश और मुख्य सूत्र।'
     }
   },
   {
     id: 'quiz',
-    title: 'NCERT Practice MCQs & Chapter Quizzes (Class 6–10) | School Learners',
+    title: 'NCERT Practice MCQs & Chapter Quizzes (Class 6 to 10)',
     description:
       'Practice CBSE-pattern NCERT chapter MCQs with instant scoring and detailed explanations for Classes 6, 7, 8, 9, and 10.',
     keywords: 'NCERT MCQ Quiz Class 6 to 10, CBSE Objective Questions, Chapter Practice Test',
     hi: {
-      title: 'NCERT अभ्यास MCQ क्विज़ (कक्षा 6–10) | School Learners',
+      title: 'NCERT अभ्यास MCQ क्विज़ (कक्षा 6 से 10) 2026-27',
       description: 'कक्षा 6 से 10 के सभी अध्यायों के CBSE पैटर्न MCQ प्रश्न और तुरंत व्याख्या देखें।'
     }
   },
   {
     id: 'print',
-    title: 'Printable NCERT Study Sheets & Free PDFs (Class 6–10) | School Learners',
+    title: 'Printable NCERT Solutions PDF (Class 6 to 10) | Free',
     description:
-      'Save or print clean step-by-step NCERT Solutions and chapter revision notes as PDF for offline CBSE study across Classes 6 to 10.',
+      'Save or print clean step-by-step NCERT Solutions, chapter summaries, and revision notes as PDF for Classes 6 to 10.',
     keywords: 'NCERT Solutions PDF Class 6 to 10, Printable CBSE Study Sheets',
     hi: {
-      title: 'प्रिंटेबल NCERT स्टडी शीट और PDF (कक्षा 6–10) | School Learners',
+      title: 'प्रिंटेबल NCERT समाधान PDF (कक्षा 6 से 10) | निःशुल्क',
       description: 'कक्षा 6 से 10 के NCERT प्रश्न-उत्तर और नोट्स को ऑफलाइन पढ़ाई के लिए साफ़ PDF के रूप में सेव करें।'
     }
   }
@@ -189,12 +220,12 @@ for (const cls of CLASSES) {
   const subjListHi = cls.subjects.map((s) => localizeSubject(cls.id, s, 'hi').name).join(', ');
 
   addRoute(`/class/${cls.id}`, {
-    title: buildTitle(`NCERT Solutions for ${cls.name} — All Subjects & Notes`),
-    description: `Free NCERT Solutions for ${cls.name} (${subjListEn}) with step-by-step Q&A, chapter revision notes, formulas & MCQs in English and Hindi Medium.`,
-    keywords: `NCERT Solutions ${cls.name}, ${cls.name} CBSE Notes, ${cls.name} Question Answers, ${cls.name} MCQs`,
+    title: `NCERT Solutions for ${cls.name} | All Subjects 2026-27`,
+    description: `NCERT Solutions for ${cls.name} (${subjListEn}) offer clear, step-by-step textbook answers, revision notes, summaries & MCQs for 2026-27 exams.`,
+    keywords: `NCERT Solutions for ${cls.name}, NCERT Solutions ${cls.name}, ${cls.name} All Subjects NCERT, ${cls.name} CBSE Notes`,
     hi: {
-      title: buildTitle(`${hiCls.name} NCERT समाधान — सभी विषय और नोट्स`),
-      description: `${hiCls.name} (${subjListHi}) के लिए स्टेप-बाय-स्टेप NCERT समाधान, चित्र सहित नोट्स और MCQ क्विज़ हिंदी माध्यम में।`
+      title: `NCERT समाधान ${hiCls.name} | सभी विषय 2026-27`,
+      description: `${hiCls.name} (${subjListHi}) के लिए स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी माध्यम में।`
     },
     changefreq: 'weekly',
     priority: '0.9'
@@ -202,30 +233,45 @@ for (const cls of CLASSES) {
 
   for (const subj of cls.subjects) {
     const hiSubj = localizeSubject(cls.id, subj, 'hi');
-    const bookShort = shortBookName(subj.book);
-    const hiBookShort =
-      hiSubj.book
-        .replace(/\s*\([^)]*\)/g, '')
-        .replace(/^जिज्ञासा:\s*NCERT.*$/i, 'जिज्ञासा')
-        .replace(/^समाज का अध्ययन:\s*/i, '')
-        .trim() || hiSubj.book;
+    const bookShort = cleanBookName(subj.book);
+    const rawHiBook = cleanBookName(hiSubj.book)
+      .replace(/^जिज्ञासा:\s*NCERT.*$/i, 'जिज्ञासा')
+      .replace(/^समाज का अध्ययन:\s*/i, '')
+      .replace(/\s*व\s*.*$/, '')
+      .trim();
+    const hiBookShort = /[\u0900-\u097F]/.test(rawHiBook) ? rawHiBook : 'सभी अध्याय';
 
     const subjFirstImage =
       subj.chapters.map((c) => (c.notes?.sections || []).find((s) => s.image?.src)?.image?.src).find(Boolean) || null;
     const isSumm = subj.id === 'english' || subj.id === 'hindi';
-    const bookParen = bookShort && !bookShort.toLowerCase().includes(subj.name.toLowerCase()) ? ` (${bookShort})` : '';
+    const hasDistinctBook = bookShort && !bookShort.toLowerCase().includes(subj.name.toLowerCase());
+    const subjTitle = pickBestTitle([
+      ...(hasDistinctBook
+        ? [
+            `NCERT Solutions for ${cls.name} ${subj.name} | ${bookShort} 2026-27`,
+            `NCERT Solutions for ${cls.name} ${subj.name} | ${bookShort}`
+          ]
+        : []),
+      `NCERT Solutions for ${cls.name} ${subj.name} | All Chapters 2026-27`,
+      `NCERT Solutions for ${cls.name} ${subj.name} | 2026-27`
+    ], 62);
+    const hiSubjTitle = pickBestTitle([
+      `NCERT समाधान ${hiCls.name} ${hiSubj.name} | ${hiBookShort} 2026-27`,
+      `NCERT समाधान ${hiCls.name} ${hiSubj.name} | सभी अध्याय 2026-27`,
+      `NCERT समाधान ${hiCls.name} ${hiSubj.name} | 2026-27`
+    ], 62);
 
     addRoute(`/class/${cls.id}/${subj.id}`, {
-      title: buildTitle(`NCERT Solutions for ${cls.name} ${subj.name}${bookParen}`, ' | School Learners', 70),
+      title: subjTitle,
       description: isSumm
-        ? `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with summaries & MCQs (EN/HI).`
-        : `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with revision notes & MCQs (EN/HI).`,
+        ? `NCERT Solutions for ${cls.name} ${subj.name}${bookShort ? ` (${bookShort})` : ''} offer clear answers to all ${subj.chapters.length} chapters, summaries & MCQs for 2026-27.`
+        : `NCERT Solutions for ${cls.name} ${subj.name}${bookShort ? ` (${bookShort})` : ''} offer step-by-step answers to all ${subj.chapters.length} chapters, notes & MCQs for 2026-27.`,
       keywords: isSumm
-        ? `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} Summary, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}, ${cls.name} ${subj.name} Quiz`
-        : `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}, ${cls.name} ${subj.name} Notes Quiz`,
+        ? `NCERT Solutions for ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, ${cls.name} ${subj.name} Summary, ${bookShort || subj.book}`
+        : `NCERT Solutions for ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, ${bookShort || subj.book}, ${cls.name} ${subj.name} Notes`,
       ...(subjFirstImage ? { ogImage: `${SITE_URL}${subjFirstImage}` } : {}),
       hi: {
-        title: buildTitle(`${hiCls.name} ${hiSubj.name} NCERT समाधान (${hiBookShort})`, ' | School Learners', 70),
+        title: hiSubjTitle,
         description: isSumm
           ? `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} पाठों के NCERT प्रश्न-उत्तर, सारांश और क्विज़ हिंदी माध्यम में।`
           : `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
@@ -234,59 +280,99 @@ for (const cls of CLASSES) {
       priority: '0.85'
     });
 
+    const shortSubj = shortSubjectName(subj);
     for (const ch of subj.chapters) {
       const firstImage = (ch.notes?.sections || []).find((s) => s.image?.src)?.image?.src || subjFirstImage || null;
       const qCount = (ch.questions || []).length;
       const quizCount = (ch.quiz || []).length;
       const hiCh = localizeChapter(cls.id, subj.id, ch, 'hi');
       const hiChTitle = hiCh.isTranslated ? hiCh.title : ch.title;
+      const hiChClean = cleanChapterForTitle(hiChTitle);
       const hiChSummary = hiCh.isTranslated ? hiCh.summary : hiSubj.description;
+      const cleanCh = cleanChapterForTitle(ch.title);
+
+      const solTitle = pickBestTitle([
+        `NCERT Solutions for ${cls.name} ${subj.name} Ch ${ch.number}: ${ch.title}`,
+        `NCERT Solutions for ${cls.name} ${subj.name} Ch ${ch.number}: ${cleanCh}`,
+        `NCERT Solutions ${cls.name} ${shortSubj} Ch ${ch.number}: ${cleanCh}`,
+        `NCERT ${cls.name} ${shortSubj} Ch ${ch.number}: ${cleanCh}`,
+        `${cls.name} ${shortSubj} Ch ${ch.number} NCERT: ${cleanCh}`,
+        `NCERT Solutions for ${cls.name} ${shortSubj} Ch ${ch.number}`
+      ], 64);
+
+      const hiSolTitle = pickBestTitle([
+        `NCERT समाधान ${hiCls.name} ${hiSubj.name} पाठ ${ch.number}: ${hiChTitle}`,
+        `NCERT समाधान ${hiCls.name} ${hiSubj.name} पाठ ${ch.number}: ${hiChClean}`,
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number}: ${hiChClean}`,
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} NCERT समाधान`
+      ], 64);
 
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}`, {
-        title: buildTitle(`NCERT Solutions ${cls.name} ${subj.name} Ch ${ch.number}: ${ch.title}`, ' | School Learners', 80),
-        description: `${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}) NCERT Solutions with ${qCount} solved Q&As${isSumm ? ', summary' : ch.notes ? ', notes' : ''}${quizCount ? ' & quiz' : ''}: ${ch.summary}`,
-        keywords: `${cls.name} ${subj.name} Chapter ${ch.number} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name} Ch ${ch.number}, ${ch.title} Question Answers, ${bookShort || subj.book}`,
+        title: solTitle,
+        description: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number} (${cleanCh}) with ${qCount} solved Q&As${isSumm ? ', summary' : ch.notes ? ', notes' : ''}${quizCount ? ' & MCQs' : ''}: ${ch.summary}`,
+        keywords: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}, ${cls.name} ${subj.name} Ch ${ch.number} NCERT Solutions, ${cleanCh} Question Answers`,
         ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
         hi: {
-          title: buildTitle(`${hiCls.name} ${hiSubj.name} पाठ ${ch.number}: ${hiChTitle} — NCERT समाधान`, ' | School Learners', 72),
-          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChTitle}) के ${qCount} हल किए गए NCERT प्रश्न-उत्तर: ${hiChSummary}`
+          title: hiSolTitle,
+          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के ${qCount} हल किए गए NCERT प्रश्न-उत्तर: ${hiChSummary}`
         },
         changefreq: 'weekly',
         priority: '0.8'
       });
 
       const notesSlug = isSumm ? 'summary' : 'notes';
+      const tabWord = isSumm ? 'Summary' : 'Notes';
+      const notesTitle = pickBestTitle([
+        `${cls.name} ${subj.name} Ch ${ch.number} ${tabWord}: ${ch.title}`,
+        `${cls.name} ${subj.name} Ch ${ch.number} ${tabWord}: ${cleanCh}`,
+        `${cls.name} ${shortSubj} Ch ${ch.number} ${tabWord}: ${cleanCh}`,
+        `${cls.name} ${shortSubj} Chapter ${ch.number} ${tabWord}`
+      ], 64);
+      const hiNotesTitle = pickBestTitle([
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}: ${hiChTitle}`,
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}: ${hiChClean}`,
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}`
+      ], 64);
+
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}/${notesSlug}`, {
-        title: isSumm
-          ? buildTitle(`${cls.name} ${subj.name} Ch ${ch.number} Summary: ${ch.title}`, ' | School Learners', 78)
-          : buildTitle(`${cls.name} ${subj.name} Ch ${ch.number} Notes: ${ch.title}`, ' | School Learners', 78),
+        title: notesTitle,
         description: isSumm
-          ? `Complete chapter summary, key themes, author & character facts for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`
-          : `Illustrated revision notes, key definitions & quick summary for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`,
+          ? `${cls.name} ${subj.name} Chapter ${ch.number} (${cleanCh}) Summary with key themes, author & character facts: ${ch.summary}`
+          : `${cls.name} ${subj.name} Chapter ${ch.number} (${cleanCh}) Revision Notes, key definitions & formulas: ${ch.summary}`,
         keywords: isSumm
-          ? `${ch.title} Class ${cls.id} Summary, ${cls.name} ${subj.name} Chapter ${ch.number} Summary, ${bookShort || subj.book} Summary`
-          : `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, ${ch.title} Summary, CBSE Revision Notes`,
+          ? `${cleanCh} Class ${cls.id} Summary, ${cls.name} ${subj.name} Chapter ${ch.number} Summary, ${bookShort || subj.book} Summary`
+          : `${cleanCh} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, CBSE Revision Notes`,
         ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
         hi: {
-          title: isSumm
-            ? buildTitle(`${hiCls.name} ${hiSubj.name} पाठ ${ch.number} सारांश: ${hiChTitle}`, ' | School Learners', 72)
-            : buildTitle(`${hiCls.name} ${hiSubj.name} पाठ ${ch.number} नोट्स: ${hiChTitle}`, ' | School Learners', 72),
+          title: hiNotesTitle,
           description: isSumm
-            ? `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChTitle}) का संपूर्ण सारांश, मुख्य बिंदु और लेखक परिचय।`
-            : `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChTitle}) के चित्र सहित रिवीजन नोट्स, मुख्य बिंदु और सारांश।`
+            ? `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) का संपूर्ण सारांश, मुख्य बिंदु और लेखक परिचय।`
+            : `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के चित्र सहित रिवीजन नोट्स, मुख्य बिंदु और सारांश।`
         },
         changefreq: 'weekly',
         priority: ch.notes ? '0.85' : '0.6'
       });
 
+      const quizTitle = pickBestTitle([
+        `${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${ch.title}`,
+        `${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${cleanCh}`,
+        `${cls.name} ${shortSubj} Ch ${ch.number} MCQ Quiz: ${cleanCh}`,
+        `${cls.name} ${shortSubj} Chapter ${ch.number} MCQ Quiz`
+      ], 64);
+      const hiQuizTitle = pickBestTitle([
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} MCQ क्विज़: ${hiChTitle}`,
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} MCQ क्विज़: ${hiChClean}`,
+        `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} MCQ क्विज़`
+      ], 64);
+
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}/quiz`, {
-        title: buildTitle(`${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${ch.title}`, ' | School Learners', 78),
-        description: `Practice ${quizCount > 0 ? `${quizCount} ` : ''}CBSE-pattern MCQs with instant answers and explanations for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title}.`,
-        keywords: `${ch.title} MCQ Quiz, ${cls.name} ${subj.name} Chapter ${ch.number} Quiz, NCERT Objective Questions ${ch.title}`,
+        title: quizTitle,
+        description: `Practice ${quizCount > 0 ? `${quizCount} ` : ''}CBSE-pattern MCQs with instant answers and explanations for ${cls.name} ${subj.name} Chapter ${ch.number}: ${cleanCh}.`,
+        keywords: `${cleanCh} MCQ Quiz, ${cls.name} ${subj.name} Chapter ${ch.number} Quiz, NCERT Objective Questions ${cleanCh}`,
         ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
         hi: {
-          title: buildTitle(`${hiCls.name} ${hiSubj.name} पाठ ${ch.number} MCQ क्विज़: ${hiChTitle}`, ' | School Learners', 72),
-          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChTitle}) के ${quizCount > 0 ? `${quizCount} ` : ''}महत्वपूर्ण MCQ प्रश्नों का अभ्यास और तुरंत उत्तर देखें।`
+          title: hiQuizTitle,
+          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के ${quizCount > 0 ? `${quizCount} ` : ''}महत्वपूर्ण MCQ प्रश्नों का अभ्यास और तुरंत उत्तर देखें।`
         },
         noindex: quizCount === 0,
         changefreq: 'weekly',

@@ -432,8 +432,8 @@ function buildSsrView(cleanPath, db, medium = 'en') {
         buildGraph({
           path: '/',
           type: 'CollectionPage',
-          name: 'NCERT Solutions for Class 6 to 10 (CBSE) | School Learners',
-          description: 'Free step-by-step NCERT Solutions, illustrated chapter revision notes, key formulas, and CBSE practice MCQs for Class 6 to 10.',
+          name: 'NCERT Solutions for Class 6 to 10 | All Subjects 2026-27',
+          description: 'NCERT Solutions for Class 6, 7, 8, 9 & 10 offer clear, step-by-step textbook answers, revision notes, summaries & MCQs in English and Hindi Medium.',
           inLanguage: langCode,
           crumbs: [{ name: homeLabel, path: '/' }],
           extraNodes: [classItemList, makeFaqNode(`${SITE_URL}/`, homeFaqs)]
@@ -571,7 +571,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           buildGraph({
             path: classUrl,
             type: 'CollectionPage',
-            name: `NCERT Solutions for ${cls.name} — All Subjects & Notes`,
+            name: `NCERT Solutions for ${cls.name} | All Subjects 2026-27`,
             description: cls.tagline,
             inLanguage: langCode,
             crumbs: [{ name: homeLabel, path: '/' }, { name: cls.name, path: classUrl }],
