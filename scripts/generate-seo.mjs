@@ -212,16 +212,23 @@ for (const cls of CLASSES) {
 
     const subjFirstImage =
       subj.chapters.map((c) => (c.notes?.sections || []).find((s) => s.image?.src)?.image?.src).find(Boolean) || null;
+    const isSumm = subj.id === 'english' || subj.id === 'hindi';
     const bookParen = bookShort && !bookShort.toLowerCase().includes(subj.name.toLowerCase()) ? ` (${bookShort})` : '';
 
     addRoute(`/class/${cls.id}/${subj.id}`, {
       title: buildTitle(`NCERT Solutions for ${cls.name} ${subj.name}${bookParen}`, ' | School Learners', 70),
-      description: `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with revision notes & MCQs (EN/HI).`,
-      keywords: `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}, ${cls.name} ${subj.name} Notes Quiz`,
+      description: isSumm
+        ? `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with summaries & MCQs (EN/HI).`
+        : `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with revision notes & MCQs (EN/HI).`,
+      keywords: isSumm
+        ? `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} Summary, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}, ${cls.name} ${subj.name} Quiz`
+        : `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}, ${cls.name} ${subj.name} Notes Quiz`,
       ...(subjFirstImage ? { ogImage: `${SITE_URL}${subjFirstImage}` } : {}),
       hi: {
         title: buildTitle(`${hiCls.name} ${hiSubj.name} NCERT समाधान (${hiBookShort})`, ' | School Learners', 70),
-        description: `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
+        description: isSumm
+          ? `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} पाठों के NCERT प्रश्न-उत्तर, सारांश और क्विज़ हिंदी माध्यम में।`
+          : `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
       },
       changefreq: 'weekly',
       priority: '0.85'
@@ -237,7 +244,7 @@ for (const cls of CLASSES) {
 
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}`, {
         title: buildTitle(`NCERT Solutions ${cls.name} ${subj.name} Ch ${ch.number}: ${ch.title}`, ' | School Learners', 80),
-        description: `${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}) NCERT Solutions with ${qCount} solved Q&As${ch.notes ? ', notes' : ''}${quizCount ? ' & quiz' : ''}: ${ch.summary}`,
+        description: `${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}) NCERT Solutions with ${qCount} solved Q&As${isSumm ? ', summary' : ch.notes ? ', notes' : ''}${quizCount ? ' & quiz' : ''}: ${ch.summary}`,
         keywords: `${cls.name} ${subj.name} Chapter ${ch.number} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name} Ch ${ch.number}, ${ch.title} Question Answers, ${bookShort || subj.book}`,
         ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
         hi: {
@@ -248,14 +255,25 @@ for (const cls of CLASSES) {
         priority: '0.8'
       });
 
-      addRoute(`/class/${cls.id}/${subj.id}/${ch.id}/notes`, {
-        title: buildTitle(`${cls.name} ${subj.name} Ch ${ch.number} Notes: ${ch.title}`, ' | School Learners', 78),
-        description: `Illustrated revision notes, key definitions & quick summary for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`,
-        keywords: `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, ${ch.title} Summary, CBSE Revision Notes`,
+      const notesSlug = isSumm ? 'summary' : 'notes';
+      addRoute(`/class/${cls.id}/${subj.id}/${ch.id}/${notesSlug}`, {
+        title: isSumm
+          ? buildTitle(`${cls.name} ${subj.name} Ch ${ch.number} Summary: ${ch.title}`, ' | School Learners', 78)
+          : buildTitle(`${cls.name} ${subj.name} Ch ${ch.number} Notes: ${ch.title}`, ' | School Learners', 78),
+        description: isSumm
+          ? `Complete chapter summary, key themes, author & character facts for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`
+          : `Illustrated revision notes, key definitions & quick summary for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`,
+        keywords: isSumm
+          ? `${ch.title} Class ${cls.id} Summary, ${cls.name} ${subj.name} Chapter ${ch.number} Summary, ${bookShort || subj.book} Summary`
+          : `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, ${ch.title} Summary, CBSE Revision Notes`,
         ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
         hi: {
-          title: buildTitle(`${hiCls.name} ${hiSubj.name} पाठ ${ch.number} नोट्स: ${hiChTitle}`, ' | School Learners', 72),
-          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChTitle}) के चित्र सहित रिवीजन नोट्स, मुख्य बिंदु और सारांश।`
+          title: isSumm
+            ? buildTitle(`${hiCls.name} ${hiSubj.name} पाठ ${ch.number} सारांश: ${hiChTitle}`, ' | School Learners', 72)
+            : buildTitle(`${hiCls.name} ${hiSubj.name} पाठ ${ch.number} नोट्स: ${hiChTitle}`, ' | School Learners', 72),
+          description: isSumm
+            ? `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChTitle}) का संपूर्ण सारांश, मुख्य बिंदु और लेखक परिचय।`
+            : `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChTitle}) के चित्र सहित रिवीजन नोट्स, मुख्य बिंदु और सारांश।`
         },
         changefreq: 'weekly',
         priority: ch.notes ? '0.85' : '0.6'

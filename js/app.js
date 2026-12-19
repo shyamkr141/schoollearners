@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=34';
+} from './data/loader.js?v=35';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -105,6 +105,15 @@ function tx(en, hi) {
 
 function isDirectAnswerSubject(subj) {
   return Boolean(subj && ['science', 'social', 'history', 'geography', 'civics', 'economics'].includes(subj.id));
+}
+
+function isSummarySubject(subjOrId) {
+  const id = typeof subjOrId === 'string' ? subjOrId : subjOrId?.id;
+  return id === 'english' || id === 'hindi';
+}
+
+function chapterNotesSlug(subjOrId) {
+  return isSummarySubject(subjOrId) ? 'summary' : 'notes';
 }
 
 function loadJSON(key, fallback) {
@@ -331,6 +340,7 @@ function shortBookName(book = '') {
 
 function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes) {
   const chCount = (subj.chapters || []).length;
+  const isSumm = isSummarySubject(subj);
   if (state.medium === 'hi') {
     return [
       {
@@ -342,12 +352,18 @@ function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes) {
         answer: `हाँ, School Learners पर ${cls.name} ${subj.name} के सभी ${chCount} अध्यायों के ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर बिल्कुल मुफ्त उपलब्ध हैं।`
       },
       {
-        question: `क्या ${cls.name} ${subj.name} के नोट्स और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`,
-        answer: `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर अध्याय नोट्स और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
+        question: isSumm
+          ? `क्या ${cls.name} ${subj.name} के सभी पाठों का सारांश (Summary) और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`
+          : `क्या ${cls.name} ${subj.name} के नोट्स और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`,
+        answer: isSumm
+          ? `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर प्रत्येक पाठ का सारांश (Summary) और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
+          : `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर अध्याय नोट्स और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
       },
       {
         question: `${cls.name} ${subj.name} परीक्षा की तैयारी सबसे अच्छे तरीके से कैसे करें?`,
-        answer: `प्रत्येक अध्याय के NCERT प्रश्न-उत्तर हल करने के बाद संक्षिप्त रिवीजन नोट्स दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
+        answer: isSumm
+          ? `प्रत्येक पाठ के NCERT प्रश्न-उत्तर हल करने के बाद मुख्य सारांश (Summary), लेखक व पात्रों के मुख्य बिंदु दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
+          : `प्रत्येक अध्याय के NCERT प्रश्न-उत्तर हल करने के बाद संक्षिप्त रिवीजन नोट्स दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
       }
     ];
   }
@@ -361,8 +377,12 @@ function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes) {
       answer: `Yes, all ${chCount} chapters of ${cls.name} ${subj.name} with ${totalQuestions}+ step-by-step solved exercise and in-text questions are 100% free with no login required.`
     },
     {
-      question: `Do you also provide ${cls.name} ${subj.name} Revision Notes and Practice MCQs?`,
-      answer: `Yes, every chapter includes quick revision notes, key concepts/formulas${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
+      question: isSumm
+        ? `Do you also provide ${cls.name} ${subj.name} Chapter Summaries and Practice MCQs?`
+        : `Do you also provide ${cls.name} ${subj.name} Revision Notes and Practice MCQs?`,
+      answer: isSumm
+        ? `Yes, every chapter includes a crisp chapter summary, key themes & author facts${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
+        : `Yes, every chapter includes quick revision notes, key concepts/formulas${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
     },
     {
       question: `Can I study ${cls.name} ${subj.name} NCERT Solutions in Hindi Medium as well?`,
@@ -481,7 +501,7 @@ function parseClassParts(parts) {
   const classId = parts[1];
   const subjectId = parts[2] || null;
   const chapterId = parts[3] || null;
-  const tab = parts[4] === 'notes' || parts[4] === 'quiz' ? parts[4] : null;
+  const tab = parts[4] === 'notes' || parts[4] === 'summary' ? 'notes' : parts[4] === 'quiz' ? 'quiz' : null;
   if (chapterId) return { view: 'chapter', classId, subjectId, chapterId, tab };
   if (subjectId) return { view: 'subject', classId, subjectId };
   return { view: 'class', classId };
@@ -587,20 +607,26 @@ function render() {
 
     const { cls, subj, chapter: ch } = cached;
     const urlTab = route.tab || new URLSearchParams(window.location.search).get('tab');
-    state.activeTab = urlTab === 'notes' || urlTab === 'quiz' ? urlTab : 'solutions';
+    state.activeTab = urlTab === 'notes' || urlTab === 'summary' ? 'notes' : urlTab === 'quiz' ? 'quiz' : 'solutions';
+    const isSumm = isSummarySubject(subj);
+    const notesSlug = chapterNotesSlug(subj);
     const baseChPath = `/class/${cls.id}/${subj.id}/${ch.id}`;
-    const seoCanonical = state.activeTab === 'solutions' ? baseChPath : `${baseChPath}/${state.activeTab}`;
+    const seoCanonical = state.activeTab === 'solutions' ? baseChPath : state.activeTab === 'notes' ? `${baseChPath}/${notesSlug}` : `${baseChPath}/${state.activeTab}`;
     const qCount = (ch.questions || []).length;
     const quizCount = (ch.quiz || []).length;
     const seoTitle =
       state.activeTab === 'notes'
-        ? buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} Notes: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} नोट्स: ${ch.title}`), ' | School Learners', 78)
+        ? isSumm
+          ? buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} Summary: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} सारांश: ${ch.title}`), ' | School Learners', 78)
+          : buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} Notes: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} नोट्स: ${ch.title}`), ' | School Learners', 78)
         : state.activeTab === 'quiz'
         ? buildSeoTitle(tx(`${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number} MCQ क्विज़: ${ch.title}`), ' | School Learners', 78)
         : buildSeoTitle(tx(`NCERT Solutions ${cls.name} ${subj.name} Ch ${ch.number}: ${ch.title}`, `${cls.name} ${subj.name} पाठ ${ch.number}: ${ch.title} — NCERT समाधान`), ' | School Learners', 80);
     const seoKeywords =
       state.activeTab === 'notes'
-        ? `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, CBSE Revision Notes`
+        ? isSumm
+          ? `${ch.title} Class ${cls.id} Summary, ${cls.name} ${subj.name} Chapter ${ch.number} Summary, ${subj.book} Summary`
+          : `${ch.title} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, CBSE Revision Notes`
         : state.activeTab === 'quiz'
         ? `${ch.title} MCQ Quiz, ${cls.name} ${subj.name} Chapter ${ch.number} Quiz, NCERT Objective Questions`
         : `${cls.name} ${subj.name} Chapter ${ch.number} NCERT Solutions, ${ch.title} Question Answers, ${subj.book}`;
@@ -611,12 +637,14 @@ function render() {
       { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
       { name: `${tx('Chapter', 'अध्याय')} ${ch.number}: ${ch.title}`, path: baseChPath }
     ];
-    if (state.activeTab === 'notes') crumbs.push({ name: tx('Notes', 'नोट्स'), path: `${baseChPath}/notes` });
+    if (state.activeTab === 'notes') crumbs.push({ name: isSumm ? tx('Summary', 'सारांश') : tx('Notes', 'नोट्स'), path: `${baseChPath}/${notesSlug}` });
     if (state.activeTab === 'quiz') crumbs.push({ name: tx('Practice Quiz', 'अभ्यास क्विज़'), path: `${baseChPath}/quiz` });
 
     const seoDesc =
       state.activeTab === 'notes'
-        ? tx(`Illustrated revision notes, key definitions & quick summary for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के चित्र सहित नोट्स और सारांश।`)
+        ? isSumm
+          ? tx(`Complete chapter summary, key themes, author & character facts for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) का संपूर्ण सारांश, मुख्य बिंदु और लेखक परिचय।`)
+          : tx(`Illustrated revision notes, key definitions & quick summary for ${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}): ${ch.summary}`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के चित्र सहित नोट्स और सारांश।`)
         : state.activeTab === 'quiz'
         ? tx(`Practice ${quizCount > 0 ? `${quizCount} ` : ''}CBSE-pattern MCQs with instant answers for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title}.`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के ${quizCount > 0 ? `${quizCount} ` : ''}अभ्यास MCQ और उत्तर।`)
         : tx(`${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}) NCERT Solutions with ${qCount} solved Q&As: ${ch.summary}`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के ${qCount} हल NCERT प्रश्न-उत्तर।`);
@@ -713,10 +741,16 @@ function render() {
     const totalQuizzes = subj.chapters.reduce((acc, ch) => acc + (ch.quizCount ?? ch.quiz?.length ?? 0), 0);
     const faqs = buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes);
     const subjPath = `/class/${cls.id}/${subj.id}`;
-    const subjDesc = tx(
-      `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with revision notes & MCQs (EN/HI).`,
-      `${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
-    );
+    const isSumm = isSummarySubject(subj);
+    const subjDesc = isSumm
+      ? tx(
+          `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with summaries & MCQs (EN/HI).`,
+          `${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} पाठों के NCERT प्रश्न-उत्तर, सारांश (Summary) और क्विज़ हिंदी माध्यम में।`
+        )
+      : tx(
+          `Free NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) — all ${subj.chapters.length} chapters solved step-by-step with revision notes & MCQs (EN/HI).`,
+          `${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
+        );
 
     updatePageSeo({
       title: buildSeoTitle(tx(`NCERT Solutions for ${cls.name} ${subj.name}${bookParen}`, `${cls.name} ${subj.name} NCERT समाधान (${bookShort || subj.book})`)),
@@ -1492,11 +1526,12 @@ function renderResourceView(topic) {
                   ${cls.subjects
                     .map((rawSubj) => {
                       const subj = localizeSubject(cls.id, rawSubj, state.medium);
+                      const btnSuffix = topic.id === 'notes' && isSummarySubject(subj) ? tx('Summary', 'सारांश') : topic.buttonSuffix;
                       return `
                       <a href="/class/${cls.id}/${subj.id}" class="subject-action-btn" data-set-tab="${topic.tab}">
                         <span class="subject-action-left">
                           <span aria-hidden="true">${subj.icon}</span>
-                          <span>${escapeHtml(subj.name)} ${escapeHtml(topic.buttonSuffix)}</span>
+                          <span>${escapeHtml(subj.name)} ${escapeHtml(btnSuffix)}</span>
                         </span>
                         <span class="subject-action-arrow" aria-hidden="true">→</span>
                       </a>
@@ -1610,7 +1645,9 @@ function renderSubjectView(cls, subj) {
             const ch = localizeCatalogChapter(cls.id, subj.id, rawCh, state.medium);
             const done = state.completedChapters.has(chapterKey(cls.id, subj.id, ch.id));
             const baseChPath = `/class/${cls.id}/${subj.id}/${ch.id}`;
-            const mainSuffix = state.activeTab === 'notes' || state.activeTab === 'quiz' ? `/${state.activeTab}` : '';
+            const notesSlug = chapterNotesSlug(subj);
+            const notesLabel = isSummarySubject(subj) ? tx('Summary', 'सारांश') : tx('Notes', 'नोट्स');
+            const mainSuffix = state.activeTab === 'notes' ? `/${notesSlug}` : state.activeTab === 'quiz' ? '/quiz' : '';
             return `
               <article class="chapter-preview-card">
                 <a href="${baseChPath}${mainSuffix}" class="chapter-card-main">
@@ -1624,7 +1661,7 @@ function renderSubjectView(cls, subj) {
                 </a>
                 <div class="chapter-card-links">
                   <a href="${baseChPath}" class="chapter-mini-link">${tx('Solutions', 'समाधान')}</a>
-                  <a href="${baseChPath}/notes" class="chapter-mini-link">${tx('Notes', 'नोट्स')}</a>
+                  <a href="${baseChPath}/${notesSlug}" class="chapter-mini-link">${notesLabel}</a>
                   ${(ch.quizCount ?? ch.quiz?.length ?? 0) > 0 ? `<a href="${baseChPath}/quiz" class="chapter-mini-link">${tx('Quiz', 'क्विज़')} (${ch.quizCount ?? ch.quiz?.length})</a>` : ''}
                 </div>
               </article>
@@ -1790,8 +1827,8 @@ function renderChapterView(cls, subj, ch) {
               <a href="/class/${cls.id}/${subj.id}/${ch.id}" class="tab-btn ${state.activeTab === 'solutions' ? 'active' : ''}" data-tab="solutions" role="tab">
                 ${tx('NCERT Solutions', 'NCERT समाधान')} (${ch.questions.length})
               </a>
-              <a href="/class/${cls.id}/${subj.id}/${ch.id}/notes" class="tab-btn ${state.activeTab === 'notes' ? 'active' : ''}" data-tab="notes" role="tab">
-                ${tx('Notes & Formulas', 'नोट्स और सूत्र')}
+              <a href="/class/${cls.id}/${subj.id}/${ch.id}/${chapterNotesSlug(subj)}" class="tab-btn ${state.activeTab === 'notes' ? 'active' : ''}" data-tab="notes" role="tab">
+                ${isSummarySubject(subj) ? tx('Summary', 'सारांश') : tx('Notes & Formulas', 'नोट्स और सूत्र')}
               </a>
               <a href="/class/${cls.id}/${subj.id}/${ch.id}/quiz" class="tab-btn ${state.activeTab === 'quiz' ? 'active' : ''}" data-tab="quiz" role="tab">
                 ${tx('Practice Quiz', 'अभ्यास क्विज़')} (${(ch.quiz || []).length})
@@ -1810,7 +1847,7 @@ function renderChapterView(cls, subj, ch) {
               state.activeTab === 'solutions'
                 ? renderSolutionsTab(cls, subj, ch)
                 : state.activeTab === 'notes'
-                ? renderNotesTab(ch)
+                ? renderNotesTab(ch, subj)
                 : renderQuizTab(cls, subj, ch)
             }
           </div>
@@ -2051,17 +2088,18 @@ function renderNoteGallery(items = [], cols = 3) {
   `;
 }
 
-function renderNotesTab(ch) {
+function renderNotesTab(ch, subj = null) {
   const n = ch.notes;
+  const isSumm = isSummarySubject(subj);
   if (!n) {
     return `
       <div class="notes-grid">
         <div class="note-box">
-          <h3>${tx('Chapter Overview', 'अध्याय सारांश')}</h3>
+          <h3>${isSumm ? tx('Chapter Summary', 'पाठ का सारांश') : tx('Chapter Overview', 'अध्याय सारांश')}</h3>
           <p style="margin:0;">${escapeHtml(ch.summary)}</p>
         </div>
         <div class="note-box">
-          <h3>${tx('Key Formulas, Concepts & Facts', 'प्रमुख सूत्र, अवधारणाएं और तथ्य')}</h3>
+          <h3>${isSumm ? tx('Key Themes, Characters & Facts', 'प्रमुख विषय, पात्र और मुख्य तथ्य') : tx('Key Formulas, Concepts & Facts', 'प्रमुख सूत्र, अवधारणाएं और तथ्य')}</h3>
           <ul class="formula-list">
             ${(ch.formulas || [])
               .map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`)
@@ -2752,7 +2790,9 @@ function init() {
   });
 
   const initialTab = new URLSearchParams(window.location.search).get('tab');
-  if (initialTab === 'notes' || initialTab === 'quiz' || initialTab === 'solutions') {
+  if (initialTab === 'notes' || initialTab === 'summary') {
+    state.activeTab = 'notes';
+  } else if (initialTab === 'quiz' || initialTab === 'solutions') {
     state.activeTab = initialTab;
   }
 

@@ -244,6 +244,14 @@ async function handleRequest(req, res) {
   const cleanPath = rawUrl === '/' ? '/' : rawUrl.replace(/\/+$/, '');
   const medium = getMediumFromReq(req, urlObj.searchParams);
 
+  // Redirect legacy /notes URLs on English & Hindi chapters to /summary
+  if (/^\/class\/[^/]+\/(english|hindi)\/[^/]+\/notes$/.test(cleanPath)) {
+    const target = `${cleanPath.replace(/\/notes$/, '/summary')}${urlObj.search || ''}`;
+    res.writeHead(301, { Location: target, 'Cache-Control': 'public, max-age=86400' });
+    res.end();
+    return;
+  }
+
   // API Routes
   if (cleanPath === '/api/health') {
     return sendJson(req, res, 200, db.getStatus());

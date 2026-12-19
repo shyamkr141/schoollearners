@@ -80,8 +80,18 @@ function buildGraph({ path, type = 'WebPage', name, description, inLanguage = 'e
   };
 }
 
+function isSummarySubject(subjOrId) {
+  const id = typeof subjOrId === 'string' ? subjOrId : subjOrId?.id;
+  return id === 'english' || id === 'hindi';
+}
+
+function chapterNotesSlug(subjOrId) {
+  return isSummarySubject(subjOrId) ? 'summary' : 'notes';
+}
+
 function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes, medium = 'en') {
   const chCount = (subj.chapters || []).length;
+  const isSumm = isSummarySubject(subj);
   if (medium === 'hi') {
     return [
       {
@@ -93,12 +103,18 @@ function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes, medium = 'en'
         answer: `हाँ, School Learners पर ${cls.name} ${subj.name} के सभी ${chCount} अध्यायों के ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर बिल्कुल मुफ्त उपलब्ध हैं।`
       },
       {
-        question: `क्या ${cls.name} ${subj.name} के नोट्स और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`,
-        answer: `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर अध्याय नोट्स और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
+        question: isSumm
+          ? `क्या ${cls.name} ${subj.name} के सभी पाठों का सारांश (Summary) और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`
+          : `क्या ${cls.name} ${subj.name} के नोट्स और MCQ क्विज़ हिंदी व अंग्रेज़ी दोनों माध्यम में मिलते हैं?`,
+        answer: isSumm
+          ? `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर प्रत्येक पाठ का सारांश (Summary) और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
+          : `जी हाँ, विद्यार्थी ऊपर दिए गए EN/हिं स्विच बटन से तुरंत भाषा बदलकर अध्याय नोट्स और ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}अभ्यास MCQ क्विज़ पढ़ सकते हैं।`
       },
       {
         question: `${cls.name} ${subj.name} परीक्षा की तैयारी सबसे अच्छे तरीके से कैसे करें?`,
-        answer: `प्रत्येक अध्याय के NCERT प्रश्न-उत्तर हल करने के बाद संक्षिप्त रिवीजन नोट्स दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
+        answer: isSumm
+          ? `प्रत्येक पाठ के NCERT प्रश्न-उत्तर हल करने के बाद मुख्य सारांश (Summary), लेखक व पात्रों के मुख्य बिंदु दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
+          : `प्रत्येक अध्याय के NCERT प्रश्न-उत्तर हल करने के बाद संक्षिप्त रिवीजन नोट्स दोहराएँ और अंत में अध्याय-वार MCQ क्विज़ का अभ्यास करें।`
       }
     ];
   }
@@ -112,8 +128,12 @@ function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes, medium = 'en'
       answer: `Yes, all ${chCount} chapters of ${cls.name} ${subj.name} with ${totalQuestions}+ step-by-step solved exercise and in-text questions are 100% free with no login required.`
     },
     {
-      question: `Do you also provide ${cls.name} ${subj.name} Revision Notes and Practice MCQs?`,
-      answer: `Yes, every chapter includes quick revision notes, key concepts/formulas${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
+      question: isSumm
+        ? `Do you also provide ${cls.name} ${subj.name} Chapter Summaries and Practice MCQs?`
+        : `Do you also provide ${cls.name} ${subj.name} Revision Notes and Practice MCQs?`,
+      answer: isSumm
+        ? `Yes, every chapter includes a crisp chapter summary, key themes & author facts${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
+        : `Yes, every chapter includes quick revision notes, key concepts/formulas${totalQuizzes > 0 ? `, and ${totalQuizzes}+ CBSE-pattern practice MCQs with instant explanations` : ', and chapter practice exercises'}.`
     },
     {
       question: `Can I study ${cls.name} ${subj.name} NCERT Solutions in Hindi Medium as well?`,
@@ -132,17 +152,18 @@ function renderSsrGallery(items = [], cols = 3) {
     .join('')}</div>`;
 }
 
-function renderSsrNotes(ch) {
+function renderSsrNotes(ch, subj = null) {
   const n = ch.notes;
+  const isSumm = isSummarySubject(subj);
   if (!n) {
     return `
       <div class="notes-grid">
         <div class="note-box">
-          <h3>Chapter Overview</h3>
+          <h3>${isSumm ? 'Chapter Summary' : 'Chapter Overview'}</h3>
           <p>${escapeHtml(ch.summary)}</p>
         </div>
         <div class="note-box">
-          <h3>Key Formulas, Concepts &amp; Facts</h3>
+          <h3>${isSumm ? 'Key Themes, Characters &amp; Facts' : 'Key Formulas, Concepts &amp; Facts'}</h3>
           <ul class="formula-list">
             ${(ch.formulas || []).map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`).join('')}
           </ul>
@@ -525,7 +546,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
                 <ul>${s.chapters
                   .map(
                     (ch) =>
-                      `<li><a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}">Ch ${ch.number}: ${escapeHtml(ch.title)}</a> — <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}/notes">Notes</a></li>`
+                      `<li><a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}">Ch ${ch.number}: ${escapeHtml(ch.title)}</a> — <a href="/class/${escapeHtml(cls.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}/${chapterNotesSlug(s)}">${isSummarySubject(s) ? 'Summary' : 'Notes'}</a></li>`
                   )
                   .join('')}</ul>
               </section>`
@@ -566,13 +587,19 @@ function buildSsrView(cleanPath, db, medium = 'en') {
     // Subject overview
     if (!parts[3]) {
       const subjPath = `/class/${cls.id}/${subj.id}`;
+      const isSumm = isSummarySubject(subj);
+      const notesSlug = chapterNotesSlug(subj);
       const totalQuestions = subj.chapters.reduce((acc, ch) => acc + (ch.questionsCount || 0), 0);
       const totalQuizzes = subj.chapters.reduce((acc, ch) => acc + (ch.quizCount || 0), 0);
       const faqs = buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes, medium);
 
       const seoIntro =
         medium === 'hi'
-          ? `यहाँ ${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} अध्यायों के नवीनतम CBSE पाठ्यक्रम पर आधारित ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर, चित्र सहित रिवीजन नोट्स और ${totalQuizzes}+ अभ्यास MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में निःशुल्क उपलब्ध हैं।`
+          ? isSumm
+            ? `यहाँ ${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} पाठों के नवीनतम CBSE पाठ्यक्रम पर आधारित ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर, संपूर्ण पाठ सारांश (Summary) और ${totalQuizzes}+ अभ्यास MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में निःशुल्क उपलब्ध हैं।`
+            : `यहाँ ${cls.name} ${subj.name} (${subj.book}) के सभी ${subj.chapters.length} अध्यायों के नवीनतम CBSE पाठ्यक्रम पर आधारित ${totalQuestions}+ स्टेप-बाय-स्टेप NCERT प्रश्न-उत्तर, चित्र सहित रिवीजन नोट्स और ${totalQuizzes}+ अभ्यास MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में निःशुल्क उपलब्ध हैं।`
+          : isSumm
+          ? `Access complete step-by-step NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) covering all ${subj.chapters.length} chapters, ${totalQuestions}+ solved textbook Q&As, concise chapter summaries, and ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}practice MCQs aligned with the latest CBSE 2026-27 syllabus.`
           : `Access complete step-by-step NCERT Solutions for ${cls.name} ${subj.name} (${subj.book}) covering all ${subj.chapters.length} chapters, ${totalQuestions}+ solved textbook & exercise Q&As, illustrated revision notes, and ${totalQuizzes > 0 ? `${totalQuizzes}+ ` : ''}practice MCQs aligned with the latest CBSE 2026-27 syllabus.`;
 
       const html = `
@@ -597,7 +624,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
                   <p>${escapeHtml(ch.summary)}</p>
                   <div>
                     <a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}">NCERT Solutions (${ch.questionsCount || 0})</a> •
-                    <a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}/notes">Notes &amp; Formulas</a>
+                    <a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}/${notesSlug}">${isSumm ? 'Summary' : 'Notes &amp; Formulas'}</a>
                     ${ch.quizCount > 0 ? ` • <a href="${escapeHtml(subjPath)}/${escapeHtml(ch.id)}/quiz">Practice Quiz (${ch.quizCount} MCQs)</a>` : ''}
                   </div>
                 </article>`
@@ -660,31 +687,37 @@ function buildSsrView(cleanPath, db, medium = 'en') {
       };
     }
 
-    const subTab = parts[4] || 'solutions';
-    if (parts.length > 5 || (parts[4] && subTab !== 'notes' && subTab !== 'quiz')) {
+    const rawSubTab = parts[4] || 'solutions';
+    if (parts.length > 5 || (parts[4] && rawSubTab !== 'notes' && rawSubTab !== 'summary' && rawSubTab !== 'quiz')) {
       return { status: 404, html: '<div class="container"><h1>Page Not Found</h1><p><a href="/">Back to Home</a></p></div>', schemas: [] };
     }
+    const subTab = rawSubTab === 'summary' ? 'notes' : rawSubTab;
 
     const payload = db.getChapterPayload(parts[1], parts[2], parts[3], medium);
     if (!payload) return { status: 404, html: '<div class="container"><h1>Chapter Not Found</h1><p><a href="/">Back to Home</a></p></div>', schemas: [] };
 
     const { chapter: ch } = payload;
+    const isSumm = isSummarySubject(subj);
+    const notesSlug = chapterNotesSlug(subj);
     const baseChPath = `/class/${cls.id}/${subj.id}/${ch.id}`;
-    const currentPath = subTab === 'solutions' ? baseChPath : `${baseChPath}/${subTab}`;
+    const currentPath = subTab === 'solutions' ? baseChPath : subTab === 'notes' ? `${baseChPath}/${notesSlug}` : `${baseChPath}/${subTab}`;
     const chIdx = subj.chapters.findIndex((item) => item.id === ch.id);
     const prevCh = chIdx > 0 ? subj.chapters[chIdx - 1] : null;
     const nextCh = chIdx >= 0 && chIdx < subj.chapters.length - 1 ? subj.chapters[chIdx + 1] : null;
+    const pagerSuffix = subTab === 'notes' ? `/${notesSlug}` : subTab === 'quiz' ? '/quiz' : '';
 
     const tabHeading =
       subTab === 'notes'
-        ? `${cls.name} ${subj.name} Chapter ${ch.number} Notes: ${ch.title}`
+        ? isSumm
+          ? `${cls.name} ${subj.name} Chapter ${ch.number} Summary: ${ch.title}`
+          : `${cls.name} ${subj.name} Chapter ${ch.number} Notes: ${ch.title}`
         : subTab === 'quiz'
         ? `${cls.name} ${subj.name} Chapter ${ch.number} MCQ Quiz: ${ch.title}`
         : `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title}`;
 
     const bodyHtml =
       subTab === 'notes'
-        ? renderSsrNotes(ch)
+        ? renderSsrNotes(ch, subj)
         : subTab === 'quiz'
         ? renderSsrQuiz(ch)
         : renderSsrSolutions(ch);
@@ -705,14 +738,14 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           <div class="tabs-bar">
             <div class="tab-group">
               <a href="${escapeHtml(baseChPath)}" class="tab-btn${subTab === 'solutions' ? ' active' : ''}">NCERT Solutions (${(ch.questions || []).length})</a>
-              <a href="${escapeHtml(baseChPath)}/notes" class="tab-btn${subTab === 'notes' ? ' active' : ''}">Notes &amp; Formulas</a>
+              <a href="${escapeHtml(baseChPath)}/${notesSlug}" class="tab-btn${subTab === 'notes' ? ' active' : ''}">${isSumm ? 'Summary' : 'Notes &amp; Formulas'}</a>
               <a href="${escapeHtml(baseChPath)}/quiz" class="tab-btn${subTab === 'quiz' ? ' active' : ''}">Practice Quiz (${(ch.quiz || []).length})</a>
             </div>
           </div>
           <div id="chapterTabPanel">${bodyHtml}</div>
           <nav class="chapter-pager" aria-label="Chapter Navigation">
-            ${prevCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(prevCh.id)}${subTab !== 'solutions' ? `/${subTab}` : ''}" class="pager-btn">&larr; Ch ${prevCh.number}: ${escapeHtml(prevCh.title)}</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">All ${escapeHtml(subj.name)} Chapters</a>`}
-            ${nextCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(nextCh.id)}${subTab !== 'solutions' ? `/${subTab}` : ''}" class="pager-btn">Ch ${nextCh.number}: ${escapeHtml(nextCh.title)} &rarr;</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">Back to ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</a>`}
+            ${prevCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(prevCh.id)}${pagerSuffix}" class="pager-btn">&larr; Ch ${prevCh.number}: ${escapeHtml(prevCh.title)}</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">All ${escapeHtml(subj.name)} Chapters</a>`}
+            ${nextCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(nextCh.id)}${pagerSuffix}" class="pager-btn">Ch ${nextCh.number}: ${escapeHtml(nextCh.title)} &rarr;</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">Back to ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</a>`}
           </nav>
         </article>
       </div>
@@ -724,7 +757,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
       { name: subj.name, path: `/class/${cls.id}/${subj.id}` },
       { name: `Chapter ${ch.number}: ${ch.title}`, path: baseChPath }
     ];
-    if (subTab === 'notes') crumbs.push({ name: 'Notes', path: `${baseChPath}/notes` });
+    if (subTab === 'notes') crumbs.push({ name: isSumm ? 'Summary' : 'Notes', path: `${baseChPath}/${notesSlug}` });
     if (subTab === 'quiz') crumbs.push({ name: 'Practice Quiz', path: `${baseChPath}/quiz` });
 
     const firstImg = (ch.notes?.sections || []).find((s) => s.image?.src)?.image?.src;
@@ -736,7 +769,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
       headline: tabHeading,
       description: ch.summary,
       educationalLevel: cls.name,
-      learningResourceType: subTab === 'notes' ? 'Study Notes' : subTab === 'quiz' ? 'Practice Quiz' : 'NCERT Textbook Solutions',
+      learningResourceType: subTab === 'notes' ? (isSumm ? 'Chapter Summary' : 'Study Notes') : subTab === 'quiz' ? 'Practice Quiz' : 'NCERT Textbook Solutions',
       about: { '@type': 'Thing', name: `${cls.name} ${subj.name} — ${ch.title}` },
       isPartOf: { '@type': 'Book', name: subj.book },
       inLanguage: langCode,
