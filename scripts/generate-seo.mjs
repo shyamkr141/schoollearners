@@ -78,7 +78,7 @@ function xmlEscape(str) {
 const urls = [];
 const seoRoutes = {};
 
-function addRoute(routePath, { title, description, keywords, ogImage, hi, noindex = false, priority, changefreq }) {
+function addRoute(routePath, { title, description, focusKeyword, keywords, ogImage, hi, noindex = false, priority, changefreq }) {
   const cleanPath = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
   if (!noindex) {
     urls.push({
@@ -91,6 +91,7 @@ function addRoute(routePath, { title, description, keywords, ogImage, hi, noinde
   seoRoutes[cleanPath] = {
     title,
     description: trimSeoText(description, 158),
+    ...(focusKeyword ? { focusKeyword } : {}),
     ...(keywords ? { keywords } : {}),
     ogImage: ogImage || DEFAULT_OG_IMAGE,
     ...(hi ? { hi: { ...hi, description: trimSeoText(hi.description, 158) } } : {}),
@@ -102,12 +103,14 @@ addRoute('/', {
   title: 'NCERT Solutions for Class 6 to 10 | All Subjects 2026-27',
   description:
     'NCERT Solutions for Class 6, 7, 8, 9 & 10 offer clear, step-by-step textbook answers, revision notes, summaries & MCQs in English and Hindi Medium.',
+  focusKeyword: 'NCERT Solutions for Class 6 to 10',
   keywords:
     'NCERT Solutions Class 6 to 10, NCERT Solutions for Class 6, CBSE Revision Notes, NCERT Practice Quiz MCQs, Class 10 Maths NCERT Solutions, School Learners',
   hi: {
     title: 'NCERT समाधान कक्षा 6 से 10 | सभी विषय 2026-27',
     description:
-      'CBSE कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।'
+      'CBSE कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।',
+    focusKeyword: 'NCERT समाधान कक्षा 6 से 10'
   },
   changefreq: 'daily',
   priority: '1.0'
@@ -119,10 +122,12 @@ const resourceMeta = [
     title: 'NCERT Solutions for Class 6 to 10 | Subject Wise 2026-27',
     description:
       'Browse free NCERT Solutions for Classes 6, 7, 8, 9 & 10 across Maths, Science, Social Science, English & Hindi in English and Hindi Medium.',
+    focusKeyword: 'NCERT Solutions Class 6 to 10',
     keywords: 'NCERT Solutions Class 6 to 10, CBSE Textbook Solutions, Step by Step NCERT Q&A',
     hi: {
       title: 'NCERT समाधान कक्षा 6 से 10 | विषय-वार 2026-27',
-      description: 'कक्षा 6 से 10 के गणित, विज्ञान, सामाजिक विज्ञान, अंग्रेज़ी और हिंदी के स्टेप-बाय-स्टेप NCERT समाधान।'
+      description: 'कक्षा 6 से 10 के गणित, विज्ञान, सामाजिक विज्ञान, अंग्रेज़ी और हिंदी के स्टेप-बाय-स्टेप NCERT समाधान।',
+      focusKeyword: 'NCERT समाधान कक्षा 6 से 10'
     }
   },
   {
@@ -130,10 +135,12 @@ const resourceMeta = [
     title: 'CBSE Revision Notes & Summary (Class 6 to 10) 2026-27',
     description:
       'Illustrated chapter revision notes, English & Hindi chapter summaries, definitions, and key CBSE formulas for Class 6 to 10 exam prep.',
+    focusKeyword: 'CBSE Revision Notes Class 6 to 10',
     keywords: 'CBSE Revision Notes Class 6 to 10, Chapter Summary Class 6 to 10, Formula Sheets',
     hi: {
       title: 'CBSE रिवीजन नोट्स व पाठ सारांश (कक्षा 6–10) 2026-27',
-      description: 'कक्षा 6 से 10 परीक्षा की तेज़ तैयारी के लिए चित्र सहित अध्याय नोट्स, सारांश और मुख्य सूत्र।'
+      description: 'कक्षा 6 से 10 परीक्षा की तेज़ तैयारी के लिए चित्र सहित अध्याय नोट्स, सारांश और मुख्य सूत्र।',
+      focusKeyword: 'CBSE रिवीजन नोट्स कक्षा 6 से 10'
     }
   },
   {
@@ -141,10 +148,12 @@ const resourceMeta = [
     title: 'NCERT Practice MCQs & Chapter Quizzes (Class 6 to 10)',
     description:
       'Practice CBSE-pattern NCERT chapter MCQs with instant scoring and detailed explanations for Classes 6, 7, 8, 9, and 10.',
+    focusKeyword: 'NCERT MCQ Quiz Class 6 to 10',
     keywords: 'NCERT MCQ Quiz Class 6 to 10, CBSE Objective Questions, Chapter Practice Test',
     hi: {
       title: 'NCERT अभ्यास MCQ क्विज़ (कक्षा 6 से 10) 2026-27',
-      description: 'कक्षा 6 से 10 के सभी अध्यायों के CBSE पैटर्न MCQ प्रश्न और तुरंत व्याख्या देखें।'
+      description: 'कक्षा 6 से 10 के सभी अध्यायों के CBSE पैटर्न MCQ प्रश्न और तुरंत व्याख्या देखें।',
+      focusKeyword: 'NCERT MCQ क्विज़ कक्षा 6 से 10'
     }
   },
   {
@@ -152,10 +161,12 @@ const resourceMeta = [
     title: 'Printable NCERT Solutions PDF (Class 6 to 10) | Free',
     description:
       'Save or print clean step-by-step NCERT Solutions, chapter summaries, and revision notes as PDF for Classes 6 to 10.',
+    focusKeyword: 'NCERT Solutions PDF Class 6 to 10',
     keywords: 'NCERT Solutions PDF Class 6 to 10, Printable CBSE Study Sheets',
     hi: {
       title: 'प्रिंटेबल NCERT समाधान PDF (कक्षा 6 से 10) | निःशुल्क',
-      description: 'कक्षा 6 से 10 के NCERT प्रश्न-उत्तर और नोट्स को ऑफलाइन पढ़ाई के लिए साफ़ PDF के रूप में सेव करें।'
+      description: 'कक्षा 6 से 10 के NCERT प्रश्न-उत्तर और नोट्स को ऑफलाइन पढ़ाई के लिए साफ़ PDF के रूप में सेव करें।',
+      focusKeyword: 'NCERT समाधान PDF कक्षा 6 से 10'
     }
   }
 ];
@@ -164,12 +175,28 @@ for (const res of resourceMeta) {
   addRoute(`/resource/${res.id}`, {
     title: res.title,
     description: res.description,
+    focusKeyword: res.focusKeyword,
     keywords: res.keywords,
     hi: res.hi,
     changefreq: 'weekly',
     priority: '0.8'
   });
 }
+
+addRoute('/sitemap', {
+  title: 'HTML Sitemap — All NCERT Class 6 to 10 Pages | School Learners',
+  description:
+    'Complete directory of all Class 6, 7, 8, 9 & 10 NCERT Solutions, chapter revision notes, English/Hindi summaries, and practice MCQ quizzes.',
+  focusKeyword: 'NCERT Solutions Class 6 to 10 Sitemap',
+  keywords: 'School Learners Sitemap, NCERT Class 6 to 10 Chapter Index',
+  hi: {
+    title: 'साइटमैप — कक्षा 6 से 10 सभी NCERT अध्याय | School Learners',
+    description: 'कक्षा 6 से 10 के सभी विषयों और अध्यायों के NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ की पूरी सूची।',
+    focusKeyword: 'NCERT समाधान साइटमैप'
+  },
+  changefreq: 'weekly',
+  priority: '0.8'
+});
 
 const staticPages = [
   {
@@ -208,7 +235,11 @@ for (const pg of staticPages) {
   addRoute(pg.path, {
     title: pg.title,
     description: pg.description,
-    hi: pg.hi,
+    focusKeyword: `${pg.path.slice(1).replace(/-/g, ' ')} school learners`,
+    hi: {
+      ...pg.hi,
+      focusKeyword: `${pg.path.slice(1).replace(/-/g, ' ')} school learners`
+    },
     changefreq: 'monthly',
     priority: '0.6'
   });
@@ -222,10 +253,12 @@ for (const cls of CLASSES) {
   addRoute(`/class/${cls.id}`, {
     title: `NCERT Solutions for ${cls.name} | All Subjects 2026-27`,
     description: `NCERT Solutions for ${cls.name} (${subjListEn}) offer clear, step-by-step textbook answers, revision notes, summaries & MCQs for 2026-27 exams.`,
+    focusKeyword: `NCERT Solutions for ${cls.name}`,
     keywords: `NCERT Solutions for ${cls.name}, NCERT Solutions ${cls.name}, ${cls.name} All Subjects NCERT, ${cls.name} CBSE Notes`,
     hi: {
       title: `NCERT समाधान ${hiCls.name} | सभी विषय 2026-27`,
-      description: `${hiCls.name} (${subjListHi}) के लिए स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी माध्यम में।`
+      description: `${hiCls.name} (${subjListHi}) के लिए स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी माध्यम में।`,
+      focusKeyword: `NCERT समाधान ${hiCls.name}`
     },
     changefreq: 'weekly',
     priority: '0.9'
@@ -266,6 +299,7 @@ for (const cls of CLASSES) {
       description: isSumm
         ? `NCERT Solutions for ${cls.name} ${subj.name}${bookShort ? ` (${bookShort})` : ''} offer clear answers to all ${subj.chapters.length} chapters, summaries & MCQs for 2026-27.`
         : `NCERT Solutions for ${cls.name} ${subj.name}${bookShort ? ` (${bookShort})` : ''} offer step-by-step answers to all ${subj.chapters.length} chapters, notes & MCQs for 2026-27.`,
+      focusKeyword: `NCERT Solutions for ${cls.name} ${subj.name}`,
       keywords: isSumm
         ? `NCERT Solutions for ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, ${cls.name} ${subj.name} Summary, ${bookShort || subj.book}`
         : `NCERT Solutions for ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, ${bookShort || subj.book}, ${cls.name} ${subj.name} Notes`,
@@ -274,7 +308,8 @@ for (const cls of CLASSES) {
         title: hiSubjTitle,
         description: isSumm
           ? `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} पाठों के NCERT प्रश्न-उत्तर, सारांश और क्विज़ हिंदी माध्यम में।`
-          : `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`
+          : `${hiCls.name} ${hiSubj.name} (${hiSubj.book}) के सभी ${subj.chapters.length} अध्यायों के NCERT प्रश्न-उत्तर, नोट्स और क्विज़ हिंदी माध्यम में।`,
+        focusKeyword: `NCERT समाधान ${hiCls.name} ${hiSubj.name}`
       },
       changefreq: 'weekly',
       priority: '0.85'
@@ -310,11 +345,13 @@ for (const cls of CLASSES) {
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}`, {
         title: solTitle,
         description: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number} (${cleanCh}) with ${qCount} solved Q&As${isSumm ? ', summary' : ch.notes ? ', notes' : ''}${quizCount ? ' & MCQs' : ''}: ${ch.summary}`,
+        focusKeyword: `${cls.name} ${subj.name} Ch ${ch.number} NCERT Solutions`,
         keywords: `NCERT Solutions for ${cls.name} ${subj.name} Chapter ${ch.number}, ${cls.name} ${subj.name} Ch ${ch.number} NCERT Solutions, ${cleanCh} Question Answers`,
         ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
         hi: {
           title: hiSolTitle,
-          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के ${qCount} हल किए गए NCERT प्रश्न-उत्तर: ${hiChSummary}`
+          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के ${qCount} हल किए गए NCERT प्रश्न-उत्तर: ${hiChSummary}`,
+          focusKeyword: `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} NCERT समाधान`
         },
         changefreq: 'weekly',
         priority: '0.8'
@@ -339,6 +376,7 @@ for (const cls of CLASSES) {
         description: isSumm
           ? `${cls.name} ${subj.name} Chapter ${ch.number} (${cleanCh}) Summary with key themes, author & character facts: ${ch.summary}`
           : `${cls.name} ${subj.name} Chapter ${ch.number} (${cleanCh}) Revision Notes, key definitions & formulas: ${ch.summary}`,
+        focusKeyword: `${cls.name} ${subj.name} Ch ${ch.number} ${tabWord}`,
         keywords: isSumm
           ? `${cleanCh} Class ${cls.id} Summary, ${cls.name} ${subj.name} Chapter ${ch.number} Summary, ${bookShort || subj.book} Summary`
           : `${cleanCh} Class ${cls.id} Notes, ${cls.name} ${subj.name} Chapter ${ch.number} Notes, CBSE Revision Notes`,
@@ -347,7 +385,8 @@ for (const cls of CLASSES) {
           title: hiNotesTitle,
           description: isSumm
             ? `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) का संपूर्ण सारांश, मुख्य बिंदु और लेखक परिचय।`
-            : `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के चित्र सहित रिवीजन नोट्स, मुख्य बिंदु और सारांश।`
+            : `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के चित्र सहित रिवीजन नोट्स, मुख्य बिंदु और सारांश।`,
+          focusKeyword: `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}`
         },
         changefreq: 'weekly',
         priority: ch.notes ? '0.85' : '0.6'
@@ -368,11 +407,13 @@ for (const cls of CLASSES) {
       addRoute(`/class/${cls.id}/${subj.id}/${ch.id}/quiz`, {
         title: quizTitle,
         description: `Practice ${quizCount > 0 ? `${quizCount} ` : ''}CBSE-pattern MCQs with instant answers and explanations for ${cls.name} ${subj.name} Chapter ${ch.number}: ${cleanCh}.`,
+        focusKeyword: `${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz`,
         keywords: `${cleanCh} MCQ Quiz, ${cls.name} ${subj.name} Chapter ${ch.number} Quiz, NCERT Objective Questions ${cleanCh}`,
         ...(firstImage ? { ogImage: `${SITE_URL}${firstImage}` } : {}),
         hi: {
           title: hiQuizTitle,
-          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के ${quizCount > 0 ? `${quizCount} ` : ''}महत्वपूर्ण MCQ प्रश्नों का अभ्यास और तुरंत उत्तर देखें।`
+          description: `${hiCls.name} ${hiSubj.name} अध्याय ${ch.number} (${hiChClean}) के ${quizCount > 0 ? `${quizCount} ` : ''}महत्वपूर्ण MCQ प्रश्नों का अभ्यास और तुरंत उत्तर देखें।`,
+          focusKeyword: `${hiCls.name} ${hiSubj.name} पाठ ${ch.number} MCQ क्विज़`
         },
         noindex: quizCount === 0,
         changefreq: 'weekly',

@@ -392,12 +392,30 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           </ul>
         </section>
         <section>
+          <h2>Browse All Classes &amp; Subjects</h2>
+          ${catalog.classes
+            .map(
+              (c) => `
+              <div>
+                <h3><a href="/class/${escapeHtml(c.id)}">${escapeHtml(c.name)} NCERT Solutions</a></h3>
+                <ul>${c.subjects
+                  .map(
+                    (s) =>
+                      `<li><a href="/class/${escapeHtml(c.id)}/${escapeHtml(s.id)}">NCERT Solutions for ${escapeHtml(c.name)} ${escapeHtml(s.name)}</a></li>`
+                  )
+                  .join('')}</ul>
+              </div>`
+            )
+            .join('')}
+          <p><a href="/sitemap">View Complete HTML Sitemap (All Chapters)</a></p>
+        </section>
+        <section>
           <h2>Popular NCERT Chapters</h2>
           <ul>
             ${(catalog.featured || [])
               .map(
                 (f) =>
-                  `<li><a href="/class/${escapeHtml(f.cls.id)}/${escapeHtml(f.subj.id)}/${escapeHtml(f.ch.id)}">${escapeHtml(f.cls.name)} ${escapeHtml(f.subj.name)} Ch ${f.ch.number}: ${escapeHtml(f.ch.title)}</a> — <a href="/class/${escapeHtml(f.cls.id)}/${escapeHtml(f.subj.id)}/${escapeHtml(f.ch.id)}/notes">Notes</a></li>`
+                  `<li><a href="/class/${escapeHtml(f.cls.id)}/${escapeHtml(f.subj.id)}/${escapeHtml(f.ch.id)}">${escapeHtml(f.cls.name)} ${escapeHtml(f.subj.name)} Ch ${f.ch.number}: ${escapeHtml(f.ch.title)}</a> — <a href="/class/${escapeHtml(f.cls.id)}/${escapeHtml(f.subj.id)}/${escapeHtml(f.ch.id)}/${chapterNotesSlug(f.subj)}">${isSummarySubject(f.subj) ? 'Summary' : 'Notes'}</a></li>`
               )
               .join('')}
           </ul>
@@ -439,6 +457,64 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           extraNodes: [classItemList, makeFaqNode(`${SITE_URL}/`, homeFaqs)]
         })
       ]
+    };
+  }
+
+  // HTML Sitemap
+  if (cleanPath === '/sitemap') {
+    const html = `
+      <div class="container">
+        <nav class="breadcrumb"><a href="/">${homeLabel}</a> / <span>HTML Sitemap</span></nav>
+        <h1>School Learners HTML Sitemap — All Class 6 to 10 NCERT Pages</h1>
+        <p>Complete crawlable directory of all NCERT Solutions, Revision Notes, English &amp; Hindi Chapter Summaries, and Practice MCQs.</p>
+        ${catalog.classes
+          .map(
+            (c) => `
+            <section class="note-box">
+              <h2><a href="/class/${escapeHtml(c.id)}">${escapeHtml(c.name)} NCERT Solutions</a></h2>
+              ${c.subjects
+                .map(
+                  (s) => `
+                  <div>
+                    <h3><a href="/class/${escapeHtml(c.id)}/${escapeHtml(s.id)}">NCERT Solutions for ${escapeHtml(c.name)} ${escapeHtml(s.name)} (${escapeHtml(s.book)})</a></h3>
+                    <ul>
+                      ${s.chapters
+                        .map(
+                          (ch) =>
+                            `<li><a href="/class/${escapeHtml(c.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}">Ch ${ch.number}: ${escapeHtml(ch.title)}</a> • <a href="/class/${escapeHtml(c.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}/${chapterNotesSlug(s)}">${isSummarySubject(s) ? 'Summary' : 'Notes'}</a>${ch.quizCount > 0 ? ` • <a href="/class/${escapeHtml(c.id)}/${escapeHtml(s.id)}/${escapeHtml(ch.id)}/quiz">Quiz</a>` : ''}</li>`
+                        )
+                        .join('')}
+                    </ul>
+                  </div>`
+                )
+                .join('')}
+            </section>`
+          )
+          .join('')}
+      </div>
+    `;
+    return {
+      status: 200,
+      html,
+      schemas: [
+        buildGraph({
+          path: '/sitemap',
+          type: 'CollectionPage',
+          name: 'HTML Sitemap — All NCERT Class 6 to 10 Pages | School Learners',
+          description: 'Complete directory of all Class 6 to 10 NCERT Solutions, summaries, notes, and quizzes.',
+          inLanguage: langCode,
+          crumbs: [{ name: homeLabel, path: '/' }, { name: 'HTML Sitemap', path: '/sitemap' }]
+        })
+      ]
+    };
+  }
+
+  // Admin SEO Dashboard (noindex)
+  if (cleanPath === '/admin/seo') {
+    return {
+      status: 200,
+      html: `<div class="container"><div class="loading-state"><p>Loading Admin SEO &amp; SERP Inspector...</p></div></div>`,
+      schemas: []
     };
   }
 

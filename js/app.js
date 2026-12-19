@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=36';
+} from './data/loader.js?v=37';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -33,7 +33,8 @@ const STORAGE_KEYS = {
   theme: 'sl_theme_v1',
   medium: 'sl_medium_v1',
   completed: 'sl_completed_chapters_v1',
-  bookmarks: 'sl_bookmarked_questions_v1'
+  bookmarks: 'sl_bookmarked_questions_v1',
+  adminSeo: 'sl_admin_seo_v1'
 };
 
 function getResourceTopics() {
@@ -96,7 +97,15 @@ const state = {
   openPoints: new Set(),
   autoOpenedChapters: new Set(),
   searchFilterClass: 'all',
-  quizAnswers: {}
+  quizAnswers: {},
+  adminSeoEnabled: Boolean(loadJSON(STORAGE_KEYS.adminSeo, false)),
+  seoRoutesCache: null,
+  currentSeo: null,
+  adminFilterQuery: '',
+  adminFilterClass: 'all',
+  adminFilterType: 'all',
+  adminFilterMedium: 'en',
+  adminBarExpanded: false
 };
 
 function tx(en, hi) {
@@ -228,6 +237,8 @@ function updateStaticChromeLanguage() {
             <li><a href="/about">हमारे बारे में (About Us)</a></li>
             <li><a href="/contact">संपर्क करें (Contact Us)</a></li>
             <li><a href="/privacy-policy">गोपनीयता नीति (Privacy Policy)</a></li>
+            <li><a href="/sitemap">HTML साइटमैप (सभी अध्याय)</a></li>
+            <li><a href="/admin/seo">SEO Admin</a></li>
           </ul>
         </div>
       `
@@ -262,6 +273,8 @@ function updateStaticChromeLanguage() {
             <li><a href="/about">About Us</a></li>
             <li><a href="/contact">Contact Us</a></li>
             <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/sitemap">HTML Sitemap</a></li>
+            <li><a href="/admin/seo">SEO Admin</a></li>
           </ul>
         </div>
       `;
@@ -421,7 +434,104 @@ function buildSubjectFaqs(cls, subj, totalQuestions, totalQuizzes) {
   ];
 }
 
-function updatePageSeo({ title, description, keywords, canonicalPath = '/', breadcrumbs = [], extraNodes = [] }) {
+function computeSeoAudit({ title = '', description = '', focusKeyword = '', pathStr = '/', ogImage = '' }) {
+  const fk = String(focusKeyword || '').trim().toLowerCase();
+  const t = String(title || '');
+  const d = String(description || '');
+  const tLow = t.toLowerCase();
+  const dLow = d.toLowerCase();
+  const fkTokens = fk.split(/\s+/).filter((w) => w.length > 1);
+  const inTitle = fk ? tLow.includes(fk) || (fkTokens.length > 0 && fkTokens.every((w) => tLow.includes(w))) : false;
+  const inDesc = fk ? dLow.includes(fk) || (fkTokens.length > 0 && fkTokens.filter((w) => dLow.includes(w)).length >= Math.ceil(fkTokens.length * 0.7)) : false;
+  const titleOk = t.length > 0 && t.length <= 64;
+  const descOk = d.length >= 50 && d.length <= 158;
+  const hasOg = Boolean(ogImage);
+  const checks = [
+    { label: 'Focus Keyword Set', ok: Boolean(fk) },
+    { label: 'Keyword in Title', ok: inTitle },
+    { label: 'Keyword in Description', ok: inDesc },
+    { label: `Title Length (${t.length}/64)`, ok: titleOk },
+    { label: `Description (${d.length}/158)`, ok: descOk },
+    { label: 'OG Image', ok: hasOg }
+  ];
+  const passed = checks.filter((c) => c.ok).length;
+  const score = Math.round((passed / checks.length) * 100);
+  return { score, checks, pathStr };
+}
+
+function renderAdminSeoLiveBar() {
+  const existing = document.getElementById('adminSeoBar');
+  const route = parseRoute();
+  if (!state.adminSeoEnabled || route.view === 'admin-seo' || !state.currentSeo) {
+    if (existing) existing.remove();
+    return;
+  }
+
+  const seo = state.currentSeo;
+  const audit = computeSeoAudit(seo);
+  const html = `
+    <div class="container">
+      <div class="admin-seo-live-inner">
+        <div class="admin-seo-live-meta">
+          <span class="seo-score-pill ${audit.score < 80 ? 'warn' : ''}">SEO ${audit.score}/100</span>
+          <span><strong>Focus Keyword:</strong> <code>${escapeHtml(seo.focusKeyword || '—')}</code></span>
+          <span><strong>Title:</strong> ${seo.title.length}/64</span>
+          <span><strong>Desc:</strong> ${seo.description.length}/158</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="btn" id="toggleAdminBarDetailsBtn" style="padding:4px 10px; font-size:0.78rem;">
+            ${state.adminBarExpanded ? 'Hide SERP Details' : 'Inspect SERP & Meta'}
+          </button>
+          <a href="/admin/seo" class="btn btn-primary" style="padding:4px 10px; font-size:0.78rem;">All 770+ Pages SEO</a>
+          <button type="button" class="btn" id="disableAdminBarBtn" style="padding:4px 10px; font-size:0.78rem;" title="Turn off Live SEO Bar">✕</button>
+        </div>
+      </div>
+      ${
+        state.adminBarExpanded
+          ? `<div class="admin-seo-live-details">
+              <div class="serp-preview-card">
+                <div class="serp-preview-site">School Learners • ${escapeHtml(seo.canonicalUrl)}</div>
+                <div class="serp-preview-title">${escapeHtml(seo.title)}</div>
+                <p class="serp-preview-desc">${escapeHtml(seo.description)}</p>
+              </div>
+              <div style="font-size:0.8rem; color:#cbd5e1;">
+                <div><strong>Title Tag:</strong> ${escapeHtml(seo.title)}</div>
+                <div><strong>Meta Description:</strong> ${escapeHtml(seo.description)}</div>
+                <div><strong>Focus Keyword:</strong> ${escapeHtml(seo.focusKeyword || '—')}</div>
+                <div><strong>Keywords:</strong> ${escapeHtml(seo.keywords || '—')}</div>
+              </div>
+              <div class="seo-checklist-pills">
+                ${audit.checks.map((c) => `<span class="seo-check-pill ${c.ok ? '' : 'fail'}">${c.ok ? '✓' : '!'} ${escapeHtml(c.label)}</span>`).join('')}
+              </div>
+            </div>`
+          : ''
+      }
+    </div>
+  `;
+
+  let bar = existing;
+  if (!bar) {
+    bar = document.createElement('aside');
+    bar.id = 'adminSeoBar';
+    bar.className = 'admin-seo-live-bar';
+    const main = document.getElementById('app');
+    if (main?.parentNode) main.parentNode.insertBefore(bar, main);
+    else document.body.prepend(bar);
+  }
+  bar.innerHTML = html;
+
+  document.getElementById('toggleAdminBarDetailsBtn')?.addEventListener('click', () => {
+    state.adminBarExpanded = !state.adminBarExpanded;
+    renderAdminSeoLiveBar();
+  });
+  document.getElementById('disableAdminBarBtn')?.addEventListener('click', () => {
+    state.adminSeoEnabled = false;
+    saveJSON(STORAGE_KEYS.adminSeo, false);
+    renderAdminSeoLiveBar();
+  });
+}
+
+function updatePageSeo({ title, description, focusKeyword = '', keywords, canonicalPath = '/', breadcrumbs = [], extraNodes = [], noindex = false }) {
   const safeDesc = description ? trimSeoText(description, 158) : '';
   if (title) document.title = title;
   if (safeDesc) {
@@ -436,9 +546,33 @@ function updatePageSeo({ title, description, keywords, canonicalPath = '/', brea
     setMetaTag('meta[property="og:title"]', 'content', title);
     setMetaTag('meta[name="twitter:title"]', 'content', title);
   }
+  setMetaTag(
+    'meta[name="robots"]',
+    'content',
+    noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  );
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath === '/' ? '/' : canonicalPath}`;
   setMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
   setMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
+
+  const cachedMeta = state.seoRoutesCache?.[canonicalPath];
+  const resolvedFk =
+    focusKeyword ||
+    (state.medium === 'hi' ? cachedMeta?.hi?.focusKeyword : cachedMeta?.focusKeyword) ||
+    cachedMeta?.focusKeyword ||
+    '';
+
+  state.currentSeo = {
+    pathStr: canonicalPath,
+    canonicalUrl,
+    title: title || document.title,
+    description: safeDesc,
+    focusKeyword: resolvedFk,
+    keywords: keywords || document.querySelector('meta[name="keywords"]')?.getAttribute('content') || '',
+    ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content') || `${SITE_ORIGIN}/images/og-banner.jpg`,
+    noindex
+  };
+  renderAdminSeoLiveBar();
 
   if (breadcrumbs.length || extraNodes.length) {
     let ldEl = document.getElementById('dynamicJsonLd');
@@ -502,6 +636,8 @@ function parseRoute() {
   if (hashParts[0] === 'about') return { view: 'about' };
   if (hashParts[0] === 'contact') return { view: 'contact' };
   if (hashParts[0] === 'privacy-policy') return { view: 'privacy' };
+  if (hashParts[0] === 'sitemap') return { view: 'sitemap' };
+  if (hashParts[0] === 'admin' && hashParts[1] === 'seo') return { view: 'admin-seo' };
   if (hashParts[0] === 'resource' || hashParts[0] === 'class') {
     if (hashParts[0] === 'resource' && hashParts[1]) {
       return { view: 'resource', topicId: hashParts[1] };
@@ -516,6 +652,8 @@ function parseRoute() {
   if (pathname === '/about') return { view: 'about' };
   if (pathname === '/contact') return { view: 'contact' };
   if (pathname === '/privacy-policy') return { view: 'privacy' };
+  if (pathname === '/sitemap') return { view: 'sitemap' };
+  if (pathname === '/admin/seo') return { view: 'admin-seo' };
 
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'resource' && parts[1]) {
@@ -619,6 +757,34 @@ function render() {
     return;
   }
 
+  if (route.view === 'admin-seo') {
+    updatePageSeo({
+      title: 'SEO Admin & SERP Inspector — School Learners',
+      description: 'Internal SEO Inspector showing live Google SERP Title, Meta Description, and Focus Keyword for all School Learners pages.',
+      focusKeyword: 'SEO Admin Inspector',
+      canonicalPath: '/admin/seo',
+      noindex: true,
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: 'SEO Admin', path: '/admin/seo' }
+      ]
+    });
+    if (!state.seoRoutesCache) {
+      renderLoadingCard(app, 'Loading all SEO routes & SERP metadata...');
+      fetch('/api/seo-routes', { cache: 'no-cache' })
+        .then((r) => r.json())
+        .then((data) => {
+          state.seoRoutesCache = data.routes || {};
+          if (parseRoute().view === 'admin-seo') render();
+        })
+        .catch(() => renderRetryCard(app, 'Unable to load SEO routes. Tap Retry.', 'SEO डेटा लोड नहीं हो सका। पुनः प्रयास करें।'));
+      return;
+    }
+    app.innerHTML = renderAdminSeoView(state.seoRoutesCache);
+    attachAdminSeoEvents(state.seoRoutesCache);
+    return;
+  }
+
   if (route.view === 'chapter') {
     const cached = getCachedChapter(route.classId, route.subjectId, route.chapterId, state.medium);
     if (!cached) {
@@ -716,9 +882,23 @@ function render() {
         ? tx(`Practice ${quizCount > 0 ? `${quizCount} ` : ''}CBSE-pattern MCQs with instant answers for ${cls.name} ${subj.name} Chapter ${ch.number}: ${ch.title}.`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के ${quizCount > 0 ? `${quizCount} ` : ''}अभ्यास MCQ और उत्तर।`)
         : tx(`${cls.name} ${subj.name} Chapter ${ch.number} (${ch.title}) NCERT Solutions with ${qCount} solved Q&As: ${ch.summary}`, `${cls.name} ${subj.name} अध्याय ${ch.number} (${ch.title}) के ${qCount} हल NCERT प्रश्न-उत्तर।`);
 
+    const seoFocusKeyword =
+      state.activeTab === 'notes'
+        ? state.medium === 'hi'
+          ? `${cls.name} ${subj.name} पाठ ${ch.number} ${isSumm ? 'सारांश' : 'नोट्स'}`
+          : `${cls.name} ${subj.name} Ch ${ch.number} ${tabWord}`
+        : state.activeTab === 'quiz'
+        ? state.medium === 'hi'
+          ? `${cls.name} ${subj.name} पाठ ${ch.number} MCQ क्विज़`
+          : `${cls.name} ${subj.name} Ch ${ch.number} MCQ Quiz`
+        : state.medium === 'hi'
+        ? `${cls.name} ${subj.name} पाठ ${ch.number} NCERT समाधान`
+        : `${cls.name} ${subj.name} Ch ${ch.number} NCERT Solutions`;
+
     updatePageSeo({
       title: seoTitle,
       description: seoDesc,
+      focusKeyword: seoFocusKeyword,
       keywords: seoKeywords,
       canonicalPath: seoCanonical,
       breadcrumbs: crumbs,
@@ -747,6 +927,24 @@ function render() {
     return;
   }
 
+  if (route.view === 'sitemap') {
+    updatePageSeo({
+      title: tx('HTML Sitemap — All NCERT Class 6 to 10 Pages | School Learners', 'साइटमैप — कक्षा 6 से 10 सभी NCERT अध्याय | School Learners'),
+      description: tx(
+        'Complete directory of all Class 6, 7, 8, 9 & 10 NCERT Solutions, chapter revision notes, English/Hindi summaries, and practice MCQ quizzes.',
+        'कक्षा 6 से 10 के सभी विषयों और अध्यायों के NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ की पूरी सूची।'
+      ),
+      focusKeyword: tx('NCERT Solutions Class 6 to 10 Sitemap', 'NCERT समाधान साइटमैप'),
+      canonicalPath: '/sitemap',
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: tx('HTML Sitemap', 'HTML साइटमैप'), path: '/sitemap' }
+      ]
+    });
+    app.innerHTML = renderHtmlSitemapView();
+    return;
+  }
+
   if (route.view === 'home') {
     updatePageSeo({
       title: tx(
@@ -757,6 +955,7 @@ function render() {
         'NCERT Solutions for Class 6, 7, 8, 9 & 10 offer clear, step-by-step textbook answers, revision notes, summaries & MCQs in English and Hindi Medium.',
         'CBSE कक्षा 6, 7, 8, 9 और 10 के सभी विषयों के स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी व अंग्रेज़ी माध्यम में।'
       ),
+      focusKeyword: tx('NCERT Solutions for Class 6 to 10', 'NCERT समाधान कक्षा 6 से 10'),
       canonicalPath: '/',
       breadcrumbs: [{ name: tx('Home', 'होम'), path: '/' }]
     });
@@ -774,9 +973,16 @@ function render() {
       quiz: tx('NCERT Practice MCQs & Chapter Quizzes (Class 6 to 10)', 'NCERT अभ्यास MCQ क्विज़ (कक्षा 6 से 10) 2026-27'),
       print: tx('Printable NCERT Solutions PDF (Class 6 to 10) | Free', 'प्रिंटेबल NCERT समाधान PDF (कक्षा 6 से 10) | निःशुल्क')
     };
+    const resKeywords = {
+      solutions: tx('NCERT Solutions Class 6 to 10', 'NCERT समाधान कक्षा 6 से 10'),
+      notes: tx('CBSE Revision Notes Class 6 to 10', 'CBSE रिवीजन नोट्स कक्षा 6 से 10'),
+      quiz: tx('NCERT MCQ Quiz Class 6 to 10', 'NCERT MCQ क्विज़ कक्षा 6 से 10'),
+      print: tx('NCERT Solutions PDF Class 6 to 10', 'NCERT समाधान PDF कक्षा 6 से 10')
+    };
     updatePageSeo({
       title: resTitles[topic.id] || `${topic.title} (Class 6 to 10)`,
       description: topic.subtitle,
+      focusKeyword: resKeywords[topic.id] || topic.title,
       canonicalPath: `/resource/${topic.id}`,
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
@@ -797,6 +1003,7 @@ function render() {
         `NCERT Solutions for ${cls.name} offer clear, step-by-step textbook answers, revision notes, summaries & MCQs for 2026-27 exams.`,
         `${cls.name} के लिए स्टेप-बाय-स्टेप NCERT समाधान, नोट्स, सारांश और MCQ क्विज़ हिंदी माध्यम में।`
       ),
+      focusKeyword: tx(`NCERT Solutions for ${cls.name}`, `NCERT समाधान ${cls.name}`),
       canonicalPath: `/class/${cls.id}`,
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
@@ -854,6 +1061,7 @@ function render() {
     updatePageSeo({
       title: subjTitle,
       description: subjDesc,
+      focusKeyword: tx(`NCERT Solutions for ${cls.name} ${subj.name}`, `NCERT समाधान ${cls.name} ${subj.name}`),
       keywords: `NCERT Solutions ${cls.name} ${subj.name}, ${cls.name} ${subj.name} NCERT Solutions, NCERT Solution ${cls.name} ${subj.name}, ${bookShort || subj.book}`,
       canonicalPath: subjPath,
       breadcrumbs: [
@@ -1160,6 +1368,324 @@ function renderPrivacyPolicyView() {
       </article>
     </div>
   `;
+}
+
+function renderHtmlSitemapView() {
+  const classes = getCatalogClasses();
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <span class="crumb-current">${tx('HTML Sitemap', 'HTML साइटमैप')}</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">${tx('Complete Crawl Directory • Classes 6–10', 'संपूर्ण अध्याय सूची • कक्षा 6–10')}</span>
+          <h1>${tx('School Learners HTML Sitemap', 'School Learners HTML साइटमैप')}</h1>
+          <p>${tx('Direct links to every Class, Subject, Chapter Solution, Note, Summary, and Practice Quiz.', 'हर कक्षा, विषय, अध्याय समाधान, नोट्स, सारांश और क्विज़ के सीधे लिंक।')}</p>
+        </div>
+        <a href="/" class="btn">${tx('← Back to Home', '← होम पर वापस जाएं')}</a>
+      </section>
+
+      ${classes
+        .map(
+          (cls) => `
+          <section class="info-page-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <h2 style="margin:0;"><a href="/class/${cls.id}">${escapeHtml(cls.name)} NCERT Solutions</a></h2>
+              <span class="pill-tag">${cls.subjects.length} ${tx('Subjects', 'विषय')}</span>
+            </div>
+            <div class="sitemap-subject-grid">
+              ${cls.subjects
+                .map((rawSubj) => {
+                  const subj = localizeSubject(cls.id, rawSubj, state.medium);
+                  const isSumm = isSummarySubject(subj);
+                  const notesSlug = chapterNotesSlug(subj);
+                  return `
+                    <div class="info-box">
+                      <h3><a href="/class/${cls.id}/${subj.id}">${subj.icon} ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</a></h3>
+                      <p style="font-size:0.82rem; margin:0 0 8px;">${escapeHtml(subj.book)}</p>
+                      <ul class="policy-list">
+                        ${subj.chapters
+                          .map(
+                            (ch) => `
+                            <li>
+                              <a href="/class/${cls.id}/${subj.id}/${ch.id}">Ch ${ch.number}: ${escapeHtml(ch.title)}</a>
+                              (<a href="/class/${cls.id}/${subj.id}/${ch.id}/${notesSlug}">${isSumm ? tx('Summary', 'सारांश') : tx('Notes', 'नोट्स')}</a>${(ch.quizCount ?? 0) > 0 ? ` • <a href="/class/${cls.id}/${subj.id}/${ch.id}/quiz">${tx('Quiz', 'क्विज़')}</a>` : ''})
+                            </li>`
+                          )
+                          .join('')}
+                      </ul>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </section>`
+        )
+        .join('')}
+    </div>
+  `;
+}
+
+function classifySeoRoute(routePath) {
+  if (routePath === '/' || routePath === '/sitemap') return 'core';
+  if (routePath.startsWith('/resource/')) return 'resource';
+  if (routePath === '/about' || routePath === '/contact' || routePath === '/privacy-policy') return 'static';
+  const segs = routePath.split('/').filter(Boolean);
+  if (segs[0] === 'class') {
+    if (segs.length === 2) return 'class';
+    if (segs.length === 3) return 'subject';
+    if (segs.length === 4) return 'solutions';
+    if (segs[4] === 'summary') return 'summary';
+    if (segs[4] === 'notes') return 'notes';
+    if (segs[4] === 'quiz') return 'quiz';
+  }
+  return 'other';
+}
+
+function getFilteredAdminRoutes(routesMap) {
+  const q = state.adminFilterQuery.trim().toLowerCase();
+  const clsFilter = state.adminFilterClass;
+  const typeFilter = state.adminFilterType;
+  const med = state.adminFilterMedium;
+
+  return Object.entries(routesMap)
+    .map(([routePath, raw]) => {
+      const m = med === 'hi' && raw.hi ? { ...raw, ...raw.hi } : raw;
+      const rType = classifySeoRoute(routePath);
+      const clsMatch = routePath.match(/^\/class\/(\d+)/);
+      const classId = clsMatch ? clsMatch[1] : 'other';
+      const audit = computeSeoAudit({
+        title: m.title,
+        description: m.description,
+        focusKeyword: m.focusKeyword || raw.focusKeyword || '',
+        pathStr: routePath,
+        ogImage: raw.ogImage
+      });
+      return { routePath, raw, meta: m, rType, classId, audit };
+    })
+    .filter((item) => {
+      if (clsFilter !== 'all' && item.classId !== clsFilter) return false;
+      if (typeFilter !== 'all' && item.rType !== typeFilter) return false;
+      if (q) {
+        const hay = `${item.routePath} ${item.meta.title} ${item.meta.description} ${item.meta.focusKeyword || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+}
+
+function renderAdminSeoItemsHtml(items) {
+  if (!items.length) {
+    return `<div class="empty-state">No routes matched your filter.</div>`;
+  }
+  const visible = items.slice(0, 120);
+  return `
+    ${items.length > 120 ? `<p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 8px;">Showing first <strong>120</strong> of <strong>${items.length}</strong> matching pages. Refine search or filter to narrow down, or click Export CSV for all pages.</p>` : ''}
+    ${visible
+      .map(({ routePath, raw, meta, rType, audit }) => {
+        const fullUrl = `${SITE_ORIGIN}${routePath === '/' ? '/' : routePath}${state.adminFilterMedium === 'hi' && !raw.noindex ? '?medium=hi' : ''}`;
+        return `
+        <article class="admin-seo-item">
+          <div class="admin-seo-item-head">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <span class="seo-score-pill ${audit.score < 80 ? 'warn' : ''}">${audit.score}/100</span>
+              <span class="pill-tag primary">${escapeHtml(rType.toUpperCase())}</span>
+              <a href="${escapeHtml(routePath)}" class="admin-seo-path">${escapeHtml(routePath)}</a>
+              ${raw.noindex ? `<span class="pill-tag">noindex</span>` : ''}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn copy-seo-url-btn" data-copy-url="${escapeHtml(fullUrl)}" style="padding:5px 10px; font-size:0.78rem;">Copy URL</button>
+              <a href="${escapeHtml(routePath)}" class="btn" style="padding:5px 10px; font-size:0.78rem;">Open Page →</a>
+            </div>
+          </div>
+
+          <div class="serp-preview-card">
+            <div class="serp-preview-site">School Learners • ${escapeHtml(fullUrl)}</div>
+            <div class="serp-preview-title">${escapeHtml(meta.title)}</div>
+            <p class="serp-preview-desc">${escapeHtml(meta.description)}</p>
+          </div>
+
+          <div class="seo-fields-grid">
+            <div class="seo-field-box">
+              <div class="seo-field-label"><span>Focus Keyword</span><span>RankMath</span></div>
+              <div><code>${escapeHtml(meta.focusKeyword || '—')}</code></div>
+            </div>
+            <div class="seo-field-box">
+              <div class="seo-field-label"><span>SEO Title</span><span>${(meta.title || '').length}/64</span></div>
+              <div>${escapeHtml(meta.title)}</div>
+            </div>
+            <div class="seo-field-box">
+              <div class="seo-field-label"><span>Meta Description</span><span>${(meta.description || '').length}/158</span></div>
+              <div>${escapeHtml(meta.description)}</div>
+            </div>
+          </div>
+
+          <div class="seo-checklist-pills">
+            ${audit.checks.map((c) => `<span class="seo-check-pill ${c.ok ? '' : 'fail'}">${c.ok ? '✓' : '!'} ${escapeHtml(c.label)}</span>`).join('')}
+          </div>
+        </article>
+      `;
+      })
+      .join('')}
+  `;
+}
+
+function renderAdminSeoView(routesMap) {
+  const allEntries = Object.entries(routesMap);
+  const filtered = getFilteredAdminRoutes(routesMap);
+  const totalPages = allEntries.length;
+  const withFk = allEntries.filter(([, v]) => Boolean(v.focusKeyword)).length;
+  const titleOkCount = allEntries.filter(([, v]) => (v.title || '').length <= 64).length;
+  const descOkCount = allEntries.filter(([, v]) => (v.description || '').length <= 158).length;
+
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <span class="crumb-current">SEO Admin &amp; SERP Inspector</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">Admin Only (noindex) • RankMath-Style SEO Audit</span>
+          <h1>SEO Manager — Title, Meta Description &amp; Focus Keyword</h1>
+          <p>Har ek page aur chapter ka live Google SERP preview, Focus Keyword, SEO Title, aur Meta Description yahan se inspect aur copy karein.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn ${state.adminSeoEnabled ? 'btn-success' : 'btn-primary'}" id="toggleLiveInspectorBtn">
+            ${state.adminSeoEnabled ? '✓ Live Page SEO Bar: ON' : 'Enable Live SEO Bar on All Pages'}
+          </button>
+          <button type="button" class="btn" id="exportSeoCsvBtn">Export All SEO CSV</button>
+        </div>
+      </section>
+
+      <div class="admin-seo-stats-grid">
+        <div class="admin-seo-stat-card"><strong>${totalPages}</strong><span>Total SEO Pages</span></div>
+        <div class="admin-seo-stat-card"><strong>${withFk}/${totalPages}</strong><span>Focus Keywords Ready</span></div>
+        <div class="admin-seo-stat-card"><strong>${titleOkCount}/${totalPages}</strong><span>Titles &le; 64 chars</span></div>
+        <div class="admin-seo-stat-card"><strong>${descOkCount}/${totalPages}</strong><span>Descriptions &le; 158 chars</span></div>
+      </div>
+
+      <div class="admin-seo-toolbar">
+        <input type="search" id="adminSeoSearch" placeholder="Search URL, chapter, keyword, title..." value="${escapeHtml(state.adminFilterQuery)}" />
+        <select id="adminSeoClassFilter" aria-label="Filter by Class">
+          <option value="all"${state.adminFilterClass === 'all' ? ' selected' : ''}>All Classes</option>
+          <option value="6"${state.adminFilterClass === '6' ? ' selected' : ''}>Class 6</option>
+          <option value="7"${state.adminFilterClass === '7' ? ' selected' : ''}>Class 7</option>
+          <option value="8"${state.adminFilterClass === '8' ? ' selected' : ''}>Class 8</option>
+          <option value="9"${state.adminFilterClass === '9' ? ' selected' : ''}>Class 9</option>
+          <option value="10"${state.adminFilterClass === '10' ? ' selected' : ''}>Class 10</option>
+          <option value="other"${state.adminFilterClass === 'other' ? ' selected' : ''}>Home / Sitemap / Static</option>
+        </select>
+        <select id="adminSeoTypeFilter" aria-label="Filter by Page Type">
+          <option value="all"${state.adminFilterType === 'all' ? ' selected' : ''}>All Page Types</option>
+          <option value="class"${state.adminFilterType === 'class' ? ' selected' : ''}>Class Hubs</option>
+          <option value="subject"${state.adminFilterType === 'subject' ? ' selected' : ''}>Subject Hubs</option>
+          <option value="solutions"${state.adminFilterType === 'solutions' ? ' selected' : ''}>Chapter Solutions</option>
+          <option value="summary"${state.adminFilterType === 'summary' ? ' selected' : ''}>Chapter Summaries (EN/HI)</option>
+          <option value="notes"${state.adminFilterType === 'notes' ? ' selected' : ''}>Chapter Notes</option>
+          <option value="quiz"${state.adminFilterType === 'quiz' ? ' selected' : ''}>Chapter Quizzes</option>
+        </select>
+        <select id="adminSeoMediumFilter" aria-label="Preview Medium">
+          <option value="en"${state.adminFilterMedium === 'en' ? ' selected' : ''}>English SERP Preview</option>
+          <option value="hi"${state.adminFilterMedium === 'hi' ? ' selected' : ''}>Hindi (हिंदी) SERP Preview</option>
+        </select>
+      </div>
+
+      <div id="adminSeoCountLine" style="margin-bottom:12px; font-size:0.9rem; color:var(--text-muted);">
+        Showing <strong>${filtered.length}</strong> of <strong>${totalPages}</strong> pages
+      </div>
+      <div class="admin-seo-list" id="adminSeoList">
+        ${renderAdminSeoItemsHtml(filtered)}
+      </div>
+    </div>
+  `;
+}
+
+function attachAdminSeoEvents(routesMap) {
+  const refreshList = () => {
+    const filtered = getFilteredAdminRoutes(routesMap);
+    const listEl = document.getElementById('adminSeoList');
+    const countEl = document.getElementById('adminSeoCountLine');
+    if (countEl) {
+      countEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${Object.keys(routesMap).length}</strong> pages`;
+    }
+    if (listEl) {
+      listEl.innerHTML = renderAdminSeoItemsHtml(filtered);
+    }
+  };
+
+  document.getElementById('adminSeoSearch')?.addEventListener('input', (e) => {
+    state.adminFilterQuery = e.target.value;
+    refreshList();
+  });
+  document.getElementById('adminSeoClassFilter')?.addEventListener('change', (e) => {
+    state.adminFilterClass = e.target.value;
+    refreshList();
+  });
+  document.getElementById('adminSeoTypeFilter')?.addEventListener('change', (e) => {
+    state.adminFilterType = e.target.value;
+    refreshList();
+  });
+  document.getElementById('adminSeoMediumFilter')?.addEventListener('change', (e) => {
+    state.adminFilterMedium = e.target.value;
+    refreshList();
+  });
+
+  document.getElementById('toggleLiveInspectorBtn')?.addEventListener('click', (e) => {
+    state.adminSeoEnabled = !state.adminSeoEnabled;
+    saveJSON(STORAGE_KEYS.adminSeo, state.adminSeoEnabled);
+    e.currentTarget.textContent = state.adminSeoEnabled ? '✓ Live Page SEO Bar: ON' : 'Enable Live SEO Bar on All Pages';
+    e.currentTarget.className = `btn ${state.adminSeoEnabled ? 'btn-success' : 'btn-primary'}`;
+    renderAdminSeoLiveBar();
+  });
+
+  document.getElementById('exportSeoCsvBtn')?.addEventListener('click', () => {
+    const rows = [['URL', 'Type', 'Focus Keyword', 'SEO Title', 'Title Len', 'Meta Description', 'Desc Len', 'Score']];
+    const items = getFilteredAdminRoutes(routesMap);
+    for (const item of items) {
+      const esc = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      rows.push([
+        esc(`${SITE_ORIGIN}${item.routePath}`),
+        esc(item.rType),
+        esc(item.meta.focusKeyword || ''),
+        esc(item.meta.title),
+        item.meta.title.length,
+        esc(item.meta.description),
+        item.meta.description.length,
+        item.audit.score
+      ]);
+    }
+    const csv = rows.map((r) => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `schoollearners-seo-${state.adminFilterMedium}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('adminSeoList')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.copy-seo-url-btn');
+    if (!btn) return;
+    const url = btn.dataset.copyUrl;
+    if (url && navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.textContent = '✓ Copied';
+        setTimeout(() => {
+          btn.textContent = 'Copy URL';
+        }, 1400);
+      });
+    }
+  });
 }
 
 function redirectHome() {
@@ -2868,6 +3394,8 @@ function init() {
       href === '/about' ||
       href === '/contact' ||
       href === '/privacy-policy' ||
+      href === '/sitemap' ||
+      href === '/admin/seo' ||
       href.startsWith('/class/') ||
       href.startsWith('/resource/')
     ) {

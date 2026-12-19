@@ -123,6 +123,10 @@ function injectSeoAndPayload(html, cleanPath, medium, queryMedium = null) {
         .replace(/(<meta property="og:image" content=")[^"]*(" \/>)/, `$1${safeImg}$2`)
         .replace(/(<meta name="twitter:image" content=")[^"]*(" \/>)/, `$1${safeImg}$2`);
     }
+  } else if (cleanPath === '/admin/seo') {
+    out = out
+      .replace(/<title>[\s\S]*?<\/title>/, '<title>SEO Admin &amp; SERP Inspector — School Learners</title>')
+      .replace(/(<meta name="robots" content=")[^"]*(" \/>)/, '$1noindex, nofollow$2');
   } else if (ssr.status === 404) {
     out = out
       .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found — School Learners</title>')
@@ -269,6 +273,16 @@ async function handleRequest(req, res) {
       return sendJson(req, res, 200, payload, 'no-cache, must-revalidate');
     }
     return sendJson(req, res, 400, { error: 'Invalid chapter path' });
+  }
+
+  if (cleanPath === '/api/seo-routes') {
+    return sendJson(
+      req,
+      res,
+      200,
+      { total: Object.keys(seoRoutes).length, routes: seoRoutes },
+      'no-cache, must-revalidate'
+    );
   }
 
   if (cleanPath === '/api/search') {
