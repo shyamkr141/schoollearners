@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=40';
+} from './data/loader.js?v=41';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -149,6 +149,12 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function escapeMultiline(str) {
+  return escapeHtml(str)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br />');
 }
 
 function chapterKey(classId, subjectId, chapterId) {
@@ -2565,7 +2571,7 @@ function renderSolutionSteps(steps = []) {
             return `
               <div class="rich-step">
                 <span class="step-num-pill">${i + 1}</span>
-                <div class="rich-step-body"><span>${escapeHtml(step)}</span></div>
+                <div class="rich-step-body"><span>${escapeMultiline(step)}</span></div>
               </div>
             `;
           }
@@ -2575,7 +2581,7 @@ function renderSolutionSteps(steps = []) {
               <span class="step-num-pill">${i + 1}</span>
               <div class="rich-step-body">
                 ${step.title ? `<div class="rich-step-title">${escapeHtml(step.title)}</div>` : ''}
-                ${step.text ? `<div>${escapeHtml(step.text)}</div>` : ''}
+                ${step.text ? `<div>${escapeMultiline(step.text)}</div>` : ''}
                 ${
                   mathLines.length
                     ? `<div class="math-box">${mathLines.map((m) => `<div class="math-line">${escapeHtml(m)}</div>`).join('')}</div>`
@@ -2590,41 +2596,9 @@ function renderSolutionSteps(steps = []) {
   `;
 }
 
-function renderSolutionBody(q, subj) {
-  const isSocial = isDirectAnswerSubject(subj);
-  const conceptHtml = q.concept
-    ? `<div class="solution-concept-box"><strong>💡 ${tx(isSocial ? 'Key Idea' : 'Concept / Approach', isSocial ? 'मुख्य अवधारणा' : 'अवधारणा / विधि')}:</strong> ${escapeHtml(q.concept)}</div>`
-    : '';
-
-  const partsHtml =
-    Array.isArray(q.parts) && q.parts.length
-      ? `
-      <div class="solution-parts-list">
-        ${q.parts
-          .map(
-            (part) => `
-            <div class="solution-part-card">
-              <div class="solution-part-head">
-                <span class="part-badge">${escapeHtml(part.label)}</span>
-                <span>${escapeHtml(part.title)}</span>
-              </div>
-              ${renderSolutionSteps(part.steps || [])}
-              ${part.result ? `<div class="part-result"><strong>${tx('Result', 'परिणाम')}:</strong> ${escapeHtml(part.result)}</div>` : ''}
-            </div>
-          `
-          )
-          .join('')}
-      </div>
-    `
-      : '';
-
-  const stepsHtml = renderSolutionSteps(q.steps || []);
-  const answerLabel = q.conclusionLabel || tx('Answer', 'उत्तर');
-
-  if (isSocial) {
-    const hasTrueFalse = Array.isArray(q.trueFalse) && q.trueFalse.length > 0;
-    const answerBlock = hasTrueFalse
-      ? `<div class="tf-card">
+function renderTrueFalseBlock(q, answerLabel) {
+  if (!Array.isArray(q.trueFalse) || q.trueFalse.length === 0) return '';
+  return `<div class="tf-card">
           <div class="tf-card-head">✓ ${escapeHtml(answerLabel)}:</div>
           <div class="tf-list">
             ${q.trueFalse
@@ -2643,9 +2617,46 @@ function renderSolutionBody(q, subj) {
               )
               .join('')}
           </div>
-        </div>`
+        </div>`;
+}
+
+function renderSolutionBody(q, subj) {
+  const isSocial = isDirectAnswerSubject(subj);
+  const conceptHtml = q.concept
+    ? `<div class="solution-concept-box"><strong>💡 ${tx(isSocial ? 'Key Idea' : 'Concept / Approach', isSocial ? 'मुख्य अवधारणा' : 'अवधारणा / विधि')}:</strong> ${escapeMultiline(q.concept)}</div>`
+    : '';
+
+  const partsHtml =
+    Array.isArray(q.parts) && q.parts.length
+      ? `
+      <div class="solution-parts-list">
+        ${q.parts
+          .map(
+            (part) => `
+            <div class="solution-part-card">
+              <div class="solution-part-head">
+                <span class="part-badge">${escapeHtml(part.label)}</span>
+                <span>${escapeMultiline(part.title || '')}</span>
+              </div>
+              ${renderSolutionSteps(part.steps || [])}
+              ${part.result ? `<div class="part-result"><strong>${tx('Result', 'परिणाम')}:</strong> ${escapeMultiline(part.result)}</div>` : ''}
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    `
+      : '';
+
+  const stepsHtml = renderSolutionSteps(q.steps || []);
+  const answerLabel = q.conclusionLabel || tx('Answer', 'उत्तर');
+  const tfBlock = renderTrueFalseBlock(q, answerLabel);
+
+  if (isSocial) {
+    const answerBlock = tfBlock
+      ? tfBlock
       : `<div class="social-answer-box">
-          <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeHtml(q.answer)}
+          <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeMultiline(q.answer)}
         </div>`;
 
     const hasDetails = Boolean(stepsHtml || partsHtml || conceptHtml);
@@ -2682,15 +2693,21 @@ function renderSolutionBody(q, subj) {
     ${conceptHtml}
     ${stepsHtml}
     ${partsHtml}
-    <div class="final-answer-box">
-      <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeHtml(q.answer)}
-    </div>
+    ${tfBlock}
+    ${
+      q.answer
+        ? `<div class="final-answer-box">
+            <strong>✓ ${escapeHtml(answerLabel)}:</strong> ${escapeMultiline(q.answer)}
+          </div>`
+        : ''
+    }
   `;
 }
 
 function renderSolutionsTab(cls, subj, ch) {
   const key = chapterKey(cls.id, subj.id, ch.id);
   const isSocial = isDirectAnswerSubject(subj);
+  const defaultOpenAll = isSocial || isSummarySubject(subj);
   const hasAutoOpened = state.autoOpenedChapters.has(key);
   const exerciseGroups = groupChapterQuestions(ch.questions || []);
 
@@ -2712,7 +2729,7 @@ function renderSolutionsTab(cls, subj, ch) {
           </div>
           ${grp.items
             .map(({ q, label, globalIndex }) => {
-              const isOpen = hasAutoOpened ? state.openSolutions.has(q.id) : isSocial || globalIndex === 0;
+              const isOpen = hasAutoOpened ? state.openSolutions.has(q.id) : defaultOpenAll || globalIndex === 0;
               const isSaved = state.bookmarkedQuestions.some((b) => b.id === q.id);
               const isTargeted = state.activeQuestionId === q.id;
               return `
@@ -2724,7 +2741,7 @@ function renderSolutionsTab(cls, subj, ch) {
                         ${isSaved ? tx('★ Saved', '★ सहेजा गया') : tx('☆ Save', '☆ सहेजें')}
                       </button>
                     </div>
-                    <h3 class="qa-question-text">${escapeHtml(label)}. ${escapeHtml(q.question)}</h3>
+                    <h3 class="qa-question-text">${escapeHtml(label)}. ${escapeMultiline(q.question)}</h3>
                     ${
                       isSocial
                         ? ''
@@ -3127,7 +3144,7 @@ function renderQuizTab(cls, subj, ch) {
 function attachChapterEvents(cls, subj, ch) {
   const chKey = chapterKey(cls.id, subj.id, ch.id);
   if (!state.autoOpenedChapters.has(chKey)) {
-    if (isDirectAnswerSubject(subj)) {
+    if (isDirectAnswerSubject(subj) || isSummarySubject(subj)) {
       (ch.questions || []).forEach((q) => state.openSolutions.add(q.id));
     } else if (ch.questions.length > 0) {
       state.openSolutions.add(ch.questions[0].id);

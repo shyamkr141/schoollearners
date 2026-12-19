@@ -14,6 +14,12 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function escapeMultiline(str) {
+  return escapeHtml(str)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br />');
+}
+
 function formatNoteInline(str) {
   return escapeHtml(str)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -286,17 +292,17 @@ function renderSsrSolutions(ch) {
           <article class="qa-card open">
             <div class="qa-header">
               <span class="qa-exercise-badge">${escapeHtml(q.exercise || 'NCERT')}</span>
-              <h2 class="qa-question-text">${escapeHtml(q.question)}</h2>
+              <h2 class="qa-question-text">${escapeMultiline(q.question)}</h2>
             </div>
             <div class="qa-body">
-              ${q.concept ? `<div class="concept-box"><strong>Key Concept:</strong> ${escapeHtml(q.concept)}</div>` : ''}
-              ${q.answer ? `<div class="final-answer-box"><strong>Answer:</strong> ${escapeHtml(q.answer)}</div>` : ''}
+              ${q.concept ? `<div class="concept-box"><strong>Key Concept:</strong> ${escapeMultiline(q.concept)}</div>` : ''}
+              ${q.answer ? `<div class="final-answer-box"><strong>Answer:</strong> ${escapeMultiline(q.answer)}</div>` : ''}
               ${
                 (q.parts || []).length
                   ? `<ul class="qa-parts-list">${q.parts
                       .map(
                         (p) =>
-                          `<li><strong>${escapeHtml(p.label || '')}</strong> ${escapeHtml(p.question || '')}${p.answer ? ` — <em>${escapeHtml(p.answer)}</em>` : ''}</li>`
+                          `<li><strong>${escapeHtml(p.label || '')}</strong> ${escapeMultiline(p.title || p.question || '')}${p.result || p.answer ? ` — <em>${escapeMultiline(p.result || p.answer)}</em>` : ''}</li>`
                       )
                       .join('')}</ul>`
                   : ''

@@ -78,83 +78,161 @@ export const class6EnglishUnit2 = [
     questions: [
       {
         id: 'c6-e-4-q1',
-        exercise: 'Let us discuss (Page 42 & 45)',
-        question: '1. What things did Gajaraj and Buntee do together? 2. Why did the farmer hug Buntee? 3. Why did Gajaraj not eat his food? Who were friends at the end?',
+        exercise: 'Let us discuss • Page 42 Q1',
+        question: 'What things did Gajaraj and Buntee do together?',
         steps: [
-          'Together, Gajaraj and Buntee played, ate food together, went for a bath in the pond (where Gajaraj playfully splashed water), and enjoyed back-rides.',
-          'The farmer hugged Buntee because he had been searching for his lost dog ever since Buntee disappeared from home.',
-          'Gajaraj refused to eat because he was heartbroken and missing Buntee after the farmer took the dog away.',
-          'At the end, not only Gajaraj and Buntee, but also the mahout and the farmer became good friends.'
+          'They played together cheerfully in the royal stables.',
+          'They ate food together and shared meals happily.',
+          'They went for daily baths in the pond, where Gajaraj playfully splashed water on Buntee and carried him on his back.'
         ],
-        answer: 'They ate, bathed, played, and rode together; Gajaraj fasted out of sadness for Buntee, and by the end both pairs (animals and caretakers) became friends.'
+        answer: 'Gajaraj and Buntee played, ate, bathed in the pond, and enjoyed back-rides together.'
       },
       {
         id: 'c6-e-4-q2',
-        exercise: 'Let us think and reflect • I (Extract 1)',
-        question: '"In spite of royal comforts, Gajaraj was sad because he had no friends. The mahout... was a good caretaker, but not a friend." Answer (i)–(iii).',
-        steps: [
-          '(i) Analogy: mahout : kind :: Gajaraj : sad (or lonely).',
-          '(ii) The mahout was a good caretaker because he gave food to Gajaraj and a bath in the pond.',
-          '(iii) A caretaker looks after one’s physical needs (food, bath, shelter) as a duty, whereas a friend shares feelings, playtime, joy, and emotional companionship.'
-        ],
-        answer: '(i) sad  (ii) food, bath  (iii) A caretaker fulfills duties, while a friend shares affection and companionship.'
+        exercise: 'Let us discuss • Page 42 Q2',
+        question: 'Why did the farmer hug Buntee?',
+        answer: 'The farmer hugged Buntee because he had been searching everywhere for his lost dog ever since Buntee disappeared from home, and was overjoyed to find him safe.'
       },
       {
         id: 'c6-e-4-q3',
-        exercise: 'Let us think and reflect • I (Extract 2)',
-        question: '"Are you missing your friend? ... If you miss your friend so much, go to him." Answer (i)–(iv).',
-        steps: [
-          '(i) The farmer uses the word "friend" to refer to the elephant (Gajaraj).',
-          '(ii) Buntee had not touched his food at all since being brought to the farmer’s house.',
-          '(iii) The farmer could not bear to see Buntee stay hungry and unhappy, so he freed him to return to Gajaraj.',
-          '(iv) Gajaraj : Buntee :: mahout : farmer.'
-        ],
-        answer: '(i) friend  (ii) Buntee had not touched his food  (iii) So Buntee could reunite with Gajaraj  (iv) mahout.'
+        exercise: 'Let us discuss • Page 45 Q1',
+        question: 'Why did Gajaraj not eat his food?',
+        answer: 'Gajaraj refused to eat his food for two days because he was heartbroken and missing his best friend Buntee after the farmer took him away.'
       },
       {
         id: 'c6-e-4-q4',
-        exercise: 'Let us think and reflect • II–V',
-        question: 'Give two examples of Gajaraj’s happiness, how the mahout understood his sadness, why Buntee licked the farmer’s hand, and what was "unlikely" about their friendship.',
-        steps: [
-          'Two examples of Gajaraj’s happiness: (a) He playfully splashed water on Buntee in the pond and lifted him onto his back; (b) When reunited, he gave Buntee a joyous swing with his trunk.',
-          'When Gajaraj refused food for two days despite having no stomach ache (indigestion), the mahout realised Gajaraj was missing the dog.',
-          'Buntee licked the farmer’s hand to thank him for understanding his feelings and setting him free.',
-          'Their friendship was "unlikely" because Gajaraj was a huge royal elephant while Buntee was a tiny stray dog, yet they became inseparable best friends.'
-        ],
-        answer: 'Gajaraj splashed water and swung Buntee joyfully; the mahout noticed no stomach illness; Buntee thanked the farmer; an elephant and stray dog were unlikely companions.'
+        exercise: 'Let us discuss • Page 45 Q2',
+        question: 'Who were friends at the end of the story?',
+        answer: 'At the end of the story, not only were Gajaraj and Buntee best friends, but the mahout and the farmer also became good friends.'
       },
       {
         id: 'c6-e-4-q5',
-        exercise: 'Let us learn • 1–2 (Opposites Crossword & Paragraph)',
-        question: 'Solve the opposites crossword (Across & Down) and fill in the paragraph blanks.',
-        steps: [
-          'Across opposites: 3. unkind → KIND, 7. yelped → LAUGHED, 8. awake → ASLEEP, 9. relieved → WORRIED, 10. missing → FOUND.',
-          'Down opposites: 1. started → FINISHED, 2. appeared → DISAPPEARED, 4. sad → DELIGHTED, 5. untouched → TOUCHED, 6. hate → LIKE.',
-          'Completed paragraph: My pencil was missing. I was very worried as it was a gift from my friend. I woke up my elder brother who was asleep on the bed. I told him that my pencil seemed to have disappeared. He laughed and told me to look under my pillow. I was delighted when I found the pencil there.'
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions that follow:\n"In spite of royal comforts, Gajaraj was sad because he had no friends. The mahout, or elephant trainer, was the only one he ever interacted with. The mahout was a kind man who served Gajaraj food, and gave him a bath in the elephant pond daily. He was a good caretaker, but not a friend."\n(i) Complete with one word: mahout : kind :: Gajaraj : _____\n(ii) The mahout was a good caretaker because he gave _____ to Gajaraj and a _____ in the pond.\n(iii) What is the difference between a friend and a caretaker?',
+        parts: [
+          { label: '(i)', title: 'Word Analogy', result: 'sad (or lonely)' },
+          { label: '(ii)', title: 'Fill in the blanks', result: 'food ; bath' },
+          { label: '(iii)', title: 'Friend vs Caretaker', result: 'A caretaker looks after someone’s physical needs (food, bath, shelter) as a duty, whereas a friend shares feelings, playtime, joy, and emotional companionship.' }
         ],
-        answer: 'Across: kind, laughed, asleep, worried, found | Down: finished, disappeared, delighted, touched, like.'
+        answer: '(i) sad  |  (ii) food, bath  |  (iii) A caretaker fulfills duties, while a friend shares affection and companionship.'
       },
       {
         id: 'c6-e-4-q6',
-        exercise: 'Let us learn • 3 (Past Tense Table & Passage)',
-        question: 'Sort the story verbs into Simple Past, Past Progressive, and Past Perfect, and complete the farmer passage.',
-        steps: [
-          'Simple Past: told, looked, hated, went, asked, joined, gave, felt, arrived, noticed, served, touched, threw.',
-          'Past Progressive: was looking, was missing, was munching.',
-          'Past Perfect: had tied, had ordered, had followed, had remained.',
-          'Passage: The farmer came back and noticed (noticed) that Buntee was sad. He had tied (had tied) Buntee with a rope the day before. He asked (asked) Buntee why he was sad. The farmer felt (felt) that Buntee missed (missed / was missing) Gajaraj and set him free.'
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines and answer the questions that follow:\n"Are you missing your friend?" asked the farmer remembering the happy look on Buntee\'s face while sitting on the elephant\'s back. "I cannot see you go hungry," said the farmer, "If you miss your friend so much, go to him."\n(i) The farmer uses the word _____ to refer to the elephant.\n(ii) How did the farmer know that Buntee was hungry?\n(iii) Why did the farmer remove the rope with which he had tied Buntee?\n(iv) Complete with one word: Gajaraj : Buntee :: _____ : farmer',
+        parts: [
+          { label: '(i)', title: 'Blank', result: 'friend' },
+          { label: '(ii)', title: 'Observation', result: 'Buntee had not touched his food at all since arriving at the farmer’s house.' },
+          { label: '(iii)', title: 'Reason', result: 'The farmer could not bear to see Buntee go hungry and unhappy, so he untied him to reunite with Gajaraj.' },
+          { label: '(iv)', title: 'Analogy', result: 'mahout' }
         ],
-        answer: 'Passage blanks: noticed, had tied, asked, felt, missed (or was missing).'
+        answer: '(i) friend  |  (ii) Buntee had not touched his food  |  (iii) To let him reunite with Gajaraj  |  (iv) mahout'
       },
       {
         id: 'c6-e-4-q7',
-        exercise: 'Let us listen • 1–2 (Cow & Leopard Transcript)',
-        question: 'Complete the Vadodara cow–leopard story summary and number the events in order.',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Give two examples to show that Gajaraj was very happy to have a friend.',
         steps: [
-          'Fill in blanks: "The leopard is a wild animal but it became a friend of a cow. When the leopard grew up, it left the village. It came in the night to meet the cow. The leopard would sit beside the cow. They also played together. Villagers were surprised at their friendship."',
-          'Correct order: 1. The cow took care of the leopard cub as a mother. → 2. The leopard left the village after growing up. → 3. The leopard came to meet the cow at night. → 4. The leopard stopped coming regularly.'
+          'He playfully splashed water with his trunk onto Buntee during bath time and gave him back-rides.',
+          'When Buntee returned, Gajaraj joyfully scooped him up with his trunk and gave him a loving swing.'
         ],
-        answer: 'Blanks: wild, night, beside, Villagers | Order: 4, 1, 3, 2.'
+        answer: 'Gajaraj playfully splashed water on Buntee and swung him joyfully with his trunk when reunited.'
+      },
+      {
+        id: 'c6-e-4-q8',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'How did the mahout come to know that Gajaraj was sad?',
+        answer: 'When Gajaraj refused to eat for two days, the mahout felt his tummy expecting indigestion. Finding no physical illness, he realised Gajaraj was sad because he missed Buntee.'
+      },
+      {
+        id: 'c6-e-4-q9',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Why do you think Buntee licked the farmer’s hand?',
+        answer: 'Buntee licked the farmer’s hand out of gratitude to thank him for understanding his feelings and setting him free to return to Gajaraj.'
+      },
+      {
+        id: 'c6-e-4-q10',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'What was "unlikely" about the friendship of Gajaraj and Buntee?',
+        answer: 'Gajaraj was a huge royal elephant living in royal stables, while Buntee was a tiny stray dog. Their huge difference in size and status made their deep, inseparable friendship "unlikely".'
+      },
+      {
+        id: 'c6-e-4-q11',
+        exercise: 'Let us learn • Q1 (Crossword)',
+        question: 'Solve the opposites crossword puzzle using clues from the text (Across: 3, 7, 8, 9, 10; Down: 1, 2, 4, 5, 6).',
+        parts: [
+          {
+            label: 'Across',
+            title: 'Horizontal Clues',
+            steps: ['3. unkind → KIND', '7. yelped → LAUGHED', '8. awake → ASLEEP', '9. relieved → WORRIED', '10. missing → FOUND']
+          },
+          {
+            label: 'Down',
+            title: 'Vertical Clues',
+            steps: ['1. started → FINISHED', '2. appeared → DISAPPEARED', '4. sad → DELIGHTED', '5. untouched → TOUCHED', '6. hate → LIKE']
+          }
+        ],
+        answer: 'Across: KIND, LAUGHED, ASLEEP, WORRIED, FOUND\nDown: FINISHED, DISAPPEARED, DELIGHTED, TOUCHED, LIKE'
+      },
+      {
+        id: 'c6-e-4-q12',
+        exercise: 'Let us learn • Q2 (Paragraph)',
+        question: 'Now, complete the paragraph with some of the words you have used in the puzzle:\n"My pencil was _____. I was very _____ as it was a gift from my friend. I woke up my elder brother who was _____ on the bed. I told him that my pencil seemed to have _____. He _____ and told me to look under my pillow. I was _____ when I _____ the pencil there."',
+        answer: 'My pencil was missing. I was very worried as it was a gift from my friend. I woke up my elder brother who was asleep on the bed. I told him that my pencil seemed to have disappeared. He laughed and told me to look under my pillow. I was delighted when I found the pencil there.'
+      },
+      {
+        id: 'c6-e-4-q13',
+        exercise: 'Let us learn • Q3 (Verb Tenses)',
+        question: 'Find Simple Past, Past Progressive, and Past Perfect verbs from the lesson, then fill in the farmer passage:\n"The farmer came back and _____ (notice) that Buntee was sad. He _____ (tie) Buntee with a rope the day before. He _____ (ask) Buntee why he was sad. The farmer _____ (feel) that Buntee _____ (miss) Gajaraj and set him free."',
+        parts: [
+          {
+            label: 'Verb Table',
+            title: 'Tenses from Story',
+            steps: [
+              'Simple Past: told, looked, hated, went, asked, joined, gave, felt, arrived, noticed, served, touched, threw',
+              'Past Progressive: was looking, was missing, was munching',
+              'Past Perfect: had tied, had ordered, had followed, had remained'
+            ]
+          },
+          {
+            label: 'Passage',
+            title: 'Completed Blanks',
+            result: 'noticed ; had tied ; asked ; felt ; missed (or was missing)'
+          }
+        ],
+        answer: 'Passage blanks: 1. noticed  2. had tied  3. asked  4. felt  5. missed (or was missing).'
+      },
+      {
+        id: 'c6-e-4-q14',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the story "Unlikely Friends" (Vadodara cow and leopard) and fill in the blanks:\n"The leopard is a _____ animal but it became a friend of a cow. When the leopard grew up, it left the village. It came in the _____ to meet the cow. The leopard would sit _____ the cow. They also played together. _____ were surprised at their friendship."',
+        answer: '1. wild  |  2. night  |  3. beside  |  4. Villagers'
+      },
+      {
+        id: 'c6-e-4-q15',
+        exercise: 'Let us listen • Q2',
+        question: 'Now, listen to the story again and number the sentences in correct order (1–4).',
+        steps: [
+          '1. The cow took care of the leopard cub as a mother.',
+          '2. The leopard left the village after growing up.',
+          '3. The leopard came to meet the cow at night.',
+          '4. The leopard stopped coming regularly.'
+        ],
+        answer: 'Boxes order against textbook list: 4, 1, 3, 2.'
+      },
+      {
+        id: 'c6-e-4-q16',
+        exercise: 'Let us write • Q1',
+        question: 'Write six sentences about your friend with the help of the facts you have collected.',
+        steps: [
+          '1. My best friend’s name is Aarav, and we study in the same class.',
+          '2. He is very kind, helpful, and always ready to share his notes.',
+          '3. During lunch break, we sit together and talk about our favourite books and games.',
+          '4. Whenever I miss school due to illness, he helps me catch up with homework.',
+          '5. We enjoy playing cricket and riding bicycles together in the evening.',
+          '6. I feel truly lucky and happy to have a loyal friend like him.'
+        ],
+        answer: 'Six descriptive sentences highlighting friendship traits, shared activities, and support.'
       }
     ],
     quiz: [
@@ -221,68 +299,101 @@ export const class6EnglishUnit2 = [
     questions: [
       {
         id: 'c6-e-5-q1',
-        exercise: 'Let us do before we read & Let us think and reflect • I–II',
-        question: 'Which sentence is closest to a prayer? Complete the poem summary and one-word answers.',
-        steps: [
-          'Sentence 3 ("May my friend get well soon.") is closest to a prayer because it begins with "May…" to express a heartfelt wish.',
-          'Poem summary choices: prayer for | complete life | special | listen to | prays | heart | as they are | true.',
-          'One-word answers: 1. How does the poet feel about special friends? → blessed. 2. What does the poet use to realise what friends can be? → heart.'
-        ],
-        answer: 'Sentence 3 is a prayer | Summary: prayer for, complete life, special, listen to, prays, heart, as they are, true | One-word: blessed, heart.'
+        exercise: 'Before we read • Q1',
+        question: 'Read the following sentences and choose which one is closest to a prayer:\n1. Please give me a glass of water.\n2. You must be careful.\n3. May my friend get well soon.\n4. Wish you good luck!',
+        answer: 'Sentence 3 ("May my friend get well soon.") is closest to a prayer because it begins with "May…" to express a selfless, heartfelt wish for someone else.'
       },
       {
         id: 'c6-e-5-q2',
-        exercise: 'Let us think and reflect • III (Extract 1)',
-        question: '"I want to do much more than share / The hopes and plans of friends who care; / I’ll try all that a friend can do / To make their wishes come true." Answer (i)–(iii).',
+        exercise: 'Let us think and reflect • Q1 (Poem Summary)',
+        question: 'Complete the summary of the poem by choosing words from the box (special, heart, complete life, listen to, true, prayer for, as they are, prays).',
         steps: [
-          '(i) Option B. caring — these lines show the speaker cares deeply about her friends.',
-          '(ii) The speaker will make her friends’ wishes come true **by trying hard** ("try all that a friend can do").',
-          '(iii) My friends will feel **happy** (or delighted/joyful) if their wishes come true.'
+          'The poet says a _____ (prayer for) her friends.',
+          'She feels blessed to have _____ (special) friends in her life.',
+          'She wishes that her friendships will always bring _____ (complete life) to everyone.',
+          'She promises to _____ (listen to) their hopes and plans.',
+          'The poet _____ (prays) to understand friendships through her _____ (heart).',
+          'She promises to accept her friends _____ (as they are) and make their wishes come _____ (true).'
         ],
-        answer: '(i) B. caring  (ii) by trying hard  (iii) happy.'
+        answer: '1. prayer for  2. special  3. complete life  4. listen to  5. prays  6. heart  7. as they are  8. true'
       },
       {
         id: 'c6-e-5-q3',
-        exercise: 'Let us think and reflect • III (Extract 2)',
-        question: '"Let me use my heart to see, To realise what friends can be, And make no judgements from afar, But love my friends the way they are." Answer (i)–(iii).',
-        steps: [
-          '(i) Line: "Let me use my heart to see," tells us feelings are important to understand friendship.',
-          '(ii) Option B. thoughtful (and B/D contextually: thoughtful best fits reflecting deeply with the heart).',
-          '(iii) The speaker does not wish to make any **judgements**.'
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Answer in one word only:\n(a) How does the poet feel about special friends?\n(b) What does the poet use to realise what friends can be?',
+        parts: [
+          { label: '(a)', title: 'Poet’s feeling', result: 'blessed' },
+          { label: '(b)', title: 'What she uses', result: 'heart' }
         ],
-        answer: '(i) "Let me use my heart to see,"  (ii) B. thoughtful  (iii) judgements.'
+        answer: '(a) blessed  |  (b) heart'
       },
       {
         id: 'c6-e-5-q4',
-        exercise: 'Let us think and reflect • IV–VI',
-        question: 'Why can we say this poem is a prayer? Why does the speaker want to do more? Does she know her friend’s wishes?',
-        steps: [
-          'IV. The poem begins with "May my friendships always be…" and uses humble wishes like "Let me…"—language typical of a heartfelt prayer.',
-          'V. She feels blessed to have caring friends and wants to actively help turn their dreams into reality rather than only listening.',
-          'VI. Yes, because she says she shares "the hopes and plans of friends who care" and wants to make "their wishes come true".'
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines from the poem and answer the questions given below:\n"I want to do much more than share\nThe hopes and plans of friends who care;\nI\'ll try all that a friend can do\nTo make their wishes come true."\n(i) Complete the sentence with the most suitable option: These lines tell us that the speaker is _____ (a. clever / b. caring / c. curious / d. calm).\n(ii) How will the speaker make her friends\' wishes come true?\n(iii) By doing all she can, how would her friends feel if their wishes came true?',
+        parts: [
+          { label: '(i)', title: 'Character trait', result: 'b. caring' },
+          { label: '(ii)', title: 'How she helps', result: 'By trying hard ("try all that a friend can do") to actively support their hopes and plans.' },
+          { label: '(iii)', title: 'Friends’ reaction', result: 'They would feel happy, grateful, and deeply supported.' }
         ],
-        answer: 'Uses prayerful "May…"/"Let me…"; wants to actively support friends; yes, shares their hopes and plans.'
+        answer: '(i) b. caring  |  (ii) By trying all that a friend can do  |  (iii) Happy and grateful'
       },
       {
         id: 'c6-e-5-q5',
-        exercise: 'Let us learn • I–II (Synonyms & Fill in the Blanks)',
-        question: 'Select synonyms for "blessed", complete the missing letters of friend qualities, and fill in blanks 1–5.',
-        steps: [
-          'Words similar to "being blessed": **grateful**, **thankful**.',
-          'Missing letters: loyal, **helpful**, **kind**, **caring**, **honest**.',
-          'Fill in the blanks: 1. loyal, 2. helpful (or kind), 3. helpful (or caring), 4. honest, 5. caring.'
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines from the poem and answer the questions given below:\n"Let me use my heart to see,\nTo realise what friends can be,\nAnd make no judgements from afar,\nBut love my friends the way they are."\n(i) Which line tells us that feelings are important to understand friendship?\n(ii) The speaker does not want to look at things with her eyes only; she wants to be _____ (a. cheerful / b. thoughtful / c. joyful / d. playful).\n(iii) Fill in the blank: The speaker does not wish to make any _____.',
+        parts: [
+          { label: '(i)', title: 'Line from extract', result: '"Let me use my heart to see,"' },
+          { label: '(ii)', title: 'Suitable word', result: 'b. thoughtful' },
+          { label: '(iii)', title: 'Blank', result: 'judgements' }
         ],
-        answer: 'grateful, thankful | helpful, kind, caring, honest | 1. loyal 2. kind 3. helpful 4. honest 5. caring.'
+        answer: '(i) "Let me use my heart to see,"  |  (ii) b. thoughtful  |  (iii) judgements'
       },
       {
         id: 'c6-e-5-q6',
-        exercise: 'Let us listen • I–II (Ajay & Dhiraj Transcript)',
-        question: '1. What do the two friends purchase and use on the park bench? 2. Which numbered pictures match the activities in the transcript?',
-        steps: [
-          'From the page 72 transcript: "Sometimes they also purchase a comic book, sit on a park bench and read together." So the answer is **comic book**.',
-          'Activities mentioned in transcript matching the 6 pictures: Pic 1 (reading on park bench), Pic 3 (eating ice-cream), Pic 4 (walking in park), Pic 6 (cycling together).'
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Why can we say that this poem is a prayer?',
+        answer: 'The poem begins with "May my friendships always be…" and uses gentle wishes like "Let me use my heart to see…", which is the humble language of a heartfelt prayer asking for kindness and lasting friendships.'
+      },
+      {
+        id: 'c6-e-5-q7',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'Why does the speaker "want to do more" for her friend?',
+        answer: 'Because she feels truly blessed to have caring friends and wants to go beyond just listening—actively helping turn their hopes, plans, and wishes into reality.'
+      },
+      {
+        id: 'c6-e-5-q8',
+        exercise: 'Let us think and reflect • Q6',
+        question: 'Do you think that the speaker knows about the wishes of her friend? How can we say?',
+        answer: 'Yes, the speaker knows about her friends’ wishes because she shares "the hopes and plans of friends who care" and speaks of making "their wishes come true".'
+      },
+      {
+        id: 'c6-e-5-q9',
+        exercise: 'Let us learn • Q1',
+        question: 'In the poem, the poet says, "With special friends I feel I\'m blessed." Select the words that are similar to the meaning of being blessed:\n(excited, grateful, understood, thankful, relaxed, cheerful)',
+        answer: 'grateful and thankful'
+      },
+      {
+        id: 'c6-e-5-q10',
+        exercise: 'Let us learn • Q2',
+        question: 'Find the missing letters to get quality words describing a friend, then fill in blanks 1–5:\n1. A _____ friend always stands by you.\n2. A _____ friend speaks gently and helps others.\n3. A _____ friend gives a hand whenever you need.\n4. An _____ friend always tells the truth.\n5. A _____ friend thinks about your feelings.',
+        parts: [
+          { label: 'Words', title: 'Completed qualities', result: 'loyal, helpful, kind, caring, honest' },
+          { label: 'Blanks 1–5', title: 'Answers', result: '1. loyal  2. kind  3. helpful  4. honest  5. caring' }
         ],
-        answer: '1. comic book  2. Pictures 1, 3, 4, and 6.'
+        answer: 'Words: loyal, helpful, kind, caring, honest  |  Blanks: 1. loyal, 2. kind, 3. helpful, 4. honest, 5. caring'
+      },
+      {
+        id: 'c6-e-5-q11',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the passage about two friends Ajay and Dhiraj (Transcript p. 72). Identify the two words that mention what they purchase and use on the park bench.',
+        answer: 'comic book ("Sometimes they also purchase a comic book, sit on a park bench and read together.")'
+      },
+      {
+        id: 'c6-e-5-q12',
+        exercise: 'Let us listen • Q2',
+        question: 'Listen to the transcript again and choose the pictures showing the activities shared by Ajay and Dhiraj.',
+        answer: 'Pictures 1 (reading on park bench), 3 (eating ice-cream), 4 (walking in park), and 6 (cycling together).'
       }
     ],
     quiz: [
@@ -360,85 +471,175 @@ export const class6EnglishUnit2 = [
     questions: [
       {
         id: 'c6-e-6-q1',
-        exercise: 'Word Grid & Meanings (Before we read)',
-        question: 'Find 8 friendship words in the grid and fill in the 4 friend synonyms.',
-        steps: [
-          'Eight words in the grid: LAUGHTER (top row), HELPFUL (row 3), HOPE (row 5), LOYAL (row 7), LOVING (row 10), FRIENDLY/KIND (vertical/horizontal cols), TRUST (col 8 vertical), CARING (col 3–5 vertical).',
-          '(i) person with whom you do activities together → **partner**.',
-          '(ii) informal word for friends → **buddies**.',
-          '(iii) person who you spend a lot of time with → **companion**.',
-          '(iv) children in the same class at school → **classmates**.'
-        ],
-        answer: '(i) partner  (ii) buddies  (iii) companion  (iv) classmates.'
+        exercise: 'Before we read • Q1 (Word Grid)',
+        question: 'Find eight friendship words hidden in the word grid.',
+        answer: 'LAUGHTER, HELPFUL, HOPE, LOYAL, LOVING, FRIENDLY (or KIND), TRUST, CARING.'
       },
       {
         id: 'c6-e-6-q2',
-        exercise: 'Let us discuss (Page 61 & 64)',
-        question: 'True/False, grandfather’s bet, invisible chair challenge, and matching Guneet, Asma & Deepa.',
-        steps: [
-          'Page 61: 1. Mario was very proud of having so many friends → **True**. 2. Grandfather took an imaginary/invisible chair from the attic. 3–4. Yes, Mario fell several times before real friends held him up.',
-          'Page 64: 1. Mario successfully sat on the invisible chair on his first attempt → **False**.',
-          '2. Mario’s grandfather challenged him to a bet of **fruit chaat**.',
-          '3. Guneet, Asma and Deepa → **(i) held Mario up, so he wouldn’t fall**.'
+        exercise: 'Before we read • Q2 (Synonyms)',
+        question: 'Read the clues and fill in words connected with "friend":\n(i) a person with whom you do activities together: p _ _ _ _ _ r\n(ii) an informal word for friends: b _ _ _ _ _ s\n(iii) a person who you spend a lot of time with: c _ _ _ _ _ _ _ n\n(iv) children who are in the same class at school: c _ _ _ _ _ _ _ _ s',
+        parts: [
+          { label: '(i)', title: 'p _ _ _ _ _ r', result: 'partner' },
+          { label: '(ii)', title: 'b _ _ _ _ _ s', result: 'buddies' },
+          { label: '(iii)', title: 'c _ _ _ _ _ _ _ n', result: 'companion' },
+          { label: '(iv)', title: 'c _ _ _ _ _ _ _ _ s', result: 'classmates' }
         ],
-        answer: '1. False  2. fruit chaat  3. (i) held Mario up, so he wouldn’t fall.'
+        answer: '(i) partner  |  (ii) buddies  |  (iii) companion  |  (iv) classmates'
       },
       {
         id: 'c6-e-6-q3',
-        exercise: 'Let us think and reflect • I (Extracts 1 & 2)',
-        question: 'Answer extract questions on the "special invisible chair" and "slight technical problem".',
-        steps: [
-          'Extract 1: (i) The chair is **special** and **invisible**. (ii) It was tricky because nobody could see it. (iii) Grandpa called it "special" because its test would reveal who Mario’s real friends were.',
-          'Extract 2: (i) Mario said there was a technical problem because **he missed the seat and fell down onto his backside** (and wanted to cover his embarrassment).',
-          '(ii) Mario’s classmates (most of them) were very caring and helpful → **False** (most laughed instead of helping).',
-          '(iii) Option **A. strong-willed** — Mario refused to give up.'
+        exercise: 'Let us discuss • Page 61',
+        question: '1. Mario was very proud of having so many friends. (True/False)\n2. What did the grandfather take from the attic?\n3. Will Mario face any challenges?\n4. Will Mario be able to use the magic?',
+        trueFalse: [
+          { statement: 'Mario was very proud of having so many friends.', isTrue: true }
         ],
-        answer: '1: special, invisible; tricky because unseen; shows real friends | 2: missed the chair; False; A. strong-willed.'
+        steps: [
+          '1. True — Mario boasted to his grandfather that he had more friends than anyone else.',
+          '2. Grandfather pretended to bring an imaginary/invisible chair from the attic.',
+          '3. Yes, Mario will find it tricky to sit on an unseen chair and will fall several times.',
+          '4. Yes, when true friends (Guneet, Asma, and Deepa) step in to hold him up, the chair’s "magic" reveals his real friends.'
+        ],
+        answer: '1. True  |  2. An invisible/imaginary chair  |  3–4. Yes, after falling at first, his real friends hold him up.'
       },
       {
         id: 'c6-e-6-q4',
-        exercise: 'Let us think and reflect • II (1–6)',
-        question: 'What was the bet about? What happened the first time Mario sat? How did he find his real friends?',
-        steps: [
-          '1. Grandpa bet Mario a fruit chaat that most of the classmates he boasted about were only companions, not real friends.',
-          '2. The first time Mario tried to sit on the invisible chair, he missed it and fell straight onto his backside while everyone laughed.',
-          '3. When Mario kept trying, Guneet, Asma, and Deepa stepped in and held him up in mid-air so he wouldn’t fall, proving they were his real friends.',
-          '4. Yes, the magic chair test was clever and harmless—it proved immediately who cared enough to support him.',
-          '5. "Friends for life" means loyal companions who stand by us in both happy and difficult times.',
-          '6. Another way to identify real friends is seeing who shares notes or comforts you when you are sick, sad, or struggling.'
+        exercise: 'Let us discuss • Page 64',
+        question: '1. Mario successfully sat on the invisible chair on his first attempt. (True/False)\n2. Fill in the blank: Mario’s grandfather challenged him to a bet of _____.\n3. Choose the correct option: Who held Mario up so he wouldn’t fall? (i) Guneet, Asma and Deepa  (ii) His whole class',
+        trueFalse: [
+          { statement: 'Mario successfully sat on the invisible chair on his first attempt.', isTrue: false }
         ],
-        answer: 'Fruit chaat bet over true friends; fell on first try; Guneet, Asma & Deepa held him up.'
+        parts: [
+          { label: '1', title: 'First Attempt', result: 'False (he missed the chair and fell onto his backside).' },
+          { label: '2', title: 'Grandfather’s Bet', result: 'fruit chaat' },
+          { label: '3', title: 'Who held Mario up?', result: '(i) Guneet, Asma and Deepa' }
+        ],
+        answer: '1. False  |  2. fruit chaat  |  3. (i) Guneet, Asma and Deepa'
       },
       {
         id: 'c6-e-6-q5',
-        exercise: 'Let us learn • I–II (Root Words & Suffixes)',
-        question: 'Split friendly, suddenly, talking, carrying, called, showed into root + suffix, and build words with care, celebrate, laugh, wonder, help, friend, courage.',
-        steps: [
-          'I. 1. friend + ly, 2. sudden + ly, 3. talk + ing, 4. carry + ing, 5. call + ed, 6. show + ed.',
-          'II. 2. care + ful = careful (Be careful while crossing the road), 3. celebrate + tion = celebration (We had a joyful celebration), 4. laugh + ing/ed = laughing/laughed (The children were laughing), 5. wonder + ful = wonderful (What a wonderful idea!), 6. help + ful = helpful (Asma is a helpful friend), 7. friend + ship = friendship (True friendship lasts forever), 8. courage + ous = courageous (Mario was courageous and determined).'
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions that follow:\n"Take it. It\'s a very special chair. As it\'s invisible, it\'s rather tricky to sit on. Take it to school and manage to sit on it, you\'ll have magical powers and you\'ll be able to tell who your real friends are."\n(i) Fill in the blanks with two words describing the chair: The chair is _____ and _____.\n(ii) Why was it tricky to sit on the chair?\n(iii) Why do you think Mario\'s grandfather called the chair "special"?',
+        parts: [
+          { label: '(i)', title: 'Two adjectives', result: 'special ; invisible' },
+          { label: '(ii)', title: 'Why tricky', result: 'Because it was invisible and nobody could see where to sit.' },
+          { label: '(iii)', title: 'Why "special"', result: 'Because trying to sit on it in school would test his classmates and reveal who his genuine friends really were.' }
         ],
-        answer: 'friendly(friend+ly), suddenly(sudden+ly), talking(talk+ing), carrying(carry+ing), called(call+ed), showed(show+ed); careful, celebration, laughing, wonderful, helpful, friendship, courageous.'
+        answer: '(i) special, invisible  |  (ii) Nobody could see it  |  (iii) Its test would reveal Mario’s real friends.'
       },
       {
         id: 'c6-e-6-q6',
-        exercise: 'Let us learn • III–V (Adjectives & Paragraph)',
-        question: 'Describe Mario, match Column A adjectives with Column B nouns, and complete Abhishek’s story paragraph.',
-        steps: [
-          'III. Adjectives describing Mario: brave, determined, proud (initially), strong-willed.',
-          'IV. Match pairs: 2. clever plan (Mario’s grandpa made a clever plan), 3. tasty peanuts (We ate tasty peanuts), 4. heavy rain (Heavy rain fell last night), 5. slight cold (He has a slight cold), 6. true friends (Guneet, Asma, and Deepa are true friends).',
-          'V. Abhishek paragraph: 1. **happy boy**, 2. **old book**, 3. **amazing stories**, 4. **old castles**, 5. **colourful creatures**, 6. **fantastic adventures**, 7. **magical adventures**.'
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines and answer the questions that follow:\n"Wait, wait, just a slight technical problem," he said, trying again. But he missed the seat, and fell down again, with everyone having a hearty laugh.\n(i) Fill in the blank: Mario says there was a technical problem because _____.\n(ii) Mario\'s friends were very caring and helpful. (True / False)\n(iii) Choose the correct option: Mario wouldn\'t give up. This shows he is _____ (a. strong-willed / b. caring / c. loving / d. helpful).',
+        trueFalse: [
+          { statement: 'Mario’s classmates/friends who laughed at him were very caring and helpful.', isTrue: false }
         ],
-        answer: 'clever plan, tasty peanuts, heavy rain, slight cold, true friends | Abhishek: happy boy, old book, amazing stories, old castles, colourful creatures, fantastic adventures, magical adventures.'
+        parts: [
+          { label: '(i)', title: 'Reason', result: 'he missed the seat and fell down onto his backside, and wanted to hide his embarrassment.' },
+          { label: '(ii)', title: 'True / False', result: 'False (most of them laughed instead of helping).' },
+          { label: '(iii)', title: 'Trait shown', result: 'a. strong-willed' }
+        ],
+        answer: '(i) he missed the seat and fell down  |  (ii) False  |  (iii) a. strong-willed'
       },
       {
         id: 'c6-e-6-q7',
-        exercise: 'Let us listen & Let us write (Page 68–69)',
-        question: 'Complete Manu’s listening blanks (Transcript p. 73) and Mario’s message to Guneet.',
+        exercise: 'Let us think and reflect • Q1',
+        question: 'What was the bet about?',
+        answer: 'Grandfather bet Mario a fruit chaat that not everyone Mario boasted about at school was a true friend—many were just companions or classmates.'
+      },
+      {
+        id: 'c6-e-6-q8',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'What happened when Mario sat on the chair for the first time?',
+        answer: 'When Mario tried to sit on the invisible chair for the first time, he missed it completely and fell straight down onto his backside while everyone around burst out laughing.'
+      },
+      {
+        id: 'c6-e-6-q9',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'How was Mario finally able to sit on the chair?',
+        answer: 'When Mario kept trying without giving up, three of his classmates—Guneet, Asma, and Deepa—rushed over and held him up in mid-air so that he wouldn’t fall, enabling him to "sit" comfortably.'
+      },
+      {
+        id: 'c6-e-6-q10',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'If you were in Mario’s place, what would you do to find your real friends?',
+        answer: 'Just like Mario, I would observe who stands by me when I struggle, stumble, or need honest help rather than only joining in during fun times.'
+      },
+      {
+        id: 'c6-e-6-q11',
+        exercise: 'Let us think and reflect • Q5–Q6',
+        question: 'What do you understand by "friends for life"? What is one more way to know who your real friends are?',
         steps: [
-          'Let us listen (Manu & Monika): 1. **difficult**, 2. **Monika**, 3. **difficult** (or hard/comfortable), 4. **happy**, 5. **thankful**.',
-          'Let us write (Mario’s message to Guneet): thankful to | real | laughing at | care for | blessing.'
+          'Friends for life: Loyal friends who stand beside you through both happy celebrations and difficult moments over your entire life.',
+          'Another way to identify real friends: Notice who helps you with school notes when you fall sick, speaks kindly behind your back, and comforts you when you feel sad.'
         ],
-        answer: 'Manu blanks: difficult, Monika, difficult, happy, thankful | Guneet letter: thankful to, real, laughing at, care for, blessing.'
+        answer: 'True companions who stay loyal in all situations; sharing help during illness or difficulty is another test.'
+      },
+      {
+        id: 'c6-e-6-q12',
+        exercise: 'Let us learn • Q1 (Root Words & Suffixes)',
+        question: 'Write the root words and suffixes for the given words from the lesson:\n1. friendly  2. suddenly  3. talking  4. carrying  5. called  6. showed',
+        steps: [
+          '1. friendly = friend + ly',
+          '2. suddenly = sudden + ly',
+          '3. talking = talk + ing',
+          '4. carrying = carry + ing',
+          '5. called = call + ed',
+          '6. showed = show + ed'
+        ],
+        answer: 'friend+ly, sudden+ly, talk+ing, carry+ing, call+ed, show+ed'
+      },
+      {
+        id: 'c6-e-6-q13',
+        exercise: 'Let us learn • Q2 (Word Building)',
+        question: 'Read the root words and combine them with suitable suffixes (-ful, -tion, -ing, -ous, -ship) to make new words and sentences:\n2. care  3. celebrate  4. laugh  5. wonder  6. help  7. friend  8. courage',
+        steps: [
+          '2. care + ful = careful — Be careful while crossing the busy road.',
+          '3. celebrate + tion = celebration — We had a joyful celebration on Sports Day.',
+          '4. laugh + ing = laughing — All the classmates were laughing except three.',
+          '5. wonder + ful = wonderful — What a wonderful idea Grandfather gave Mario!',
+          '6. help + ful = helpful — Asma is a kind and helpful friend.',
+          '7. friend + ship = friendship — True friendship grows stronger with trust.',
+          '8. courage + ous = courageous — Mario was courageous and did not give up.'
+        ],
+        answer: 'careful, celebration, laughing, wonderful, helpful, friendship, courageous'
+      },
+      {
+        id: 'c6-e-6-q14',
+        exercise: 'Let us learn • Q3 (Describing Mario)',
+        question: 'Read the story again and write adjectives describing Mario.',
+        answer: 'brave, determined, proud (at first), strong-willed, persistent, cheerful'
+      },
+      {
+        id: 'c6-e-6-q15',
+        exercise: 'Let us learn • Q4 (Word Collocations)',
+        question: 'Match the words in Column A with suitable words in Column B and make sentences:\nclever, tasty, heavy, slight, true  |  rain, peanuts, friends, plan, cold',
+        steps: [
+          '2. clever plan — Grandfather made a clever plan to test Mario’s friends.',
+          '3. tasty peanuts — We shared tasty peanuts during the train journey.',
+          '4. heavy rain — Heavy rain cooled the hot summer afternoon.',
+          '5. slight cold — She has a slight cold today, so she drank warm ginger tea.',
+          '6. true friends — Guneet, Asma, and Deepa proved they were true friends.'
+        ],
+        answer: 'clever plan, tasty peanuts, heavy rain, slight cold, true friends'
+      },
+      {
+        id: 'c6-e-6-q16',
+        exercise: 'Let us learn • Q5 (Abhishek Paragraph)',
+        question: 'Complete the paragraph using noun + adjective pairs from the box (`old castles, colourful creatures, old book, magical adventures, amazing stories, happy boy, fantastic adventures`).',
+        answer: 'Abhishek was a happy boy. He loved reading books. He found an old book in the library which had amazing stories about old castles and colourful creatures. He imagined himself going on fantastic adventures in distant lands and having magical adventures.'
+      },
+      {
+        id: 'c6-e-6-q17',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the passage about Manu and Monika (Transcript p. 73) and fill in the blanks:\n1. Manu found her new school _____.  2. _____ helped Manu adjust.  3. Manu did not find the new place _____ with Monika’s help.  4. Monika felt _____ when Manu adjusted.  5. Manu felt _____ for having a friend like Monika.',
+        answer: '1. difficult  |  2. Monika  |  3. difficult (or uncomfortable)  |  4. happy  |  5. thankful'
+      },
+      {
+        id: 'c6-e-6-q18',
+        exercise: 'Let us write • Q1',
+        question: 'Write a short thank-you message from Mario to Guneet, Asma, and Deepa using the given clues (`thankful to, real, laughing at, care for, blessing`).',
+        answer: 'Dear Guneet, Asma, and Deepa,\nI am deeply thankful to the three of you for holding me up today when almost everyone else was laughing at me. By stepping forward to support me, you proved that you truly care for me and are my real friends. Having friends like you in my life is a wonderful blessing!\nWith warm thanks,\nMario'
       }
     ],
     quiz: [
@@ -524,50 +725,148 @@ export const class6EnglishUnit3 = [
     questions: [
       {
         id: 'c6-e-7-q1',
-        exercise: 'Let us discuss • Fact Sheet (Page 78 & 80)',
-        question: 'Complete "LET US KNOW OUR NEEM" fact sheet, explain how neem helps farmers, and mention daily uses.',
-        steps: [
-          'Fact Sheet: Common name: **Neem** (Given by: **Iranians**); Period of birth: **Millions of years ago**; Born at: **North India or Myanmar**; Found in: **India, Asian & African countries, some parts of America**; Common names: **Arishta, Nimba, Nimbaca, Nimb, Nim, Leemba, Nimori, Nimbamond, Nimbe, Nimo**; Scientists: **bitter grace of God**, **nature’s gift to man**, **cleanliness-parting tree**; Others: **magic tree**, **the tree of the twentieth century**.',
-          'For farmers: Neem seed powder mixed in water stops locusts from eating crops, saves roots from termites, prevents mosquito breeding in rice fields, and increases crop yield.',
-          'Daily uses: Cleaning teeth with twigs, preserving clothes and stored grains, soothing measles, making soaps/toothpaste/termite-proof furniture, and purifying air.'
+        exercise: 'Before we read • Q1–Q2',
+        question: 'Mention ways in which a tree is useful to us, and list what you know vs what you want to know about the neem tree.',
+        parts: [
+          {
+            label: 'Uses of Trees',
+            title: 'Useful to Us In Many Ways',
+            result: 'Trees give us clean oxygen, cool shade, fruits, timber, medicines, and shelter for birds and animals.'
+          },
+          {
+            label: 'Neem Table',
+            title: 'Know vs Want to Know',
+            steps: [
+              'What we know: Neem is a common Indian tree with bitter leaves, strong bark, and rich medicinal properties.',
+              'What we want to know: How old can a neem tree grow? How is neem used in organic farming and eco-friendly pest control?'
+            ]
+          }
         ],
-        answer: 'Neem (named by Iranians, born millions of years ago in North India/Myanmar) protects crops from locusts/termites, cures germs, preserves grains, and purifies air.'
+        answer: 'Trees provide oxygen, shade, medicines, and habitat; Neem is well known for bitter medicinal leaves and crop protection.'
       },
       {
         id: 'c6-e-7-q2',
-        exercise: 'Let us think and reflect • I–IV (Page 81)',
-        question: 'Complete sentences 1–4, list medicinal neem parts, and explain why the story of neem’s name is thought-provoking.',
+        exercise: 'Let us discuss • Fact Sheet',
+        question: 'Fill up the "LET US KNOW OUR NEEM" fact sheet based on what Neem Baba told Amber.',
+        steps: [
+          'Common name: Neem  |  Given by: Iranians',
+          'Period of birth: Millions of years ago  |  Born at: North India or Myanmar',
+          'Found in: India, Asian and African countries, and some parts of America',
+          'Other common names: Arishta, Nimba, Nimbaca, Nimb, Nim, Leemba, Nimori, Nimbamond, Nimbe, Nimo',
+          'Names given by scientists: 1. "Bitter grace of God"  2. "Nature’s gift to man", "Cleanliness-parting tree"',
+          'Names given by others: 1. "Magic tree"  2. "The tree of the twentieth century"'
+        ],
+        answer: 'Common name: Neem (given by Iranians); born millions of years ago in North India or Myanmar.'
+      },
+      {
+        id: 'c6-e-7-q3',
+        exercise: 'Let us discuss • Q1',
+        question: 'How is neem useful to farmers?',
+        answer: 'Farmers grind neem seeds into powder, mix it with water, and spray it on crops to protect them from locusts, insects, and termites (saving crop roots). Putting neem seed powder in rice fields also boosts yield and stops mosquitoes from breeding in stagnant water.'
+      },
+      {
+        id: 'c6-e-7-q4',
+        exercise: 'Let us discuss • Q2',
+        question: 'Mention some of the uses of the neem tree.',
+        steps: [
+          'Neem twigs are used to clean teeth, and neem oil goes into soaps and toothpaste.',
+          'Neem leaves soothe measles itching by destroying germs, and protect stored woollen clothes and food grains.',
+          'Almost every part—leaves, bark, flowers, fruits, and roots—is used in traditional medicines.',
+          'Neem wood furniture resists termites, and planted neem trees purify the air.'
+        ],
+        answer: 'Cleaning teeth with twigs, soothing measles, protecting grains/clothes, medicinal remedies, termite-resistant furniture, and air purification.'
+      },
+      {
+        id: 'c6-e-7-q5',
+        exercise: 'Let us think and reflect • Q1',
+        question: 'You just read about the Neem tree. Write any two facts that surprised you the most.',
+        steps: [
+          '1. Every single part of the neem tree—leaves, twigs, bark, flowers, fruits, seeds, and roots—has valuable medicinal or protective uses.',
+          '2. Furniture crafted from neem wood is naturally resistant to termite attacks.'
+        ],
+        answer: 'All parts hold medicinal value, and neem wood furniture resists termites.'
+      },
+      {
+        id: 'c6-e-7-q6',
+        exercise: 'Let us think and reflect • Q2 (Complete Sentences)',
+        question: 'Complete the following sentences:\n1. Amber played in the shade of _____.\n2. Neem seed powder protects crops from _____.\n3. _____ is a cost-effective method to stop mosquitoes from breeding in stagnant water.\n4. One reason why doctors advise us to use neem leaves for someone suffering from measles is _____.',
         steps: [
           '1. Amber played in the shade of **the neem tree in her courtyard**.',
           '2. Neem seed powder protects crops from **locusts, termites, and crop-eating insects**.',
           '3. **Putting neem seed powder in stagnant water** is a cost-effective method to stop mosquitoes from breeding in stagnant water.',
-          '4. One reason why doctors advise us to use neem leaves for someone suffering from measles is **that neem leaves destroy germs, give comfort, and stop itching and germ breeding**.',
-          'III. Parts used for medicines: **Leaves, bark, flowers, fruits, and roots**.',
-          'IV. It is thought-provoking because it reveals how ancient Indian wisdom named the tree *Arishta* ("disease curer"), how people from Iran gave it the name *Neem*, and how useful deeds make anything world-famous.'
+          '4. One reason why doctors advise us to use neem leaves for someone suffering from measles is **that neem leaves destroy germs, reduce itching, and stop germs from breeding**.'
         ],
-        answer: '1. the neem tree | 2. locusts and termites | 3. Adding neem seed powder | 4. leaves destroy germs & reduce itching | Parts: leaves, bark, flowers, fruits, roots.'
+        answer: '1. the neem tree  |  2. locusts, termites & insects  |  3. Putting neem seed powder in stagnant water  |  4. destroys germs & reduces itching'
       },
       {
-        id: 'c6-e-7-q3',
-        exercise: 'Let us learn • I–II (Compound Words & Verb Matching)',
-        question: 'Sort the 9 compound words into Open, Closed, and Hyphenated trees, and match present–past verbs.',
-        steps: [
-          'Open compound words: **neem oil**, **well known**, **well trained**, **seed powder**.',
-          'Closed compound words: **something**, **childhood**, **grandmother**.',
-          'Hyphenated compound words: **cleanliness-parting**, **thought-provoking**.',
-          'Verb matching: 1. become → (iv) **became**; 2. find → (v) **found** ("I found a neem leaf"); 3. make → (i) **made** ("Grandma made herbal medicine"); 4. discover → (vi) **discovered** ("Scientists discovered many uses"); 5. tell → (iii) **told** ("Neem Baba told Amber a story"); 6. give → (ii) **gave** ("Iranians gave it the name Neem").'
-        ],
-        answer: 'Open: neem oil, well known, well trained, seed powder | Closed: something, childhood, grandmother | Hyphenated: cleanliness-parting, thought-provoking | Verbs: 1(iv), 2(v), 3(i), 4(vi), 5(iii), 6(ii).'
+        id: 'c6-e-7-q7',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'Which parts of the neem tree are used to make medicines?',
+        answer: 'Leaves, bark, flowers, fruits, seeds, and roots of the neem tree are used to prepare traditional medicines.'
       },
       {
-        id: 'c6-e-7-q4',
-        exercise: 'Let us listen & Let us write (Page 83–84)',
-        question: 'Select the correct statements from the Peepal Baba transcript (Page 101) and write a model tree paragraph.',
-        steps: [
-          'Correct statements from Peepal Baba transcript: **1** (Mother was surprised), **3** (Mother wanted to know more), **4** (Rahul decided to take care of trees and tell others). Statements 2 and 5 are incorrect.',
-          'Model Paragraph ("The Banyan Tree in Our Park"): There is a huge banyan tree in the centre of our neighbourhood park. It stands tall with a thick brown trunk, hanging aerial roots, and wide glossy green leaves. I love sitting in its cool shade during summer afternoons while birds chirp in its branches. It shelters squirrels and birds and keeps our air fresh.'
+        id: 'c6-e-7-q8',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Why is the story of the neem tree thought-provoking?',
+        answer: 'The story makes us reflect on how a single familiar tree quietly serves humanity for millions of years—healing diseases, helping farmers, and cleaning the air—and teaches us that people and trees become respected and well known through useful service to others.'
+      },
+      {
+        id: 'c6-e-7-q9',
+        exercise: 'Let us learn • Q1 (Compound Words)',
+        question: 'Sort the compound words from the text (`something, neem oil, cleanliness-parting, well known, grandmother, seed powder, childhood, well trained, thought-provoking`) into Open, Closed, and Hyphenated compound words.',
+        parts: [
+          { label: 'Open', title: 'Space between words', result: 'neem oil, well known, seed powder, well trained' },
+          { label: 'Closed', title: 'Joined without space', result: 'something, grandmother, childhood' },
+          { label: 'Hyphenated', title: 'Joined with hyphen (-)', result: 'cleanliness-parting, thought-provoking' }
         ],
-        answer: 'Correct listening statements: 1, 3, and 4.'
+        answer: 'Open: neem oil, well known, seed powder, well trained  |  Closed: something, grandmother, childhood  |  Hyphenated: cleanliness-parting, thought-provoking'
+      },
+      {
+        id: 'c6-e-7-q10',
+        exercise: 'Let us learn • Q2 (Verb Matching)',
+        question: 'Match the present-tense verbs in Column A (`become, find, make, discover, tell, give`) with their past-tense forms in Column B and make sentences.',
+        steps: [
+          '1. become → (d) became — I want to become a scientist when I grow up.',
+          '2. find → (e) found — I found a fresh neem twig in the garden.',
+          '3. make → (a) made — Grandmother made soothing herbal oil.',
+          '4. discover → (f) discovered — Scientists discovered many medicinal uses of neem.',
+          '5. tell → (c) told — Neem Baba told Amber about his ancient birth.',
+          '6. give → (b) gave — People from Iran gave the tree its name "Neem".'
+        ],
+        answer: '1. became  2. found  3. made  4. discovered  5. told  6. gave'
+      },
+      {
+        id: 'c6-e-7-q11',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the Peepal Baba conversation (Transcript p. 101) and choose the statements that are true (1–5).',
+        trueFalse: [
+          { statement: 'Mother was surprised to learn about Peepal Baba and tree planting.', isTrue: true },
+          { statement: 'The mother disliked planting trees.', isTrue: false },
+          { statement: 'Mother wanted to know more about Peepal Baba’s work.', isTrue: true },
+          { statement: 'Rahul decided to take care of trees and tell others too.', isTrue: true },
+          { statement: 'Neem is the only tree Peepal Baba ever planted.', isTrue: false }
+        ],
+        answer: 'Correct statements from the transcript: 1, 3, and 4.'
+      },
+      {
+        id: 'c6-e-7-q12',
+        exercise: 'Let us write • Q1',
+        question: 'Write a short paragraph describing a tree in your school or neighbourhood (for example, "The Banyan Tree in Our Park").',
+        answer: 'There is a grand old banyan tree at the centre of our neighbourhood park. It has a thick brown trunk, spreading branches, glossy green leaves, and long hanging aerial roots. During hot summer afternoons, children sit in its cool shade to read or play while birds nest happily in its canopy. The banyan tree keeps our neighbourhood cool, green, and full of fresh air.'
+      },
+      {
+        id: 'c6-e-7-q13',
+        exercise: 'Let us explore • Q1',
+        question: 'Read about how Persian travellers named the tree "Azad Darakhte Hindi" (leading to Latin "Azadirachta indica"), and identify which Indian languages use regional names like Nimb, Nim, Leemba, Nimori, Nimbe, and Nimo.',
+        steps: [
+          'Nimb → Sanskrit / Hindi / Marathi',
+          'Nim → Hindi / Bengali / Punjabi',
+          'Leemba → Gujarati / Marathi',
+          'Nimori → Rajasthani / Gujarati (often refers to neem fruit too)',
+          'Nimbe → Kannada',
+          'Nimbamond → Odia  |  Nimo → Sindhi / Konkani'
+        ],
+        answer: 'Scientific name: Azadirachta indica; Indian regional names reflect Neem’s presence across every state.'
       }
     ],
     quiz: [
@@ -635,50 +934,201 @@ export const class6EnglishUnit3 = [
     questions: [
       {
         id: 'c6-e-8-q1',
-        exercise: 'Before we read • Meanings & Let us discuss I–III (Page 85, 87)',
-        question: 'Match underlined meanings, identify the main idea of each stanza, match pictures 1–4, and fill one-word answers.',
+        exercise: 'Before we read • Q1–Q4',
+        question: 'Where do you usually see birds and what do you see them doing? Would you like to fly like a bird? What does a baby bird think about its world?',
         steps: [
-          'Meanings (p. 85): 1. pale → **light**; 2. moved lightly and quickly → **fluttered**; 3. Finally → **at last**; 4. hard work → **labour**.',
-          'Main ideas (p. 87): Stanza 1 → **2. The bird lived happily in a small world.**; Stanza 2 → **6. The bird lived in a cosy nest with its mother.**; Stanza 3 → **1. The bird steps out into the world.**; Stanza 4 → **4. The bird flies away as an adult.** (Sentences 3 & 5 are extra).',
-          'Pictures 1–4 matching lines: 1. "And made of pale, blue shell." | 2. "I thought the world was made of straw, And nestled by my mother." | 3. "I said the world is made of leaves," | 4. "At length I flew beyond the tree,".',
-          'One-word answers (III): 1. **ROUND**, 2. **STRAW**, 3. **LEAVES**, 4. **FLEW**.'
+          'II. We see birds in gardens, parks, trees, and courtyards flying, building nests, gathering grains/worms, and singing cheerfully.',
+          'III. Yes, I would love to fly like a bird so I can see the wide green fields, rivers, and clouds freely from the sky.',
+          'IV. At first the baby bird thinks the whole world is a small, pale blue shell, then a cosy straw nest, then green leaves, and finally realises the world is vast.'
         ],
-        answer: 'Meanings: light, fluttered, at last, labour | Stanzas: 2, 6, 1, 4 | Words: ROUND, STRAW, LEAVES, FLEW.'
+        answer: 'Birds live in trees/parks searching for food and singing; the baby bird’s idea of the world grows step by step.'
       },
       {
         id: 'c6-e-8-q2',
-        exercise: 'Let us think and reflect • I–VI (Page 88–89)',
-        question: 'Solve True/False, both poem extracts, and short comprehension questions III–VI.',
+        exercise: 'Before we read • Q5 (Meanings)',
+        question: 'Read the sentences and match the underlined words with their meanings:\n1. The colour of the feather was not dark but **pale**.\n2. The butterfly **moved lightly and quickly** onto the flower.\n3. **Finally**, I finished my bird painting.\n4. The pretty flowers were the prize for the gardener’s **hard work**.',
         steps: [
-          'I. True/False: 1. The bird changed its house two times → **True** (shell → nest → branch/world outside). 2. The neighbours tell the bird about the world → **False** (neither it nor its neighbours know).',
-          'II Extract 1: (i) Its **mother** lived in the nest along with the baby bird. (ii) **B. its nest was made of straw**. (iii) **nestled** tells us the bird was warm and comfortable.',
-          'II Extract 2: (i) When it fluttered out onto the tree branch, it saw leaves all around. (ii) **C. spoke**. (iii) could not **see** the leaves from **inside** the nest.',
-          'III–VI: III. Inside the egg, its world was small, round, and pale blue shell. IV. When it fluttered from its nest, it went onto the tree branch among leaves. V. It felt **"quite fit for grown-up labours"** (strong, grown-up, independent). VI. Its neighbours were **other birds living in nearby trees/nests**.'
+          '1. pale → light',
+          '2. moved lightly and quickly → fluttered',
+          '3. Finally → at last',
+          '4. hard work → labour'
         ],
-        answer: 'T/F: True, False | Ext 1: mother, B, nestled | Ext 2: saw leaves outside, C. spoke, see / inside | V: fit for grown-up labours | VI: other birds.'
+        answer: '1. light  |  2. fluttered  |  3. at last  |  4. labour'
       },
       {
         id: 'c6-e-8-q3',
-        exercise: 'Let us learn & Let us listen (Page 89–90)',
-        question: 'Write rhyming words, complete the new stanza, make birdhouse sentences, and fill in the Paro listening poem.',
+        exercise: 'Let us discuss • Q1 (Main Ideas)',
+        question: 'Read the poem again and identify the main idea of each stanza (there are two extra sentences):\n1. The bird steps out into the world.  2. The bird lived happily in a small world.  3. The bird becomes blind due to leaves.  4. The bird flies away as an adult.  5. The bird is unhappy with the straw nest.  6. The bird lived in a cosy nest with its mother.',
         steps: [
-          'Rhyming words: Stanza 1: well, shell → **fell** / bell; Stanza 2: other, mother → **brother** / another; Stanza 3: find, blind → **kind** / mind; Stanza 4: labours, neighbours → **favours** / savours.',
-          'New stanza blanks: k**now**, **bes**t ("But one thing I surely **know**, / Whenever I wish to rest, / My little nest is the **best**.").',
-          'Birdhouse picture sentences: 1. A **small** brown bird sits at the entrance. 2. It has a **pointed** red roof. 3. The **wooden** birdhouse is cosy. 4. It is **hanging** from a **thin** branch with **green** leaves. 5. It has a **round** hole.',
-          'Let us listen ("Paro", p. 102 transcript): **bright**, **Fly**, **blue**, **trees**, **stories**.'
+          'Stanza 1 → 2. The bird lived happily in a small world.',
+          'Stanza 2 → 6. The bird lived in a cosy nest with its mother.',
+          'Stanza 3 → 1. The bird steps out into the world.',
+          'Stanza 4 → 4. The bird flies away as an adult.',
+          '(Extra unused sentences: 3 and 5)'
         ],
-        answer: 'Rhymes: brother, kind, favours | Stanza: know, best | Listening: bright, Fly, blue, trees, stories.'
+        answer: 'Stanza 1 → 2  |  Stanza 2 → 6  |  Stanza 3 → 1  |  Stanza 4 → 4'
       },
       {
         id: 'c6-e-8-q4',
-        exercise: 'Let us write & Let us explore (Page 91–92)',
-        question: 'Write how the world looks to a baby and a fish, and match the house-building workers.',
+        exercise: 'Let us discuss • Q2 (Picture Lines)',
+        question: 'Look at the four pictures (a)–(d) in your textbook and write the matching line from the poem for each.',
         steps: [
-          '1. A Baby’s World: At first my world was warm and dark inside my mother. Next it was a soft cradle and smiling faces around me. Soon my room felt bright with colourful toys. As I learned to walk, the whole house and garden became my playground.',
-          '2. A Fish’s World: When I first hatched, my world was a tiny corner under a river pebble. Soon I swam among swaying water plants and shiny stones. Today the cool flowing stream and endless blue pond feel like my vast home.',
-          'Workers (p. 92): 1. painter → **paints walls and ceilings**; 2. electrician → **fits wires, switches, and lights**; 3. plumber → **fixes water pipes and taps**; 4. carpenter → **makes wooden doors, windows, and furniture**; 5. architect → **draws the plan and design of the house**.'
+          'Picture 1: "And made of pale, blue shell."',
+          'Picture 2: "I thought the world was made of straw, / And nestled by my mother."',
+          'Picture 3: "I said the world is made of leaves,"',
+          'Picture 4: "At length I flew beyond the tree,"'
         ],
-        answer: 'Workers: painter (paints walls), electrician (electrical wiring), plumber (pipes & taps), carpenter (woodwork), architect (house design).'
+        answer: 'Matching lines from Stanzas 1, 2, 3, and 4 respectively.'
+      },
+      {
+        id: 'c6-e-8-q5',
+        exercise: 'Let us discuss • Q3 (One-Word Answers)',
+        question: 'Answer the following with one word from the poem:\n1. What was the shape of the bird’s first house? _ O _ _ _\n2. What was the bird’s second nest made of? _ _ R _ _\n3. What did the bird see when it came out of its nest? L _ _ _ E _\n4. What did the bird do at the end? _ _ _ W',
+        parts: [
+          { label: '1', title: 'Shape of first house', result: 'ROUND' },
+          { label: '2', title: 'Second home material', result: 'STRAW' },
+          { label: '3', title: 'Seen outside nest', result: 'LEAVES' },
+          { label: '4', title: 'Action at the end', result: 'FLEW' }
+        ],
+        answer: '1. ROUND  |  2. STRAW  |  3. LEAVES  |  4. FLEW'
+      },
+      {
+        id: 'c6-e-8-q6',
+        exercise: 'Let us think and reflect • Q1 (True / False)',
+        question: 'Write whether the following sentences are True or False:',
+        trueFalse: [
+          { statement: 'The bird changed its house two times.', isTrue: true },
+          { statement: 'The neighbours tell the bird about the world.', isTrue: false }
+        ],
+        answer: '1. True (egg shell → straw nest → tree/sky)  |  2. False (neither it nor its neighbours know)'
+      },
+      {
+        id: 'c6-e-8-q7',
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions:\n"I thought the world was made of straw,\nAnd nestled by my mother."\n(i) Who lived in the nest along with the baby bird?\n(ii) Complete by choosing the correct option: The bird thought the world was made of straw because _____. (A. straw hut  B. its nest was made of straw  C. fed straw  D. straw everywhere)\n(iii) Which word tells us that the baby bird was warm and comfortable?',
+        parts: [
+          { label: '(i)', title: 'Companion in nest', result: 'The baby bird’s mother.' },
+          { label: '(ii)', title: 'Correct option', result: 'B. its nest was made of straw' },
+          { label: '(iii)', title: 'Comfort word', result: 'nestled' }
+        ],
+        answer: '(i) Its mother  |  (ii) B. its nest was made of straw  |  (iii) nestled'
+      },
+      {
+        id: 'c6-e-8-q8',
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines and answer the questions:\n"I said the world is made of leaves, I have been very blind."\n(i) Why did the bird think the world was made of leaves?\n(ii) What does the set of words "I said" mean? (A. flew  B. shouted  C. spoke  D. cried)\n(iii) Fill in the blanks: The bird felt that it had been very blind because it could not _____ the leaves from _ n _ _ _ e the nest.',
+        parts: [
+          { label: '(i)', title: 'Reason', result: 'When it fluttered out onto the tree branch, it saw only green leaves all around.' },
+          { label: '(ii)', title: 'Meaning of "I said"', result: 'C. spoke' },
+          { label: '(iii)', title: 'Blanks', result: 'see ; inside' }
+        ],
+        answer: '(i) Saw leaves everywhere on the branch  |  (ii) C. spoke  |  (iii) see, inside'
+      },
+      {
+        id: 'c6-e-8-q9',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'Why did the baby bird think that its first world was small, round and blue?',
+        answer: 'Because before hatching, the baby bird lived inside an egg whose shell was small, round, and pale blue—so it believed the shell was the entire world.'
+      },
+      {
+        id: 'c6-e-8-q10',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Where did the bird go when it fluttered from its straw nest?',
+        answer: 'When it fluttered out of its straw nest, it stepped onto the leafy branches of the tree and later flew beyond the tree into the wide open world.'
+      },
+      {
+        id: 'c6-e-8-q11',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'What quality did the bird say it had when it flew away?',
+        answer: 'The bird felt strong, energetic, and "quite fit for grown-up labours" (mature and independent enough for adult tasks).'
+      },
+      {
+        id: 'c6-e-8-q12',
+        exercise: 'Let us think and reflect • Q6',
+        question: 'Who do you think were the bird’s neighbours? Why do you think so?',
+        answer: 'Its neighbours were the other birds and woodland creatures living in the nearby trees and branches around it.'
+      },
+      {
+        id: 'c6-e-8-q13',
+        exercise: 'Let us learn • Q1 (Rhyming Words)',
+        question: 'Add a new rhyming word for each stanza pair (`well–shell`, `other–mother`, `find–blind`, `labours–neighbours`) and complete the new two-line stanza:\n"I fly high and I fly low, But one thing I surely k _ _ _,\nWhenever I wish to rest, my little nest is the _ _ _ t."',
+        parts: [
+          {
+            label: 'Stanzas 1–4',
+            title: 'Rhyming Words',
+            steps: ['Stanza 1: well, shell → fell (or bell)', 'Stanza 2: other, mother → brother (or another)', 'Stanza 3: find, blind → kind (or mind)', 'Stanza 4: labours, neighbours → favours (or savours)']
+          },
+          { label: 'New Stanza', title: 'Blanks', result: 'know ; best' }
+        ],
+        answer: 'Rhymes: fell, brother, kind, favours  |  New stanza: know, best'
+      },
+      {
+        id: 'c6-e-8-q14',
+        exercise: 'Let us learn • Q2 (Describing Words)',
+        question: 'Use the describing words (`pointed, green, thin, brown, small, wooden, hanging, round`) to write six sentences about the birdhouse picture.',
+        steps: [
+          '1. A **small** brown bird sits perched near the birdhouse entrance.',
+          '2. The birdhouse has a **pointed** red roof.',
+          '3. It is a cosy **wooden** house painted yellowish-brown.',
+          '4. The birdhouse is **hanging** from a **thin** brown branch.',
+          '5. Fresh **green** leaves surround the branch.',
+          '6. Its doorway is **round** in shape.'
+        ],
+        answer: 'Six descriptive sentences covering size, colour, material, and shape.'
+      },
+      {
+        id: 'c6-e-8-q15',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the poem about Paro (Transcript p. 102) and fill in the five missing words.',
+        answer: '1. bright  |  2. Fly  |  3. blue  |  4. trees  |  5. stories'
+      },
+      {
+        id: 'c6-e-8-q16',
+        exercise: 'Let us speak • Q1',
+        question: 'Speak about which bird you would like to be (name, appearance, home, daily routine, and message for humans).',
+        answer: 'I am a peacock. I have bright blue and emerald-green feathers with colourful eye patterns. I live in peaceful forests and gardens where I look for grains and dance joyfully when rain clouds gather. My message to humans is: please protect our trees and forests so birds can live safely and freely!'
+      },
+      {
+        id: 'c6-e-8-q17',
+        exercise: 'Let us write • Q1–Q3',
+        question: 'Write five sentences each describing how the world looks to (a) a baby and (b) a fish.',
+        parts: [
+          {
+            label: '(a) Baby',
+            title: 'A Baby’s World',
+            steps: [
+              '1. At first my world was warm and safe in my mother’s arms.',
+              '2. Next it became a soft cradle filled with smiling faces and lullabies.',
+              '3. Soon my room looked bright with colourful rattles and soft toys.',
+              '4. When I began to crawl and walk, every room in the house became exciting.',
+              '5. Outside, soft green grass, butterflies, and sunshine showed me how huge the world is.'
+            ]
+          },
+          {
+            label: '(b) Fish',
+            title: 'A Fish’s World',
+            steps: [
+              '1. When I first hatched, my world was a quiet corner under a smooth river stone.',
+              '2. Soon I swam among swaying green water plants and tiny silver bubbles.',
+              '3. Bright rays of sunlight shimmered through the cool, clear pond water.',
+              '4. I chased little water insects and raced alongside other colourful fish.',
+              '5. As I swam further downstream, the flowing river felt endless and full of wonder.'
+            ]
+          }
+        ],
+        answer: 'Five sensory, stage-by-stage sentences for both a baby and a fish.'
+      },
+      {
+        id: 'c6-e-8-q18',
+        exercise: 'Let us explore • Q1 (Homes & Workers)',
+        question: '(a) List materials your home is made of. (b) Why are human homes not made of straw? (c) What materials would you choose for your home? (d) Match house-building workers (`painter, electrician, plumber, carpenter, architect`) with their work.',
+        steps: [
+          '(a) Materials: Bricks, cement, sand, steel rods, glass, and wood.',
+          '(b) Why not straw: Human houses must support heavy furniture, families, appliances, and withstand storms and rain for many years, which fragile straw cannot do.',
+          '(c) Preferred materials: Strong bricks, concrete, marble, wood, and large glass windows.',
+          '(d) Workers: 1. painter → paints walls and ceilings; 2. electrician → fits wires, lights, and switches; 3. plumber → installs pipes and taps; 4. carpenter → makes doors, windows, and wooden furniture; 5. architect → designs the house plan and layout.'
+        ],
+        answer: 'Materials: bricks, cement, steel  |  Workers matched: painter, electrician, plumber, carpenter, architect'
       }
     ],
     quiz: [
@@ -749,38 +1199,153 @@ export const class6EnglishUnit3 = [
     questions: [
       {
         id: 'c6-e-9-q1',
-        exercise: 'Before we read & Let us think and reflect (Page 93, 95)',
-        question: 'Match Indian spice names, answer the extract questions, fill Methi blanks, and solve III–VII.',
+        exercise: 'Before we read • Q1–Q2',
+        question: 'Name three spices used for cooking in your home, and write the Hindi/local names of the 10 spices shown (`Turmeric, Fenugreek, Cumin, Asafoetida, Cinnamon, Clove, Ginger, Black pepper, Fennel, Cardamom`).',
         steps: [
-          'Hindi names (p. 93): 1. Turmeric → **Haldi**, 2. Fenugreek → **Methi**, 3. Cumin → **Jeera**, 4. Asafoetida → **Heeng**, 5. Cinnamon → **Dalchini**, 6. Clove → **Laung**, 7. Ginger → **Adrak**, 8. Black pepper → **Kali mirch**, 9. Fennel → **Saunf**, 10. Cardamom → **Elaichi**.',
-          'I. Extract: 1. In **the spices/jars kept in the kitchen**; 2. **Cough and cold** (or sore throat); 3. Loving, close relationship—she learnt home remedies directly from her grandmother.',
-          'II. Methi blanks: to manage **sugar level** and **body weight**.',
-          'III. Spice NOT useful for body pain: **2. Fennel seeds** (Turmeric, Ginger, Black pepper all ease body pain).',
-          'IV–VII: Daadi asked them to share cures so friends could also benefit naturally. Final advice: Identify spices in the kitchen, and **must consult an elder before using them**. Passing from Daadi’s grandmother to Daadi to Vikram & Vaibhavi proves intergenerational knowledge. Knowing spice properties helps us prevent common illnesses safely with household ingredients.'
+          'I. Three everyday cooking spices: Turmeric, Cumin seeds, and Cloves (also Mustard seeds, Coriander).',
+          'II. Hindi names: 1. Turmeric → Haldi  |  2. Fenugreek → Methi  |  3. Cumin seeds → Jeera  |  4. Asafoetida → Heeng  |  5. Cinnamon → Dalchini  |  6. Clove → Laung  |  7. Ginger → Adrak  |  8. Black pepper → Kali mirch  |  9. Fennel seeds → Saunf  |  10. Cardamom → Elaichi'
         ],
-        answer: 'Methi: sugar level, body weight | Not for body pain: 2. Fennel seeds | Final advice: consult an elder before use.'
+        answer: 'Haldi, Methi, Jeera, Heeng, Dalchini, Laung, Adrak, Kali mirch, Saunf, Elaichi'
       },
       {
         id: 'c6-e-9-q2',
-        exercise: 'Let us learn • I–II (Spice Table & Modal Verbs)',
-        question: 'Complete the Spice properties table, match modal verbs Column A–B, and complete Ajay & Suman’s dialogue.',
-        steps: [
-          'Spice Table: Turmeric → root, yellow, rough, bitter/earthy; Fenugreek → seeds, golden-brown, smooth/hard, bitter; Cinnamon → bark, brown, rough, sweet/spicy; Clove → flower buds, dark brown, rough, spicy; Black pepper → fruit, black, rough, spicy; Cardamom → fruit/seeds, green, soft/rough, sweet/spicy.',
-          'Modal matching: (i) may → **B. suggestion**; (ii) should → **D. advice**; (iii) can → **E. ability**; (iv) must → **C. compulsion**; (v) need to → **F. necessity**; (vi) used to → **A. past habit**.',
-          'Dialogue (use each modal once): Ajay: (i) **should** (or need to) take good rest. Suman: Yes, he (ii) **must** or he will fall ill again. Ajay: He (iii) **can** take grandmother’s natural cures. Suman: Yes, we (iv) **need to** (or should) remember how effective they are.'
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the given lines and answer the questions:\n"When I was a child, I learnt them from my grandmother. She used to find cures for most of the weather-related common illnesses in the kitchen."\n1. Where exactly in the kitchen did her grandmother find the cures?\n2. Give one example of weather-related common illnesses.\n3. What kind of relationship did the speaker have with her grandmother?',
+        parts: [
+          { label: '1', title: 'Where in the kitchen', result: 'In the everyday spice jars kept in the kitchen (such as haldi, methi, jeera, adrak, and laung).' },
+          { label: '2', title: 'Weather-related illness', result: 'Common cold, cough, or sore throat.' },
+          { label: '3', title: 'Relationship', result: 'A warm, loving, and trusting bond in which her grandmother lovingly passed down traditional home remedies.' }
         ],
-        answer: 'Modals: (i) B, (ii) D, (iii) E, (iv) C, (v) F, (vi) A | Dialogue: (i) should, (ii) must, (iii) can, (iv) need to.'
+        answer: '1. In the spice boxes/jars  |  2. Cough and cold  |  3. Close, loving, and respectful'
       },
       {
         id: 'c6-e-9-q3',
-        exercise: 'Let us listen & Let us write (Page 98–100)',
-        question: 'Complete the Tulsi fact sheet (Transcript p. 102), fill Vikram’s Cough Cure letter, and solve spice riddles.',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Fill in the blanks to complete the sentence:\nDaadi soaked methi seeds overnight and drank the water in the morning to manage _____ and _____.',
+        answer: 'sugar level and body weight'
+      },
+      {
+        id: 'c6-e-9-q4',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'Circle the spice that is NOT useful for body pain according to Daadi’s letter:\n1. Turmeric  2. Fennel seeds  3. Ginger  4. Black pepper',
+        answer: '2. Fennel seeds (saunf aids digestion, while turmeric, ginger, and black pepper ease body pain).'
+      },
+      {
+        id: 'c6-e-9-q5',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Why did Daadi ask Vikram and Vaibhavi to share the natural cures with their friends?',
+        answer: 'Daadi asked them to share these natural cures so their friends could also learn and benefit from safe, simple kitchen remedies and keep traditional wisdom alive.'
+      },
+      {
+        id: 'c6-e-9-q6',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'What was Daadi’s final advice to Vikram and Vaibhavi?',
+        answer: 'Daadi advised them to go into the kitchen and identify every herb and spice themselves, remember their healing uses, and always consult an elder before using them.'
+      },
+      {
+        id: 'c6-e-9-q7',
+        exercise: 'Let us think and reflect • Q6',
+        question: 'How do we know that natural cures are passed from one generation to another?',
+        answer: 'Daadi writes that she learned these cures as a child from her own grandmother, and now she is passing that same knowledge on to her grandchildren, Vikram and Vaibhavi.'
+      },
+      {
+        id: 'c6-e-9-q8',
+        exercise: 'Let us think and reflect • Q7',
+        question: 'Why do you think we should know about the healing properties of spices?',
+        answer: 'Knowing the healing properties of spices helps us treat minor ailments like indigestion, cough, or cold safely using natural ingredients already present in our kitchen, and preserves valuable cultural wisdom.'
+      },
+      {
+        id: 'c6-e-9-q9',
+        exercise: 'Let us learn • Q1 (Spice Properties Table)',
+        question: 'Complete the table describing part of plant, colour, texture, and taste for Turmeric, Fenugreek, Cinnamon, Clove, Black pepper, and Cardamom.',
         steps: [
-          'Tulsi Fact Sheet: 1. Family: **basil**; 2. First found in: **north central India**; 4. Known as: **The Queen** of herbs; 5. Decreases: **glucose** and cholesterol; 6. Breathing and **digestion** disorders; 7. Mouth wash and **toothpaste**; 8. Eating them **raw** or while making **tea**.',
-          'Natural Cures for Cough blanks: 1. **a piece of fresh ginger** … Warm **the mixture** … Then **you can have it** … natural cures **for cough**; 2. second **home remedy** … **grind to get** a fine powder … equal **amount of honey**. (Unused: *some leaves of basil*, *for high fever*).',
-          'Spice Riddles (p. 100): I.1 → **Heeng (Asafoetida)**; I.2 → **Adrak (Ginger)**; II.1 → Brownish-**yellow**, **bitter** to taste, **control** their weight → Fenugreek (*methi*).'
+          'Turmeric → Root | Yellow | Rough | Bitter / earthy',
+          'Fenugreek → Seeds | Golden-brown | Hard / smooth | Bitter',
+          'Cinnamon → Bark | Brown | Rough | Sweet / warm spicy',
+          'Clove → Flower buds | Dark brown | Rough | Pungent / spicy',
+          'Black pepper → Fruit | Black | Rough | Spicy / hot',
+          'Cardamom → Seeds / fruit pod | Green | Soft / slightly rough | Sweet / aromatic'
         ],
-        answer: 'Tulsi: basil, north central India, Queen, glucose, digestion, toothpaste, raw, tea | Riddles: Heeng, Ginger | Methi: yellow, bitter, control.'
+        answer: 'All six spices classified by plant part, colour, texture, and taste.'
+      },
+      {
+        id: 'c6-e-9-q10',
+        exercise: 'Let us learn • Q2 (1) (Helping Verbs / Modals)',
+        question: 'Match the helping verbs (modals) in Column A (`May, Should, Can, Must, Need to, Used to`) with their functions in Column B.',
+        steps: [
+          '(i) May → B. suggestion (You may share them with your friends.)',
+          '(ii) Should → D. advice (You should try to remember these cures.)',
+          '(iii) Can → E. ability (It can help to control cough and cold.)',
+          '(iv) Must → C. compulsion (You must consult an elder before you use them.)',
+          '(v) Need to → F. necessity (I need to soak the methi seeds overnight.)',
+          '(vi) Used to → A. past habit (I used to put heeng water on your tummy.)'
+        ],
+        answer: '(i) B  |  (ii) D  |  (iii) E  |  (iv) C  |  (v) F  |  (vi) A'
+      },
+      {
+        id: 'c6-e-9-q11',
+        exercise: 'Let us learn • Q2 (2) (Dialogue Blanks)',
+        question: 'Complete the dialogue with any four modals from the table (using each only once):\nAjay: Anand had fever last week. He (i) _____ take good rest.\nSuman: Yes, he (ii) _____ or he will fall ill again.\nAjay: He (iii) _____ take grandmother’s natural cures.\nSuman: Yes, we (iv) _____ remember how effective they are.',
+        answer: '(i) should  |  (ii) must  |  (iii) can  |  (iv) need to'
+      },
+      {
+        id: 'c6-e-9-q12',
+        exercise: 'Let us listen • Q1 (Tulsi Fact Sheet)',
+        question: 'Listen to "The Wonder Herb" (Tulsi transcript p. 102) and complete the factsheet blanks (i)–(viii).',
+        steps: [
+          'Family: (i) basil',
+          'First found in: (ii) north central India  (Now found: everywhere in India)',
+          'Known as: The (iii) Queen of herbs',
+          'Can decrease levels of: (iv) glucose and cholesterol',
+          'Used to treat disorders of: breathing and (v) digestion',
+          'Is used to make: mouth wash and (vi) toothpaste (and herbal hand sanitisers)',
+          'We can have Tulsi leaves by: eating them (vii) raw or adding while making (viii) tea'
+        ],
+        answer: '(i) basil  (ii) north central India  (iii) Queen  (iv) glucose  (v) digestion  (vi) toothpaste  (vii) raw  (viii) tea'
+      },
+      {
+        id: 'c6-e-9-q13',
+        exercise: 'Let us write • Q1 (Cough Cures)',
+        question: 'Help Vikram complete the two washed-away natural cures for cough using phrases from the box (two phrases are extra).',
+        parts: [
+          {
+            label: 'Cure 1',
+            title: 'Ginger & Honey Remedy',
+            result: 'First, take **a piece of fresh ginger**, grate it and take the juice… Warm **the mixture** slightly… Then **you can have it**… natural cures **for cough**…'
+          },
+          {
+            label: 'Cure 2',
+            title: 'Pepper, Ginger & Cardamom Powder',
+            result: 'To prepare the second **home remedy** for cough… **grind to get** a fine powder… take this powder with an equal **amount of honey**.'
+          }
+        ],
+        answer: 'Cure 1: a piece of fresh ginger, the mixture, you can have it, for cough\nCure 2: home remedy, grind to get, amount of honey  (Unused: some leaves of basil, for high fever)'
+      },
+      {
+        id: 'c6-e-9-q14',
+        exercise: 'Let us write • Q2 (Tulsi Paragraph)',
+        question: 'Write a short paragraph on Tulsi based on the completed factsheet in "Let us listen".',
+        answer: 'Tulsi, belonging to the basil family and revered across India as "the Queen of Herbs", originated in north central India and now grows everywhere in the country. It is treasured for its medicinal value—helping lower glucose and cholesterol levels, ease breathing and digestion disorders, and protect us from pollutants. Because of its antibacterial properties, Tulsi is used in herbal toothpaste, mouthwash, and hand sanitisers. People often eat raw Tulsi leaves or brew them into calming Tulsi tea to relieve stress.'
+      },
+      {
+        id: 'c6-e-9-q15',
+        exercise: 'Let us explore • Q1 (Spice Riddles)',
+        question: 'Guess the spices from the two riddles:\n1. "When your tummy felt funny, I was used by your granny, I made you fit and fine, and brought back your smile. Who am I?"\n2. "I come from under the ground, thousands of years I’ve been around. For cooking you use me daily. From cold I can cure you surely. Who am I?"',
+        parts: [
+          { label: 'Riddle 1', title: 'Tummy ache cure', result: 'Heeng (Asafoetida)' },
+          { label: 'Riddle 2', title: 'Underground cold cure', result: 'Ginger (Adrak)' }
+        ],
+        answer: '1. Heeng (Asafoetida)  |  2. Ginger (Adrak)'
+      },
+      {
+        id: 'c6-e-9-q16',
+        exercise: 'Let us explore • Q2 (Complete the Riddle)',
+        question: 'Fill in the blanks to complete the riddle and write one spice riddle of your own:\n"Brownish-_____ in colour, and _____ to taste, I help everyone to _____ their weight. Who am I?"',
+        steps: [
+          '1. Blanks: Brownish-**yellow** in colour, and **bitter** to taste, I help everyone to **control** their weight. → Answer: Fenugreek (Methi)',
+          '2. Own Riddle: I am bright yellow gold inside your spice jar; I colour your curry and heal cuts too! Who am I? → Answer: Turmeric (Haldi)'
+        ],
+        answer: 'yellow, bitter, control → Fenugreek (Methi)  |  Sample riddle: Turmeric (Haldi)'
       }
     ],
     quiz: [
@@ -870,64 +1435,167 @@ export const class6EnglishUnit4 = [
     questions: [
       {
         id: 'c6-e-10-q1',
-        exercise: 'Before we read & Let us discuss (Page 103, 106, 107)',
-        question: 'Choose the right meanings (friendly matches, opponent, tally, sporting spirit) and answer comprehension checks.',
+        exercise: 'Before we read • Q1–Q3',
+        question: 'Which games or sports do you play for fun vs competition, and how do you feel when you win or lose?',
         steps: [
-          'Meanings (p. 103): 1. friendly matches → **(ii) matches played without competition**; 2. opponent → **(i) someone who you compete with**; 3. tally of marks → **(ii) record of points in a game/match**; 4. sporting spirit → **(ii) being fair and respecting each player in a game**.',
-          'Page 106: 1. Prabhat would accept losing to anyone easily → **False**. 2. On the last Friday of each month, the coach conducted friendly matches in the games period. 3. Prabhat was responsible for maintaining the score. 4. No, initially Prabhat did not want another match because he knew Surya was actually stronger and he had only won by cheating.',
-          'Page 107: 1. Surya felt happy and carefree about playing—whether good or bad at a sport, he smiled and enjoyed every game equally. 2. Prabhat observed that Surya enjoyed every game for its own sake without worrying about winning, losing, or keeping score.'
+          'Games for fun: Carrom, ludo, badminton, and friendly cricket.',
+          'Games for competition: Football, basketball, athletics, and chess tournaments.',
+          'Feelings: I feel happy when I win and slightly disappointed when I lose, yet winning and losing are both part of any game—playing fairly and learning from mistakes matter most.'
         ],
-        answer: 'Meanings: (ii), (i), (ii), (ii) | False; last Friday friendly matches; Prabhat kept score; Surya enjoyed playing regardless of results.'
+        answer: 'Enjoy sports cheerfully whether winning or losing.'
       },
       {
         id: 'c6-e-10-q2',
-        exercise: 'Let us think and reflect • I (Extracts 1 & 2)',
-        question: 'Answer extract questions on Prabhat avoiding defeat and his sleepless night.',
+        exercise: 'Before we read • Q4 (Meanings)',
+        question: 'Work in pairs and tick the correct meaning:\n1. friendly matches  2. opponent  3. tally of marks  4. sporting spirit',
         steps: [
-          'Extract 1: (i) Prabhat would play a game only if **he was sure of winning**.',
-          '(ii) Prabhat was good at playing **badminton**.',
-          '(iii) **C. afraid of losing**.',
-          'Extract 2: (i) **B. unhappy** (he could not sleep happily after cheating).',
-          '(ii) Prabhat finds Surya’s behaviour surprising because Surya did not feel sad after losing and cheerfully played basketball the very next day even though he could not score.',
-          '(iii) Surya’s reaction to not winning was **different from** Prabhat’s.'
+          '1. friendly matches → (ii) matches played without competition',
+          '2. opponent → (i) someone who you compete with',
+          '3. tally of marks → (ii) record of points in a game/match',
+          '4. sporting spirit → (ii) being fair and respecting each player in a game'
         ],
-        answer: 'Ext 1: sure of winning, badminton, C | Ext 2: B. unhappy, carefree after losing, different from.'
+        answer: '1(ii), 2(i), 3(ii), 4(ii)'
       },
       {
         id: 'c6-e-10-q3',
-        exercise: 'Let us think and reflect • II (1–6)',
-        question: 'Explain why Prabhat cheated, how Surya differed, whether Prabhat’s initial approach was healthy, why sporting spirit matters, and why the title fits.',
-        steps: [
-          '1. In the beginning, Prabhat feared losing so much that he skipped many games and never played joyfully for fun.',
-          '2. Prabhat cheated because Surya was winning points easily and Prabhat could not bear losing a badminton match.',
-          '3. Prabhat obsessed over winning and keeping score, whereas Surya played cheerfully for pure fun regardless of winning or losing.',
-          '4. No, Prabhat’s early approach was unhealthy because fear of failure stops learning, kills joy, and pushes one toward dishonesty.',
-          '5. Sporting spirit teaches fairness, teamwork, respect for opponents, and grace in both victory and defeat.',
-          '6. The title "Change of Heart" fits perfectly because Prabhat transforms from a sore, dishonest competitor into a joyful player who plays with genuine sporting spirit.'
+        exercise: 'Let us discuss • Q1–Q6',
+        question: 'Answer the discussion checks on pages 106–107:\n1. Prabhat would accept losing to anyone easily. (True/False)\n2. What was special about the last Friday of each month?\n3. Who was responsible for maintaining the score for the match?\n4. Do you think Prabhat wished to play another match with Surya? Why?\n5. How did Surya feel about playing?\n6. What was it about Surya that Prabhat observed?',
+        trueFalse: [
+          { statement: 'Prabhat would accept losing to anyone easily.', isTrue: false }
         ],
-        answer: 'Prabhat feared defeat and cheated; Surya enjoyed playing for its own sake; Prabhat changed his heart through observing Surya.'
+        steps: [
+          '1. False — Prabhat hated losing and avoided any game he felt he might lose.',
+          '2. On the last Friday of each month, the coach conducted friendly matches during the games period.',
+          '3. Prabhat was given the responsibility of keeping score for the match.',
+          '4. No, Prabhat knew Surya played better and he had only won by cheating on the scoreboard, so he feared losing a rematch.',
+          '5. Surya felt happy and carefree—he played purely for fun with a cheerful smile.',
+          '6. Prabhat observed that Surya did not feel bad after losing and happily played basketball the next day even without scoring a single basket for ten minutes.'
+        ],
+        answer: '1. False  |  2. Coach held friendly matches  |  3. Prabhat  |  4–6. Surya played joyfully regardless of winning or losing.'
       },
       {
         id: 'c6-e-10-q4',
-        exercise: 'Let us learn • I–IV (Word Puzzles & Past Perfect)',
-        question: 'Form consecutive-letter words from PHENOMENON and BASKETBALL, sort First/Second actions, and fill Past Perfect blanks 1–5.',
-        steps: [
-          'Consecutive words: PHENOMENON → **HEN, NO, MEN, ON, ONE, ENO** (also NON); BASKETBALL → **BASKET, ASK, BALL, ALL, AT, AS**.',
-          'Verbs Table (III): 1. had played (old) | was discussing (new); 2. **had won** (old) | **did not feel** (new); 3. **had not felt** (old) | **was** (new).',
-          'Past Perfect Blanks (IV): 1. **had** already **finished**; 2. **had played**; 3. **had** already **won**; 4. **had never met**; 5. **had practised**.'
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions:\n"If Prabhat sensed that he would lose a game, he would not play it. He would take part only when he was sure of winning, even if the game lasted only for a minute. You could not stop him from playing the kind of games he was good at, like badminton."\n(i) Complete suitably: Prabhat would play a game only if _____.\n(ii) Which game was Prabhat good at playing?\n(iii) Select the most suitable option: This behaviour of Prabhat tells us that he was _____ (A. good at the game  B. sure to win  C. afraid of losing).',
+        parts: [
+          { label: '(i)', title: 'Condition', result: 'he was sure of winning.' },
+          { label: '(ii)', title: 'Best sport', result: 'Badminton' },
+          { label: '(iii)', title: 'Behaviour trait', result: 'C. afraid of losing' }
         ],
-        answer: 'IV: 1. had…finished, 2. had played, 3. had…won, 4. had never met, 5. had practised.'
+        answer: '(i) he was sure of winning  |  (ii) Badminton  |  (iii) C. afraid of losing'
       },
       {
         id: 'c6-e-10-q5',
-        exercise: 'Let us listen & Let us write (Page 110–113, 128)',
-        question: 'Complete the Friday Sports announcement table (Transcript p. 128) and Prabhat’s diary entry (Page 113).',
-        steps: [
-          'Let us listen I: Chess pair → **Sarita - Nupur**.',
-          'Let us listen II: 1. **Three** matches (chess, kho-kho, badminton); 2. **Kho-kho teams’ name list**; 3. **Xydium Sports Club**; 4. **Vani**; 5. **The announcer ("I myself")**; 6. **2nd and 3rd period**.',
-          'Prabhat’s Diary (p. 113): 1. **I do not feel happy about it**; 2. **I will lose the match**; 3. **I managed to change the scoreboard**; 4. **I won the match**; 5. **He had fun playing with me**; 6. **Everyone congratulated me after my win**; 7. **Surya did not feel bad**.'
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines and answer the questions:\n"Surprisingly, Prabhat could not sleep well that night. He had won the game but he did not feel as happy as he usually did. What was surprising was that Surya did not feel bad about losing. What was more surprising was that Prabhat saw Surya playing basketball the next day."\n(i) How was Prabhat feeling that night? (A. hurt  B. unhappy  C. afraid  D. focused)\n(ii) Why does Prabhat find Surya’s behaviour "surprising"?\n(iii) Complete: Surya’s reaction to not winning was _____ (similar to / as serious as / different from) Prabhat’s.',
+        parts: [
+          { label: '(i)', title: 'Feeling', result: 'B. unhappy' },
+          { label: '(ii)', title: 'Why surprising', result: 'Because unlike Prabhat—who obsessed over winning—Surya enjoyed playing without worrying about defeat or score.' },
+          { label: '(iii)', title: 'Comparison', result: 'different from' }
         ],
-        answer: 'Chess: Sarita–Nupur | Notes: 3, kho-kho team names, Xydium Sports Club, Vani, announcer, 2nd & 3rd | Diary: 1–7 filled.'
+        answer: '(i) B. unhappy  |  (ii) Surya stayed cheerful despite losing  |  (iii) different from'
+      },
+      {
+        id: 'c6-e-10-q6',
+        exercise: 'Let us think and reflect • Q1',
+        question: 'How did Prabhat’s attitude towards winning and losing affect his enjoyment of games in the beginning?',
+        answer: 'In the beginning, Prabhat feared defeat so much that he refused to play any game he might lose. Instead of having fun with friends, he felt stressed and missed out on enjoying games.'
+      },
+      {
+        id: 'c6-e-10-q7',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Why do you think Prabhat cheated in the beginning to win the badminton match against Surya?',
+        answer: 'Because Surya was winning points easily and Prabhat could not bear losing—so out of pride and fear of defeat, he secretly changed the scoreboard while Surya looked away.'
+      },
+      {
+        id: 'c6-e-10-q8',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'How did Surya’s attitude differ from Prabhat’s?',
+        answer: 'Prabhat was tense and obsessed with keeping score and winning at any cost, whereas Surya played cheerfully for pure enjoyment and stayed happy even when he lost or missed shots.'
+      },
+      {
+        id: 'c6-e-10-q9',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Do you think Prabhat’s approach to games was healthy? Why or why not?',
+        answer: 'No, Prabhat’s early approach was unhealthy because fearing loss prevents learning new sports, steals the joy of play, and tempted him into cheating.'
+      },
+      {
+        id: 'c6-e-10-q10',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'Why do you think sporting spirit is essential?',
+        answer: 'Sporting spirit teaches fairness, respect for opponents, teamwork, and grace in both victory and defeat—making every game joyful and honest.'
+      },
+      {
+        id: 'c6-e-10-q11',
+        exercise: 'Let us think and reflect • Q6',
+        question: 'Explain how the title of the story, "Change of Heart", is suitable.',
+        answer: 'Watching Surya’s joyful, carefree spirit transforms Prabhat completely—he realises winning through deceit brings no joy and begins playing games just for fun. This inner transformation justifies the title "Change of Heart".'
+      },
+      {
+        id: 'c6-e-10-q12',
+        exercise: 'Let us learn • Q1 (Word Puzzle)',
+        question: 'Make words using consecutive letters (without changing order) from:\n1. BADMINTON (given)  2. PHENOMENON  3. BASKETBALL',
+        parts: [
+          { label: 'PHENOMENON', title: 'Consecutive words', result: 'HEN, NO, MEN, ON, ONE, ENO' },
+          { label: 'BASKETBALL', title: 'Consecutive words', result: 'BASKET, ASK, BALL, ALL, AS, AT' }
+        ],
+        answer: 'PHENOMENON: HEN, NO, MEN, ON, ONE  |  BASKETBALL: BASKET, ASK, BALL, ALL'
+      },
+      {
+        id: 'c6-e-10-q13',
+        exercise: 'Let us learn • Q2–Q4 (Past Perfect Verbs)',
+        question: 'Identify first/old action vs second/new action in the given sentences (II–III), then fill in the Past Perfect blanks (IV):\n1. Prabhat _____ already _____ his homework before going. (finish)\n2. Surya _____ basketball for years before joining badminton. (play)\n3. By the time Prabhat arrived, Surya _____ already _____ several matches. (win)\n4. The new student, Surya, _____ Prabhat before coming to the school. (never meet)\n5. Before the games period, Prabhat _____ badminton extensively. (practise)',
+        parts: [
+          {
+            label: 'II–III',
+            title: 'First Action (Old) vs Second Action (New)',
+            steps: ['1. had played (old)  |  was discussing (new)', '2. had won (old)  |  did not feel (new)', '3. had not felt (old)  |  was (new)']
+          },
+          {
+            label: 'IV Blanks',
+            title: 'Past Perfect',
+            steps: ['1. had already finished', '2. had played', '3. had already won', '4. had never met', '5. had practised']
+          }
+        ],
+        answer: '1. had…finished  2. had played  3. had…won  4. had never met  5. had practised'
+      },
+      {
+        id: 'c6-e-10-q14',
+        exercise: 'Let us listen • Q1–Q2',
+        question: 'Listen to the Friday Sports announcement (Transcript p. 128):\nI. Choose the pair playing chess.\nII. Answer Questions 1–6 (matches count, notice board item, sponsor, chess scorekeeper, kho-kho referee, periods).',
+        parts: [
+          { label: 'I', title: 'Chess Pair', result: 'Sarita - Nupur' },
+          {
+            label: 'II',
+            title: 'Announcement Notes 1–6',
+            steps: [
+              '1. Three matches will be played on Friday (chess, kho-kho, badminton).',
+              '2. Kho-kho teams’ name list was put up on the sports notice board.',
+              '3. Xydium Sports Club sponsors refreshments for kho-kho.',
+              '4. Vani will be the scorekeeper for chess.',
+              '5. The P.T. Teacher / announcer ("I myself") will referee kho-kho.',
+              '6. 2nd and 3rd periods are meant for kho-kho.'
+            ]
+          }
+        ],
+        answer: 'Chess: Sarita–Nupur  |  Notes: 3 matches, kho-kho list, Xydium Sports Club, Vani, announcer, 2nd & 3rd periods'
+      },
+      {
+        id: 'c6-e-10-q15',
+        exercise: 'Let us speak • Q1',
+        question: 'Practise using polite expressions ("please", "sorry", "thank you") for Situations 1–8 (requesting to join a team, asking help, apologising for spilled water/forgotten file/rudeness, thanking friends).',
+        steps: [
+          'Request (1–2): "Could you kindly include me in your team during the games period, please?" / "Hitesh, please can you help me clean the cupboard?"',
+          'Apology (3–5): "Nupur, I am really sorry—spilling water was my fault." / "Simran, I am sorry I forgot your art file." / "Nupur, I apologise for speaking rudely to you."',
+          'Gratitude (6–8): "Hitesh, thank you so much for helping me practise—it means a lot!" / "Simran, I truly appreciate your help with the chapter." / "Gita, thank you from the bottom of my heart for carrying the notebooks."'
+        ],
+        answer: 'Polite requests, sincere apologies, and heartfelt thank-you responses.'
+      },
+      {
+        id: 'c6-e-10-q16',
+        exercise: 'Let us write • Q1 (Prabhat’s Diary)',
+        question: 'Complete Prabhat’s diary page with the 7 phrases from the box.',
+        answer: '1. I do not feel happy about it\n2. I will lose the match\n3. I managed to change the scoreboard\n4. I won the match\n5. He had fun playing with me\n6. Everyone congratulated me after my win\n7. Surya did not feel bad'
       }
     ],
     quiz: [
@@ -993,38 +1661,87 @@ export const class6EnglishUnit4 = [
     questions: [
       {
         id: 'c6-e-11-q1',
-        exercise: 'Let us discuss • I–II (Page 116–117)',
-        question: 'Explain the 4 poetic expressions and complete the poem summary blanks.',
+        exercise: 'Before we read • Q1–Q2',
+        question: 'Look at the picture (children playing in a playground at evening) and answer:\n1. What are the children doing, where are they, and what time of day is it?\n2. When and where do you play after school, who with, and when do you come back?',
         steps: [
-          'Table I meanings: 1. next to the creek → **beside a small narrow body of water**; 2. I can’t even catch my breath → **breathing heavily / out of breath from running fast**; 3. When blue dark turns to black → **evening deepens into dark night**; 4. trees creep close → **in the darkness, trees appear shadowy and closer**.',
-          'Paragraph II blanks: The children play **ball** in the **evening** in the neighbour’s **field**. They run so **fast** that they run out of breath. They continue to play till the evening when the blue sky turns **black**, and the trees are not clearly visible. They can feel their feet **aching**, now that it is cold. Finally, they stop **playing** and go home as it is night.'
+          'I. The children are playing ball together in a playground during dusk/evening.',
+          'II. I go to play in the evening around 5 p.m. with my friends in our neighbourhood playground. I enjoy playing football and cricket, and I return home after dusk.'
         ],
-        answer: 'Blanks: ball, evening, field, fast, black, aching, playing.'
+        answer: 'Children playing outdoors in the evening before sunset.'
       },
       {
         id: 'c6-e-11-q2',
-        exercise: 'Let us think and reflect • I (1 & 2, Page 117–118)',
-        question: 'Answer extract questions on "We run so fast…" and "When blue dark turns to black…".',
+        exercise: 'Let us discuss • Q1 (Poem Lines Meaning)',
+        question: 'Read the lines from "The Winner" and explain their meaning:\n1. "next to the creek"\n2. "I can’t even catch my breath"\n3. "When blue dark turns to black"\n4. "trees creep close"',
         steps: [
-          'Extract 1: (i) **C. running fast results in being breathless**.',
-          '(ii) No, the speaker is not alone—she uses plural **"we"** (*"we play ball"*, *"We run so fast"*, *"our feet"*), playing with her friends.',
-          '(iii) The single-word line pattern shows the speaker panting and pausing for air because she is out of breath.',
-          'Extract 2: (i) The grass is cold because evening has fallen and night dew cools the ground after sunset.',
-          '(ii) The children’s feet are aching because **the cold evening grass chills their bare feet**.',
-          '(iii) **A. time for play has ended**.'
+          '1. next to the creek → Playing right beside a small stream / narrow body of water.',
+          '2. I can’t even catch my breath → The child has been running so fast that they are completely out of breath.',
+          '3. When blue dark turns to black → Evening twilight deepens into dark night.',
+          '4. trees creep close → In the fading evening light, shadows lengthen so the trees appear darker and closer.'
         ],
-        answer: '1: C, No (says "we"/"our"), panting pattern | 2: evening/dew chill, cold grass chills bare feet, A. time for play has ended.'
+        answer: 'Small stream; out of breath from running; dusk turning into night; shadowy trees appearing closer.'
       },
       {
         id: 'c6-e-11-q3',
-        exercise: 'Let us learn & Let us listen (Page 119–121)',
-        question: 'Name other water bodies, solve the 4 sports riddles, and write a model playtime paragraph.',
-        steps: [
-          'Water bodies web: **river, lake, pond, stream, canal, sea, waterfall**.',
-          'Sports Riddles table: Riddle 1 → **Football**; Riddle 2 → **Kabaddi**; Riddle 3 → **Swimming**; Riddle 4 → **Yoga / Pranayama (Breathing Exercise)**.',
-          'Model Paragraph ("Joyful Evening Playtime"): Every evening around 5:00 p.m., I go out to play with my friends in our neighbourhood park. We play kho-kho, football, badminton, and tag, though football is my favourite game. Playing together keeps us fit, refreshes our minds after homework, and builds teamwork. Around 6:30 p.m., as dusk sets in, we pack up happily and head home.'
+        exercise: 'Let us discuss • Q2 (Summary Blanks)',
+        question: 'Complete the summary based on the poem:\n"The children play _____ in the _____ neighbour’s _____. They run so _____ that they run out of breath. They continue to play till the evening when the blue sky turns _____, and the trees are not clearly visible. They can feel their feet _____, now that it is cold. Finally, they stop _____ and go home as it is night."',
+        answer: '1. ball  |  2. evening  |  3. field  |  4. fast  |  5. black  |  6. aching  |  7. playing'
+      },
+      {
+        id: 'c6-e-11-q4',
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the lines and answer the questions:\n"We run so fast\nI can\'t even catch my breath."\n(i) Complete with the correct option: The speaker needs to catch her breath because _____ (A. decided to walk  B. wish to go home  C. running fast results in being breathless  D. breathing exercises).\n(ii) Is the speaker alone? Why do you say so?\n(iii) What does the pattern in the lines tell us?',
+        parts: [
+          { label: '(i)', title: 'Option', result: 'C. running fast results in being breathless' },
+          { label: '(ii)', title: 'Alone or with friends?', result: 'The speaker is not alone because she uses plural pronouns "We" and "our" ("we play ball", "We run so fast", "our feet").' },
+          { label: '(iii)', title: 'Line pattern effect', result: 'The short, choppy phrasing mimics the speaker panting for air while running joyfully.' }
         ],
-        answer: 'Water bodies: river, lake, pond, stream, sea | Riddles: 1. Football, 2. Kabaddi, 3. Swimming, 4. Yoga/Pranayama.'
+        answer: '(i) C  |  (ii) Not alone (uses "We")  |  (iii) Conveys breathlessness and excitement'
+      },
+      {
+        id: 'c6-e-11-q5',
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the lines and answer the questions:\n"When blue dark turns to black,\ncold grass aches our feet,\ntrees creep close—\ngame\'s over. Night wins!"\n(i) Give one reason why the grass is cold.\n(ii) Complete suitably: The children’s feet are aching because _____.\n(iii) Why does "Night" win? Night wins because the _____ (A. time for play has ended  B. tired  C. home play begins  D. night follows day).',
+        parts: [
+          { label: '(i)', title: 'Why grass is cold', result: 'Sunset has cooled the evening air and cool night dew settles on the grass.' },
+          { label: '(ii)', title: 'Reason for aching feet', result: 'they have been running and playing barefoot on the cold evening grass.' },
+          { label: '(iii)', title: 'Option', result: 'A. time for play has ended' }
+        ],
+        answer: '(i) Evening cool / night dew  |  (ii) playing barefoot on cold grass  |  (iii) A. time for play has ended'
+      },
+      {
+        id: 'c6-e-11-q6',
+        exercise: 'Let us learn • Q1 (Poetic Devices)',
+        question: 'Study how the poet uses repetition ("I can’t even / catch my / breath") and personification ("Night wins!"), and write examples of your own for each.',
+        parts: [
+          { label: 'Repetition / Pattern', title: 'Own Example', result: 'The rain drops tap, tap, tap on the windowpane.' },
+          { label: 'Personification', title: 'Own Example', result: 'The cool evening breeze whispered through the swaying trees.' }
+        ],
+        answer: 'Repetition highlights speed/breathlessness; Personification gives night the human role of a winner.'
+      },
+      {
+        id: 'c6-e-11-q7',
+        exercise: 'Let us learn • Q2 (Word Web — Water Bodies)',
+        question: 'In the poem, the poet talks about a "creek" (a small body of water). Complete the word web by listing other water bodies you know.',
+        answer: 'river, lake, pond, stream, canal, waterfall, sea, ocean'
+      },
+      {
+        id: 'c6-e-11-q8',
+        exercise: 'Let us listen • Q1 (Sports Riddles)',
+        question: 'Listen to the four sports riddles (Transcript p. 119) and identify which sport each describes:\nRiddle 1: Kick a black and white ball straight into the goal…\nRiddle 2: Hold your breath, say Hu-tu-tu…\nRiddle 3: In the blue pool, arms turn, legs kick…\nRiddle 4: Breathe in, breathe out! Practice every day just right…',
+        steps: [
+          'Riddle 1 → Football',
+          'Riddle 2 → Kabaddi',
+          'Riddle 3 → Swimming',
+          'Riddle 4 → Yoga / Pranayama'
+        ],
+        answer: '1. Football  |  2. Kabaddi  |  3. Swimming  |  4. Yoga / Pranayama'
+      },
+      {
+        id: 'c6-e-11-q9',
+        exercise: 'Let us write • Q1',
+        question: 'Write a short paragraph describing your evening playtime with friends.',
+        answer: 'Every evening at 5 p.m., I run to our neighbourhood field to play ball and kho-kho with my friends. We laugh, chase one another, and play until the orange sky deepens into dark night and the cool breeze reminds us to head home. Evening playtime keeps us active, cheerful, and united as a team.'
       }
     ],
     quiz: [
@@ -1099,37 +1816,97 @@ export const class6EnglishUnit4 = [
     questions: [
       {
         id: 'c6-e-12-q1',
-        exercise: 'Let us discuss & Let us think and reflect (Page 124)',
-        question: 'Complete the 7 yoga passage blanks and answer Questions 1–4.',
+        exercise: 'Before we read • Q1–Q3',
+        question: '1. What do you know about yoga?\n2. What is 21st June known for, and what do we do on this day?\n3. List common words related to yoga.',
         steps: [
-          'Blanks (p. 124): 1. **health**, 2. **lifestyle**, 3. **strength**, 4. **balance**, 5. **calm**, 6. **stress**, 7. **sleep**.',
-          '1. Aim of yoga: To unite mind and body, thought and action, bring harmony between humans and nature, quieten the mind free from distractions, and promote holistic health and well-being.',
-          '2. Unity in yoga: The word "yoga" comes from Sanskrit *yuj* ("to join/unite"), symbolising joining mind with body, thoughts with actions, and stretching with breath and awareness.',
-          '3. WHO mYoga app launch (20 June 2021) shows that yoga’s health benefits are recognised globally as a trusted, free wellness practice for people everywhere.',
-          '4. Long-term effect: Regular yoga develops patience, calmness, stronger concentration, better physical endurance, and a balanced positive lifestyle.'
+          '1. Yoga is an ancient Indian physical, mental, and spiritual practice combining postures (asanas), breathing (pranayama), and meditation for overall well-being.',
+          '2. 21st June is celebrated globally as International Yoga Day, when millions of people practise yoga together to promote health and inner harmony.',
+          '3. Common yoga words: Asana, Pranayama, Meditation, Mindfulness, Flexibility, Balance, Surya Namaskar, Vrikshasana.'
         ],
-        answer: 'Blanks: 1. health, 2. lifestyle, 3. strength, 4. balance, 5. calm, 6. stress, 7. sleep.'
+        answer: '21st June is International Yoga Day; yoga unites body, mind, and breath.'
       },
       {
         id: 'c6-e-12-q2',
-        exercise: 'Let us learn • I–II (practice vs practise & Letter Wheel)',
-        question: 'Fill practice/practise in (i)–(vi), make advice/advise sentences, and build words containing "A" from R, N, O, G, E, Y, A.',
-        steps: [
-          'I.1 Blanks: (i) **practice** (noun), (ii) **practise** (verb), (iii) **practice** (noun), (iv) **practise** (verb), (v) **practise** (verb), (vi) **practice** (noun).',
-          'I.2 Examples: *Advice (noun):* My grandfather gave me wise advice to eat balanced meals. *Advise (verb):* Teachers advise students to stay calm before exams.',
-          'II. Words using "A" from {Y, R, N, O, G, E, A}: **YOGA, NEAR, GEAR, YEAR, EAR, RAGE, RANGE, ORANGE, ANGER, ROAR, OAR, AGE, AGO, ORGAN, GROAN, AGONY**.'
-        ],
-        answer: '(i) practice, (ii) practise, (iii) practice, (iv) practise, (v) practise, (vi) practice.'
+        exercise: 'Let us discuss • Q1 (Fill in the Blanks)',
+        question: 'Read the passage again and fill in the 7 blanks using words from the box (`sleep, lifestyle, health, strength, calm, stress, balance`).',
+        answer: '1. health  |  2. lifestyle  |  3. strength  |  4. balance  |  5. calm  |  6. stress  |  7. sleep'
       },
       {
         id: 'c6-e-12-q3',
-        exercise: 'Let us listen & Let us write (Page 126–127, 129)',
-        question: 'Select the 4 True statements from the Yoga transcript (Page 129) and write a model paragraph on "The Benefits of Yoga".',
+        exercise: 'Let us think and reflect • Q1',
+        question: 'What is the aim of yoga?',
+        answer: 'The aim of yoga is to unite mind and body, thought and action, bring harmony between humans and nature, quieten the distracted mind, and promote holistic health and well-being.'
+      },
+      {
+        id: 'c6-e-12-q4',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Explain the idea of unity in yoga.',
+        answer: 'The word "yoga" originates from the Sanskrit root *yuj*, meaning "to join" or "to unite". Yoga practises unity by connecting our body with our mind, synchronizing physical stretches with conscious breathing, and harmonising people with nature.'
+      },
+      {
+        id: 'c6-e-12-q5',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'What does the launch of the WHO mYoga app tell us about the importance of yoga?',
+        answer: 'The launch of the free WHO mYoga app on 20 June 2021 highlights that yoga’s scientific health benefits are trusted worldwide as a safe, daily wellness habit for people of all ages.'
+      },
+      {
+        id: 'c6-e-12-q6',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Describe one long-term effect that the practice of yoga can have on a person’s qualities.',
+        answer: 'Practising yoga regularly over time cultivates calm patience, sharper focus, reduced anxiety and stress, stronger physical endurance, and a balanced, positive lifestyle.'
+      },
+      {
+        id: 'c6-e-12-q7',
+        exercise: 'Let us learn • Q1 (practice vs practise)',
+        question: 'Complete sentences (i)–(vi) correctly using "practice" (noun) or "practise" (verb).',
         steps: [
-          'True/False (p. 126): 1. **True** (people at park doing breathing exercises); 2. **False** (he began *at age 16*, now 65 → 49 years ago!); 3. **True** (does simple yoga with grandfather); 4. **True** (relaxes and calms her); 5. **False** (eats a balanced diet *regularly*); 6. **True** (fit and strong at 65); 7. **False** (plans during *summer vacations*, not weekend). Correct 4 True statements: **1, 3, 4, 6**.',
-          'Model Paragraph ("The Benefits of Yoga"): Yoga is important because it keeps both our body and mind healthy together. One benefit of yoga that interests me is its ability to calm stress and improve sleep before exams. Practising yoga can help people build flexibility, muscle strength, and strong immunity. A popular yoga pose is *Vrikshasana* (Tree Pose) because it improves focus and balance. Yoga is not just physical exercise; it also trains mindful breathing. Finally, yoga can be a great way to lead a happy, peaceful life.'
+          '(i) It is important to have a regular **practice** of stretching every morning to stay flexible.',
+          '(ii) I **practise** Yoga every day to keep my mind and body healthy.',
+          '(iii) The teacher said you can join the school hockey team, but it requires a lot of **practice** to improve your skills.',
+          '(iv) Our athletics coach asked us to **practise** running on grass to strengthen our grip.',
+          '(v) I **practise** deep breathing exercises when I feel stressed to calm myself down.',
+          '(vi) Developing a good habit of eating fruits and vegetables should be a daily **practice**.'
         ],
-        answer: 'Four True listening statements: 1, 3, 4, and 6.'
+        answer: '(i) practice  (ii) practise  (iii) practice  (iv) practise  (v) practise  (vi) practice'
+      },
+      {
+        id: 'c6-e-12-q8',
+        exercise: 'Let us learn • Q2 (advice vs advise)',
+        question: 'Make two sentences each using "advice" (noun) and "advise" (verb).',
+        steps: [
+          'advice (noun) 1: My grandfather gave me wise advice to eat balanced meals.',
+          'advice (noun) 2: Always listen to good safety advice before going on a trek.',
+          'advise (verb) 1: Teachers advise students to practise calm breathing before exams.',
+          'advise (verb) 2: Doctors advise everyone to get eight hours of restful sleep.'
+        ],
+        answer: 'advice (noun) = suggestion; advise (verb) = to recommend/guide'
+      },
+      {
+        id: 'c6-e-12-q9',
+        exercise: 'Let us learn • Q3 (Word Wheel)',
+        question: 'Make as many words as you can using the letters {Y, R, N, O, G, E, A}, always using the letter "A" in every word.',
+        answer: 'YOGA, NEAR, GEAR, YEAR, EAR, RAGE, RANGE, ORANGE, ANGER, ROAR, OAR, AGE, AGO, ORGAN, GROAN, AGONY'
+      },
+      {
+        id: 'c6-e-12-q10',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the girl’s talk about yoga with her grandfather (Transcript p. 129) and identify which four statements are True:',
+        trueFalse: [
+          { statement: 'The girl sees people at the park doing breathing exercises.', isTrue: true },
+          { statement: 'Her grandfather began practising yoga sixteen years ago.', isTrue: false },
+          { statement: 'The girl practises some easy yoga exercises with her grandfather.', isTrue: true },
+          { statement: 'The girl practises breathing exercises to relax.', isTrue: true },
+          { statement: 'Her grandfather is fit even though he has untimely meals.', isTrue: false },
+          { statement: 'Her grandfather’s regular yoga practice has kept him strong.', isTrue: true },
+          { statement: 'The girl wishes to learn asanas over the weekend.', isTrue: false }
+        ],
+        answer: 'Four True statements: 1, 3, 4, and 6 (he started at age 16, eats regular balanced meals, and she plans to learn during summer vacations).'
+      },
+      {
+        id: 'c6-e-12-q11',
+        exercise: 'Let us write • Q1',
+        question: 'Write a short paragraph on "The Benefits of Yoga" using the given sentence starters.',
+        answer: 'Yoga is important because it nurtures both our physical body and peaceful mind together. One benefit of yoga that interests me is how deep breathing calms nervousness before exams and improves sleep. Practising yoga regularly helps people gain flexibility, back-pain relief, and stronger muscles. A popular yoga pose is *Vrikshasana* (Tree Pose) because it trains balance and concentration. Yoga is not just physical exercise; it also builds mindfulness and inner harmony. Finally, yoga can be a great way to lead a healthy, energetic, and joyful life.'
       }
     ],
     quiz: [
@@ -1201,48 +1978,119 @@ export const class6EnglishUnit5 = [
     questions: [
       {
         id: 'c6-e-13-q1',
-        exercise: 'Let us discuss (Page 132 & 133) + Vowel Activity',
-        question: 'Answer the 5 passage questions (p. 132), complete the vowel words, and answer Ek Bharat, Shreshtha Bharat questions (p. 133).',
-        steps: [
-          'Passage (p. 132): 1. Bharat is known worldwide as a land of wise and heroic individuals. 2. Its rich and diverse culture has attracted travellers since ancient times. 3. People living in unison shows the world unity in diversity. 4. Rivers, lakes, high mountains, and green forests. 5. Continue working hard so Bharat prospers.',
-          'Vowels (p. 132): 1. **folk art**, 2. **culture**, 3. **festivals**, 4. **culture**, **history**, **legends**, 5. **languages**.',
-          'Page 133: 1. *Ek Bharat, Shreshtha Bharat* is about knowing we all belong to one nation, sharing a common bond, and celebrating unity in diversity. 2. It is conducted to connect students/citizens across states so they appreciate each other’s art, food, and culture.'
-        ],
-        answer: 'Vowels: folk art, culture, festivals, culture/history/legends, languages.'
+        exercise: 'Before we read • Vowels Activity',
+        question: 'Complete these words representing India’s identity using vowels (A, E, I, O, U):\n1. f_lk _rt  2. c_lt_re  3. f_st_v_ls  4. c_lt_re, h_st_ry, l_g_nds  5. l_ng_ag_s',
+        answer: '1. folk art  |  2. culture  |  3. festivals  |  4. culture, history, legends  |  5. languages'
       },
       {
         id: 'c6-e-13-q2',
-        exercise: 'Let us discuss Table & Let us think and reflect (Page 136)',
-        question: 'Complete the 4-craft table and answer I–IV on page 136.',
+        exercise: 'Let us discuss • Page 132 Passage Questions',
+        question: 'Read the opening passage ("Bharat has been known worldwide…") and answer:\n1. What has Bharat been known for worldwide?\n2. What has attracted travellers since ancient times?\n3. What shows the world our unity in diversity?\n4. Name the natural treasures of Bharat mentioned.\n5. How can citizens help Bharat prosper?',
         steps: [
-          'Craft Table: Akanksha → **Uttarakhand** | *Aipan* | **white rice flour paste, geru**; Priyaranjan → **Odisha** | **Dhokra** | clay, brass scrap, wax, fire; Chitra → **Kerala** | **Coconut shell craft** | **coconut shell, sandpaper, base, wood polish**; Balamurali → Andhra Pradesh | *Kondapalli* | **soft wood, makku (tamarind seed powder & sawdust), dyes/enamel paints**.',
-          'I Blanks: 1. **cultural traditions** and **observations of nature**; 2. **4000 years**; 3. **stable**; 4. **makku (tamarind seed powder and sawdust)**.',
-          'II. Akanksha’s family makes *Aipan* on family functions and festivals on puja room walls/floors and outside the main door.',
-          'III. When the clay-covered figure is placed in fire, the inner wax melts and flows out through small openings, leaving hollow space for liquid brass.',
-          'IV. Both Kondapalli toys and Kerala’s coconut shell craft are traditional, eco-friendly, biodegradable crafts using natural local materials.'
+          '1. Bharat is known worldwide as a land of wise and heroic individuals.',
+          '2. Its rich and diverse culture has attracted travellers since ancient times.',
+          '3. People living together in harmony and unison demonstrates unity in diversity.',
+          '4. Flowing rivers, serene lakes, high mountains, and green forests.',
+          '5. By working hard dedicatedly to help Bharat progress and prosper.'
         ],
-        answer: 'I: 1. cultural traditions, observations of nature  2. 4000 years  3. stable  4. makku.'
+        answer: 'Wise/heroic people, diverse culture, unity in diversity, rich natural landscapes, and dedicated hard work.'
       },
       {
         id: 'c6-e-13-q3',
-        exercise: 'Let us learn • I–II (Sequence Words & Present Tense, Page 137)',
-        question: 'Complete "How I Get Ready for School" and make 5 Simple Present Tense sentences from the pronoun table.',
-        steps: [
-          'I. How I Get Ready for School: 1. **First**, 2. **Then** (or **Next**), 3. **After that**, 4. **Next** (or **Then**), 5. **Finally** (or **At last**).',
-          'II. Present Tense Sentences: 1. **We ask questions to understand.** 2. **You draw beautiful flowers.** 3. **She tells a story every day.** 4. **They make paintings in free periods.** 5. **It practises spellings on Friday.** (or *He practises…* / *She draws…* using correct -s/-es with he/she/it).'
-        ],
-        answer: 'I: First, Then, After that, Next, Finally | II: We ask…, You draw…, She tells…, They make…, It practises…'
+        exercise: 'Let us discuss • Page 133 Q1',
+        question: 'What is the "Ek Bharat, Shreshtha Bharat" programme all about?',
+        answer: 'Ek Bharat, Shreshtha Bharat is a national programme celebrating unity in diversity—helping citizens recognise that we belong to one nation, share a common bond, and appreciate each state’s art, food, and heritage.'
       },
       {
         id: 'c6-e-13-q4',
-        exercise: 'Let us listen & Let us write (Page 138–139, 162)',
-        question: 'Complete the Gakkad Bharta listening notes & flowchart (Transcript p. 162) and write a 5-sentence craft paragraph.',
+        exercise: 'Let us discuss • Page 133 Q2',
+        question: 'Why is this programme being conducted?',
+        answer: 'It is conducted to connect citizens and students from different states across India so they understand, share, and take pride in one another’s rich traditions, folk crafts, languages, and culture.'
+      },
+      {
+        id: 'c6-e-13-q5',
+        exercise: 'Let us discuss • Page 136 Table',
+        question: 'Based on what the four children shared, complete the table (`Name, State, Art form, Things needed`): Akanksha, Priyaranjan, Chitra, Balamurali.',
         steps: [
-          'Listening I: 1. **Sushil**, 2. **Jabalpur**, 3. **Madhya Pradesh**, 4. **Gakkad Bharta**, 5. **Brinjals and tomatoes**.',
-          'Listening II Flowchart: 1. **wheat** dough … **roast** them; 2. **roast** brinjal … **chopped** onions; 3. put some **bharta** on it.',
-          'Model Paragraph (Let us write): I liked Kerala’s coconut shell craft shared by Chitra the most. First, it turns natural coconut shells that might otherwise be thrown away into useful bowls and jewellery. Second, it is completely biodegradable and safe for our environment. Third, shaping, smoothing, and polishing the shell requires great patience and skill. I would love to try making a coconut shell bowl myself.'
+          'Akanksha → Uttarakhand | Aipan | White rice flour paste, geru (red clay)',
+          'Priyaranjan → Odisha | Dhokra | Clay, brass scrap, wax, fire',
+          'Chitra → Kerala | Coconut Shell Craft | Coconut shell, sandpaper, flat wooden base, wood polish',
+          'Balamurali → Andhra Pradesh | Kondapalli Toys | Soft wood, makku (tamarind seed powder & sawdust paste), oil watercolours / vegetable dyes / enamel paints'
         ],
-        answer: 'Gakkad Bharta: Sushil, Jabalpur, Madhya Pradesh, Gakkad Bharta, brinjals & tomatoes | Flowchart: wheat, roast, roast, chopped, bharta.'
+        answer: 'Uttarakhand (Aipan), Odisha (Dhokra), Kerala (Coconut Shell Craft), Andhra Pradesh (Kondapalli).'
+      },
+      {
+        id: 'c6-e-13-q6',
+        exercise: 'Let us think and reflect • Q1 (Fill in the Blanks)',
+        question: 'Fill in the blanks to complete the following sentences:\n1. The designs for Aipan are taken from _____ and _____.\n2. Dhokra metal craft is very old because it is _____ old.\n3. A base is needed for coconut shell craft to make it _____.\n4. Soft wood, _____ and colours are used to make Kondapalli toys.',
+        answer: '1. cultural traditions ; observations of nature\n2. 4000 years\n3. stable\n4. makku (paste of tamarind seed powder and sawdust)'
+      },
+      {
+        id: 'c6-e-13-q7',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Why does Akanksha’s family make Aipan?',
+        answer: 'Akanksha’s family draws traditional Aipan designs on puja room walls/floors and outside the main door to celebrate family functions and festivals joyfully.'
+      },
+      {
+        id: 'c6-e-13-q8',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'In Dhokra, why does wax come out of the small openings?',
+        answer: 'When the clay-covered wax model is heated over a fire in lost-wax casting, the inner beeswax melts and flows out through small openings left in the clay, creating a hollow mould for molten brass.'
+      },
+      {
+        id: 'c6-e-13-q9',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'What is common in the toys made in Balamurali’s village and coconut shell craft in Kerala?',
+        answer: 'Both Kondapalli toys and Kerala’s coconut shell craft are traditional, eco-friendly, biodegradable handicrafts created from natural local materials without harming the environment.'
+      },
+      {
+        id: 'c6-e-13-q10',
+        exercise: 'Let us learn • Q1 (Sequence Words)',
+        question: 'Complete "How I Get Ready for School" using sequence words once each (`First, Then, Next, After that, Finally`):',
+        answer: '1. First  |  2. Then  |  3. After that  |  4. Next  |  5. Finally'
+      },
+      {
+        id: 'c6-e-13-q11',
+        exercise: 'Let us learn • Q2 (Present Tense Sentences)',
+        question: 'Make five sentences in Simple Present Tense using pronouns (`I, You, He, She, It, We, They`) and verbs (`ask, know, tell, draw, make, practise, speak`), adding -s/-es where needed.',
+        steps: [
+          '1. We ask questions to understand.',
+          '2. You draw beautiful flowers.',
+          '3. She tells a story every day.',
+          '4. They make paintings in free periods.',
+          '5. He practises spellings on Friday.'
+        ],
+        answer: 'Remember to add -s / -es to present-tense verbs only with singular pronouns he, she, and it.'
+      },
+      {
+        id: 'c6-e-13-q12',
+        exercise: 'Let us listen • Q1–Q2 (Gakkad Bharta)',
+        question: 'Listen to the description of Gakkad Bharta (Transcript p. 162) and complete the notes (1–5) and recipe flowchart.',
+        parts: [
+          {
+            label: 'Notes 1–5',
+            title: 'Gakkad Bharta Details',
+            steps: ['1. Name of speaker: Sushil', '2. Town: Jabalpur', '3. State: Madhya Pradesh', '4. Food item: Gakkad Bharta', '5. Roasted vegetables: Brinjals and tomatoes']
+          },
+          {
+            label: 'Flowchart',
+            title: 'How to Make Gakkad Bharta',
+            steps: ['Make wheat dough balls and roast them on glowing coals.', 'Roast brinjal and tomatoes and mix with chopped onions and spices.', 'Break the hot gakkad and put generous bharta on it to serve!']
+          }
+        ],
+        answer: 'Sushil from Jabalpur, Madhya Pradesh prepares roasted wheat gakkad with brinjal–tomato bharta.'
+      },
+      {
+        id: 'c6-e-13-q13',
+        exercise: 'Let us write • Q1',
+        question: 'Write a paragraph of five sentences explaining which art form you liked the most and why.',
+        answer: 'I liked Kerala’s coconut shell craft shared by Chitra the most. First, it creatively turns discarded natural coconut shells into useful bowls and ornaments instead of wasting them. Second, it is completely eco-friendly and biodegradable. Third, carving, smoothing with sandpaper, and polishing the shell requires great patience and artistic skill. One day, I would love to try making a coconut shell bowl myself.'
+      },
+      {
+        id: 'c6-e-13-q14',
+        exercise: 'Let us explore • Q1 (Madhubani Natural Colours)',
+        question: 'How are natural colours made for traditional Madhubani paintings from Bihar?',
+        answer: 'Yellow from haldi (turmeric), green from fresh leaves, red from red flowers / geru / sindoor, orange from flowers, and blue from neel (indigo powder).'
       }
     ],
     quiz: [
@@ -1307,43 +2155,129 @@ export const class6EnglishUnit5 = [
     questions: [
       {
         id: 'c6-e-14-q1',
-        exercise: 'Before we read III & Let us discuss I–V (Page 141, 143–144)',
-        question: 'Complete picture blanks (p. 141), True/False 1–11 (p. 143), simile sentences, alliteration, repetition & rhymes (p. 144).',
-        steps: [
-          'Picture III (p. 141): 1. **kite**, **birds**, **sky**; 2. **windy**; 3. **flying**; 4. **looking**; 5. **has ribbons**.',
-          'True/False (p. 143): 1. **True**, 2. **True**, 3. **False** (windy, not rainy), 4. **False** (wants to *climb/ride* on a kite), 5. **True**, 6. **False** (paper wings), 7. **True**, 8. **True**, 9. **False** (wants to look *down* at rooftops from the sky), 10. **True**, 11. **True**.',
-          'Similes II: 1. **birds** … **fly in the colourful sky** (or look colourful & fly in the air); 2. **light** as **air** … **climb** on a kite.',
-          'Alliteration III: Stanza 1: **wind-whipped** (/w/ sound); Stanza 3: **wild wind** (/w/ sound). Custom examples: *smiling sun, cool clear cloud, happy hopping hare, shimmering silver sky*.',
-          'Repetition IV: **high, high** … flying **very** high.',
-          'Rhyming V: Stanza 1: **fly–sky** (non-rhyming: air, birds); Stanza 2: **air–there** (small, kite); Stanza 3: **wings–sings** (upon, songs); Stanza 4: **down–town** (be, park); Stanza 5: **stare–air** (below, me).'
-        ],
-        answer: 'T/F: T,T,F,F,T,F,T,T,F,T,T | Similes: birds, light/air/climb | Alliteration: wind-whipped, wild wind (/w/) | Repeated: high, high (very).'
+        exercise: 'Before we read • Q1–Q4 (Picture Blanks)',
+        question: 'Look at the kite-flying picture (Page 141) and fill in the blanks using (`windy, kite, flying, birds, sky, looking, has ribbons`):',
+        answer: '1. kite, birds, sky  |  2. windy  |  3. flying  |  4. looking  |  5. has ribbons'
       },
       {
         id: 'c6-e-14-q2',
-        exercise: 'Let us think and reflect • I–II (Page 144–145)',
-        question: 'Answer extract questions 1–3 and comprehension questions II (1–5).',
-        steps: [
-          'Extract I: 1. Word NOT sharing feeling as "fun": **care** (joy, excitement, happiness all match fun). 2. Line telling poet was above: **"To look right down"**. 3. Scene the child saw: **(ii)** (rooftops and trees of a town seen from high above).',
-          'II Answers: 1. The poet describes kites as looking "like coloured birds" flying in the "wind-whipped sky".',
-          '2. Because kites soar high into the treetops and sky; climbing high lets the child catch and hop onto one (or feel tiny enough to mount it).',
-          '3. The child hears the whistling, rustling **"songs that the wild wind sings"**.',
-          '4. People stared in amazement because seeing a child riding a kite high in the sky would be thrilling and unbelievable. I would feel amazed and excited too.',
-          '5. As the kite, I would say: *"Hold tightly to my spine, enjoy the cool breeze and rooftops below, and let’s soar safely above the clouds!"*'
+        exercise: 'Let us discuss • Q1 (True / False)',
+        question: 'Read the poem silently and mark statements 1–11 as True or False:',
+        trueFalse: [
+          { statement: 'The child is looking at the kites.', isTrue: true },
+          { statement: 'The kites look like birds of different colours.', isTrue: true },
+          { statement: 'It was a rainy day.', isTrue: false },
+          { statement: 'The child wants to be like a kite.', isTrue: false },
+          { statement: 'The child wishes to climb on a kite.', isTrue: true },
+          { statement: 'The kite is made of cloth and plastic.', isTrue: false },
+          { statement: 'The child wants to ride the kite.', isTrue: true },
+          { statement: 'The child knows they would have fun.', isTrue: true },
+          { statement: 'The child wants to look at the kite from a rooftop.', isTrue: false },
+          { statement: 'The child would like to look at people down below.', isTrue: true },
+          { statement: 'The child knows that the people would stare.', isTrue: true }
         ],
-        answer: 'Extract: care; "To look right down"; (ii) | II: coloured birds in wind-whipped sky; songs of wild wind; people stared in amazement.'
+        answer: '1. T, 2. T, 3. F, 4. F, 5. T, 6. F, 7. T, 8. T, 9. F, 10. T, 11. T'
       },
       {
         id: 'c6-e-14-q3',
-        exercise: 'Let us learn, listen & write (Page 146–149, 163)',
-        question: 'Fill Parts of a Kite dialogue, circle "drift" movement words, correct the 7 Kite Festival listening sentences, and write "I am a Kite".',
-        steps: [
-          'Parts of a kite (p. 146): **tail**, **cover**, **spine**, **line**, **reel**, **nose**.',
-          'Drift words (p. 148): **slow**, **float**, **downward**, **round and round** (drift = gentle slow floating movement; glide/soar = smooth flying; dive/swoop = fast downward drop; circle = round and round).',
-          'Let us listen corrections (p. 148 & 163): 1. June → **January** (*Makar Sankranti*); 2. Eastern → **Western** India; 3. Also in **Rajasthan** and Telangana (correct, adds Rajasthan); 4. **Correct as stated**; 5. **Correct as stated**; 6. **Correct as stated**; 7. Earth Day → **Independence Day**.',
-          'Model Paragraph ("I am a Kite"): I am a bright diamond-shaped kite painted in saffron, white, and green with a fluttering ribbon tail. A cheerful girl named Riya holds my reel from her sunny terrace during Uttarayan. When the brisk January breeze lifts me up, I glide and soar among colourful companion kites—some shaped like eagles and stars. Looking down at smiling children, parks, and rooftops fills me with joy. Dear humans, fly safely without sharp glass-coated thread so birds and skies remain free and joyful!'
+        exercise: 'Let us discuss • Q2 (Similes)',
+        question: 'Complete the sentences:\n1. The kites have been compared to b _ _ _ _ because they _____.\n2. The child wishes to be as l _ _ _ _ as a _ _ and able to c _ _ m _ on a kite.',
+        parts: [
+          { label: '1', title: 'Kite simile', result: 'birds ; fly high in the colourful sky' },
+          { label: '2', title: 'Child’s wish', result: 'light ; air ; climb' }
         ],
-        answer: 'Kite parts: tail, cover, spine, line, reel, nose | Listening fixes: 1. January, 2. Western, 3. Rajasthan + Telangana, 7. Independence Day.'
+        answer: '1. birds, fly high in the sky  |  2. light, air, climb'
+      },
+      {
+        id: 'c6-e-14-q4',
+        exercise: 'Let us discuss • Q3–Q5 (Alliteration, Repetition & Rhymes)',
+        question: '1. Find alliteration pairs from Stanzas 1 & 3 and create four examples.\n2. Which words are repeated in the last stanza to show height?\n3. List the rhyming pairs and non-rhyming end words in each stanza.',
+        steps: [
+          'Alliteration (III): Stanza 1: **wind-whipped** (/w/)  |  Stanza 3: **wild wind** (/w/). Examples: *sunny sky, bright blue balloon, fluttering flags, happy hearts*.',
+          'Repetition (IV): **high, high** — showing the kite is flying **very** high.',
+          'Rhymes (V): Stanza 1: fly–sky (air, birds)  |  Stanza 2: air–there (small, kite)  |  Stanza 3: wings–sings (upon, songs)  |  Stanza 4: down–town (be, park)  |  Stanza 5: stare–air (below, me).'
+        ],
+        answer: 'Alliteration: wind-whipped, wild wind (/w/)  |  Repetition: high, high (very)'
+      },
+      {
+        id: 'c6-e-14-q5',
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the lines and answer Questions 1–3:\n"What fun it would be\nTo look right down,\nOver the park\nAnd the rooftops of town"\n1. Circle the word that does NOT share the same feeling as "fun": joy, excitement, care, happiness.\n2. Which line tells us that the poet was somewhere above?\n3. Choose the scene the child saw.',
+        parts: [
+          { label: '1', title: 'Odd word', result: 'care' },
+          { label: '2', title: 'Line from extract', result: '"To look right down,"' },
+          { label: '3', title: 'Correct scene', result: '(ii) Bird’s-eye view over parks and rooftops of a town from high in the sky.' }
+        ],
+        answer: '1. care  |  2. "To look right down,"  |  3. Scene (ii)'
+      },
+      {
+        id: 'c6-e-14-q6',
+        exercise: 'Let us think and reflect • Q1',
+        question: 'How does the poet describe the kites in the first two lines?',
+        answer: 'The poet describes the kites as looking "like coloured birds in the wind-whipped sky", highlighting their bright hues and lively flight.'
+      },
+      {
+        id: 'c6-e-14-q7',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Why does the child say that they have to climb a tree first to get onto the kite?',
+        answer: 'Because kites fly high up in the sky over the treetops, so the child imagines climbing high up a tall tree first in order to reach a kite and climb onto its paper wings.'
+      },
+      {
+        id: 'c6-e-14-q8',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'What are the songs that the child hears when flying atop the kite?',
+        answer: 'The child imagines hearing the whistling, rustling "songs that the wild wind sings" as the breeze rushes past the soaring kite.'
+      },
+      {
+        id: 'c6-e-14-q9',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Why did the people look up at the child and stare? If you looked up and saw that, what feelings would you have?',
+        answer: 'People down below stared in utter amazement at the sight of a tiny child riding a kite high in the sky. Seeing that magical sight would fill me with wonder, excitement, and delight.'
+      },
+      {
+        id: 'c6-e-14-q10',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'If you were the kite carrying the child high up in the air, what would you tell them?',
+        answer: 'I would say: "Hold tightly to my spine, enjoy the cool breeze, look down at the parks and rooftops below, and let’s glide safely across the bright blue sky!"'
+      },
+      {
+        id: 'c6-e-14-q11',
+        exercise: 'Let us learn • Q1–Q4 (Parts of a Kite, Cinquain & Movements)',
+        question: 'Fill in the Parts of a Kite dialogue (I), learn cinquain poems (II), classify drift & flight movements (III), and make sentences with expressions (IV).',
+        parts: [
+          { label: 'I Kite Parts', title: 'Bina & Saroj Blanks', result: 'tail ; cover ; spine ; line ; reel ; nose' },
+          { label: 'II Cinquain', title: '5-Line Kite Poem', result: 'Kite / pretty, colourful / flying, floating, soaring / quickly, happily / paper-bird' },
+          {
+            label: 'III Movements',
+            title: 'Drift & Sky Actions',
+            steps: [
+              'Drift matches: slow, downward, round and round, float',
+              'glide = smooth, slow continuous flight  |  dive = fast downward drop  |  soar = rise swiftly upwards  |  swoop = curve downward and sweep back up  |  circle = spin round and round'
+            ]
+          }
+        ],
+        answer: 'Kite parts: tail, cover, spine, line, reel, nose  |  Drift: slow, downward, round and round, float'
+      },
+      {
+        id: 'c6-e-14-q12',
+        exercise: 'Let us listen • Q1 (Correct the Statements)',
+        question: 'Listen about the Kite Festival in India (Transcript p. 163), circle incorrect details in sentences 1–7, and write the correct sentences.',
+        steps: [
+          '1. Kite Festival is celebrated during **January** (not June), during Makar Sankranti.',
+          '2. The International Kite Festival is named Uttarayan in **Western** India (not Eastern).',
+          '3. Uttarayan is mainly celebrated in Gujarat, and also in **Rajasthan** and Telangana.',
+          '4. Correct — kites come in different shapes, sizes, and colours.',
+          '5. Correct — Karnataka Tourism Department organises it every year.',
+          '6. Correct — Punjab celebrates Basant Panchami and Baisakhi with kites.',
+          '7. People across India also fly kites on **Independence Day** (not Earth Day).'
+        ],
+        answer: 'Fixes: 1. January, 2. Western, 3. Rajasthan + Telangana, 7. Independence Day  (4, 5, 6 are correct).'
+      },
+      {
+        id: 'c6-e-14-q13',
+        exercise: 'Let us write • Q1 ("I am a Kite")',
+        question: 'Imagine yourself as a kite and write a paragraph of about 100 words titled "I am a Kite".',
+        answer: 'I am a bright diamond-shaped kite painted in saffron, white, and green with a fluttering ribbon tail. A cheerful child named Riya holds my reel from her sunny terrace during Uttarayan. When the cool January breeze lifts me high, I soar and glide alongside colourful companion kites across the vast blue sky. Looking down at tiny rooftops, parks, and smiling faces fills me with joy. Dear humans, fly kites safely without glass-coated string so birds and skies stay happy and free!'
       }
     ],
     quiz: [
@@ -1414,55 +2348,141 @@ export const class6EnglishUnit5 = [
     questions: [
       {
         id: 'c6-e-15-q1',
-        exercise: 'Let us discuss (Page 155 — Paragraph Main Ideas & Details)',
-        question: 'Complete the missing main ideas and supporting details for paragraphs 2 to 7.',
+        exercise: 'Before we read • Q1–Q2 (Pranav & Kathiawar Embroidery)',
+        question: '1. What qualities made Pranav M. Balasubramaniam successful despite being born without hands, and what message does his story give?\n2. List the steps to make Kathiawar embroidery and discuss whether they can be done using feet.',
         steps: [
-          'Para 2 (Early challenges and family support): (i) Born in Amreli unable to use hands; (ii) Wanted to hold chalk/draw like other kids (supported by family).',
-          'Para 3 (Learning embroidery with feet): (i) Mother and grandmother taught Kathiawar embroidery using feet; (ii) Parents taught her daily tasks like eating and combing with legs.',
-          'Para 4 (Dedication & mastering many styles): (i) Threading needles with siblings’ help despite difficulty; (ii) Mastered Kachhi, Kashmiri, and Lucknawi styles.',
-          'Para 5 (Village admiration & expression): (i) Crafted fine designs for awestruck family and friends; (ii) Entire village admired her special talent.',
-          'Para 6 (Recognition at a state exhibition): (i) Surat government office noticed and exhibited her work; (ii) People bought her embroidery and she became famous.',
-          'Para 7 (National awards & fame): (i) Participated in national exhibitions; (ii) Honoured with awards including the President’s Medal.'
+          'I. Qualities: Willpower, creativity, determination, patient practice, and optimism. Message: Physical limitations do not define our dreams—resilience and determination overcome obstacles.',
+          'II. Steps: Drawing design, choosing bright threads, stretching cloth, stitching patterns, securing threads. Yes—with immense patience, adapted posture, and foot dexterity (like Ila Sachani), it is possible.'
         ],
-        answer: 'Para 3: Learning with feet | Para 4: Mastering multiple styles | Para 5: Village admiration | Para 6: Surat state exhibition & sales | Para 7: National honours & President’s Medal.'
+        answer: 'Willpower, creativity, determination, and family encouragement turn challenges into victory.'
       },
       {
         id: 'c6-e-15-q2',
-        exercise: 'Let us think and reflect • I–VII (Page 156)',
-        question: 'Answer extract questions 1–3 and comprehension questions II–VII.',
+        exercise: 'Let us discuss • Page 155 Table',
+        question: 'Write the main ideas and two supporting details for paragraphs 2 to 7 of Ila Sachani’s story.',
         steps: [
-          'I.1: "Unlike other children" means Ila was **different**.',
-          'I.2: Ila must have felt sad, left out, and curious why she could not draw or pluck flowers like others.',
-          'I.3: Ila could not draw figures on the slate because **her hands hung loose and she could not use them in the usual way**.',
-          'II. Her mother and grandmother taught her Kathiawar embroidery using her feet; parents taught her to eat and comb hair with her legs; siblings helped thread needles.',
-          'III. Financial independence gave her regular income, self-reliance, and joy in creating art she loved.',
-          'IV. The Surat state exhibition first introduced her foot-woven embroidery to buyers beyond her village and opened national opportunities.',
-          'V. It shows that true creativity and expression come from passion and determination, overcoming physical limitations to move people’s hearts.',
-          'VI. By believing in them, patiently teaching alternate skills, encouraging effort, and celebrating their achievements without pity.',
-          'VII. It proves focus, hard work, positivity, and never giving up can turn difficulties into victories.'
+          'Para 2 (Early challenges and family support): (i) Born in Amreli unable to use her hands; (ii) Wanted to hold chalk/draw while her family lovingly supported her.',
+          'Para 3 (Learning embroidery with feet): (i) Mother and grandmother taught Kathiawar embroidery using feet; (ii) Parents taught everyday tasks like eating and combing with legs.',
+          'Para 4 (Dedication & mastering many styles): (i) Threaded needles patiently with her siblings’ help; (ii) Mastered Kachhi, Kashmiri, and Lucknawi embroidery styles.',
+          'Para 5 (Village admiration & expression): (i) Created lovely designs for family and friends; (ii) Whole village praised her artistry.',
+          'Para 6 (Recognition at a state exhibition): (i) Surat government office noticed and showcased her work; (ii) Many buyers purchased her embroidered items.',
+          'Para 7 (National awards & fame): (i) Participated in national exhibitions; (ii) Received many honours, including the President’s Medal.'
         ],
-        answer: 'I: different; felt left out; could not use hands normally | II–VII: family taught foot-embroidery, earned income & President’s Medal.'
+        answer: 'Paras 2–7 trace Ila’s journey from early struggle and family training to state recognition and the President’s Medal.'
       },
       {
         id: 'c6-e-15-q3',
-        exercise: 'Let us learn • I–III (Synonyms, Antonyms & Quantifiers, Page 157–158)',
-        question: 'Match synonyms, unscramble 5 antonyms, and complete quantity blanks (i)–(vi).',
-        steps: [
-          'Synonyms (I): tiny → **small**; wonderful → **fantastic**; quiet → **silent**; task → **work**; tough → **difficult** (Extra: happy, dangerous).',
-          'Unscrambled Antonyms (II): 1. tiny → **HUGE** (The elephant is huge); 2. wonderful → **TERRIBLE** (The storm caused terrible damage); 3. quiet → **NOISY** (The market was noisy); 4. task → **PASTIME** (Reading is my favourite pastime); 5. tough → **EASY** (The quiz was easy).',
-          'Quantifiers (III): 1. Highlighted words ("lots of", "many") show **(ii) Large quantity**. 2. (i) We saw **many** buses (countable); (ii) How **much** milk (uncountable); (iii) There is **a little** (or *little*) milk needed (uncountable); (iv) I need **a few** (or *several*) examples (countable); (v) I have **some** energy / She picked **some** flowers (both); (vi) I ate **some** rice (uncountable).'
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions:\n"Unlike other children, she could not use her hands in the usual way. While other small hands drew figures in the sand or plucked wild flowers, she wondered why she could not join them. She too wanted to hold a chalk in her hands and draw figures on a slate."\n1. "Unlike other children" means that Ila was _____ (unaware / different / simple).\n2. What could Ila have felt when she could not join others?\n3. Complete suitably: Ila could not draw figures on the slate because _____.',
+        parts: [
+          { label: '1', title: 'Word choice', result: 'different' },
+          { label: '2', title: 'Ila’s feelings', result: 'She must have felt sad, left out, and longing to join her friends in simple childhood play.' },
+          { label: '3', title: 'Reason', result: 'her hands hung loose by her sides and could not hold a chalk in the usual way.' }
         ],
-        answer: 'Synonyms: small, fantastic, silent, work, difficult | Antonyms: HUGE, TERRIBLE, NOISY, PASTIME, EASY | Quantifiers: (ii); many, much, a little, a few, some, some.'
+        answer: '1. different  |  2. Sad and longing to participate  |  3. She could not use her hands in the usual way'
       },
       {
         id: 'c6-e-15-q4',
-        exercise: 'Let us listen & Let us write (Page 158–159, 164)',
-        question: 'Select options 1–6 from the Kathiawar embroidery talk (Transcript p. 164) and write a recycled-craft paragraph.',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'What creative ways did Ila and her family use to overcome the challenges she faced?',
+        answer: 'Her mother and grandmother trained her to thread needles and embroider Kathiawar patterns using her feet, her parents taught her to eat and comb hair with her legs, and her siblings assisted her in threading needles.'
+      },
+      {
+        id: 'c6-e-15-q5',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'How did "new independence" help Ila?',
+        answer: 'Financial independence through selling her artwork gave Ila regular income, self-reliance, confidence, and deep joy in turning pain into creative fulfilment.'
+      },
+      {
+        id: 'c6-e-15-q6',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'Why was the first state exhibition an important event in Ila’s life?',
+        answer: 'The state exhibition in Surat was the turning point that took Ila’s foot-woven embroidery from a small village into wider public admiration, brought appreciative buyers, and opened doors to national recognition.'
+      },
+      {
+        id: 'c6-e-15-q7',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'What does the sentence "art has the power to rise above physical boundaries and touch the soul" tell us?',
+        answer: 'It means true art flows from passion, spirit, and dedication rather than physical ability—allowing an artist to overcome bodily limits and deeply inspire people’s hearts.'
+      },
+      {
+        id: 'c6-e-15-q8',
+        exercise: 'Let us think and reflect • Q6–Q7',
+        question: 'VI. How can we be helpful like Ila’s family and friends when someone faces challenges?\nVII. How can Ila’s story help others overcome challenges?',
         steps: [
-          'Listening Options (p. 158–159): 1. Form → **(i) old**; 2. Colours → **(ii) bright**; 3. Stitches → **(ii) chain stitch**; 4. Seen on → **(i) children’s caps**; 5. Things used → **(i) small mirrors**; 6. Designs → **(ii) squares and triangles**.',
-          'Model Paragraph ("Nature’s Greeting Card"): Using fallen bougainvillea petals, dry neem leaves, an old greeting card base, and two cardboard strips, I created a textured floral greeting card. First, I arranged dried leaves into a border and glued bright petals to form a peacock pattern. Once dry, it looked colourful and vibrant—proving waste materials and natural items can make thoughtful handmade gifts.'
+          'VI. We can listen empathetically, encourage their efforts, help adapt tools/methods creatively, and focus on abilities rather than limitations.',
+          'VII. Ila’s journey proves that with hard work, positivity, and patience, adversity can be transformed into achievement.'
         ],
-        answer: 'Listening: 1(i) old, 2(ii) bright, 3(ii) chain stitch, 4(i) children’s caps, 5(i) small mirrors, 6(ii) squares and triangles.'
+        answer: 'Offer patient support and creative adaptation; Ila’s life inspires perseverance.'
+      },
+      {
+        id: 'c6-e-15-q9',
+        exercise: 'Let us learn • Q1–Q2 (Synonyms & Antonyms)',
+        question: 'I. Match synonyms (`tiny, wonderful, quiet, task, tough`) from the box.\nII. Unscramble the antonyms (`EGHU, REEBLITR, IYNSO, SIAEMTP, SEYA`) and make sentences.',
+        parts: [
+          {
+            label: 'I Synonyms',
+            title: 'Matched Meanings',
+            result: 'tiny → small  |  wonderful → fantastic  |  quiet → silent  |  task → work  |  tough → difficult  (Extra: happy, dangerous)'
+          },
+          {
+            label: 'II Antonyms',
+            title: 'Unscrambled + Sentences',
+            steps: [
+              '1. tiny → HUGE (The banyan tree is huge.)',
+              '2. wonderful → TERRIBLE (The storm caused terrible noise.)',
+              '3. quiet → NOISY (The bus stand was noisy.)',
+              '4. task → PASTIME (Embroidery became Ila’s joyful pastime.)',
+              '5. tough → EASY (Practising daily makes hard skills feel easy.)'
+            ]
+          }
+        ],
+        answer: 'Synonyms: small, fantastic, silent, work, difficult  |  Antonyms: HUGE, TERRIBLE, NOISY, PASTIME, EASY'
+      },
+      {
+        id: 'c6-e-15-q10',
+        exercise: 'Let us learn • Q3 (Quantifiers)',
+        question: '1. What do "lots of" and "many" show? `(i) Unmentioned quantity / (ii) Large quantity`\n2. Fill in the quantity blanks (i)–(vi) for countable and uncountable nouns.',
+        parts: [
+          { label: '1', title: 'Meaning', result: '(ii) Large quantity' },
+          {
+            label: '2',
+            title: 'Blanks (i)–(vi)',
+            steps: [
+              '(i) We saw **many** (or 4) buses on the road. (countable)',
+              '(ii) How **much** milk do you want? (uncountable)',
+              '(iii) There is **a little** (or more) milk needed. (uncountable)',
+              '(iv) I need **a few** (or 3) examples. (countable)',
+              '(v) I have **a lot of** energy left. She picked **many** (or some) flowers.',
+              '(vi) I ate **some** rice. (uncountable)'
+            ]
+          }
+        ],
+        answer: '1. (ii) Large quantity  |  2. many, much, a little, a few, a lot of / some, some'
+      },
+      {
+        id: 'c6-e-15-q11',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the talk about Kathiawar embroidery (Transcript p. 164) and choose the correct options (1–6):\n1. Form (old/new)  2. Colours (soft/bright)  3. Stitches (running/chain stitch)  4. Seen on (children’s caps/pants)  5. Things used (small mirrors/buttons)  6. Designs (elephants & horses/squares & triangles)',
+        answer: '1. (i) old  |  2. (ii) bright  |  3. (ii) chain stitch  |  4. (i) children’s caps  |  5. (i) small mirrors  |  6. (ii) squares and triangles'
+      },
+      {
+        id: 'c6-e-15-q12',
+        exercise: 'Let us speak & Let us write • Q1',
+        question: '1. Write two questions you would like to ask Ila Sachani (practising rising tone for Yes/No questions).\n2. Write a paragraph on making a craft gift from simple/natural materials.',
+        parts: [
+          {
+            label: 'Interview Questions',
+            title: 'Questions for Ila Sachani',
+            steps: ['1. How did you balance the needle with your toes when you first started?', '2. Did you ever feel like giving up during difficult patterns? (rising tone)']
+          },
+          {
+            label: 'Craft Paragraph',
+            title: 'Nature’s Greeting Card',
+            result: 'Using fallen bougainvillea petals, dry neem leaves, and recycled cardboard, I arranged dried leaves into a border and glued petals into a bright peacock motif—showing simple waste materials make lovely gifts.'
+          }
+        ],
+        answer: 'Interview questions prepared + paragraph on recycled floral greeting card.'
       }
     ],
     quiz: [
@@ -1480,7 +2500,7 @@ export const class6EnglishUnit5 = [
     number: 16,
     title: 'National War Memorial',
     summary:
-      'A patriotic poem paying tribute to the National War Memorial (*Rashtriya Samar Smarak*) in New Delhi—established in February 2019—and the eternal flame honouring brave Indian soldiers across land, air, and sea.',
+      'A patriotic poem paying tribute to the National War Memorial (Rashtriya Samar Smarak) in New Delhi—established in February 2019—and the eternal flame honouring brave Indian soldiers across land, air, and sea.',
     formulas: [
       'Monument: National War Memorial (राष्ट्रीय समर स्मारक), New Delhi — established in February 2019 by the Government of India',
       'Key Symbol: Eternal Flame (Amar Jawan Jyoti) glowing silently in tribute to fallen soldiers',
@@ -1521,35 +2541,42 @@ export const class6EnglishUnit5 = [
     questions: [
       {
         id: 'c6-e-16-q1',
-        exercise: 'About the Memorial & Reading Comprehension',
+        exercise: 'About the Memorial • Q1',
         question: 'When and where was the National War Memorial established, and who built it?',
         steps: [
           'Place: New Delhi (in Bharat’s heartland).',
           'Established: February 2019.',
-          'Built by: Government of India, in honour of our brave soldiers (राष्ट्रीय समर स्मारक).'
+          'Built by: Government of India, in honour of India’s brave soldiers (राष्ट्रीय समर स्मारक).'
         ],
-        answer: 'Established in February 2019 in New Delhi by the Government of India to honour brave soldiers.'
+        answer: 'Established in February 2019 in New Delhi by the Government of India to honour our brave soldiers.'
       },
       {
         id: 'c6-e-16-q2',
-        exercise: 'Poem Imagery & Meaning',
-        question: 'What is etched on the stones, what does the eternal flame symbolise, and what message does the poem give us?',
-        steps: [
-          'Each stone bears the etched **name** and story of brave fallen soldiers who defended Bharat.',
-          'The **eternal flame (Amar Jawan Jyoti)** glows silently to pay unending homage to soldiers’ courage across battlefields, skies, and oceans.',
-          'Message: Citizens should always remember our soldiers’ selfless sacrifice with pride, respect, and gratitude.'
-        ],
-        answer: 'Soldiers’ names are etched; the eternal flame honours undying courage; citizens must forever remember their sacrifice with pride and respect.'
+        exercise: 'Poem Imagery & Meaning • Q1',
+        question: 'What is etched on each stone of the National War Memorial?',
+        answer: 'Each stone bears the etched name and story of the brave soldiers who defended Bharat across battlefields, skies, and oceans.'
       },
       {
         id: 'c6-e-16-q3',
-        exercise: 'Rhyme & Vocabulary Check (Let us do activities)',
-        question: 'List all rhyming pairs in the poem and explain key words: behold, etched, confide, homage.',
+        exercise: 'Poem Imagery & Meaning • Q2',
+        question: 'What does the eternal flame symbolise in the poem?',
+        answer: 'The eternal flame (Amar Jawan Jyoti) glows silently to pay unending homage and gratitude to the courage and sacrifice of our fallen heroes.'
+      },
+      {
+        id: 'c6-e-16-q4',
+        exercise: 'Poem Imagery & Meaning • Q3',
+        question: 'What message does the poem give to every citizen?',
+        answer: 'The poem reminds citizens to always remember our soldiers’ selfless bravery across Army, Air Force, and Navy with deep pride, honour, and eternal respect.'
+      },
+      {
+        id: 'c6-e-16-q5',
+        exercise: 'Rhyme & Vocabulary • Q1',
+        question: 'List the rhyming pairs in the poem and explain the meanings of: behold, etched, confide, homage.',
         steps: [
-          'Rhyming pairs: behold–retold; pride–confide; wide–side; glows–shows; mind–remind; remember–forever (near-rhyme couplet).',
-          'Meanings: **behold** = see with admiration; **etched** = engraved deeply in stone; **confide** = entrust/share secretly or solemnly; **homage** = respectful tribute.'
+          'Rhyming pairs: behold–retold, pride–confide, wide–side, glows–shows, mind–remind, remember–forever (near-rhyme couplet).',
+          'Meanings: behold = look upon with admiration  |  etched = engraved deeply into stone  |  confide = entrust or share solemnly  |  homage = deep public respect and honour.'
         ],
-        answer: 'Rhymes: behold–retold, pride–confide, wide–side, glows–shows, mind–remind.'
+        answer: 'Rhymes: behold–retold, pride–confide, wide–side, glows–shows, mind–remind'
       }
     ],
     quiz: [
@@ -1640,63 +2667,187 @@ export const class6EnglishUnit1 = [
     questions: [
       {
         id: 'c6-e-1-q1',
-        exercise: 'Let us discuss (Page 3 & 5)',
-        question: '1. What did Rama Natha believe? 2. How did the sage help him? 3. Why was Rama Natha angry? 4. How did Rama Natha and Madhumati create wealth?',
-        steps: [
-          'Page 3: 1. Rama Natha believed there existed a magic potion that could turn any object into gold. 2. Sage Mahipati helped him by giving a purposeful task—planting banana trees, tending them, and collecting five litres of dew—so he would actually work on his idle land. 3. Yes, by planting hundreds of banana trees he would collect enough winter dew over a few years.',
-          'Page 5: 1. Rama Natha was angry because sprinkling the "charmed" dew onto a copper vessel did not turn it into gold, making him feel he had wasted six precious years. 2. Rama Natha tended huge banana plantations with his own hands while Madhumati harvested and sold the bananas in the market for good prices, earning stacks of gold coins.'
-        ],
-        answer: 'Believed in a gold-making magic potion; sage tricked him into farming bananas; angry when copper did not turn to gold; earned gold coins by cultivating and selling bananas.'
+        exercise: 'Let us discuss • Page 3 Q1',
+        question: 'What did Rama Natha believe?',
+        answer: 'Rama Natha believed that there existed a magic potion which could turn any object into pure gold.'
       },
       {
         id: 'c6-e-1-q2',
-        exercise: 'Let us think and reflect • I (Extract 1 & 2, Page 6–7)',
-        question: 'Solve Extract 1 (i–iii) and Extract 2 (i–iii) from "Let us think and reflect".',
-        steps: [
-          'Extract 1 (i): Rama Natha did not "give up" because **he strongly believed there was a magic potion and kept hoping someone would tell him its secret**.',
-          '(ii) Outcomes: A. People promised to tell Rama Natha about the magic potion → **He spent all his time and money learning about it, though they cheated him often.** B. Rama Natha was spending a lot of money → **His wife Madhumati grew tired and worried they would soon have no money left.**',
-          '(iii) True/False: A. True (Madhumati was troubled/worried); B. False (he initially refused to look after his land); C. True (Sage Mahipati wanted to guide him to hard work).',
-          'Extract 2 (i): Correct event sequence: B (gave bottle) → A (sage smiled) → D (spoke in low voice/muttered) → C (dropped dew on copper) → E (waited for magic) → **Option (b) B, A, D, C, E**.',
-          '(ii) Fill in blank: Seeing that the plant had dried up, the gardener **sprinkled** some water on it.',
-          '(iii) Rama Natha felt shocked, disappointed, and cheated—thinking he had wasted six precious years of his life.'
-        ],
-        answer: '1(iii): A. True, B. False, C. True | 2(i): (b) B, A, D, C, E | 2(ii): sprinkled.'
+        exercise: 'Let us discuss • Page 3 Q2',
+        question: 'How did the sage help Rama Natha?',
+        answer: 'Sage Mahipati helped Rama Natha by giving him a purposeful task—asking him to plant banana trees on his idle land, care for them himself, and collect five litres of winter morning dew so he could chant a magic mantra over it.'
       },
       {
         id: 'c6-e-1-q3',
-        exercise: 'Let us think and reflect • II (1–5, Page 7)',
-        question: 'Answer Questions 1–4 and complete the "before" and "after" comparison table about Rama Natha.',
-        steps: [
-          '1. The sage asked Rama Natha to plant banana trees, tend them himself, collect five litres of winter morning dew with his own hands, and bring the bottle to him to chant magic words.',
-          '2. Because only by farming the land with his own hands would Rama Natha abandon idleness and realise the value of hard work.',
-          '3. Winter lasts only a few months, so to gather five litres of dew faster, Rama Natha cleared all his empty fields and planted more and more banana trees over six years.',
-          '4. He had Madhumati bring out a big box gleaming with gold coins earned from selling bananas, explaining that Rama Natha’s farming and Madhumati’s sales—not magic—created the wealth.',
-          '5. Before meeting the sage: (i) Neglected his large inherited lands completely; (ii) Spent time and money chasing cheats for a magic potion. After meeting the sage: (i) Cleared fields, planted and tended vast banana plantations for six years; (ii) Realised the value of hard work and worked even harder thereafter.'
-        ],
-        answer: 'Sage told him to plant bananas & collect 5 L dew; revealed Madhumati’s box of gold coins from banana sales proved hard work creates wealth.'
+        exercise: 'Let us discuss • Page 3 Q3',
+        question: 'Do you think Rama Natha will be able to collect the dew? Give a reason.',
+        answer: 'Yes, Rama Natha would be able to collect the dew by planting hundreds of banana trees and patiently gathering winter morning dew drops from their leaves over a few years.'
       },
       {
         id: 'c6-e-1-q4',
-        exercise: 'Let us learn • 1–4 (Paragraph, Homophones & Connecting Words, Page 8–9)',
-        question: 'Complete the coconut farmer paragraph, homophone meanings table, 4 homophone sentences, and matching sentences.',
-        steps: [
-          '1. Paragraph blanks: **huge**, **luck**, **difficult**, **promised**, **cheated**, **remember** (extra unused words: *spending*, *market*).',
-          '2. Homophone meanings (Col B): I / **eye** = *organ of sight*; your / **you’re** = *short form of "you are"*; dew / **due** = *happening at some time in the future*; son / **sun** = *bright star that gives Earth light and heat*; one / **won** = *past tense of win*; ate / **eight** = *number after seven*; see / **sea** = *vast body of salt water*.',
-          '3. Sentences using both homophones: (a) **I** closed my left **eye**. (b) Wait for **your** turn; **you’re** next! (c) The **son** loves playing under the warm **sun**. (d) **One** player from our team **won** the trophy. (or I can **see** ships sailing on the blue **sea**.)',
-          '4. Connected sentences: (a) The children submitted their work **before** the deadline. (b) He did not want to try rock climbing **because** of his fear of heights. (c) The children ran towards the gate **as soon as** the bell rang. (d) Nitin was late to school today **as** there was a traffic jam.'
-        ],
-        answer: 'Blanks: huge, luck, difficult, promised, cheated, remember | Match: before, because, as soon as, as.'
+        exercise: 'Let us discuss • Page 5 Q1',
+        question: 'Why was Rama Natha angry?',
+        answer: 'Rama Natha was angry because after sprinkling the "charmed" dew onto a copper vessel, nothing happened—no gold appeared, making him feel he had wasted six precious years of hard labour.'
       },
       {
         id: 'c6-e-1-q5',
-        exercise: 'Let us listen, speak & write (Page 10–11, 36)',
-        question: 'Number Madhumati’s events in order, identify /s/ vs /z/ sounds, and describe a banana.',
-        steps: [
-          'Let us listen (Transcript p. 36) correct numbering beside events 1–7: 1. Gives two bananas to a boy → **6**; 2. Meets friend Kalawati → **3**; 3. Visits mother → **1**; 4. Chooses to go home → **5**; 5. Visits neighbour → **7**; 6. Gives 12 bananas to friend → **4**; 7. Goes to market → **2**. (Order: 3 → 7 → 2 → 6 → 4 → 1 → 5).',
-          'Let us speak (/s/ vs /z/): **/s/** sound → **sand**, **sea**; **/z/** sound → **beds**, **clothes**, **was**, **keys**, **bags**, **nose**.',
-          'Let us write (8 sentences about a banana): 1. I love eating a ripe banana at breakfast or during school break. 2. Its outer peel is bright yellow (or green when raw), while the fruit inside is creamy white. 3. The outer skin feels soft and smooth to touch. 4. A ripe banana has a fresh, sweet, fruity smell. 5. It tastes delightfully sweet and creamy. 6. Bananas are very healthy because they give instant energy and are rich in vitamins. 7. Eating one banana feels filling and is also good for the skin. 8. Bananas are my favourite fruit because they are tasty and easy to carry.'
+        exercise: 'Let us discuss • Page 5 Q2',
+        question: 'How did Rama Natha and Madhumati create wealth?',
+        answer: 'Rama Natha cleared his empty fields, planted large banana plantations, and tended them carefully with his own hands, while Madhumati harvested the bananas and sold them in the market for good prices—earning stacks of gold coins.'
+      },
+      {
+        id: 'c6-e-1-q6',
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions that follow:\n"He spent all his time to learn about the magic potion. People cheated him often, promising to tell him all about it, but he did not give up. His wife, Madhumati, was tired of this and also worried because she saw how much money Rama Natha was spending. She was sure that soon they would be without money."\n(i) Complete the sentence with a suitable reason: Rama Natha did not "give up" because _____.\n(ii) Complete the cause-and-effect outcomes: A. People promised to tell him about the potion → _____  |  B. Rama Natha spent a lot of money → _____\n(iii) Mark True or False: A. Madhumati was troubled about what her husband did.  B. Rama Natha was very happy looking after his fields.  C. The sage wanted to show the right path to Rama Natha.',
+        trueFalse: [
+          { statement: 'Madhumati was troubled about what her husband did.', isTrue: true },
+          { statement: 'Rama Natha was very happy looking after his fields.', isTrue: false },
+          { statement: 'The sage was the right person to show the correct path to Rama Natha.', isTrue: true }
         ],
-        answer: 'Event numbers for boxes 1–7: 6, 3, 1, 5, 7, 4, 2 | /s/: sand, sea | /z/: beds, clothes, was, keys, bags, nose.'
+        parts: [
+          { label: '(i)', title: 'Reason', result: 'he strongly believed the magic potion was real and kept hoping someone would tell him its secret.' },
+          { label: '(ii)', title: 'Outcomes', result: 'A. He spent all his time and money learning about it, even though people cheated him.  |  B. His wife Madhumati became tired and worried they would soon run out of money.' }
+        ],
+        answer: '(i) He firmly believed in the magic potion  |  (ii) A. He spent all his time & money; B. Madhumati worried  |  (iii) A. True, B. False, C. True'
+      },
+      {
+        id: 'c6-e-1-q7',
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines and answer the questions that follow:\n"Carefully, he took the bottle to the sage. The sage smiled and muttered something over the water. Then he returned the bottle and said, \'Try it out.\' Rama Natha sprinkled a few drops on a copper vessel and waited for it to turn to gold. To his surprise nothing happened!"\n(i) Choose the correct sequence of events (A–E): A. Sage smiled  B. Rama Natha gave the bottle  C. Drops fell on copper  D. Sage muttered words  E. Waited for gold.\nOptions: (a) A, E, D, B, C  (b) B, A, D, C, E  (c) C, D, A, B, E  (d) A, D, B, E, C\n(ii) Fill in the blank with a word from the lines: Seeing that the plant had dried up, the gardener _____ some water on it.\n(iii) How might Rama Natha have felt when nothing happened to the copper vessel?',
+        parts: [
+          { label: '(i)', title: 'Sequence', result: '(b) B, A, D, C, E' },
+          { label: '(ii)', title: 'Word from extract', result: 'sprinkled' },
+          { label: '(iii)', title: 'Rama Natha’s feelings', result: 'He felt shocked, disappointed, and cheated—believing his six years of hard work had gone to waste.' }
+        ],
+        answer: '(i) (b) B, A, D, C, E  |  (ii) sprinkled  |  (iii) Shocked, disappointed, and cheated'
+      },
+      {
+        id: 'c6-e-1-q8',
+        exercise: 'Let us think and reflect • Q1',
+        question: 'What did the sage ask Rama Natha to do to make the magic potion?',
+        answer: 'The sage asked Rama Natha to plant banana trees, tend them himself, and collect five litres of morning dew from their leaves in winter, then bring the bottle to him for chanting.'
+      },
+      {
+        id: 'c6-e-1-q9',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Why did the sage ask Rama Natha to do everything himself?',
+        answer: 'Sage Mahipati knew that only by working with his own hands on the land would Rama Natha abandon idleness and realise that honest hard work—not magic—creates real wealth.'
+      },
+      {
+        id: 'c6-e-1-q10',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'How could Rama Natha have a big banana plantation after six years?',
+        answer: 'Winter lasts only a few months each year, so to gather five litres of morning dew faster, Rama Natha cleared all his empty fields and planted more and more banana trees over six years.'
+      },
+      {
+        id: 'c6-e-1-q11',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'How did the sage make Rama Natha understand that there is no magic potion?',
+        answer: 'After letting Rama Natha see that the dew did not turn copper into gold, the sage asked Madhumati to bring out a box filled with gleaming gold coins earned from selling bananas—proving that Rama Natha’s farming and Madhumati’s sales created the treasure.'
+      },
+      {
+        id: 'c6-e-1-q12',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'Fill in the "before" and "after" comparison table about Rama Natha.',
+        parts: [
+          {
+            label: 'Before',
+            title: 'Before meeting the sage',
+            steps: ['(i) Did not look after the large fields inherited from his father.', '(ii) Spent all his time and money searching for cheats promising a magic potion.']
+          },
+          {
+            label: 'After',
+            title: 'After meeting the sage',
+            steps: ['(i) Cleared his fields, planted banana plantations, and worked tirelessly for six years.', '(ii) Realised the true value of hard work and tended his fields even more happily.']
+          }
+        ],
+        answer: 'Before: neglected fields & chased cheats  |  After: worked hard farming bananas & earned real wealth.'
+      },
+      {
+        id: 'c6-e-1-q13',
+        exercise: 'Let us learn • Q1 (Vocabulary)',
+        question: 'Fill in the blanks using the correct words from the box (`market, remember, huge, difficult, promised, luck, spending, cheated` — two words are extra).',
+        answer: '1. huge  |  2. luck  |  3. difficult  |  4. promised  |  5. cheated  |  6. remember  (Unused extra words: spending, market)'
+      },
+      {
+        id: 'c6-e-1-q14',
+        exercise: 'Let us learn • Q2 (Homophones)',
+        question: 'Match the homophones in Column A (`I/eye, your/you\'re, dew/due, son/sun, one/won, ate/eight, see/sea`) with their meanings in Column B.',
+        steps: [
+          'I / eye → organ of sight',
+          'your / you’re → short form of "you are"',
+          'dew / due → happening at some time in the future',
+          'son / sun → bright star that gives Earth light and heat',
+          'one / won → past tense of win',
+          'ate / eight → number after seven',
+          'see / sea → vast body of salt water'
+        ],
+        answer: 'eye (sight), you’re (you are), due (future time), sun (bright star), won (past of win), eight (number), sea (salt water).'
+      },
+      {
+        id: 'c6-e-1-q15',
+        exercise: 'Let us learn • Q3 (Homophone Sentences)',
+        question: 'Use any four homophone pairs from Column A to make meaningful sentences.',
+        steps: [
+          '(a) I closed my left eye during the vision test.',
+          '(b) Keep your notebook ready; you’re going to present next!',
+          '(c) Wait till the dew dries before checking when the project is due.',
+          '(d) One player from our team won the championship trophy.'
+        ],
+        answer: 'Four paired sentences demonstrating distinct spellings and meanings of identical-sounding words.'
+      },
+      {
+        id: 'c6-e-1-q16',
+        exercise: 'Let us learn • Q4 (Connecting Words)',
+        question: 'Match the sentence parts in Column A with Column B using the connecting words (`before, because, as soon as, as`).',
+        steps: [
+          '(a) The children submitted their work **before** the deadline.',
+          '(b) He did not want to try rock climbing **because** of his fear of heights.',
+          '(c) The children ran towards the gate **as soon as** the bell rang.',
+          '(d) Nitin was late to school today **as** there was a traffic jam.'
+        ],
+        answer: '(a) before  |  (b) because  |  (c) as soon as  |  (d) as'
+      },
+      {
+        id: 'c6-e-1-q17',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the story about Madhumati (Transcript p. 36) and number the events in the order they happen.',
+        steps: [
+          '1. Gives two bananas to a boy → **6**',
+          '2. Meets friend Kalawati in the market → **3**',
+          '3. Visits her mother → **1**',
+          '4. Chooses to go home → **5**',
+          '5. Visits her neighbour → **7**',
+          '6. Gives twelve bananas to her friend → **4**',
+          '7. Goes to the market to sell bananas → **2**'
+        ],
+        answer: 'Order of sequence against list items 1–7: 6, 3, 1, 5, 7, 4, 2.'
+      },
+      {
+        id: 'c6-e-1-q18',
+        exercise: 'Let us speak • Q1',
+        question: 'Say the given words aloud (`beds, sand, clothes, was, keys, sea, bags, nose`) and sort them by /s/ and /z/ sounds.',
+        parts: [
+          { label: '/s/ sound', title: 'Sibilant /s/', result: 'sand, sea' },
+          { label: '/z/ sound', title: 'Voiced /z/', result: 'beds, clothes, was, keys, bags, nose' }
+        ],
+        answer: '/s/: sand, sea  |  /z/: beds, clothes, was, keys, bags, nose'
+      },
+      {
+        id: 'c6-e-1-q19',
+        exercise: 'Let us write • Q1',
+        question: 'Write eight sentences describing your favourite fruit (a banana) using the given clues (name, colour, texture, smell, taste, health benefits).',
+        steps: [
+          '1. My favourite fruit is a ripe banana.',
+          '2. Its outer peel is bright yellow (or green when raw), while the fruit inside is creamy white.',
+          '3. The peel feels smooth and soft to touch.',
+          '4. A ripe banana has a pleasant, sweet fruity aroma.',
+          '5. It tastes deliciously sweet, soft, and creamy.',
+          '6. Bananas are packed with potassium and give quick energy for sports and study.',
+          '7. Eating bananas is great for digestion and healthy skin.',
+          '8. I enjoy eating a banana every morning for breakfast because it is healthy and easy to peel.'
+        ],
+        answer: 'Eight complete descriptive sentences covering look, touch, smell, taste, and nutrition.'
       }
     ],
     quiz: [
@@ -1776,55 +2927,178 @@ export const class6EnglishUnit1 = [
     questions: [
       {
         id: 'c6-e-2-q1',
-        exercise: 'Let us discuss • I & II (Page 14–15)',
-        question: 'Complete the Stanza 1–4 blanks and match the 7 vocabulary words in Column A–B.',
-        steps: [
-          'Stanza 1: (i) **bird**, (ii) **Reynard**, (iii) **a piece of food**.',
-          'Stanza 2: (i) **good-looking**, (ii) **sing**, (iii) **woods**.',
-          'Stanza 3: (i) **forgot**, (ii) **sing**, (iii) **food**.',
-          'Stanza 4: (i) **laughed**, (ii) **wise**, (iii) **lesson**.',
-          'Vocabulary Match (p. 15): 1. perched → **(iv) sat on a branch**; 2. morsel → **(i) a small piece of food**; 3. seek → **(v) to look for something**; 4. pride → **(iii) feeling that you are better than others**; 5. eyed → **(ii) looked with interest at something**; 6. limb → **(vii) branch of a tree**; 7. woods → **(vi) a smaller area of forest with similar kind of trees**.'
-        ],
-        answer: 'Match: 1(iv), 2(i), 3(v), 4(iii), 5(ii), 6(vii), 7(vi).'
+        exercise: 'Before we read • Q1',
+        question: 'We know that frogs croak. Did you know that ravens also croak?',
+        answer: 'Yes, just like frogs, ravens also croak. Ravens make deep, throaty croaking calls to communicate with each other and mark their territory.'
       },
       {
         id: 'c6-e-2-q2',
-        exercise: 'Let us think and reflect • I–VII (Page 15–16)',
-        question: 'Order the 4 poem pictures, answer Extracts 1–2, and solve Questions III–VII.',
-        steps: [
-          'I. Picture Order (p. 15): **1** (Bottom-left: Raven holds morsel by park fence) → **2** (Bottom-right: Raven perches in woods while Fox eyes him) → **3** (Top-left: Fox praises Raven admiringly) → **4** (Top-right: Fox walks away happily with fallen morsel).',
-          'II. Extract 1: (i) **A. shiny and beautiful**; (ii) Because Reynard pretended that such handsome feathers plus singing would make the Raven fit to rule as "King" of all woodland birds; (iii) To flatter him with fake respect and make him feel proud and important.',
-          'II. Extract 2: (i) To sing and show off his "kingly" voice after believing the Fox’s flattery; (ii) Fox : clever :: Raven : **foolish**.',
-          'III–VII: III. Blinded by the Fox’s sweet flattery and foolish pride, he forgets his harsh croak. IV. By praising his handsome feathers and claiming singing would make him "King". V. Because pride clouds judgement and makes you lose valuable things (like the morsel). VI. Because the Fox first praised the Raven sweetly, then suddenly mocked him with a harsh lesson after stealing his food! VII. I would smile politely, stay humble, and carefully check whether the person has an ulterior motive before acting.'
-        ],
-        answer: 'Order: 3, 4, 1, 2 (BL=1, BR=2, TL=3, TR=4) | Ext 1: A | Ext 2: foolish.'
+        exercise: 'Before we read • Q2',
+        question: 'Which animal is shown to be cunning in stories? Circle the correct answer:\n1. tiger  2. fox  3. bear',
+        answer: '2. Fox'
       },
       {
         id: 'c6-e-2-q3',
-        exercise: 'Let us learn & Let us listen (Page 16–18, 37)',
-        question: 'List all rhyming pairs, spot Stanza 2 alliteration, fill the Opposites table, and mark True/False (p. 18).',
-        steps: [
-          'I. Rhyming pairs: Stanza 1: (i) limb–him, (ii) **beak–seek**; Stanza 2: (i) word–**bird**, (ii) **sing–King**; Stanza 3: (i) joke–**croak**, (ii) **pride–eyed**; Stanza 4: (i) know–**glow**, (ii) **unwise–surprise**.',
-          'II. Alliteration in Stanza 2: **"would call you"** / **"Such feathers! ... sing"**? Look closely at adjacent same-letter pairs in Stanza 2: **"you are"** / **"these woods would"** (/w/ in *woods would* or /s/ in *Sir… Such*)—wait exact adjacent pair in Stanza 1 is **"big beak"** (/b/) and Stanza 2 is **"woods would"** (/w/ consonant sound, or *Said… Sir*).',
-          'III. Opposites (p. 17): 1. perched → **flew**; 2. forgot → **remembered**; 3. foolish → **wise**; 4. pride → **humility**; 5. laughed → **cried**; 6. ignore → **notice**; 7. glow → **dim** (extra unused: *happy*, *silly*).',
-          'Let us listen (p. 18, Transcript p. 37): 1. **True** (the crow felt really sad), 2. **False** (he said *"Even if I don’t have beautiful feathers, I’m smart"*), 3. **True** (went on a journey to warn all animals not to let pride lose what they have).'
+        exercise: 'Let us discuss • Q1 (Fill in the Blanks)',
+        question: 'Fill in the blanks by choosing the correct option:\n1. Stanza 1: (i) Mr Raven is a _____ (bird/frog). (ii) The name of the fox is _____ (Raven/Reynard). (iii) Mr Raven had _____ in his beak (a piece of food/a bunch of leaves).\n2. Stanza 2: (i) The Fox calls the Raven a _____ bird (foolish/good-looking). (ii) The Fox asks the Raven to _____ (dance/sing). (iii) The Raven and the Fox live in the _____ (trees/woods).\n3. Stanza 3: (i) The Raven _____ that he croaked (remembered/forgot). (ii) The Raven opened its beak to _____ (eat/sing). (iii) The _____ fell down (food/Raven).\n4. Stanza 4: (i) The Fox _____ at the Raven (laughed/looked). (ii) It is not _____ to be too proud of oneself (wise/unwise). (iii) The Raven learnt a _____ (lesson/teaching).',
+        parts: [
+          { label: 'Stanza 1', title: 'Blanks (i)–(iii)', result: '(i) bird  (ii) Reynard  (iii) a piece of food' },
+          { label: 'Stanza 2', title: 'Blanks (i)–(iii)', result: '(i) good-looking  (ii) sing  (iii) woods' },
+          { label: 'Stanza 3', title: 'Blanks (i)–(iii)', result: '(i) forgot  (ii) sing  (iii) food' },
+          { label: 'Stanza 4', title: 'Blanks (i)–(iii)', result: '(i) laughed  (ii) wise  (iii) lesson' }
         ],
-        answer: 'Rhymes: beak-seek, word-bird, sing-King, joke-croak, pride-eyed, know-glow, unwise-surprise | Listening: True, False, True.'
+        answer: 'Stanza 1: bird, Reynard, a piece of food\nStanza 2: good-looking, sing, woods\nStanza 3: forgot, sing, food\nStanza 4: laughed, wise, lesson'
       },
       {
         id: 'c6-e-2-q4',
-        exercise: 'Let us write (Conversation Script, Page 18)',
-        question: 'Write the story as a dialogue between Reynard and Mr Raven (writing only actions for Mr Raven).',
+        exercise: 'Let us discuss • Q2 (Match Columns)',
+        question: 'Read the poem again and match the words in Column A with their meanings in Column B:\n1. perched  2. morsel  3. seek  4. pride  5. eyed  6. limb  7. woods',
+        steps: [
+          '1. perched → (iv) sat on a branch',
+          '2. morsel → (i) a small piece of food',
+          '3. seek → (v) to look for something',
+          '4. pride → (iii) feeling that you are better than others',
+          '5. eyed → (ii) looked with interest at something',
+          '6. limb → (vii) branch of a tree',
+          '7. woods → (vi) a smaller area of forest with similar kind of trees'
+        ],
+        answer: '1(iv), 2(i), 3(v), 4(iii), 5(ii), 6(vii), 7(vi)'
+      },
+      {
+        id: 'c6-e-2-q5',
+        exercise: 'Let us think and reflect • Q1 (Picture Sequence)',
+        question: 'Look at the pictures in your textbook and number them in the order that they happen in the poem.',
+        steps: [
+          'Picture 1 (Bottom-left): Mr Raven finds and holds a morsel in his beak by the park fence.',
+          'Picture 2 (Bottom-right): Mr Raven perches on a branch in the woods while Reynard the Fox eyes him.',
+          'Picture 3 (Top-left): Reynard praises Mr Raven sweetly, making him puff up with pride.',
+          'Picture 4 (Top-right): The morsel falls as Mr Raven croaks, and Reynard runs off happily with it.'
+        ],
+        answer: 'Order: Top-left = 3, Top-right = 4, Bottom-left = 1, Bottom-right = 2.'
+      },
+      {
+        id: 'c6-e-2-q6',
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions that follow:\n"Sir Raven, you are a handsome bird.\nSuch feathers! If you would only sing,\nThe birds of these woods would call you King."\n(i) "Such feathers" refer to _____ feathers: (a) shiny and beautiful  (b) black and dull  (c) grey and long  (d) short and unattractive\n(ii) Why would the birds of the woods call the Raven "King"?\n(iii) Why does the Fox address the Raven as "Sir"?',
+        parts: [
+          { label: '(i)', title: 'Option', result: '(a) shiny and beautiful' },
+          { label: '(ii)', title: 'Reason', result: 'The Fox flattered the Raven by suggesting that with such handsome feathers, singing sweetly would make all woodland birds honour him as their King.' },
+          { label: '(iii)', title: 'Reason for "Sir"', result: 'To flatter him with fake respect and make him feel proud and important so he would fall into the trap.' }
+        ],
+        answer: '(i) (a) shiny and beautiful  |  (ii) Because handsome feathers plus sweet singing would win everyone’s admiration  |  (iii) To flatter him with fake respect'
+      },
+      {
+        id: 'c6-e-2-q7',
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines and answer the questions that follow:\n"The Raven, who did not see the joke,\nForgot that his voice was just a croak.\nHe opened his beak, in his foolish pride—"\n(i) Why did the Raven open his beak?\n(ii) Complete with one word: Fox : clever :: Raven : _____',
+        parts: [
+          { label: '(i)', title: 'Reason', result: 'To sing and show off his "kingly" voice after believing the Fox’s flattery.' },
+          { label: '(ii)', title: 'Analogy', result: 'foolish' }
+        ],
+        answer: '(i) To sing after believing the Fox’s flattery  |  (ii) foolish'
+      },
+      {
+        id: 'c6-e-2-q8',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'Why does the Raven forget that his voice is just a croak?',
+        answer: 'The Raven is carried away by Reynard’s sweet praise about his feathers and becomes so filled with foolish pride that he forgets his voice is only a harsh croak.'
+      },
+      {
+        id: 'c6-e-2-q9',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'How does Reynard make the Raven sing?',
+        answer: 'Reynard flatters the Raven by addressing him as "Sir Raven", praising his handsome feathers, and saying that if he only sang, the birds of the woods would call him King.'
+      },
+      {
+        id: 'c6-e-2-q10',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'Why does Reynard say that pride is not wise?',
+        answer: 'Reynard says pride is not wise because vanity blinds our good sense and makes us fall for false praise, causing us to lose valuable things just as the Raven lost his food.'
+      },
+      {
+        id: 'c6-e-2-q11',
+        exercise: 'Let us think and reflect • Q6',
+        question: 'Give one reason why the teaching is quite a surprise.',
+        answer: 'At first the Fox showered sweet praise on the Raven, so his sudden mocking lesson ("Ignore sweet words that make you glow") after stealing the morsel comes as a sharp surprise.'
+      },
+      {
+        id: 'c6-e-2-q12',
+        exercise: 'Let us think and reflect • Q7',
+        question: 'Imagine someone praises you too much. How would you react?',
+        answer: 'If someone praises me too much, I would smile politely, stay humble, and pause to check whether the praise is genuine or meant to trick me before taking any action.'
+      },
+      {
+        id: 'c6-e-2-q13',
+        exercise: 'Let us learn • Q1 (Rhyming Words)',
+        question: 'Write the rhyming words from each stanza of the poem.',
+        steps: [
+          'Stanza 1: (i) limb – him  |  (ii) beak – seek',
+          'Stanza 2: (i) word – bird  |  (ii) sing – King',
+          'Stanza 3: (i) joke – croak  |  (ii) pride – eyed',
+          'Stanza 4: (i) know – glow  |  (ii) unwise – surprise'
+        ],
+        answer: 'beak–seek, word–bird, sing–King, joke–croak, pride–eyed, know–glow, unwise–surprise'
+      },
+      {
+        id: 'c6-e-2-q14',
+        exercise: 'Let us learn • Q2 (Alliteration)',
+        question: 'The words "big" and "beak" begin with the same /b/ sound (alliteration). Pick another example of alliteration from Stanza 2.',
+        answer: '"woods would" (both words begin with the /w/ consonant sound).'
+      },
+      {
+        id: 'c6-e-2-q15',
+        exercise: 'Let us learn • Q3 (Opposites & Sentences)',
+        question: 'Choose the correct opposites from the box (`wise, happy, humility, flew, remembered, notice, dim, cried, silly`) and make sentences with any four words.',
+        parts: [
+          {
+            label: 'Opposites',
+            title: '1–7 Table',
+            steps: ['1. perched → flew', '2. forgot → remembered', '3. foolish → wise', '4. pride → humility', '5. laughed → cried', '6. ignore → notice', '7. glow → dim']
+          },
+          {
+            label: 'Sentences',
+            title: 'Sample Sentences (4 words)',
+            steps: [
+              '1. A parrot perched on the branch and soon flew away.',
+              '2. I forgot my lunchbox yesterday, so today I remembered to pack it early.',
+              '3. The child laughed joyfully, though her little brother cried when the balloon popped.',
+              '4. Do not ignore safety signs—always notice them carefully.'
+            ]
+          }
+        ],
+        answer: '1. flew  2. remembered  3. wise  4. humility  5. cried  6. notice  7. dim  (Extra: happy, silly)'
+      },
+      {
+        id: 'c6-e-2-q16',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to "The Crow’s Pride" (Transcript p. 37) and mark the statements True or False:',
+        trueFalse: [
+          { statement: 'The crow was sad because he did not have beautiful feathers.', isTrue: true },
+          { statement: 'The crow decided to fight the fox after losing his food.', isTrue: false },
+          { statement: 'The crow went on a journey to warn all animals not to let pride lose what they have.', isTrue: true }
+        ],
+        answer: '1. True  |  2. False (he realised wisdom matters more than beauty)  |  3. True'
+      },
+      {
+        id: 'c6-e-2-q17',
+        exercise: 'Let us speak • Q1',
+        question: 'Narrate the poem in the form of a story and give a different ending to it.',
+        answer: 'One bright morning in the woods, Mr Raven found a tasty morsel and perched high on a tree limb. Clever Reynard the Fox spotted him and praised his shiny feathers, urging him to sing. Just as Mr Raven puffed up to croak, the morsel slipped—but in this ending, Reynard noticed three hungry baby ravens waiting in a nearby nest. Feeling compassionate, Reynard picked up the food and returned half of it to Mr Raven so they could all share a kind meal together.'
+      },
+      {
+        id: 'c6-e-2-q18',
+        exercise: 'Let us write • Q1',
+        question: 'Write the story you narrated in the form of a conversation between Reynard and Mr Raven (showing only silent actions for Mr Raven while food is in his beak).',
         steps: [
           'Reynard: Good morning, Mr Raven! You seem to be awake so early!',
-          '(Mr Raven just nods his head while clutching a tasty morsel tightly in his beak.)',
-          'Reynard: Oh, Mr Raven, you look so handsome today! What shiny black feathers you have!',
-          '(Mr Raven puffs up his chest proudly and flutters his wings slightly.)',
-          'Reynard: Truly, if only you would sing a sweet song, every bird in these woods would crown you King!',
-          '(Feeling proud, Mr Raven stretches his neck, opens his big beak wide, and lets out a loud "Caw! Caw!"—dropping the morsel straight down.)',
-          'Reynard (snatching the food and laughing): Ha-ha! Ignore sweet words that make you glow, my friend—pride is quite unwise!'
+          '(Mr Raven nods his head proudly while holding a tasty morsel tightly in his beak.)',
+          'Reynard: Oh, Mr Raven, what handsome, shiny black feathers you have today!',
+          '(Mr Raven puffs out his chest proudly and flutters his wings.)',
+          'Reynard: Truly, if only you would sing, all the birds in these woods would crown you King!',
+          '(Carried away by pride, Mr Raven opens his beak to sing "Caw! Caw!"—and drops the morsel straight onto the ground.)',
+          'Reynard (snatching the food and laughing): Ha-ha! Never trust sweet flattery that makes you glow, my friend—pride is quite unwise!'
         ],
-        answer: 'Dialogue written with Mr Raven expressing only silent actions until he opens his beak to croak and drops the morsel.'
+        answer: 'Dialogue completed with Mr Raven communicating only through actions until his beak opens.'
       }
     ],
     quiz: [
@@ -1899,67 +3173,201 @@ export const class6EnglishUnit1 = [
     questions: [
       {
         id: 'c6-e-3-q1',
-        exercise: 'Before we read & Let us discuss (Page 20, 22, 23, 25, 26)',
-        question: 'Complete pre-reading safety checks, odd-one-out, True/False, word match (p. 25), and story map (p. 26).',
-        steps: [
-          'Page 20 I–III: Three helpers are Police officer, Doctor, and Firefighter; rescue means **2. save someone**; phrases needing rescue: **1** (man stuck in burning building) and **3** (dog with hurt leg).',
-          'Page 22 Odd one out: 1. **children** (only husband & wife live there); 2. **guest, Kotwal**? Wait: robber entered, while *guest* and *Kotwal* were NOT the intruder—actually Wait: Kotwal Rama entered at the end, **guest** never entered! So odd one who entered/not in story = **guest** (if selecting who entered: **robber**).',
-          'Page 23 True/False: 1. The man tells his plan to his wife → **True**; 2. The thief wants to know where they kept their jewels → **False** (the comic says *"talk about their money"*!).',
-          'Page 25 Word Match: 1. wonder → **(vi) a feeling of surprise**; 2. yard → **(iii) an area outside a building**; 3. chatter → **(iv) talk for a long time about unimportant things**; 4. instead → **(i) in place of someone or something**; 5. closely → **(ii) carefully**; 6. perhaps → **(v) maybe**.',
-          'Page 26 Story Map: Main Characters: **The man and his wife** | Setting: **A village house at night** | Other Characters: **The thief and Rama (the village kotwal)** | Problem: **A thief digs into their house to steal money** | Solution: **They loudly call out "Rama!" pretending to practise their child’s name, bringing Kotwal Rama to arrest the thief**.'
+        exercise: 'Before we read • Q1–Q3',
+        question: 'Identify the three community helpers, choose the meaning of "rescue", and select the situations needing rescue.',
+        parts: [
+          { label: 'I', title: 'Community Helpers', result: 'Police officer, Doctor, and Firefighter' },
+          { label: 'II', title: 'Meaning of "rescue"', result: '2. save someone' },
+          { label: 'III', title: 'Situations needing rescue', result: '1. A man stuck in a burning building  &  3. A dog with a hurt leg' }
         ],
-        answer: 'rescue = save someone | T/F: True, False (money) | Match: 1(vi), 2(iii), 3(iv), 4(i), 5(ii), 6(v).'
+        answer: 'Police officer, Doctor, Firefighter  |  rescue = save someone  |  Situations 1 and 3'
       },
       {
         id: 'c6-e-3-q2',
-        exercise: 'Let us think and reflect • I–V (Page 26–27)',
-        question: 'Answer Extracts 1–2 and comprehension questions II–V.',
-        steps: [
-          'Extract 1: (i) Seeing his wife suddenly alert, silent, and staring attentively toward a noise makes the man ask what is wrong. (ii) **D. be silent**. (iii) Because she heard the faint scraping outside stop and immediately realised the intruder had already entered.',
-          'Extract 2: (i) Blank: **kotwal** (Wait: lines contain *kotwal* or *house* — contextually "took him to the **kotwal**"? Actually in sentence "took him to the ___", *kotwal* fits best from the given lines!). (ii) **A. surprise**. (iii) As soon as he heard his name called, Rama rushed to the house, spotted the dug hole immediately, and arrested the thief.',
-          'II. They heard suspicious noises of a thief breaking into their house at night.',
-          'III. The thief wished they would stop their silly chatter, mention where their money was hidden, or fall asleep. No, it did not happen—Rama arrived and arrested him instead.',
-          'IV. By cleverly pretending to choose "Rama" as their child’s name and shouting "Rama!" louder and louder so the kotwal heard and ran over.',
-          'V. Yes! Staying calm and thinking cleverly helped the helpless couple summon the kotwal safely without alerting or fighting the thief.'
+        exercise: 'Let us discuss • Page 22',
+        question: 'Circle the odd one out in each set:\n1. The characters are: husband, wife, children\n2. Who entered the house? guest, robber, Kotwal',
+        parts: [
+          { label: '1', title: 'Characters', result: 'children (only the husband and wife lived in the house)' },
+          { label: '2', title: 'Who did NOT enter/belong', result: 'guest (only the robber dug in, and Kotwal Rama entered at the end; a guest was never there)' }
         ],
-        answer: 'Ext 1: D. be silent | Ext 2: kotwal, A. surprise | Cleverly shouted Kotwal Rama’s name.'
+        answer: '1. children  |  2. guest'
       },
       {
         id: 'c6-e-3-q3',
-        exercise: 'Let us learn • I–V (Contractions & Present Progressive, Page 27–30)',
-        question: 'Expand contractions I–II and solve Present Progressive blanks III–V (including the park scene).',
-        steps: [
-          'I: 1. **I am** feeling so sleepy. 2. **It is** a thief. 3. **They are** awake.',
-          'II Expanded Forms: 1. what’s → **what is**; 2. I’ll → **I will**; 3. I’d → **I would** (or I had); 4. we’ll → **we will**; 5. that’s → **that is**; 6. we’re → **we are**; 7. don’t → **do not**; 8. you’ll → **you will**; 9. must’ve → **must have**.',
-          'III Option: Sentences 1–5 refer to actions that **are going on at the time of speaking**.',
-          'IV Blanks: 1. **am studying**, 2. **is reading**, 3. **are playing**, 4. **am learning**, 5. **are sitting**, 6. **is cooking**.',
-          'V Park Scene (p. 29–30): 1. Govind and Anu **are playing** football. 2. Pema **is picking** (or plucking/collecting) flowers. 3. Anil **is holding** the score card. 4. The mother **is reading** a book. 5. The dog **is running** to catch the ball. 6. The birds **are flying** in the sky.'
+        exercise: 'Let us discuss • Page 23',
+        question: 'Write whether the following statements are True or False:',
+        trueFalse: [
+          { statement: 'The man tells his plan to his wife.', isTrue: true },
+          { statement: 'The thief wants to know where they kept their jewels.', isTrue: false }
         ],
-        answer: 'II: I will, I would, we will, that is, we are, do not, you will | IV: am studying, is reading, are playing, am learning, are sitting, is cooking.'
+        answer: '1. True  |  2. False (the thief wanted to know where they kept their money)'
       },
       {
         id: 'c6-e-3-q4',
-        exercise: 'Let us learn • VI–X (Adverbs & Punctuation, Page 30–32)',
-        question: 'Complete the Adverbs table, fill adverb blanks VII–VIII, and punctuate IX–X.',
+        exercise: 'Let us discuss • Page 25 (Match Words)',
+        question: 'Match the words in Column A with their meanings in Column B:\n1. wonder  2. yard  3. chatter  4. instead  5. closely  6. perhaps',
         steps: [
-          'VI Table: (ii) How does she call out? → **softly**; (iii) How does she call out? → **loudly**.',
-          'VII Blanks (unused: *warmly, funnily*): 1. **quickly**, 2. **smoothly**, 3. **beautifully**, 4. **gracefully**, 5. **hurriedly**.',
-          'VIII Story Blanks (unused: *brightly, angrily*): 1. **peacefully**, 2. **slowly**, 3. **tirelessly**, 4. **honestly**, 5. **sweetly**.',
-          'IX Options: (i) **tiredness**, (ii) **relief**, (iii) **questions**.',
-          'X Punctuation: 1. **Wow, what an intelligent man he is!** (Exclamatory); 2. **Oh, how big the hole is!** (Exclamatory); 3. **Do you like to read comic books?** (Interrogative); 4. **What is your favourite story?** (Interrogative).'
+          '1. wonder → (vi) a feeling of surprise',
+          '2. yard → (iii) an area outside a building',
+          '3. chatter → (iv) talk for a long time about things that are not important',
+          '4. instead → (i) in place of someone or something',
+          '5. closely → (ii) carefully',
+          '6. perhaps → (v) maybe'
         ],
-        answer: 'VII: quickly, smoothly, beautifully, gracefully, hurriedly | VIII: peacefully, slowly, tirelessly, honestly, sweetly | X: 1-2 (! Exclamatory), 3-4 (? Interrogative).'
+        answer: '1(vi), 2(iii), 3(iv), 4(i), 5(ii), 6(v)'
       },
       {
         id: 'c6-e-3-q5',
-        exercise: 'Let us listen, write & explore (Page 32–34, 38)',
-        question: 'Fill security announcement blanks (p. 32), write the neighbour incident account (p. 34), and list emergency helplines.',
+        exercise: 'Let us discuss • Page 26 (Story Map)',
+        question: 'Fill in the Story Map boxes with details from "Rama to the Rescue".',
         steps: [
-          'Let us listen (Transcript p. 38): 1. **robbery**, 2. **adults**, 3. **safety**, 4. **100**.',
-          'Let us write (Neighbour Report): My wife and I were about to go to sleep last night when we heard someone digging outside our wall. Soon a thief slipped inside waiting to steal our money. Instead of panicking, I whispered a quick plan to my wife. We pretended to decide a name for our future son and shouted "Rama!" louder and louder—knowing Rama is our village kotwal. Hearing his name, Rama ran straight in and arrested the thief!',
-          'Let us explore (Who to call): Fire → Fire Brigade (**101** / **112**); Someone hurt → Ambulance (**102** / **108**); Wounded animal → Animal Rescue/Vet helpline; Suspicious person / Lost child / Getting lost → Police (**100** / **112**; Childline **1098**).'
+          'Main Characters: The husband and his wife',
+          'Setting: A small village house at night',
+          'Other Characters: The thief and Kotwal Rama',
+          'Problem: A thief digs through the wall into their house to steal their money',
+          'Solution: They cleverly pretend to practise calling their future son "Rama!" louder and louder so Kotwal Rama hears and arrests the thief'
         ],
-        answer: 'Listening: 1. robbery, 2. adults, 3. safety, 4. 100.'
+        answer: 'Husband & wife at night outwit the thief by calling Kotwal Rama’s name.'
+      },
+      {
+        id: 'c6-e-3-q6',
+        exercise: 'Let us think and reflect • Extract 1',
+        question: 'Read the following lines and answer the questions:\n"What\'s the matter? What are you looking at?"\n(i) Why did the speaker ask this question?\n(ii) Fill in the blank: When his wife pointed towards the wall, he understood she wanted him to _____ (a. stay calm  b. look around  c. make a noise  d. be silent).\n(iii) Why did the wife point towards the wall?',
+        parts: [
+          { label: '(i)', title: 'Why he asked', result: 'He saw his wife suddenly become alert, stay silent, and stare intently towards a noise.' },
+          { label: '(ii)', title: 'Correct option', result: 'd. be silent' },
+          { label: '(iii)', title: 'Why she pointed', result: 'Because she heard the scraping sound outside stop and realised an intruder had dug a hole in the wall and slipped inside.' }
+        ],
+        answer: '(i) Saw wife looking alert  |  (ii) d. be silent  |  (iii) She noticed someone had broken in through the wall'
+      },
+      {
+        id: 'c6-e-3-q7',
+        exercise: 'Let us think and reflect • Extract 2',
+        question: 'Read the following lines and answer the questions:\n"Rama, the village kotwal, ran to the house from which he heard his name being called..."\n(i) Fill in the blank with a word from the lines: Kotwal Rama _____ the thief and took him to the kotwal’s house/station.\n(ii) Choose the correct emotion shown when they cried "Thief! Thief!": (a. surprise  b. anger  c. fear  d. relief)\n(iii) How did Kotwal Rama know a thief had broken into the house?',
+        parts: [
+          { label: '(i)', title: 'Blank', result: 'arrested' },
+          { label: '(ii)', title: 'Emotion', result: 'a. surprise (and relief)' },
+          { label: '(iii)', title: 'How Rama knew', result: 'As soon as he rushed to the house on hearing his name, he spotted the hole in the wall and caught the hiding thief.' }
+        ],
+        answer: '(i) arrested  |  (ii) a. surprise  |  (iii) He saw the dug hole in the wall and caught the thief inside'
+      },
+      {
+        id: 'c6-e-3-q8',
+        exercise: 'Let us think and reflect • Q2',
+        question: 'Why could the man and his wife not fall asleep?',
+        answer: 'They heard faint suspicious scraping noises outside their house and stayed awake when a thief broke in through the wall at night.'
+      },
+      {
+        id: 'c6-e-3-q9',
+        exercise: 'Let us think and reflect • Q3',
+        question: 'What did the thief wish would happen? Did it happen?',
+        answer: 'The thief wished the couple would stop their silly chatter, mention where their money was hidden, and go to sleep. No, it did not happen—instead, their clever loud calls brought Kotwal Rama to arrest him.'
+      },
+      {
+        id: 'c6-e-3-q10',
+        exercise: 'Let us think and reflect • Q4',
+        question: 'How did the man and his wife get help from the kotwal?',
+        answer: 'The husband whispered a smart plan to his wife. Pretending to practise calling their future son by the name "Rama", they shouted "Rama!" softly at first and then louder and louder, alerting Kotwal Rama who rushed over and caught the thief.'
+      },
+      {
+        id: 'c6-e-3-q11',
+        exercise: 'Let us think and reflect • Q5',
+        question: 'Do you think cleverness helped the man and his wife? Why?',
+        answer: 'Yes! Instead of panicking or confronting an armed thief alone, staying calm and using quick wit let them summon the village kotwal safely without warning the thief.'
+      },
+      {
+        id: 'c6-e-3-q12',
+        exercise: 'Let us learn • Q1–Q2 (Contractions)',
+        question: 'Expand the contracted words in sentences I (I’m, It’s, They’re) and complete Table II (what’s, I’ll, I’d, we’ll, that’s, we’re, don’t, you’ll, must’ve).',
+        parts: [
+          { label: 'I', title: 'Sentence Expansions', result: '1. I am feeling so sleepy.  2. It is a thief.  3. They are awake.' },
+          {
+            label: 'II',
+            title: 'Expanded Forms Table',
+            steps: [
+              '1. what’s → what is',
+              '2. I’ll → I will',
+              '3. I’d → I would (or I had)',
+              '4. we’ll → we will',
+              '5. that’s → that is',
+              '6. we’re → we are',
+              '7. don’t → do not',
+              '8. you’ll → you will',
+              '9. must’ve → must have'
+            ]
+          }
+        ],
+        answer: 'what is, I will, I would, we will, that is, we are, do not, you will, must have'
+      },
+      {
+        id: 'c6-e-3-q13',
+        exercise: 'Let us learn • Q3–Q5 (Present Progressive)',
+        question: 'Choose the correct option for Present Progressive (III), fill in the blanks (IV), and describe the park scene (V).',
+        parts: [
+          { label: 'III', title: 'Usage', result: 'Actions going on at the time of speaking.' },
+          { label: 'IV', title: 'Fill in the blanks', result: '1. am studying  2. is reading  3. are playing  4. am learning  5. are sitting  6. is cooking' },
+          {
+            label: 'V',
+            title: 'Park Scene (Present Continuous)',
+            steps: [
+              '1. Govind and Anu are playing football.',
+              '2. Pema is picking flowers.',
+              '3. Anil is holding the score card.',
+              '4. The mother is reading a book.',
+              '5. The dog is running to catch the ball.',
+              '6. The birds are flying in the sky.'
+            ]
+          }
+        ],
+        answer: 'IV: am studying, is reading, are playing, am learning, are sitting, is cooking.'
+      },
+      {
+        id: 'c6-e-3-q14',
+        exercise: 'Let us learn • Q6–Q8 (Adverbs)',
+        question: 'Complete the adverb table (VI), fill in blanks VII (`quickly, smoothly, beautifully, gracefully, hurriedly`), and complete the story VIII (`peacefully, slowly, tirelessly, honestly, sweetly`).',
+        parts: [
+          { label: 'VI', title: 'Adverbs', result: '(ii) softly  |  (iii) loudly' },
+          { label: 'VII', title: 'Blanks 1–5', result: '1. quickly  2. smoothly  3. beautifully  4. gracefully  5. hurriedly  (Extra: warmly, funnily)' },
+          { label: 'VIII', title: 'Story Blanks 1–5', result: '1. peacefully  2. slowly  3. tirelessly  4. honestly  5. sweetly  (Extra: brightly, angrily)' }
+        ],
+        answer: 'VII: quickly, smoothly, beautifully, gracefully, hurriedly  |  VIII: peacefully, slowly, tirelessly, honestly, sweetly'
+      },
+      {
+        id: 'c6-e-3-q15',
+        exercise: 'Let us learn • Q9–Q10 (Sentence Types)',
+        question: 'Identify what the sentences express (IX) and mark whether each sentence (X) is Exclamatory (!) or Interrogative (?).',
+        steps: [
+          'IX: (i) tiredness  |  (ii) relief  |  (iii) questions',
+          'X: 1. Wow, what an intelligent man he is! → Exclamatory (!)',
+          '2. Oh, how big the hole is! → Exclamatory (!)',
+          '3. Do you like to read comic books? → Interrogative (?)',
+          '4. What is your favourite story? → Interrogative (?)'
+        ],
+        answer: '1–2: Exclamatory (!)  |  3–4: Interrogative (?)'
+      },
+      {
+        id: 'c6-e-3-q16',
+        exercise: 'Let us listen • Q1',
+        question: 'Listen to the security guard announcement (Transcript p. 38) and fill in the four blanks:\n"Last night there was a _____ in the nearby village. All elders and _____ must stay alert for their _____ and dial _____ in case of emergency."',
+        answer: '1. robbery  |  2. adults  |  3. safety  |  4. 100'
+      },
+      {
+        id: 'c6-e-3-q17',
+        exercise: 'Let us write • Q1',
+        question: 'Imagine you are the husband in the story. Tell your neighbour the next morning how you saved your house from the thief.',
+        answer: 'Neighbour, last night my wife and I heard someone digging outside our wall and realised a thief had crept inside! Instead of panicking, I whispered a quick plan to my wife. We pretended to discuss naming our future baby "Rama" and shouted "Rama!" louder and louder until our kotwal Rama heard us, ran straight in, and arrested the thief!'
+      },
+      {
+        id: 'c6-e-3-q18',
+        exercise: 'Let us explore • Q1',
+        question: 'Who should you call in the following emergencies?\n1. Fire in building  2. Someone hurt  3. Wounded animal  4. Suspicious person / Lost child / Getting lost',
+        steps: [
+          '1. Fire in building → Fire Brigade (101 / 112)',
+          '2. Someone is hurt → Ambulance (102 / 108)',
+          '3. Wounded animal → Animal Rescue / Veterinary Helpline',
+          '4. Suspicious person / Lost child / Getting lost → Police (100 / 112) and Childline (1098)'
+        ],
+        answer: 'Fire: 101 | Ambulance: 102/108 | Police: 100/112 | Childline: 1098'
       }
     ],
     quiz: [
