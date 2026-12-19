@@ -201,32 +201,38 @@ addRoute('/sitemap', {
 const staticPages = [
   {
     path: '/about',
-    title: 'About Us — Free CBSE & NCERT Hub | School Learners',
+    title: 'About School Learners — Free CBSE & NCERT Portal',
     description:
-      'Learn about School Learners — a free CBSE & NCERT study portal for Class 6 to 10 students in English and Hindi Medium.',
+      'About School Learners — a free CBSE & NCERT study portal offering Class 6 to 10 textbook solutions, notes, summaries & MCQs in English and Hindi.',
+    focusKeyword: 'About School Learners',
     hi: {
-      title: 'हमारे बारे में — CBSE एवं NCERT पोर्टल | School Learners',
-      description: 'School Learners के बारे में जानें — कक्षा 6 से 10 के छात्रों के लिए निःशुल्क हिंदी और अंग्रेज़ी माध्यम स्टडी पोर्टल।'
+      title: 'School Learners के बारे में — CBSE एवं NCERT पोर्टल',
+      description: 'School Learners के बारे में जानें — कक्षा 6 से 10 के छात्रों के लिए निःशुल्क हिंदी और अंग्रेज़ी माध्यम स्टडी पोर्टल।',
+      focusKeyword: 'School Learners के बारे में'
     }
   },
   {
     path: '/contact',
-    title: 'Contact Us — Study Support | School Learners',
+    title: 'Contact School Learners — CBSE Study Support & Help',
     description:
-      'Contact School Learners at schoollearners07@gmail.com for NCERT chapter requests, feedback, or study support.',
+      'Contact School Learners at schoollearners07@gmail.com for NCERT chapter requests, feedback, bug reports, or Class 6 to 10 study support.',
+    focusKeyword: 'Contact School Learners',
     hi: {
-      title: 'संपर्क करें — सहायता और सुझाव | School Learners',
-      description: 'NCERT अध्याय सुझाव या सहायता के लिए schoollearners07@gmail.com पर School Learners से संपर्क करें।'
+      title: 'School Learners से संपर्क करें — सहायता और सुझाव',
+      description: 'NCERT अध्याय सुझाव या सहायता के लिए schoollearners07@gmail.com पर School Learners से संपर्क करें।',
+      focusKeyword: 'School Learners से संपर्क करें'
     }
   },
   {
     path: '/privacy-policy',
-    title: 'Privacy Policy | School Learners',
+    title: 'Privacy Policy — School Learners (CBSE Study Portal)',
     description:
-      'Read the Privacy Policy of School Learners (schoollearners.in) covering local study progress storage, cookies, and student safety.',
+      'Read the Privacy Policy — School Learners (schoollearners.in) covering zero login, local study progress storage, cookies, and student safety.',
+    focusKeyword: 'Privacy Policy School Learners',
     hi: {
-      title: 'गोपनीयता नीति | School Learners',
-      description: 'School Learners (schoollearners.in) की गोपनीयता नीति, कुकीज़ और छात्र सुरक्षा जानकारी पढ़ें।'
+      title: 'गोपनीयता नीति — School Learners (CBSE अध्ययन पोर्टल)',
+      description: 'गोपनीयता नीति School Learners (schoollearners.in) — शून्य लॉगिन, लोकल स्टोरेज, कुकीज़ और छात्र सुरक्षा जानकारी पढ़ें।',
+      focusKeyword: 'गोपनीयता नीति School Learners'
     }
   }
 ];
@@ -235,11 +241,8 @@ for (const pg of staticPages) {
   addRoute(pg.path, {
     title: pg.title,
     description: pg.description,
-    focusKeyword: `${pg.path.slice(1).replace(/-/g, ' ')} school learners`,
-    hi: {
-      ...pg.hi,
-      focusKeyword: `${pg.path.slice(1).replace(/-/g, ' ')} school learners`
-    },
+    focusKeyword: pg.focusKeyword,
+    hi: pg.hi,
     changefreq: 'monthly',
     priority: '0.6'
   });

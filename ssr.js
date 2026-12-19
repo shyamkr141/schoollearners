@@ -467,6 +467,19 @@ function buildSsrView(cleanPath, db, medium = 'en') {
         <nav class="breadcrumb"><a href="/">${homeLabel}</a> / <span>HTML Sitemap</span></nav>
         <h1>School Learners HTML Sitemap — All Class 6 to 10 NCERT Pages</h1>
         <p>Complete crawlable directory of all NCERT Solutions, Revision Notes, English &amp; Hindi Chapter Summaries, and Practice MCQs.</p>
+        <section class="note-box">
+          <h2>Core, Resource &amp; Policy Pages</h2>
+          <ul>
+            <li><a href="/">Home — NCERT Solutions for Class 6 to 10</a></li>
+            <li><a href="/resource/solutions">NCERT Solutions Hub (Class 6 to 10)</a></li>
+            <li><a href="/resource/notes">Revision Notes &amp; Summary Hub</a></li>
+            <li><a href="/resource/quiz">Practice MCQs &amp; Quizzes</a></li>
+            <li><a href="/resource/print">Printable Study Sheets (PDF)</a></li>
+            <li><a href="/about">About School Learners</a></li>
+            <li><a href="/contact">Contact School Learners</a></li>
+            <li><a href="/privacy-policy">Privacy Policy — School Learners</a></li>
+          </ul>
+        </section>
         ${catalog.classes
           .map(
             (c) => `

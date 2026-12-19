@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=37';
+} from './data/loader.js?v=38';
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -707,11 +707,12 @@ function render() {
 
   if (route.view === 'about') {
     updatePageSeo({
-      title: tx('About Us — School Learners', 'हमारे बारे में — School Learners'),
+      title: tx('About School Learners — Free CBSE & NCERT Portal', 'School Learners के बारे में — CBSE एवं NCERT पोर्टल'),
       description: tx(
-        'Learn about School Learners — a free CBSE & NCERT study portal for Class 6 to 10 students in English and Hindi Medium.',
-        'School Learners के बारे में जानें — कक्षा 6 से 10 के विद्यार्थियों के लिए निःशुल्क CBSE व NCERT अध्ययन पोर्टल।'
+        'About School Learners — a free CBSE & NCERT study portal offering Class 6 to 10 textbook solutions, notes, summaries & MCQs in English and Hindi.',
+        'School Learners के बारे में जानें — कक्षा 6 से 10 के छात्रों के लिए निःशुल्क हिंदी और अंग्रेज़ी माध्यम स्टडी पोर्टल।'
       ),
+      focusKeyword: tx('About School Learners', 'School Learners के बारे में'),
       canonicalPath: '/about',
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
@@ -724,11 +725,12 @@ function render() {
 
   if (route.view === 'contact') {
     updatePageSeo({
-      title: tx('Contact Us — School Learners', 'संपर्क करें — School Learners'),
+      title: tx('Contact School Learners — CBSE Study Support & Help', 'School Learners से संपर्क करें — सहायता और सुझाव'),
       description: tx(
-        'Contact School Learners at schoollearners07@gmail.com for NCERT chapter requests, feedback, or study support.',
-        'सुझाव, अध्याय अनुरोध या सहायता के लिए schoollearners07@gmail.com पर School Learners से संपर्क करें।'
+        'Contact School Learners at schoollearners07@gmail.com for NCERT chapter requests, feedback, bug reports, or Class 6 to 10 study support.',
+        'NCERT अध्याय सुझाव या सहायता के लिए schoollearners07@gmail.com पर School Learners से संपर्क करें।'
       ),
+      focusKeyword: tx('Contact School Learners', 'School Learners से संपर्क करें'),
       canonicalPath: '/contact',
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
@@ -742,11 +744,12 @@ function render() {
 
   if (route.view === 'privacy') {
     updatePageSeo({
-      title: tx('Privacy Policy — School Learners', 'गोपनीयता नीति — School Learners'),
+      title: tx('Privacy Policy — School Learners (CBSE Study Portal)', 'गोपनीयता नीति — School Learners (CBSE अध्ययन पोर्टल)'),
       description: tx(
-        'Read the Privacy Policy of School Learners (schoollearners.in) covering local study progress storage, cookies, and student safety.',
-        'School Learners (schoollearners.in) की गोपनीयता नीति पढ़ें।'
+        'Read the Privacy Policy — School Learners (schoollearners.in) covering zero login, local study progress storage, cookies, and student safety.',
+        'गोपनीयता नीति School Learners (schoollearners.in) — शून्य लॉगिन, लोकल स्टोरेज, कुकीज़ और छात्र सुरक्षा जानकारी पढ़ें।'
       ),
+      focusKeyword: tx('Privacy Policy School Learners', 'गोपनीयता नीति School Learners'),
       canonicalPath: '/privacy-policy',
       breadcrumbs: [
         { name: tx('Home', 'होम'), path: '/' },
@@ -1389,6 +1392,33 @@ function renderHtmlSitemapView() {
         <a href="/" class="btn">${tx('← Back to Home', '← होम पर वापस जाएं')}</a>
       </section>
 
+      <section class="info-page-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <h2 style="margin:0;">${tx('Core, Resource & Policy Pages', 'मुख्य, संसाधन व नीति पृष्ठ')}</h2>
+          <span class="pill-tag">8 ${tx('Pages', 'पृष्ठ')}</span>
+        </div>
+        <div class="sitemap-subject-grid">
+          <div class="info-box">
+            <h3>${tx('Main & Study Hubs', 'मुख्य व अध्ययन हब')}</h3>
+            <ul class="policy-list">
+              <li><a href="/">Home — NCERT Solutions for Class 6 to 10</a></li>
+              <li><a href="/resource/solutions">${tx('NCERT Solutions Hub (Class 6 to 10)', 'NCERT समाधान हब (कक्षा 6 से 10)')}</a></li>
+              <li><a href="/resource/notes">${tx('Revision Notes & Summary Hub', 'रिवीजन नोट्स व सारांश हब')}</a></li>
+              <li><a href="/resource/quiz">${tx('Practice MCQs & Chapter Quizzes', 'अभ्यास MCQ क्विज़')}</a></li>
+              <li><a href="/resource/print">${tx('Printable NCERT Study Sheets (PDF)', 'प्रिंटेबल NCERT स्टडी शीट (PDF)')}</a></li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>${tx('About & Legal Pages', 'जानकारी व कानूनी पृष्ठ')}</h3>
+            <ul class="policy-list">
+              <li><a href="/about">${tx('About School Learners', 'School Learners के बारे में')}</a></li>
+              <li><a href="/contact">${tx('Contact School Learners', 'School Learners से संपर्क करें')}</a></li>
+              <li><a href="/privacy-policy">${tx('Privacy Policy — School Learners', 'गोपनीयता नीति — School Learners')}</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       ${classes
         .map(
           (cls) => `
@@ -1584,6 +1614,9 @@ function renderAdminSeoView(routesMap) {
         </select>
         <select id="adminSeoTypeFilter" aria-label="Filter by Page Type">
           <option value="all"${state.adminFilterType === 'all' ? ' selected' : ''}>All Page Types</option>
+          <option value="core"${state.adminFilterType === 'core' ? ' selected' : ''}>Home &amp; HTML Sitemap</option>
+          <option value="resource"${state.adminFilterType === 'resource' ? ' selected' : ''}>Resource Hubs (Solutions, Notes, Quiz, Print)</option>
+          <option value="static"${state.adminFilterType === 'static' ? ' selected' : ''}>Info &amp; Policy Pages (About, Contact, Privacy)</option>
           <option value="class"${state.adminFilterType === 'class' ? ' selected' : ''}>Class Hubs</option>
           <option value="subject"${state.adminFilterType === 'subject' ? ' selected' : ''}>Subject Hubs</option>
           <option value="solutions"${state.adminFilterType === 'solutions' ? ' selected' : ''}>Chapter Solutions</option>
@@ -2131,7 +2164,34 @@ function renderResourceView(topic) {
       </div>
 
       <div class="resource-classes-grid">
-        ${classes10To6
+        <section class="info-page-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <h2 style="margin:0;">${tx('Core, Resource & Policy Pages', 'मुख्य, संसाधन व नीति पृष्ठ')}</h2>
+          <span class="pill-tag">8 ${tx('Pages', 'पृष्ठ')}</span>
+        </div>
+        <div class="sitemap-subject-grid">
+          <div class="info-box">
+            <h3>${tx('Main & Study Hubs', 'मुख्य व अध्ययन हब')}</h3>
+            <ul class="policy-list">
+              <li><a href="/">Home — NCERT Solutions for Class 6 to 10</a></li>
+              <li><a href="/resource/solutions">${tx('NCERT Solutions Hub (Class 6 to 10)', 'NCERT समाधान हब (कक्षा 6 से 10)')}</a></li>
+              <li><a href="/resource/notes">${tx('Revision Notes & Summary Hub', 'रिवीजन नोट्स व सारांश हब')}</a></li>
+              <li><a href="/resource/quiz">${tx('Practice MCQs & Chapter Quizzes', 'अभ्यास MCQ क्विज़')}</a></li>
+              <li><a href="/resource/print">${tx('Printable NCERT Study Sheets (PDF)', 'प्रिंटेबल NCERT स्टडी शीट (PDF)')}</a></li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>${tx('About & Legal Pages', 'जानकारी व कानूनी पृष्ठ')}</h3>
+            <ul class="policy-list">
+              <li><a href="/about">${tx('About School Learners', 'School Learners के बारे में')}</a></li>
+              <li><a href="/contact">${tx('Contact School Learners', 'School Learners से संपर्क करें')}</a></li>
+              <li><a href="/privacy-policy">${tx('Privacy Policy — School Learners', 'गोपनीयता नीति — School Learners')}</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      ${classes10To6
           .map((cls) => {
             const chCount = cls.subjects.reduce((acc, s) => acc + s.chapters.length, 0);
             return `
