@@ -61,17 +61,96 @@ function makeBreadcrumbNode(pageUrl, items) {
   };
 }
 
-function makeFaqNode(pageUrl, qaList) {
-  if (!qaList || !qaList.length) return null;
+function cleanSchemaText(str) {
+  return String(str || '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function toMathArray(val) {
+  if (Array.isArray(val)) return val;
+  return val ? [val] : [];
+}
+
+function buildQuestionAnswerSchemaText(q) {
+  const parts = [];
+  const mainAns = cleanSchemaText(q.answer);
+  if (mainAns) parts.push(mainAns);
+
+  if (Array.isArray(q.parts) && q.parts.length) {
+    const partLines = q.parts
+      .map((p) => {
+        const lbl = cleanSchemaText(p.label);
+        const title = cleanSchemaText(p.title || p.question);
+        const res = cleanSchemaText(p.result || p.answer);
+        const stepMath = Array.isArray(p.steps)
+          ? p.steps
+              .map((s) =>
+                typeof s === 'string'
+                  ? cleanSchemaText(s)
+                  : [cleanSchemaText(s.title), cleanSchemaText(s.text), ...toMathArray(s.math).map(cleanSchemaText)]
+                      .filter(Boolean)
+                      .join(': ')
+              )
+              .filter(Boolean)
+              .join(' | ')
+          : '';
+        const body = res || stepMath;
+        if (!title && !body) return '';
+        return `${lbl ? `${lbl} ` : ''}${title}${title && body ? ': ' : ''}${body}`;
+      })
+      .filter(Boolean);
+    if (partLines.length) parts.push(partLines.join('; '));
+  }
+
+  if (Array.isArray(q.trueFalse) && q.trueFalse.length) {
+    const tfLines = q.trueFalse
+      .map((t, i) => `${i + 1}. ${cleanSchemaText(t.statement)} — ${t.isTrue ? 'True' : 'False'}${t.explanation ? ` (${cleanSchemaText(t.explanation)})` : ''}`)
+      .filter(Boolean);
+    if (tfLines.length) parts.push(tfLines.join(' '));
+  }
+
+  if (Array.isArray(q.steps) && q.steps.length && !q.parts?.length) {
+    const stepLines = q.steps
+      .map((s) =>
+        typeof s === 'string'
+          ? cleanSchemaText(s)
+          : [cleanSchemaText(s.title), cleanSchemaText(s.text), ...toMathArray(s.math).map(cleanSchemaText)]
+              .filter(Boolean)
+              .join(': ')
+      )
+      .filter(Boolean);
+    const joinedSteps = stepLines.join(' ');
+    if (joinedSteps && joinedSteps !== mainAns) {
+      parts.push(joinedSteps);
+    }
+  }
+
+  if (!parts.length && q.concept) {
+    parts.push(cleanSchemaText(q.concept));
+  }
+
+  return parts.join('\n').trim();
+}
+
+function makeFaqNode(pageUrl, qaList, inLanguage = 'en-IN') {
+  const validItems = (qaList || []).filter((item) => item && cleanSchemaText(item.question) && cleanSchemaText(item.answer));
+  if (!validItems.length) return null;
   return {
     '@type': 'FAQPage',
     '@id': `${pageUrl}#faq`,
-    mainEntity: qaList.slice(0, 15).map((item) => ({
+    inLanguage,
+    mainEntity: validItems.map((item, idx) => ({
       '@type': 'Question',
-      name: item.question,
+      '@id': item.id ? `${pageUrl}#q-${item.id}` : `${pageUrl}#q-${idx + 1}`,
+      ...(item.id ? { url: `${pageUrl}#${item.id}` } : {}),
+      name: cleanSchemaText(item.question),
       acceptedAnswer: {
         '@type': 'Answer',
-        text: item.answer
+        text: cleanSchemaText(item.answer)
       }
     }))
   };
@@ -316,7 +395,7 @@ function renderSsrSolutions(ch) {
       ${qs
         .map(
           (q) => `
-          <article class="qa-card open">
+          <article id="${escapeHtml(q.id)}" class="qa-card open">
             <div class="qa-header">
               <span class="qa-exercise-badge">${escapeHtml(q.exercise || 'NCERT')}</span>
               <h2 class="qa-question-text">${escapeMultiline(q.question)}</h2>
@@ -351,7 +430,7 @@ function renderSsrSolutions(ch) {
                         typeof s === 'string'
                           ? `<div class="step-card"><p>${formatNoteInline(s)}</p></div>`
                           : `<div class="step-card">${s.title ? `<strong>${escapeHtml(s.title)}</strong>` : ''}${s.text ? `<p>${formatNoteInline(s.text)}</p>` : ''}${
-                              (s.math || []).length ? `<div class="step-math">${s.math.map((m) => `<code>${escapeHtml(m)}</code>`).join(' ')}</div>` : ''
+                              toMathArray(s.math).length ? `<div class="step-math">${toMathArray(s.math).map((m) => `<code>${escapeHtml(m)}</code>`).join(' ')}</div>` : ''
                             }</div>`
                       )
                       .join('')}</div>`
@@ -870,7 +949,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
               { name: cls.name, path: `/class/${cls.id}` },
               { name: subj.name, path: subjPath }
             ],
-            extraNodes: [courseNode, chapterListNode, makeFaqNode(`${SITE_URL}${subjPath}`, faqs)]
+            extraNodes: [courseNode, chapterListNode, makeFaqNode(`${SITE_URL}${subjPath}`, faqs, langCode)]
           })
         ]
       };
@@ -972,18 +1051,28 @@ function buildSsrView(cleanPath, db, medium = 'en') {
 
     const extraNodes = [learningResourceNode];
     if (subTab === 'solutions' && (ch.questions || []).length) {
-      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, ch.questions.filter((q) => q.question && q.answer));
+      const qaItems = ch.questions
+        .map((q) => ({
+          id: q.id,
+          question: q.question,
+          answer: buildQuestionAnswerSchemaText(q)
+        }))
+        .filter((item) => item.question && item.answer);
+      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, qaItems, langCode);
       if (faq) extraNodes.push(faq);
     } else if (subTab === 'notes') {
-      const reviseFaqs = (ch.notes?.sections || []).filter((s) => s.reviseBox?.question && s.reviseBox?.answer).map((s) => s.reviseBox);
-      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, reviseFaqs);
+      const reviseFaqs = (ch.notes?.sections || [])
+        .filter((s) => s.reviseBox?.question && s.reviseBox?.answer)
+        .map((s, idx) => ({ id: `revise-${idx + 1}`, question: s.reviseBox.question, answer: s.reviseBox.answer }));
+      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, reviseFaqs, langCode);
       if (faq) extraNodes.push(faq);
     } else if (subTab === 'quiz' && (ch.quiz || []).length) {
-      const quizFaqs = ch.quiz.map((item) => ({
+      const quizFaqs = ch.quiz.map((item, idx) => ({
+        id: `quiz-${idx + 1}`,
         question: item.q,
         answer: `${item.options?.[item.correct] || ''}${item.explanation ? ` — ${item.explanation}` : ''}`
       }));
-      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, quizFaqs);
+      const faq = makeFaqNode(`${SITE_URL}${currentPath}`, quizFaqs, langCode);
       if (faq) extraNodes.push(faq);
     }
 

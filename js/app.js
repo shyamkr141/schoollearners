@@ -560,6 +560,101 @@ function renderAdminSeoLiveBar() {
   });
 }
 
+function cleanSchemaText(str) {
+  return String(str || '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function toMathArray(val) {
+  if (Array.isArray(val)) return val;
+  return val ? [val] : [];
+}
+
+function buildQuestionAnswerSchemaText(q) {
+  const parts = [];
+  const mainAns = cleanSchemaText(q.answer);
+  if (mainAns) parts.push(mainAns);
+
+  if (Array.isArray(q.parts) && q.parts.length) {
+    const partLines = q.parts
+      .map((p) => {
+        const lbl = cleanSchemaText(p.label);
+        const title = cleanSchemaText(p.title || p.question);
+        const res = cleanSchemaText(p.result || p.answer);
+        const stepMath = Array.isArray(p.steps)
+          ? p.steps
+              .map((s) =>
+                typeof s === 'string'
+                  ? cleanSchemaText(s)
+                  : [cleanSchemaText(s.title), cleanSchemaText(s.text), ...toMathArray(s.math).map(cleanSchemaText)]
+                      .filter(Boolean)
+                      .join(': ')
+              )
+              .filter(Boolean)
+              .join(' | ')
+          : '';
+        const body = res || stepMath;
+        if (!title && !body) return '';
+        return `${lbl ? `${lbl} ` : ''}${title}${title && body ? ': ' : ''}${body}`;
+      })
+      .filter(Boolean);
+    if (partLines.length) parts.push(partLines.join('; '));
+  }
+
+  if (Array.isArray(q.trueFalse) && q.trueFalse.length) {
+    const tfLines = q.trueFalse
+      .map((t, i) => `${i + 1}. ${cleanSchemaText(t.statement)} — ${t.isTrue ? 'True' : 'False'}${t.explanation ? ` (${cleanSchemaText(t.explanation)})` : ''}`)
+      .filter(Boolean);
+    if (tfLines.length) parts.push(tfLines.join(' '));
+  }
+
+  if (Array.isArray(q.steps) && q.steps.length && !q.parts?.length) {
+    const stepLines = q.steps
+      .map((s) =>
+        typeof s === 'string'
+          ? cleanSchemaText(s)
+          : [cleanSchemaText(s.title), cleanSchemaText(s.text), ...toMathArray(s.math).map(cleanSchemaText)]
+              .filter(Boolean)
+              .join(': ')
+      )
+      .filter(Boolean);
+    const joinedSteps = stepLines.join(' ');
+    if (joinedSteps && joinedSteps !== mainAns) {
+      parts.push(joinedSteps);
+    }
+  }
+
+  if (!parts.length && q.concept) {
+    parts.push(cleanSchemaText(q.concept));
+  }
+
+  return parts.join('\n').trim();
+}
+
+function makeFaqNode(pageUrl, qaList, inLanguage = 'en-IN') {
+  const validItems = (qaList || []).filter((item) => item && cleanSchemaText(item.question) && cleanSchemaText(item.answer));
+  if (!validItems.length) return null;
+  return {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    inLanguage,
+    mainEntity: validItems.map((item, idx) => ({
+      '@type': 'Question',
+      '@id': item.id ? `${pageUrl}#q-${item.id}` : `${pageUrl}#q-${idx + 1}`,
+      ...(item.id ? { url: `${pageUrl}#${item.id}` } : {}),
+      name: cleanSchemaText(item.question),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: cleanSchemaText(item.answer)
+      }
+    }))
+  };
+}
+
 function updatePageSeo({ title, description, focusKeyword = '', keywords, canonicalPath = '/', breadcrumbs = [], extraNodes = [], noindex = false }) {
   const safeDesc = description ? trimSeoText(description, 158) : '';
   if (title) document.title = title;
@@ -961,6 +1056,46 @@ function render() {
         ? `${cls.name} ${subj.name} पाठ ${ch.number} NCERT समाधान`
         : `${cls.name} ${subj.name} Ch ${ch.number} NCERT Solutions`;
 
+    const chapterUrl = `${SITE_ORIGIN}${seoCanonical}`;
+    const langCode = state.medium === 'hi' ? 'hi-IN' : 'en-IN';
+    const chapterExtraNodes = [
+      {
+        '@type': ['LearningResource', 'Article'],
+        '@id': `${chapterUrl}#article`,
+        headline: seoTitle.replace(/\s*\|\s*School Learners$/, ''),
+        description: trimSeoText(seoDesc, 158),
+        educationalLevel: cls.name,
+        inLanguage: langCode,
+        isPartOf: { '@type': 'Book', name: subj.book },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+      }
+    ];
+    if (state.activeTab === 'solutions' && (ch.questions || []).length) {
+      const qaItems = ch.questions
+        .map((q) => ({
+          id: q.id,
+          question: q.question,
+          answer: buildQuestionAnswerSchemaText(q)
+        }))
+        .filter((item) => item.question && item.answer);
+      const faq = makeFaqNode(chapterUrl, qaItems, langCode);
+      if (faq) chapterExtraNodes.push(faq);
+    } else if (state.activeTab === 'notes') {
+      const reviseFaqs = (ch.notes?.sections || [])
+        .filter((s) => s.reviseBox?.question && s.reviseBox?.answer)
+        .map((s, idx) => ({ id: `revise-${idx + 1}`, question: s.reviseBox.question, answer: s.reviseBox.answer }));
+      const faq = makeFaqNode(chapterUrl, reviseFaqs, langCode);
+      if (faq) chapterExtraNodes.push(faq);
+    } else if (state.activeTab === 'quiz' && (ch.quiz || []).length) {
+      const quizFaqs = ch.quiz.map((item, idx) => ({
+        id: `quiz-${idx + 1}`,
+        question: item.q,
+        answer: `${item.options?.[item.correct] || ''}${item.explanation ? ` — ${item.explanation}` : ''}`
+      }));
+      const faq = makeFaqNode(chapterUrl, quizFaqs, langCode);
+      if (faq) chapterExtraNodes.push(faq);
+    }
+
     updatePageSeo({
       title: seoTitle,
       description: seoDesc,
@@ -968,16 +1103,7 @@ function render() {
       keywords: seoKeywords,
       canonicalPath: seoCanonical,
       breadcrumbs: crumbs,
-      extraNodes: [
-        {
-          '@type': ['LearningResource', 'Article'],
-          headline: seoTitle.replace(/\s*\|\s*School Learners$/, ''),
-          description: trimSeoText(seoDesc, 158),
-          educationalLevel: cls.name,
-          isPartOf: { '@type': 'Book', name: subj.book },
-          publisher: { '@id': `${SITE_ORIGIN}/#organization` }
-        }
-      ]
+      extraNodes: chapterExtraNodes
     });
     app.innerHTML = renderChapterView(cls, subj, ch);
     attachChapterEvents(cls, subj, ch);
@@ -1144,15 +1270,8 @@ function render() {
           isAccessibleForFree: true,
           provider: { '@id': `${SITE_ORIGIN}/#organization` }
         },
-        {
-          '@type': 'FAQPage',
-          mainEntity: faqs.map((f) => ({
-            '@type': 'Question',
-            name: f.question,
-            acceptedAnswer: { '@type': 'Answer', text: f.answer }
-          }))
-        }
-      ]
+        makeFaqNode(`${SITE_ORIGIN}${subjPath}`, faqs, state.medium === 'hi' ? 'hi-IN' : 'en-IN')
+      ].filter(Boolean)
     });
     app.innerHTML = renderSubjectView(cls, subj);
   }
@@ -3043,7 +3162,7 @@ function renderSolutionsTab(cls, subj, ch) {
               const isSaved = state.bookmarkedQuestions.some((b) => b.id === q.id);
               const isTargeted = state.activeQuestionId === q.id;
               return `
-                <section class="qa-card ${isOpen ? 'open' : ''} ${isTargeted ? 'active-target' : ''}" data-qid="${escapeHtml(q.id)}">
+                <section id="${escapeHtml(q.id)}" class="qa-card ${isOpen ? 'open' : ''} ${isTargeted ? 'active-target' : ''}" data-qid="${escapeHtml(q.id)}">
                   <div class="qa-question-head">
                     <div class="qa-top-row">
                       <span class="qa-exercise-badge">${escapeHtml(q.exercise)}</span>
