@@ -42,7 +42,7 @@ export async function ensureCatalogLoaded(medium = 'en') {
   const m = medium === 'hi' ? 'hi' : 'en';
   if (catalogCache.has(m)) return catalogCache.get(m);
 
-  const res = await fetch(`/api/catalog?medium=${m}&v=42`, { cache: 'no-cache' });
+  const res = await fetch(`/api/catalog?medium=${m}&v=43`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);
   const data = await res.json();
   if (data.stats) latestStats = data.stats;
@@ -60,7 +60,7 @@ export async function ensureChapterLoaded(classId, subjectId, chapterId, medium 
   const key = `${m}:${classId}/${subjectId}/${chapterId}`;
   if (chapterCache.has(key)) return chapterCache.get(key);
 
-  const res = await fetch(`/api/chapter/${encodeURIComponent(classId)}/${encodeURIComponent(subjectId)}/${encodeURIComponent(chapterId)}?medium=${m}&v=42`, { cache: 'no-cache' });
+  const res = await fetch(`/api/chapter/${encodeURIComponent(classId)}/${encodeURIComponent(subjectId)}/${encodeURIComponent(chapterId)}?medium=${m}&v=43`, { cache: 'no-cache' });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Failed to load chapter (${res.status})`);
   const data = await res.json();

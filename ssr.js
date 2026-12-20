@@ -219,6 +219,11 @@ function renderSsrNotes(ch, subj = null) {
             <h3>${escapeHtml(sec.title)}</h3>
             ${sec.intro ? `<p class="note-intro">${formatNoteInline(sec.intro)}</p>` : ''}
             ${
+              (sec.paragraphs || []).length
+                ? `<div class="note-prose-paragraphs">${sec.paragraphs.map((p) => `<p>${formatNoteInline(p)}</p>`).join('')}</div>`
+                : ''
+            }
+            ${
               sec.image?.src
                 ? `<figure class="note-figure"><img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt || sec.title)}" width="${sec.image.w || 1100}" height="${sec.image.h || 619}" loading="lazy" />${sec.image.caption ? `<figcaption>${escapeHtml(sec.image.caption)}</figcaption>` : ''}</figure>`
                 : ''

@@ -21,35 +21,21 @@ export const class6EnglishUnit2 = [
       },
       sections: [
         {
-          title: 'Part I: A Lonely Elephant Meets a Stray Visitor',
-          intro:
-            'Despite living in the finest booth of the royal stables under a caring king and a kind mahout, **Gajaraj** felt lonely because a caretaker cannot replace a true friend.',
-          marginTerms: [
-            { term: 'Booth / Stables', meaning: 'Rectangular living shelter for royal animals' },
-            { term: 'Interacted with', meaning: 'Communicated or spent time with' },
-            { term: 'Strayed', meaning: 'Wandered in accidentally' },
-            { term: 'Plunging', meaning: 'Diving or jumping straight into water' }
-          ],
-          points: [
-            'One late evening, a tired, hungry stray dog wandered into Gajaraj’s stable; Gajaraj kindly pushed food toward him.',
-            'The grateful dog wagged his tail, ate, and fell asleep right there in the stable.',
-            'The next morning, the kind mahout let the dog stay, threw him crumbs, and laughed as Gajaraj playfully splashed pond water on the dog (who hated showers!) and carried him back on his broad back.',
-            'On the way back, a passing farmer recognised his missing dog **"Buntee"**, hugged him happily, tied a rope round his neck, and led him home.'
-          ]
-        },
-        {
-          title: 'Part II: Separation, Fasting & Joyful Reunion',
-          intro:
-            'Once the rope tightened, both friends realised they were being separated—Buntee yelped and Gajaraj winced silently in tears.',
-          dontMiss: {
-            label: 'Exam Point',
-            text: 'Neither Gajaraj nor Buntee ate a single bite of food after being separated. The farmer noticed Buntee’s sadness and selflessly untied the rope so Buntee could return to Gajaraj.'
+          title: 'The Unlikely Best Friends — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch4.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Gajaraj the royal elephant playfully splashing pond water toward tiny stray dog Buntee near royal stables',
+            caption: 'Gajaraj and Buntee enjoying playful bath time together at the royal elephant pond'
           },
-          points: [
-            'The mahout checked Gajaraj’s tummy for indigestion, found nothing physically wrong, and realised the elephant was pining for the dog.',
-            'Meanwhile, at the farmer’s house, Buntee refused to touch his food. Understanding his longing, the farmer untied the rope.',
-            'Though weak from fasting, Buntee licked the farmer’s hand in gratitude and sprinted straight to the stable.',
-            'Gajaraj gave Buntee a joyous swing with his trunk, the relieved mahout served food to both, and the mahout hugged the farmer as two new human friends watched the animal companions eat together.'
+          paragraphs: [
+            '**Gajaraj** was a gentle elephant who lived in the finest booth of the royal stables. Though the king cared deeply for him and his kind **mahout** fed and bathed him every day, Gajaraj felt lonely because a caretaker only fulfills duties—he was not a playmate or friend.',
+            'One evening, a tired, hungry stray dog wandered into Gajaraj’s stable. Feeling sympathy, Gajaraj gently pushed part of his food toward the little visitor. The grateful dog wagged his tail, ate his fill, and curled up peacefully beside the huge elephant.',
+            'The next morning, the warm-hearted mahout welcomed the dog. Soon, the giant elephant and tiny dog became inseparable companions—sharing meals, walking to the elephant pond together, playfully splashing water (even though the dog yelped at showers!), and returning with the dog perched happily atop Gajaraj’s back.',
+            'One day on their way back, a passing farmer spotted the dog and cried out joyfully, **"Buntee!"** He had been searching everywhere for his missing pet. Hugging Buntee tightly, the farmer tied a rope around his neck to take him home. Both Gajaraj and Buntee felt heartbroken at their sudden separation.',
+            'At the stable, Gajaraj stopped touching his food for two days. Checking his tummy, the mahout realised it was not indigestion—Gajaraj missed his dear friend. Meanwhile, at the farmer’s house, Buntee also refused to eat. Seeing Buntee’s misery and remembering how happy he looked beside Gajaraj, the compassionate farmer untied the rope.',
+            'Buntee licked the farmer’s hand in gratitude and raced back to the stable. Overjoyed, Gajaraj lifted his tiny companion into a loving trunk swing! As the mahout served food to both happy friends, he warmly thanked and hugged the farmer, declaring that not only had Gajaraj found a friend, **he had found one too**.'
           ],
           reviseBox: {
             question: 'Why did the farmer untie Buntee and let him go back to the stable?',
@@ -57,8 +43,19 @@ export const class6EnglishUnit2 = [
           }
         },
         {
-          title: 'Word Bank, Opposites & Past Tense Grammar',
-          intro: 'Quick revision table from NCERT Poorvi Unit 2 exercises:',
+          title: 'Word Meanings & Grammar Revision',
+          marginTerms: [
+            { term: 'Booth / Stables', meaning: 'Shelter built for royal elephants or horses' },
+            { term: 'Interacted with', meaning: 'Spent time and communicated with' },
+            { term: 'Strayed', meaning: 'Wandered in off the road accidentally' },
+            { term: 'Plunging', meaning: 'Jumping or diving energetically into water' },
+            { term: 'Indigestion', meaning: 'Stomach discomfort from food' },
+            { term: 'Caretaker', meaning: 'Person paid or assigned to look after needs' }
+          ],
+          dontMiss: {
+            label: 'Exam Point',
+            text: 'Neither Gajaraj nor Buntee ate a single bite of food after being parted—proving how deeply animals feel companionship (mirroring ancient Buddhist Jataka tales).'
+          },
           comparisonTable: {
             headers: ['Grammar Concept', 'Rule / Pattern', 'Examples from Story'],
             rows: [
@@ -71,8 +68,7 @@ export const class6EnglishUnit2 = [
         }
       ],
       takeaways: [
-        'True friendship creates empathy—both Gajaraj and Buntee shared meals, rides, and sorrow when parted.',
-        'The story also mirrors the real-life elephant–dog bond (like Tarra and Bella) and Jataka wisdom.'
+        'Real friendship looks beyond size, wealth, or background—bringing joy, loyalty, and even uniting strangers like the mahout and the farmer.'
       ]
     },
     questions: [
@@ -265,13 +261,18 @@ export const class6EnglishUnit2 = [
       },
       sections: [
         {
-          title: 'Stanza-by-Stanza Poem Summary',
-          intro:
-            'Written in gentle rhyming couplets, **A Friend’s Prayer** expresses how a true friend thinks, feels, and acts.',
-          points: [
-            '**Stanzas 1–2 (Gratitude & Effort):** The speaker prays that friendships stay the most important part of life. Feeling blessed by special friends, she promises to give her very best.',
-            '**Stanzas 3–4 (Helping Wishes Come True):** She wants to do more than merely talk about her friends’ hopes and plans—she wants to try everything a friend can do to make their wishes succeed.',
-            '**Stanzas 5–6 (Empathy Without Judgement):** She asks to "use her heart to see" what true friendship means, never judge friends superficially from afar, and love them unconditionally just as they are.'
+          title: "A Friend's Prayer — Complete Summary in English",
+          image: {
+            src: '/images/notes/c6-eng-ch5.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Joyful school friends sitting together on a grassy park bench under sunlit trees sharing a book',
+            caption: 'Warm companionship and selfless support expressed in Jill Wolf’s “A Friend’s Prayer”'
+          },
+          paragraphs: [
+            '**"A Friend’s Prayer"** by **Jill Wolf** is a gentle, heartfelt poem written in simple rhyming couplets. Beginning with a prayerful wish—*"May my friendships always be the most important thing to me"*—the speaker expresses deep gratitude, saying that having special friends makes her life feel complete and truly **blessed**.',
+            'Because she values these bonds so highly, the speaker promises to give her very best to every friend. Rather than only talking or listening passively, she wants to actively support the **hopes and plans** of caring friends and do everything in her power to help make their wishes come true.',
+            'In the closing lines, the poet prays for inner empathy and wisdom: **"Let me use my heart to see."** She wishes to understand the true spirit of friendship with her heart rather than judging anyone carelessly from a distance, choosing instead to accept and love her friends wholeheartedly just the way they are.'
           ],
           reviseBox: {
             question: 'What does "use my heart to see" mean in the poem?',
@@ -279,21 +280,22 @@ export const class6EnglishUnit2 = [
           }
         },
         {
-          title: 'Poetic Qualities & Friend Vocabulary',
+          title: 'Word Meanings & Friendship Qualities',
           marginTerms: [
-            { term: 'Blessed', meaning: 'Grateful, thankful, fortunate' },
+            { term: 'Blessed', meaning: 'Feeling deeply grateful, lucky, and thankful' },
             { term: 'Hopes and plans', meaning: 'Dreams and future goals of friends' },
+            { term: 'Judgements', meaning: 'Criticising or forming hasty opinions about others' },
             { term: 'From afar', meaning: 'From a distance, without knowing deeply' },
-            { term: 'Key Qualities', meaning: 'loyal, helpful, kind, caring, honest' }
+            { term: 'Core Qualities', meaning: 'loyal, helpful, kind, caring, honest' }
           ],
           points: [
-            '**Prayer clues:** The opening word *"May my friendships always be…"* and *"Let me…"* are classic prayer expressions asking for strength to be a better friend.',
-            '**Listener Transcript Highlight:** Friends Ajay and Dhiraj enjoy swings, slides, nature walks, birdwatching, Saturday cycling, ice-cream, and reading a **comic book** on a park bench.'
+            '**Prayer Clues:** Words like *"May my friendships always be…"* and *"Let me…"* show the poem is written in the humble tone of a prayer.',
+            '**Listening Transcript Highlight:** Friends Ajay and Dhiraj enjoy swings, slides, nature walks, birdwatching, Saturday cycling, ice-cream, and reading a **comic book** on a park bench.'
           ]
         }
       ],
       takeaways: [
-        'True friendship combines gratitude ("feel I’m blessed"), action ("make their wishes come true"), and acceptance ("love my friends the way they are").'
+        'True friendship blends gratitude ("feel I’m blessed"), active support ("make their wishes come true"), and unconditional acceptance ("love my friends the way they are").'
       ]
     },
     questions: [
@@ -425,21 +427,20 @@ export const class6EnglishUnit2 = [
       },
       sections: [
         {
-          title: 'Story Summary: The Bet & The Invisible Chair Test',
-          intro:
-            '**Mario** loved boasting about having dozens of friends at school. His grandfather gently warned him that many were merely companions—and bet him a **fruit chaat** to prove it.',
-          marginTerms: [
-            { term: 'Showed off', meaning: 'Boasted proudly' },
-            { term: 'Attic', meaning: 'Storage room right under the roof' },
-            { term: 'Determined', meaning: 'Firm, refusing to give up' },
-            { term: 'Fruit chaat', meaning: 'The prize of Grandpa’s bet' }
-          ],
-          points: [
-            'Grandpa pretended to fetch a special **invisible chair** from the attic and told Mario that if he managed to sit on it at school, the magic would reveal his real friends.',
-            'At break time, Mario asked his classmates to stand in a circle and tried to sit on the invisible air—falling flat on his backside while most classmates laughed.',
-            'Calling it a *"slight technical problem"*, determined Mario tried again and again until suddenly he stayed suspended in mid-air!',
-            'Looking around, Mario saw **Guneet, Asma, and Deepa** holding him up so he wouldn’t fall, while the others had only mocked him.',
-            'Mario gladly accepted that Grandpa had won the fruit chaat bet. That evening, all four went to Grandpa’s house for stories and fruit chaat, becoming friends for life.'
+          title: 'The Chair — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch6.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Mario pretending to sit on an invisible chair while Guneet, Asma, and Deepa hold him up in the schoolyard',
+            caption: 'Guneet, Asma, and Deepa holding Mario up during the invisible chair test—revealing his true friends'
+          },
+          paragraphs: [
+            '**Mario** loved boasting about having dozens of friends at school and spending every moment happily with his classmates. One day his wise grandfather gently pointed out that many of them were probably just companions, not genuine friends—and challenged Mario to a **bet of fruit chaat** to find out the truth.',
+            'Going up to the attic, Grandpa returned pretending to hold a **"special invisible chair"**. He told Mario that it was tricky to sit on because nobody could see it, yet if Mario managed to sit on it at school, its magical power would reveal who his real friends were.',
+            'Excited to prove his grandfather wrong, Mario carried the "invisible chair" to school during break time. Asking everyone to gather in a circle, he squatted carefully to sit in thin air—missed completely, and **fell straight onto his backside** while most of his classmates burst out laughing.',
+            'Refusing to give up, Mario joked that it was *"just a slight technical problem"* and tried again and again, falling each time amid laughter. Suddenly, on one brave attempt, he stayed upright suspended in mid-air! Looking around in surprise, Mario saw three loyal friends—**Guneet, Asma, and Deepa**—standing behind and beside him, **holding him up so he wouldn’t fall**, while the rest only stood watching and laughing.',
+            'Mario happily realised the secret of Grandpa’s test and gladly paid off the **fruit chaat** bet. That evening, Mario, Guneet, Asma, and Deepa visited Grandpa’s house together, enjoying delicious fruit chaat and Grandfather’s stories as true friends for life.'
           ],
           reviseBox: {
             question: 'What was the real "magic" of the invisible chair?',
@@ -447,7 +448,15 @@ export const class6EnglishUnit2 = [
           }
         },
         {
-          title: 'Root Words, Suffixes & Adjectives (Poorvi Grammar)',
+          title: 'Word Meanings & Suffix Grammar Table',
+          marginTerms: [
+            { term: 'Showed off', meaning: 'Boasted proudly about having many friends' },
+            { term: 'Attic', meaning: 'A storage space directly under a roof' },
+            { term: 'Strong-willed', meaning: 'Determined; refusing to give up easily' },
+            { term: 'Buddies / Partner', meaning: 'Informal word for friends / activity teammate' },
+            { term: 'Companion', meaning: 'Someone you often spend time with' },
+            { term: 'Fruit chaat', meaning: 'The prize of Grandfather’s bet with Mario' }
+          ],
           comparisonTable: {
             headers: ['Root Word', 'Suffix', 'New Word', 'Synonym / Word Meaning'],
             rows: [
@@ -459,13 +468,12 @@ export const class6EnglishUnit2 = [
           },
           dontMiss: {
             label: 'Listening Transcript Key',
-            text: 'In the Let us listen passage, Monika helped new student Manu adjust in school—making Manu thankful and turning help into a lifelong friendship.'
+            text: 'In the Let us listen passage, Monika helped new student Manu adjust in school—making Manu thankful and turning kindness into a lifelong friendship.'
           }
         }
       ],
       takeaways: [
-        'A handful of loyal, supportive friends like Guneet, Asma, and Deepa matter far more than a crowd of onlookers.',
-        'Perseverance ("Mario wouldn’t give up") and humility to learn from elders lead to real wisdom.'
+        'A few loyal friends who stand by you when you stumble matter far more than a big crowd that only laughs.'
       ]
     },
     questions: [
@@ -674,31 +682,19 @@ export const class6EnglishUnit3 = [
       },
       sections: [
         {
-          title: 'Part I: Origin & Many Names of Neem Baba',
-          intro:
-            'After school, Amber sat under the courtyard neem tree and began a conversation with **Neem Baba** (an example of **personification**, speaking to a tree as a person).',
-          marginTerms: [
-            { term: 'Thought-provoking', meaning: 'Interesting, making one think' },
-            { term: 'Grace', meaning: 'Blessing' },
-            { term: 'Arishta', meaning: 'Sanskrit name: "the one who cures diseases"' },
-            { term: 'Azadirachta indica', meaning: 'Latin scientific name (from Azad Darakhte Hindi)' }
-          ],
-          points: [
-            'Neem Baba was born millions of years ago in **North India or Myanmar** and later spread across Asian, African, and some American countries.',
-            'In India, it had ancient Sanskrit names—**Arishta**, *Nimba*, and *Nimbaca*—and regional names (*Nimb*, *Nim*, *Leemba*, *Nimori*, *Nimbamond*, *Nimbe*, *Nimo*). The name **"Neem"** was given by the Iranians.',
-            'Scientists call neem **"bitter grace of God"**, **"nature’s gift to man"**, and **"cleanliness-parting tree"**, while others call it the **"magic tree"** and **"the tree of the twentieth century"**.'
-          ]
-        },
-        {
-          title: 'Part II: Medicinal Uses, Farming & Daily Life',
-          dontMiss: {
-            label: 'Safety Note',
-            text: 'Traditional neem bark cough medicine or neem flower kajal remedies should only be prepared and used by trained, experienced elders or doctors.'
+          title: 'Neem Baba — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch7.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Schoolgirl Amber sitting in the cool shade of the courtyard neem tree talking with Neem Baba',
+            caption: 'Amber resting in the courtyard shade and learning the ancient story of Neem Baba'
           },
-          points: [
-            '**Health & Hygiene:** Twigs clean teeth; leaves protect stored clothes and soothe **measles** itching by killing germs; bark treats cough; flowers make cooling kajal; neem oil goes into soaps and toothpaste.',
-            '**Farming & Mosquito Control:** Spraying neem seed powder in water keeps **locusts** off crops, saves roots from **termites**, boosts rice yield, and stops mosquitoes from breeding in stagnant water.',
-            '**Household & Environment:** Stored grains stay insect-free with neem seed powder; neem wood furniture resists termites; and neem trees purify the air.'
+          paragraphs: [
+            '**Neem Baba** by **S. I. Farooqi** is an imaginative dialogue in which a young schoolgirl named **Amber** rests under the cool courtyard neem tree after school and begins speaking with the ancient tree—an example of **personification**. Welcoming her lovingly, Neem Baba explains that he was born **millions of years ago in North India or Myanmar** and later spread across Asian, African, and American lands.',
+            'Sharing the history of his many names, Neem Baba explains that in ancient India he was revered in Sanskrit as **Arishta** (*"the one who cures diseases"*), *Nimba*, and *Nimbaca*, alongside popular regional names like *Nimb, Nim, Leemba, Nimori, Nimbe,* and *Nimo*. Later, people from **Iran** gave him the common name **Neem**, and Persian visitors called him *Azad Darakhte Hindi*, giving rise to his Latin botanical name **Azadirachta indica**.',
+            'Scientists admire neem as **"the bitter grace of God"**, **"nature’s gift to man"**, and **"cleanliness-parting tree"**, while people worldwide call it the **"magic tree"** and **"the tree of the twentieth century"**. Every part of the neem tree—leaves, twigs, bark, flowers, fruits, seeds, roots, and wood—serves humanity.',
+            'Neem twigs clean teeth, neem oil makes herbal soaps and toothpaste, and doctors recommend spreading neem leaves under sheets for **measles** patients because the leaves destroy germs and soothe itching. Farmers mix powdered neem seeds in water to repel **locusts** and save roots from **termites**, while placing neem powder in stagnant water stops mosquitoes from breeding. Neem leaves also protect stored clothes and grains, neem wood makes termite-resistant furniture, and neem trees purify our air.'
           ],
           reviseBox: {
             question: 'How does neem seed powder help stop malaria/mosquito breeding?',
@@ -706,20 +702,32 @@ export const class6EnglishUnit3 = [
           }
         },
         {
-          title: 'Compound Words & Literary Device (Grammar Table)',
+          title: 'Word Meanings & Compound Words Grammar',
+          marginTerms: [
+            { term: 'Thought-provoking', meaning: 'Making one think deeply and carefully' },
+            { term: 'Grace', meaning: 'A divine blessing or gift' },
+            { term: 'Arishta', meaning: 'Sanskrit name: "the one who cures diseases"' },
+            { term: 'Azadirachta indica', meaning: 'Latin scientific name (from Azad Darakhte Hindi)' },
+            { term: 'Termites', meaning: 'Wood-eating insects that damage furniture & crops' },
+            { term: 'Measles', meaning: 'Infectious illness causing fever and itchy skin spots' }
+          ],
+          dontMiss: {
+            label: 'Safety Note',
+            text: 'Traditional neem bark cough medicine or neem flower kajal remedies should only be prepared and used by trained, experienced elders or doctors.'
+          },
           comparisonTable: {
             headers: ['Type of Compound Word', 'Rule', 'Examples from Text'],
             rows: [
               ['Open compound words', 'Space between words', 'neem oil, well known, well trained, seed powder'],
               ['Closed compound words', 'Joined without space', 'something, childhood, grandmother'],
               ['Hyphenated compound words', 'Joined with hyphen (-)', 'cleanliness-parting, thought-provoking'],
-              ['Personification', 'Non-human spoken to as a person', '"Amber speaks to Neem Baba" / "The leaves whispered"']
+              ['Personification', 'Non-human spoken to as a person', '"Amber speaks to Neem Baba"']
             ]
           }
         }
       ],
       takeaways: [
-        'Every part of the neem tree—leaves, twigs, bark, flowers, fruit, seeds, roots, and wood—serves medicine, agriculture, and clean air.'
+        'True respect comes from being useful to others—every single part of the neem tree heals, protects, and purifies our environment.'
       ]
     },
     questions: [
@@ -899,14 +907,19 @@ export const class6EnglishUnit3 = [
       },
       sections: [
         {
-          title: 'Four Stages of Growing Up (Stanza Summary)',
-          intro:
-            'Each stanza shows how our idea of the world grows larger as we step out of our comfort zone and explore.',
-          points: [
-            '**Stanza 1 (Inside the Egg):** The baby bird lived happily in a tiny, round, pale blue eggshell and believed that small shell was the entire world.',
-            '**Stanza 2 (Inside the Nest):** Next, nestled snugly beside its mother, it thought the whole world was made of straw.',
-            '**Stanza 3 (Among the Leaves):** Stepping out on the branch, seeing greenery everywhere, it realised how "blind" it had been and declared the world was made of leaves.',
-            '**Stanza 4 (Beyond the Tree):** Finally flying high as a grown bird fit for adult work ("grown-up labours"), it humbly admits neither it nor its bird neighbours truly know how vast the world is.'
+          title: 'What a Bird Thought — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch8.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Little baby bird in a woven straw nest among bright green leaves gazing out at the wide blue sky',
+            caption: 'From pale blue eggshell to cosy straw nest, green leaves, and the boundless sky'
+          },
+          paragraphs: [
+            '**"What a Bird Thought"** is a charming four-stanza poem told in the voice of a young bird describing how its understanding of the world expands as it grows up. In **Stanza 1**, the tiny bird recalls living comfortably inside a small, round, **pale blue eggshell** and honestly believing that tiny shell was the entire world.',
+            'In **Stanza 2**, after hatching, it finds itself inside a soft, warm **straw nest** nestled snugly beside its mother. Feeling safe and well cared for, the baby bird now thinks the whole world must be made of **straw**.',
+            'In **Stanza 3**, curiosity pushes the growing bird to **flutter out of its nest** onto the branches of the tree. Seeing greenery stretching everywhere around, it smiles at how **"blind"** it had been inside the nest and declares that the world is surely made of **leaves**.',
+            'Finally, in **Stanza 4**, grown strong and fit for adult work (**"grown-up labours"**), the bird flies high beyond the treetops into the open sky. Looking out over the vast horizon, it humbly realises that the universe is far bigger than it imagined—and admits that **neither it nor its bird neighbours truly know how the world is made**.'
           ],
           reviseBox: {
             question: 'Why did the bird say "I have been very blind" in Stanza 3?',
@@ -914,12 +927,14 @@ export const class6EnglishUnit3 = [
           }
         },
         {
-          title: 'Vocabulary, Rhyme Scheme & Listening Poem ("Paro")',
+          title: 'Word Meanings, Rhymes & Listening ("Paro")',
           marginTerms: [
-            { term: 'Pale', meaning: 'Light in colour' },
-            { term: 'Fluttered', meaning: 'Moved lightly and quickly' },
-            { term: 'At length', meaning: 'Finally, after a long time' },
-            { term: 'Labours', meaning: 'Hard work / adult tasks' }
+            { term: 'Pale', meaning: 'Light or soft in shade (pale blue)' },
+            { term: 'Nestled', meaning: 'Settled warmly and comfortably' },
+            { term: 'Fluttered', meaning: 'Moved wings lightly and quickly' },
+            { term: 'At length', meaning: 'Finally, after a period of time' },
+            { term: 'Labours', meaning: 'Hard work or grown-up tasks' },
+            { term: 'Neighbours', meaning: 'Other birds living in nearby trees' }
           ],
           points: [
             '**Rhyming Words:** Stanza 1: well–shell; Stanza 2: other–mother; Stanza 3: find–blind; Stanza 4: labours–neighbours.',
@@ -928,7 +943,7 @@ export const class6EnglishUnit3 = [
         }
       ],
       takeaways: [
-        'Growth happens step by step: as we explore beyond familiar walls, we gain humility and wonder at how vast the world really is.'
+        'Growth happens step by step: as we explore beyond our comfort zone, we gain both wonder and humility at how vast the world really is.'
       ]
     },
     questions: [
@@ -1160,9 +1175,20 @@ export const class6EnglishUnit3 = [
       },
       sections: [
         {
-          title: 'Kitchen Spices & Their Healing Benefits',
-          intro:
-            'After Vikram and Vaibhavi recovered using her natural cures, **Daadi** wrote a letter sharing remedies she herself learned from her grandmother.',
+          title: 'Spices that Heal Us — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch9.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Traditional Indian spices—turmeric, cardamom, cinnamon, cloves, ginger, black pepper, fennel, and fenugreek—with Daadi’s letter',
+            caption: 'Everyday Indian kitchen spices and home remedies shared across generations in Daadi’s letter'
+          },
+          paragraphs: [
+            '**"Spices that Heal Us"** is written as an affectionate letter from **Daadi** to her grandchildren, **Vikram and Vaibhavi**, after they recover from a mild illness using her home remedies. Daadi shares how she first learnt these weather-related cures from her own grandmother right in the kitchen—passing traditional wisdom down from generation to generation.',
+            'Daadi introduces everyday Indian spices as gentle healers: **haldi (turmeric)** boosts energy, aids digestion, and eases body pain; **methi (fenugreek)** seeds soaked overnight help manage sugar levels and body weight; **jeera (cumin)** water improves digestion and cures sleeplessness; and **heeng (asafoetida)** water soothes gas in babies as well as cough and cold.',
+            'She also explains that **dalchini (cinnamon)** and **laung (clove)** give quick relief from toothaches until visiting a dentist, while **adrak (ginger)**—used in cooking for over **4000 years**—and **kali mirch (black pepper)** calm coughs, colds, and body aches. Meanwhile, **saunf (fennel)** and **ajwain (carom seeds)** aid digestion after meals, and **elaichi (cardamom)** freshens breath and eases breathing discomfort.',
+            'In closing, Daadi encourages Vikram and Vaibhavi to share these natural cures with friends, explore the kitchen spice box to identify each herb, and always remember one golden rule: **consult an experienced elder before using any medicinal spice**.'
+          ],
           comparisonTable: {
             headers: ['Indian & English Name', 'Part / Form', 'Main Health Benefits'],
             rows: [
@@ -1380,32 +1406,20 @@ export const class6EnglishUnit4 = [
       },
       sections: [
         {
-          title: 'Part I: The Badminton Bet & Cheating',
-          intro:
-            '**Prabhat** could not bear losing—not even at marbles—so he only played games he was sure to win.',
-          marginTerms: [
-            { term: 'Defeat', meaning: 'Loss' },
-            { term: 'On the contrary', meaning: 'Just the opposite' },
-            { term: 'Phenomenon', meaning: 'Someone with special talent' },
-            { term: 'Hopeless', meaning: 'Having no skill in something' }
-          ],
-          points: [
-            'When talented new student **Surya** joined, the coach paired Prabhat and Surya for the monthly last-Friday friendly match, making Prabhat the scorekeeper.',
-            'Surya played brilliantly while laughing and joking, paying little attention to the score.',
-            'Fearing defeat, Prabhat secretly changed the scoreboard while Surya looked away and won by cheating.',
-            'Even after losing, Surya smiled warmly and said, *"It’s been fun. We should play again some other time."*'
-          ]
-        },
-        {
-          title: 'Part II: Prabhat’s Realisation & Sporting Spirit',
-          dontMiss: {
-            label: 'Why the Title Fits',
-            text: 'Prabhat could not sleep happily after cheating. Observing Surya’s joyful basketball play despite missing shots caused a complete "change of heart" in Prabhat.'
+          title: 'Change of Heart — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch10.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Two schoolboys shaking hands warmly on a sunlit badminton court showing true sportsmanship',
+            caption: 'Prabhat discovering true sporting spirit and the joy of playing for fun'
           },
-          points: [
-            'The next day, Surya played basketball hopelessly—failing to score for ten minutes—yet kept a big smile on his face.',
-            'Watching Surya over several days, Prabhat realised you do not need a scoreboard tally to enjoy sports; trying well and enjoying every moment matters most.',
-            'Prabhat soon began playing hide and seek and joking during badminton; classmates praised his **"great sporting spirit"**.'
+          paragraphs: [
+            '**Prabhat** was a fiercely competitive student who hated losing—even in a one-minute game of marbles. Because he feared defeat so much, he refused to play any game unless he was completely sure of winning, though he loved badminton where he excelled.',
+            'Everything changed when a talented new student named **Surya** joined the school. Unlike Prabhat, Surya played every sport joyfully without caring about the scoreboard. On the last Friday of the month, their coach paired Prabhat and Surya for a friendly badminton match and made Prabhat the scorekeeper.',
+            'Surya played brilliantly while smiling and chatting cheerfully. Realising Surya was catching up fast and fearing defeat, Prabhat **secretly altered the scoreboard** while Surya looked away—and unfairly won the match. Everyone congratulated Prabhat, and Surya himself smiled graciously and praised the match.',
+            'Yet that night Prabhat could not sleep peacefully; winning by cheating brought no real joy. What surprised him most was seeing Surya play basketball joyfully the very next day, smiling warmly even though he missed shot after shot for ten whole minutes.',
+            'Over the next few days, watching Surya play games for pure enjoyment transformed Prabhat completely—a true **"Change of Heart"**. Prabhat realised you do not need a scoreboard tally to be happy; trying earnestly and enjoying the spirit of the game matters far more. Soon, Prabhat began playing new games joyfully, joking around in matches, and earning admiration for his **great sporting spirit**.'
           ],
           reviseBox: {
             question: 'Why did Prabhat not feel happy even after winning against Surya?',
@@ -1413,7 +1427,15 @@ export const class6EnglishUnit4 = [
           }
         },
         {
-          title: 'Grammar & Listening Recap (Past Perfect & Friday Matches)',
+          title: 'Word Meanings, Past Perfect & Listening Key',
+          marginTerms: [
+            { term: 'Defeat', meaning: 'Loss or failure in a match' },
+            { term: 'On the contrary', meaning: 'Just the exact opposite' },
+            { term: 'Phenomenon', meaning: 'Someone with extraordinary natural talent' },
+            { term: 'Hopeless', meaning: 'Having very little skill at something' },
+            { term: 'Tally of marks', meaning: 'Record of points scored in a game' },
+            { term: 'Sporting spirit', meaning: 'Playing fairly and respecting every opponent' }
+          ],
           comparisonTable: {
             headers: ['First Action (Old — Past Perfect)', 'Second Action (New)'],
             rows: [
@@ -1423,13 +1445,13 @@ export const class6EnglishUnit4 = [
             ]
           },
           points: [
-            '**Consecutive-letter words:** PHENOMENON → HEN, MEN, NO, ON, ONE, PEN; BASKETBALL → ASK, BALL, ALL, BASKET, AT, AS.',
+            '**Consecutive-letter words:** PHENOMENON → HEN, MEN, NO, ON, ONE; BASKETBALL → ASK, BALL, ALL, BASKET, AT, AS.',
             '**Friday Announcement (p. 128):** 3 matches (Chess: Sarita–Nupur in 1st floor activity room, scorekeeper Vani; Kho-kho: VI-B vs VI-D in 2nd–3rd period, refreshments by **Xydium Sports Club**, referee: announcer; Badminton: multipurpose hall).'
           ]
         }
       ],
       takeaways: [
-        'Winning unfairly leaves guilt, while true sportsmanship brings lasting joy and friendship.'
+        'Winning unfairly leaves guilt, whereas playing with honesty, joy, and genuine sportsmanship brings lasting happiness.'
       ]
     },
     questions: [
@@ -1627,19 +1649,18 @@ export const class6EnglishUnit4 = [
       },
       sections: [
         {
-          title: 'Poem Summary & Imagery',
-          intro:
-            '**The Winner** paints the pure excitement of evening outdoor play with neighbourhood friends—and how dusk gently brings the game to an end.',
-          marginTerms: [
-            { term: 'Creek', meaning: 'Small narrow stream/water body' },
-            { term: 'Catch my breath', meaning: 'Stop and pant after running fast' },
-            { term: 'Trees creep close', meaning: 'Trees look shadowy and near in the dark' },
-            { term: 'Night wins!', meaning: 'Personification: Night ends playtime' }
-          ],
-          points: [
-            '**Stanza 1:** Every evening, the speaker and friends play ball beside a **creek** in their neighbour’s field.',
-            '**Stanza 2:** They run so fast that the line breaks one word at a time (*"I / can’t / even / catch / my / breath"*), visually mimicking gasping for air!',
-            '**Stanza 3:** As evening deepens ("blue dark turns to black"), the dew-chilled grass makes their bare feet ache and tree shadows seem to creep closer. Play ends and **"Night wins!"**.'
+          title: 'The Winner — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch11.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Children playing barefoot on green meadow beside a creek as golden dusk turns into indigo twilight',
+            caption: 'Evening playtime beside the creek ending cheerfully when darkness falls—“Night wins!”'
+          },
+          paragraphs: [
+            '**"The Winner"** by **Georgia Heard** captures the carefree thrill of children playing outdoors in the evening before nightfall. Every evening, the speaker and her friends gather in their neighbour’s grassy field right next to a small stream (**creek**) to play ball together.',
+            'Caught up in the excitement of the game, they sprint so fast across the field that they run completely out of breath—expressed visually in short single-word lines: *"I / can’t / even / catch / my / breath"*—imitating a child panting between runs.',
+            'As twilight deepens and the sky turns from blue dark to deep black, night dew cools the ground so the cold grass makes their bare feet ache, while darkening trees seem to creep closer. At last, darkness gently brings the match to a close—so **"Night wins!"** (an example of **personification**) and the children head home.'
           ],
           reviseBox: {
             question: 'Why did Georgia Heard write "I / can’t / even / catch / my / breath" on separate short lines?',
@@ -1647,7 +1668,13 @@ export const class6EnglishUnit4 = [
           }
         },
         {
-          title: 'Water Bodies & Sports Riddles (Listening Key)',
+          title: 'Word Meanings, Water Bodies & Sports Riddles',
+          marginTerms: [
+            { term: 'Creek', meaning: 'A small narrow stream or water body' },
+            { term: 'Catch my breath', meaning: 'Pause and pant to breathe normally after running' },
+            { term: 'Trees creep close', meaning: 'In twilight, shadowy trees appear darker and nearer' },
+            { term: 'Night wins!', meaning: 'Personification showing darkness ends outdoor play' }
+          ],
           points: [
             '**Water bodies web:** creek, river, pond, lake, stream, canal, sea, ocean.',
             '**Listening Sports Riddles (p. 120):** Riddle 1 → **Football**; Riddle 2 → **Kabaddi** (*Hu-tu-tu*); Riddle 3 → **Swimming**; Riddle 4 → **Pranayama / Yoga breathing**.'
@@ -1655,7 +1682,7 @@ export const class6EnglishUnit4 = [
         }
       ],
       takeaways: [
-        'Short poetic layout and personification ("Night wins!") turn a simple evening game into a lively sensory memory.'
+        'Simple sensory imagery and personification ("Night wins!") beautifully capture the timeless joy of childhood evening play.'
       ]
     },
     questions: [
@@ -1773,21 +1800,19 @@ export const class6EnglishUnit4 = [
       },
       sections: [
         {
-          title: 'Meaning, Origin & Benefits of Yoga',
-          intro:
-            'Dating back to ancient India (including seals of the **Sindhu-Sarasvati Civilisation**, ~2700 BC), **Yoga** comes from the Sanskrit root **"yuj"** (*to unite*).',
-          marginTerms: [
-            { term: 'Originated', meaning: 'Started' },
-            { term: 'Harmony', meaning: 'Balance' },
-            { term: 'Endurance', meaning: 'Capacity to continue without giving up' },
-            { term: 'Distractions', meaning: 'Disturbances to focus' }
-          ],
-          points: [
-            '**Sage Patanjali:** Compiled yoga systematically in the *Yoga Sutras of Patanjali* to quiet the mind free from distractions.',
-            '**Physical Fitness:** *Asanas* (postures) stretch and strengthen muscles, build flexibility, endurance, and balance, and ease lower back pain.',
-            '**Mental Calm:** Breathing techniques and meditation lower stress and **anxiety**, deepen sleep, and sharpen concentration.',
-            '**Heart, Immunity & Weight:** Boosts the immune system, lowers blood pressure, improves blood circulation, and burns calories.',
-            '**WHO mYoga App:** Launched on **20 June 2021** by the World Health Organization with free guided audio and video lessons.'
+          title: 'Yoga—A Way of Life — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch12.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Children and an elder practising Tree Pose and calm breathing on yoga mats in a sunrise park',
+            caption: 'Practising asanas and mindful breathing together in early morning sunlight'
+          },
+          paragraphs: [
+            '**"Yoga—A Way of Life"** explains how **yoga**, an ancient Indian discipline practised since the **Sindhu-Sarasvati Civilisation (around 2700 BC)**, benefits our body, mind, and spirit together. Derived from the Sanskrit root **"yuj"** meaning *"to join"* or *"to unite"*, yoga seeks to unite mind and body, thoughts and actions, and bring harmony between humans and nature.',
+            'Ancient Indian **Sage Patanjali** systematised this knowledge in the *Yoga Sutras of Patanjali*, guiding learners on how to quieten a restless mind free from distractions. Simply stretching becomes true yoga only when every posture is **coordinated with calm breathing and mindful awareness**.',
+            'Regular yoga offers rich physical and mental rewards: **asanas** improve flexibility, build muscular strength and endurance, strengthen balance, and ease back pain, while breathing exercises (**pranayama**) and meditation calm stress, lower **anxiety**, sharpen focus, improve sleep quality, boost immunity, and support healthy blood pressure and heart wellness.',
+            'Recognising yoga’s global value, the United Nations declared **21 June as International Yoga Day**, and on **20 June 2021** the **World Health Organization (WHO)** launched the free **WHO mYoga** app with guided audio and video sessions so people everywhere can stay active and healthy every day.'
           ],
           reviseBox: {
             question: 'What makes a physical stretch a true "yogic practice"?',
@@ -1795,7 +1820,15 @@ export const class6EnglishUnit4 = [
           }
         },
         {
-          title: 'Grammar Focus: "c" (Noun) vs "s" (Verb)',
+          title: 'Word Meanings & Noun (-ce) vs Verb (-se) Grammar',
+          marginTerms: [
+            { term: 'Originated', meaning: 'First started or came into existence' },
+            { term: 'Unite (yuj)', meaning: 'To join together as one harmonious whole' },
+            { term: 'Harmony', meaning: 'Peaceful balance and agreement' },
+            { term: 'Endurance', meaning: 'Stamina to keep going without giving up' },
+            { term: 'Distractions', meaning: 'Things that pull attention away from focus' },
+            { term: 'Anxiety', meaning: 'Worry, nervousness, or mental restlessness' }
+          ],
           comparisonTable: {
             headers: ['Noun (-ce)', 'Verb (-se)', 'Example Sentence'],
             rows: [
@@ -1810,7 +1843,7 @@ export const class6EnglishUnit4 = [
         }
       ],
       takeaways: [
-        'Yoga unites body, breath, and mind—start gently at any age with mindfulness and regular practice.'
+        'Yoga is not merely physical exercise—combining posture, breath, and awareness builds lifelong physical health and inner peace.'
       ]
     },
     questions: [
@@ -1941,19 +1974,23 @@ export const class6EnglishUnit5 = [
       },
       sections: [
         {
-          title: 'Passage Summary & Kalakritiyon ka Bharat',
-          intro:
-            'India (*Bharat*) has always been admired globally for wise, heroic individuals, diverse culture, rivers, lakes, mountains, forests, and peaceful unity.',
-          points: [
-            '**Ek Bharat, Shreshtha Bharat:** An interactive programme pairing states and UTs to celebrate shared national bonds and cultural traditions.',
-            '**Aipan (Uttarakhand — Akanksha):** Drawn by women with white rice-flour paste on brick-red *geru* walls/floors during festivals and family occasions, featuring mathematical nature designs.',
-            '**Dhokra (Odisha — Priyaranjan):** A **4000-year-old** tribal metal craft using clay models, wax carving, firing (wax melts out), and molten brass scrap.',
-            '**Coconut Shell Craft (Kerala — Chitra):** Cleaned, sanded, shaped, stabilised with a base, and wood-polished into biodegradable bowls and jewellery.',
-            '**Kondapalli Toys (Andhra Pradesh — Balamurali):** A **400-year-old** softwood craft joined using **makku** (tamarind seed powder + sawdust paste) and painted with vegetable dyes or enamel paints.'
+          title: 'Hamara Bharat—Incredible India! — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch13.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'India unity landscape with Ek Bharat Shreshtha Bharat emblem and Andhra Kondapalli folk toys',
+            caption: 'Celebrating unity in diversity and India’s eco-friendly traditional crafts under Ek Bharat, Shreshtha Bharat'
+          },
+          paragraphs: [
+            '**"Hamara Bharat—Incredible India!"** celebrates India’s rich heritage, wise and heroic people, scenic rivers, mountains, and green forests—and shows how our **"unity in diversity"** unites citizens across every state. Under the national **Ek Bharat, Shreshtha Bharat** programme, four young students share traditional handicrafts from their home states.',
+            'First, **Akanksha** from **Uttarakhand** introduces **Aipan**, a festive folk art drawn by women on puja room floors, walls, and outside main doors using white rice-flour paste over brick-red **geru** (red clay), inspired by mathematical symmetry, nature, and cultural traditions.',
+            'Next, **Priyaranjan** from **Odisha** presents **Dhokra**, an ancient **4000-year-old** tribal metal craft using **lost-wax casting**: artisans shape clay over carved beeswax, heat it in fire so wax flows out through small holes, and pour molten brass scrap into the hollow mould.',
+            'Then **Chitra** from **Kerala** shows **coconut shell craft**—shaping, sanding, smoothing, stabilising on a flat wooden base, and polishing discarded brown shells into eco-friendly, **biodegradable** bowls and jewellery. Finally, **Balamurali** from **Andhra Pradesh** shares **400-year-old Kondapalli toys** carved from soft wood, joined with **makku** (tamarind seed powder and sawdust paste), and painted brightly with natural dyes or enamel paints.'
           ]
         },
         {
-          title: 'State–Craft Quick Revision Table & Vocabulary',
+          title: 'State–Craft Revision Table & Word Meanings',
           comparisonTable: {
             headers: ['Child & State', 'Art Form', 'Materials Needed'],
             rows: [
@@ -1972,7 +2009,7 @@ export const class6EnglishUnit5 = [
         }
       ],
       takeaways: [
-        'Every region of Bharat enriches our shared heritage through eco-friendly traditional crafts, festivals, and cuisine.'
+        'India’s regional folk arts—Aipan, Dhokra, Coconut shell craft, and Kondapalli toys—reflect creativity, sustainability, and unity in diversity.'
       ]
     },
     questions: [
@@ -2122,17 +2159,28 @@ export const class6EnglishUnit5 = [
       },
       sections: [
         {
-          title: 'Stanza-by-Stanza Poem Summary',
-          intro:
-            'Watching bright kites soar across a breezy sky fills the child speaker with a playful daydream of flying right along with them.',
-          points: [
-            '**Stanzas 1–2 (Wish to Fly):** Kites dart through the *"wind-whipped sky"* like colourful birds. The child wishes to become tiny and *"light as air"* so she can climb aboard a kite and sail upward.',
-            '**Stanza 3 (Riding the Wind):** Drifting on paper wings, she imagines listening to the *"songs that the wild wind sings"* high above.',
-            '**Stanzas 4–5 (Sky-High View):** What fun it would be to peer down over town rooftops and the park while amazed people stand and stare below, wishing they could fly *"high, high in the air"* too!'
+          title: 'The Kites — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch14.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Children gazing upward excitedly at bright colourful paper kites flying across a sunny blue sky',
+            caption: 'Colourful kites soaring like bright birds in the wind-whipped sky over town rooftops'
+          },
+          paragraphs: [
+            '**"The Kites"** by **Daphne Lister** captures a child’s playful daydream as she watches bright paper kites soaring overhead. Seeing kites glide across the brisk **"wind-whipped sky"**, she compares them to **"coloured birds"** fluttering freely high above the earth.',
+            'Filled with wonder, the speaker wishes she could shrink down and become as **"light as air"** so she could climb a tree, hop onto a kite’s paper wings, and drift smoothly on the breeze, listening to the musical **"songs that the wild wind sings"**.',
+            'From that magical seat in the sky, she imagines looking right down over the green park and town rooftops while amazed people down below stand and stare—wishing they too could soar **"high, high in the air"**.'
           ]
         },
         {
-          title: 'Poetic Devices, Parts of a Kite & Kite Festival Listening Key',
+          title: 'Poetic Devices, Parts of a Kite & Listening Key',
+          marginTerms: [
+            { term: 'Wind-whipped', meaning: 'Swept briskly by strong wind (Alliteration)' },
+            { term: 'Drift / Glide', meaning: 'Move gently and smoothly on the air' },
+            { term: 'Spine & Nose', meaning: 'Central wooden frame stick & top tip of a kite' },
+            { term: 'Reel & Line', meaning: 'Spool and strong string used to fly a kite' }
+          ],
           comparisonTable: {
             headers: ['Device / Feature', 'Example in Poem', 'Explanation'],
             rows: [
@@ -2149,7 +2197,7 @@ export const class6EnglishUnit5 = [
         }
       ],
       takeaways: [
-        'Rich imagery, similes, and sound patterns bring the joy of Indian kite-flying traditions to life.'
+        'Similes, alliteration, and lively imagination bring India’s cheerful kite-flying festivals to life.'
       ]
     },
     questions: [
@@ -2309,24 +2357,31 @@ export const class6EnglishUnit5 = [
       },
       sections: [
         {
-          title: 'Biographical Summary: Turning Challenges into Victories',
-          intro:
-            'In a bright little room in **Moti Vavdi village (Bhavnagar, Gujarat)**, **Ila Sachani** creates cushions, bedcovers, and garments adorned with vibrant needlework—all stitched using her **feet**.',
-          marginTerms: [
-            { term: 'Challenges', meaning: 'Difficulties' },
-            { term: 'Single-minded', meaning: 'Deeply focused' },
-            { term: 'Determination', meaning: 'Firm willpower' },
-            { term: 'Awestruck', meaning: 'Filled with amazement' }
-          ],
-          points: [
-            '**Childhood Struggle:** Born into a farmer’s family in Amreli, Gujarat with arms hanging loose by her sides, Ila wished she could hold chalk on a slate or draw in sand like other children.',
-            '**Family Support:** Her mother and grandmother taught her **Kathiawar embroidery** using her feet; her parents taught her to eat and comb hair with her legs; her younger brother and sister helped thread needles.',
-            '**Expanding Craft:** She mastered not only Kathiawar embroidery but also **Kachhi, Kashmiri, and Lucknawi** styles.',
-            '**State Exhibition to President’s Medal:** When Surat’s government office showcased her work at a state exhibition, buyers admired and purchased her pieces. National fame, awards, and the **President’s Medal** followed—giving Ila proud financial independence and pure artistic joy.'
+          title: 'Ila Sachani — Complete Biographical Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch15.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Ila Sachani demonstrating foot skills before students alongside vibrant Kathiawar mirror-work embroidery',
+            caption: 'Ila Sachani inspiring school children and creating vibrant traditional Kathiawar embroidery'
+          },
+          paragraphs: [
+            'In **Moti Vavdi village (Bhavnagar, Gujarat)**, **Ila Sachani** crafts vibrant cushions, bedcovers, and garments adorned with intricate embroidery—not with her hands, but using her **feet**. Born into a farmer’s family in **Amreli, Gujarat**, with hands that hung loose by her sides, young Ila often felt sad watching other children draw figures in the sand, pluck flowers, or write with chalk on slates.',
+            'Refusing to let this limitation stop her, Ila’s loving family stood firmly behind her. Her mother and grandmother—skilled in traditional **Kathiawar embroidery**—taught Ila how to create fine stitches using her feet, while her parents trained her to eat and comb her hair independently with her legs, and her younger brother and sister helped thread needles whenever she needed.',
+            'Through patience and single-minded determination, Ila did not stop at Kathiawar art alone—she mastered **Kachhi, Kashmiri, and Lucknawi** styles as well. Soon, admiring villagers saw the beauty of her needlework, and a **government office in Surat** showcased her creations at a **state exhibition**.',
+            'People eagerly admired and bought her embroidery, opening doors to national exhibitions and prestigious honours including the **President’s Medal**. Most importantly, her artistry earned Ila proud **financial independence** and showed the world that **art rises above physical boundaries** when guided by perseverance and positivity.'
           ]
         },
         {
-          title: 'Vocabulary & Quantifiers Grammar Table',
+          title: 'Word Meanings & Quantifiers Grammar Table',
+          marginTerms: [
+            { term: 'Challenges', meaning: 'Hard situations or obstacles to overcome' },
+            { term: 'Single-minded', meaning: 'Deeply focused on one clear goal' },
+            { term: 'Determination', meaning: 'Strong willpower without giving up' },
+            { term: 'Awestruck', meaning: 'Filled with deep wonder and admiration' },
+            { term: 'Financial independence', meaning: 'Earning one’s own living self-reliantly' },
+            { term: 'Pastime', meaning: 'An enjoyable hobby done in free time' }
+          ],
           comparisonTable: {
             headers: ['Word of Quantity', 'Noun Type', 'Textbook Example'],
             rows: [
@@ -2514,28 +2569,40 @@ export const class6EnglishUnit5 = [
       },
       sections: [
         {
-          title: 'Stanza-by-Stanza Poem Summary & Tribute',
-          intro:
-            'Situated in the heart of New Delhi and inaugurated in **February 2019**, the **National War Memorial** (*Rashtriya Samar Smarak*) honours every Indian soldier who sacrificed their life for Bharat.',
-          marginTerms: [
-            { term: 'Behold', meaning: 'See or look upon with wonder' },
-            { term: 'Etched', meaning: 'Engraved/carved permanently on stone' },
-            { term: 'Homage', meaning: 'Public honour and deep respect' },
-            { term: 'Eternal flame', meaning: 'Ever-burning Amar Jawan Jyoti flame' }
-          ],
-          points: [
-            '**Couplets 1–2:** Standing grandly in Bharat’s heartland, the memorial preserves soldiers’ brave stories—every etched name and stone holding a heroic tale.',
-            '**Couplet 3:** From **battlefields** (Army) to **skies** (Air Force) and **oceans wide** (Navy), India’s armed forces stand united side by side.',
-            '**Couplets 4–6:** The **eternal flame** glows silently in homage to their courage. We hold their sacrifice in blessed memory forever with pride and gratitude.'
+          title: 'National War Memorial — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch16.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Amar Chakra obelisk and concentric granite walls of the National War Memorial in New Delhi at dusk',
+            caption: 'National War Memorial (Rashtriya Samar Smarak) in New Delhi—established February 2019'
+          },
+          paragraphs: [
+            '**"National War Memorial"** is a heartfelt patriotic poem celebrating India’s iconic monument (**Rashtriya Samar Smarak**) located in **New Delhi** and established in **February 2019** by the Government of India in honour of brave fallen soldiers.',
+            'Standing grandly in Bharat’s heartland, each stone panel bears an etched name—preserving a solemn story of courage and devotion. Across **battlefields (Army), skies (Air Force), and oceans wide (Navy)**, our armed forces stand united in defending the motherland.',
+            'At the centre, the **eternal flame (Amar Jawan Jyoti)** glows silently day and night, paying unending **homage** to our heroes’ sacrifice and inspiring every citizen to remember their bravery with eternal pride and respect.'
           ],
           reviseBox: {
             question: 'What do "battle fields", "skies", and "oceans wide" represent in Couplet 3?',
             answer: 'They represent the three wings of India’s Armed Forces: Indian Army (land/battlefields), Indian Air Force (skies), and Indian Navy (oceans).'
           }
+        },
+        {
+          title: 'Word Meanings & Rhyme Scheme',
+          marginTerms: [
+            { term: 'Behold', meaning: 'Look upon or see with admiration' },
+            { term: 'Etched', meaning: 'Engraved or carved permanently on stone' },
+            { term: 'Confide', meaning: 'Share or entrust solemnly' },
+            { term: 'Homage', meaning: 'Deep public respect, honour, and tribute' },
+            { term: 'Eternal flame', meaning: 'Ever-burning Amar Jawan Jyoti flame' }
+          ],
+          points: [
+            '**Rhyme Pairs (AABB Couplets):** behold–retold, pride–confide, wide–side, glows–shows, mind–remind, remember–forever.'
+          ]
         }
       ],
       takeaways: [
-        'Established in February 2019 in New Delhi, the National War Memorial inspires every Indian citizen to remember our soldiers’ courage and unity.'
+        'Established in February 2019 in New Delhi, the National War Memorial inspires every Indian citizen to remember our soldiers’ selfless courage forever.'
       ]
     },
     questions: [
@@ -2610,31 +2677,22 @@ export const class6EnglishUnit1 = [
       },
       sections: [
         {
-          title: 'Part I: The Funny Idea & Sage Mahipati’s Condition',
-          intro:
-            '**Rama Natha**, son of a rich landlord, inherited vast lands after his father’s death—yet ignored farming because he chased a mythical **magic potion** that could turn objects into gold.',
-          marginTerms: [
-            { term: 'Large tracts of land', meaning: 'Large areas of land' },
-            { term: 'Potion', meaning: 'Liquid with magical properties' },
-            { term: 'Dew', meaning: 'Tiny water drops formed on leaves at night' },
-            { term: 'Chant', meaning: 'Repeat or sing a word/phrase' }
-          ],
-          points: [
-            'Swindlers frequently cheated Rama Natha by promising secrets about the potion, exhausting his savings and deeply worrying his wife **Madhumati**.',
-            'Visiting town, famous sage **Mahipati** gave Rama Natha a "recipe": plant a banana tree, water and care for it personally, collect **five litres of morning winter dew** in a bottle with his own hands, and return for a magic chant.'
-          ]
-        },
-        {
-          title: 'Part II: Six Years of Hard Work & The Box of Gold Coins',
-          dontMiss: {
-            label: 'Exam Point',
-            text: 'Madhumati actively helped Rama Natha by gathering and selling the ripe bananas in the market for good prices—creating real stacks of gold coins while Rama Natha collected dew.'
+          title: 'A Bottle of Dew — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch1.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Rama Natha collecting morning dew drops from banana leaves while Madhumati gathers ripe bananas',
+            caption: 'Rama Natha tending his banana plantation and collecting morning dew with Madhumati harvesting ripe bananas'
           },
-          points: [
-            'Rama Natha cleared his empty fields, planted rows of banana trees, tended them carefully, and expanded his banana plantation year after year.',
-            'After **six years**, he brought five litres of winter dew to Sage Mahipati. The sage muttered over it, and Rama Natha sprinkled drops on a copper vessel—nothing turned to gold!',
-            'Angry that he had wasted six years, Rama Natha felt cheated—until Sage Mahipati called Madhumati forward with a box full of shining **gold coins** earned from selling bananas.',
-            'Realising the sage’s clever trick taught him that steady labour—not magic—creates prosperity, Rama Natha worked even harder on his plantation thereafter.'
+          paragraphs: [
+            '**Rama Natha** was the son of a wealthy landlord. When his father passed away, he inherited **large tracts of fertile land**, yet he never cared to look after them. He firmly believed that a mythical **magic potion** existed that could turn any object into pure gold, so he wanted to become rich without doing physical work.',
+            'Day and night, Rama Natha spent his time and money searching for the secret of this potion. Greedy swindlers took advantage of him and frequently cheated him with false promises. Seeing their savings disappear quickly, his caring wife **Madhumati** became tired and worried that they would soon be left penniless.',
+            'One day, a wise and famous sage named **Mahipati** visited their town, and Rama Natha became his follower. When Rama Natha asked about the magic potion, the sage smiled and told him that during his travels in the Himalayas he had learnt how to prepare it—but Rama Natha would have to work hard for it himself.',
+            'The sage instructed him to **plant a banana tree**, water and tend it with his own hands, and collect **five litres of morning winter dew** from the banana leaves in a bottle. Once five litres were gathered, the sage promised to chant sacred words that would transform the dew into gold-making potion.',
+            'Worried that one tree would take forever, Rama Natha cleared his barren fields and planted **rows and rows of banana trees**. For **six long years**, he laboured sincerely in his fields—watering the trees, caring for the saplings, and patiently gathering morning dew drops every winter. Meanwhile, his wife **Madhumati** harvested the bunches of ripe bananas and sold them in the market for handsome profits.',
+            'At last, after six years, Rama Natha brought five litres of dew to Sage Mahipati. The sage chanted over the bottle and asked him to test it. Expecting magic, Rama Natha sprinkled drops onto a copper vessel—but **nothing happened**! Feeling cheated and angry that he had wasted six years, he confronted the sage.',
+            'Quietly, Sage Mahipati called Madhumati, who brought forward a large box overflowing with shining **gold coins**. Explaining the clever trick, the sage showed Rama Natha that **hard work and cultivation—not magic—created their real treasure**. Rama Natha finally realised that there is no substitute for honest labour and devoted himself to farming with renewed joy.'
           ],
           reviseBox: {
             question: 'Why did Sage Mahipati make Rama Natha look after the plants and collect dew himself?',
@@ -2642,7 +2700,24 @@ export const class6EnglishUnit1 = [
           }
         },
         {
-          title: 'Homophones, Connecting Words & Listening Order',
+          title: 'Word Meanings & Moral of the Story',
+          marginTerms: [
+            { term: 'Large tracts of land', meaning: 'Large areas of open or agricultural land' },
+            { term: 'Potion', meaning: 'A liquid believed to have magical properties' },
+            { term: 'Tired of', meaning: 'Fed up with or exhausted by something' },
+            { term: 'Give up', meaning: 'Stop trying; lose hope' },
+            { term: 'Sage', meaning: 'A very wise spiritual person or hermit' },
+            { term: 'Dew', meaning: 'Tiny drops of water formed on leaves overnight' },
+            { term: 'Chant', meaning: 'Repeat or recite a mantra/phrase aloud' },
+            { term: 'Prosperity', meaning: 'Wealth, success, and well-being' }
+          ],
+          dontMiss: {
+            label: 'Exam Point',
+            text: 'Madhumati played an equally vital role by harvesting and selling the bananas in the market—showing how teamwork and patience build prosperity.'
+          }
+        },
+        {
+          title: 'Homophones & Listening Sequence (Poorvi Exercises)',
           comparisonTable: {
             headers: ['Word A (Story)', 'Homophone B', 'Meaning of Word B'],
             rows: [
@@ -2661,7 +2736,7 @@ export const class6EnglishUnit1 = [
         }
       ],
       takeaways: [
-        'True prosperity comes from cultivating what we have with patience, partnership, and disciplined effort.'
+        'There is no shortcut or magic trick for lasting success—steady hard work, patience, and smart teamwork turn barren effort into real wealth.'
       ]
     },
     questions: [
@@ -2880,20 +2955,19 @@ export const class6EnglishUnit1 = [
       },
       sections: [
         {
-          title: 'Stanza-by-Stanza Poem Summary',
-          intro:
-            'In four witty AABB stanzas, **Reynard the Fox** uses clever flattery instead of force to steal food right out of **Mr Raven’s** beak.',
-          marginTerms: [
-            { term: 'Perched', meaning: 'Sat on a tree branch' },
-            { term: 'Limb', meaning: 'Branch of a tree' },
-            { term: 'Morsel', meaning: 'Small piece of food' },
-            { term: 'Seek / Eyed', meaning: 'Look for / watched with keen interest' }
-          ],
-          points: [
-            '**Stanza 1 (The Prize):** Mr Raven sits perched on a branch holding a delicious morsel in his big beak. Reynard the Fox spots it greedily from below.',
-            '**Stanza 2 (The Flattery):** Calling him *"Sir Raven"*, Reynard praises his handsome feathers and claims the woodland birds would crown him **"King"** if only he sang!',
-            '**Stanza 3 (The Trap):** Blinded by foolish pride, Mr Raven forgets his voice is merely a harsh **croak**—he opens his beak to sing, and down drops the morsel!',
-            '**Stanza 4 (The Lesson):** Laughing as he claims the food, Reynard delivers the moral: never fall for sweet flattering words, because pride is unwise.'
+          title: 'The Raven and the Fox — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch2.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Mr Raven perched on a mossy oak tree limb holding food while Reynard the Fox gazes up admiringly',
+            caption: 'Mr Raven holding a tasty morsel on a tree branch as clever Reynard flatters him from below'
+          },
+          paragraphs: [
+            '**"The Raven and the Fox"** by Jean de La Fontaine is a clever fable written in four rhyming AABB stanzas. It begins in peaceful green woods where **Mr Raven** sits happily perched on a high tree branch (**limb**), clutching a tasty **morsel** (piece of food) safely in his great big beak.',
+            'Down below on the forest path, hungry **Reynard the Fox** eyes the delicious food greedily and decides to win it using cunning **flattery** rather than force. Looking up with fake admiration, Reynard addresses the bird respectfully as **"Sir Raven"**, praises his handsome shiny feathers, and declares that if only Mr Raven would sing, all the woodland birds would gladly crown him **King**!',
+            'Blinded by foolish pride at such glowing praise, Mr Raven completely forgets the truth—his voice is actually just a harsh, unmusical **croak**. Eager to show off his singing, he opens his big beak wide, and straightaway the **morsel falls down** to the ground.',
+            'Swiftly snatching up the fallen food, Reynard bursts out laughing and delivers a sharp, unforgettable lesson to the stunned bird: **never trust sweet, flattering words that make you glow with vanity**, because **foolish pride is always unwise** and often makes us lose what we hold dear.'
           ],
           reviseBox: {
             question: 'Why did Reynard call the Raven "Sir Raven" and promise birds would make him King?',
@@ -2901,7 +2975,17 @@ export const class6EnglishUnit1 = [
           }
         },
         {
-          title: 'Alliteration, Opposites & Listening Lesson',
+          title: 'Word Meanings & Poetic Devices',
+          marginTerms: [
+            { term: 'Perched', meaning: 'Sat securely on a tree branch' },
+            { term: 'Limb', meaning: 'A large branch of a tree' },
+            { term: 'Morsel', meaning: 'A small bite or piece of food' },
+            { term: 'Seek', meaning: 'To search or look for something' },
+            { term: 'Eyed', meaning: 'Watched closely with keen interest' },
+            { term: 'Pride', meaning: 'Feeling overly superior or boastful' },
+            { term: 'Woods', meaning: 'A dense area of forest trees' },
+            { term: 'Alliteration', meaning: 'Same starting sound: "big beak", "woods would"' }
+          ],
           comparisonTable: {
             headers: ['Word from Poem', 'Opposite (Table p. 17)', 'Meaning / Note'],
             rows: [
@@ -2916,12 +3000,12 @@ export const class6EnglishUnit1 = [
           },
           dontMiss: {
             label: 'Listening Transcript (p. 18 & 37)',
-            text: 'After losing his food, the crow felt sad—NOT smart for his feathers (Statement 2 = False)—and journeyed to warn friends: "Do not let pride lose what you have."'
+            text: 'In "The Crow’s Pride", after losing his food, the crow felt sad—NOT smart for his feathers (Statement 2 = False)—and journeyed to warn animals: "Do not let pride lose what you have."'
           }
         }
       ],
       takeaways: [
-        'Always pause and think when someone showers excessive, sudden praise ("sweet words that make you glow").'
+        'Always pause and think when someone showers excessive, sudden praise ("sweet words that make you glow")—humility protects us from cunning tricks.'
       ]
     },
     questions: [
@@ -3129,20 +3213,20 @@ export const class6EnglishUnit1 = [
       },
       sections: [
         {
-          title: 'Story Summary: How Cleverness Caught the Thief',
-          intro:
-            'Late one night in a quiet Tamil Nadu village, a tired husband and his wife heard digging sounds—a robber had broken through their wall!',
-          marginTerms: [
-            { term: 'Kotwal', meaning: 'Village policeman / guard (thaanedar)' },
-            { term: 'Yard', meaning: 'Open area outside a house' },
-            { term: 'Chatter', meaning: 'Long talk about unimportant things' },
-            { term: 'Perhaps / Closely', meaning: 'Maybe / carefully' }
-          ],
-          points: [
-            'Realising a thief was inside—likely waiting for them to fall asleep so he could rob their money—the clever husband whispered a secret plan to his wife.',
-            'Loud enough for the robber to overhear, the couple pretended to debate naming their future baby boy **"Rama"** (who happened to be the village *kotwal*!).',
-            'The husband kept asking: *"What if he’s in the house?… in the yard?… in the street?"* Each time, he practised calling **"Rama!"** softly, louder, and then *very loudly*!',
-            'Hearing his own name shouted through the night, **Kotwal Rama** dashed straight to their house, spotted the dug-out hole, tumbled in, and arrested the startled thief on the spot!'
+          title: 'Rama to the Rescue — Complete Summary in English',
+          image: {
+            src: '/images/notes/c6-eng-ch3.jpg',
+            w: 1100,
+            h: 619,
+            alt: 'Village kotwal Rama rushing with lantern to arrest the burglar as the clever couple points him out at night',
+            caption: 'Kotwal Rama hurrying to the couple’s moonlit village house after hearing his name called aloud'
+          },
+          paragraphs: [
+            '**"Rama to the Rescue"** is an engaging illustrated folktale from **Tamil Nadu**. Late one night, an exhausted husband and wife were about to fall asleep in their quiet village home when the alert wife suddenly heard a faint scraping sound outside—and realised it had stopped just as someone slipped inside.',
+            'Pointing silently toward the wall to warn her husband not to make a sound, both understood that a **thief had dug a hole and crept into their house**. Waiting quietly in the dark, the burglar hoped the couple would doze off or casually mention where their hard-earned **money** was hidden.',
+            'Instead of panicking or shouting directly—which might have provoked the intruder—the husband whispered a brilliant plan to his wife. Knowing that the village **kotwal** (policeman) on night patrol was named **Rama**, the couple began chatting loudly enough for the thief to overhear.',
+            'They pretended to happily choose **"Rama"** as the name for their future baby boy! Playfully, the husband asked how she would call the child if he were inside the house, out in the yard, or down the street. Each time, his wife called out **"Rama!"**—first softly, then louder, and finally shouting **"Rama! Rama!"** at the top of her voice.',
+            'The burglar grew irritated by their seemingly silly chatter, never suspecting the trap. Meanwhile, patrolling outside, **Kotwal Rama** heard his name echoing repeatedly through the night, ran straight to the couple’s home, spotted the fresh hole in the wall, and **arrested the startled thief on the spot**!'
           ],
           reviseBox: {
             question: 'Why did the thief wait quietly instead of running away while the couple talked?',
@@ -3150,7 +3234,15 @@ export const class6EnglishUnit1 = [
           }
         },
         {
-          title: 'Grammar Master Table (Contractions, Progressive Tense & Adverbs)',
+          title: 'Word Meanings & Grammar Master Table',
+          marginTerms: [
+            { term: 'Kotwal', meaning: 'Village policeman or night patrol guard' },
+            { term: 'Wonder', meaning: 'A feeling of amazement or surprise' },
+            { term: 'Yard', meaning: 'An open area right outside a house' },
+            { term: 'Chatter', meaning: 'Long casual talk about unimportant things' },
+            { term: 'Instead', meaning: 'In place of someone or something else' },
+            { term: 'Closely / Perhaps', meaning: 'Attentively / maybe' }
+          ],
           comparisonTable: {
             headers: ['Topic', 'Rule', 'Examples from NCERT Poorvi'],
             rows: [
@@ -3167,7 +3259,7 @@ export const class6EnglishUnit1 = [
         }
       ],
       takeaways: [
-        'Calm quick thinking in an emergency can turn danger into rescue without panic.'
+        'Calmness and quick wit during an emergency can outsmart danger and bring help safely without panic.'
       ]
     },
     questions: [

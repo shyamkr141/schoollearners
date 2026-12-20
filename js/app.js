@@ -7,7 +7,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=42';
+} from './data/loader.js?v=43';
 
 let class10PyqModule = null;
 let class10PyqPromise = null;
@@ -19,7 +19,7 @@ function getCachedClass10Pyq() {
 function ensureClass10PyqLoaded() {
   if (class10PyqModule) return Promise.resolve(class10PyqModule);
   if (!class10PyqPromise) {
-    class10PyqPromise = import('./data/class10-pyq.js?v=42').then((mod) => {
+    class10PyqPromise = import('./data/class10-pyq.js?v=43').then((mod) => {
       class10PyqModule = mod;
       return mod;
     });
@@ -3152,6 +3152,11 @@ function renderNotesTab(ch, subj = null) {
           <section class="note-box note-section-box">
             <h3>${escapeHtml(sec.title)}</h3>
             ${sec.intro ? `<p class="note-intro">${formatNoteInline(sec.intro)}</p>` : ''}
+            ${
+              (sec.paragraphs || []).length
+                ? `<div class="note-prose-paragraphs">${sec.paragraphs.map((p) => `<p>${formatNoteInline(p)}</p>`).join('')}</div>`
+                : ''
+            }
             ${
               sec.image?.src
                 ? `<figure class="note-figure">
