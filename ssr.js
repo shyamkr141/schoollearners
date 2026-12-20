@@ -1,5 +1,27 @@
+const fs = require('fs');
+const path = require('path');
+
 const SITE_URL = 'https://schoollearners.in';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-banner.jpg`;
+
+let cachedPyqExams = null;
+function getPyqExamsForSsr() {
+  if (cachedPyqExams) return cachedPyqExams;
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, 'js', 'data', 'class10-pyq.js'), 'utf8');
+    const marker = 'export const CLASS_10_PYQ_EXAMS = ';
+    const start = raw.indexOf(marker);
+    const endMatch = /;\s*export function getClass10PyqStats/.exec(raw.slice(start + marker.length));
+    if (start !== -1 && endMatch) {
+      cachedPyqExams = JSON.parse(raw.slice(start + marker.length, start + marker.length + endMatch.index));
+      return cachedPyqExams;
+    }
+  } catch {
+    // fallback empty array
+  }
+  cachedPyqExams = [];
+  return cachedPyqExams;
+}
 
 function getLastMod() {
   return new Date().toISOString().slice(0, 10);
@@ -400,6 +422,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
             <li><a href="/resource/notes">Revision Notes &amp; Formulas</a></li>
             <li><a href="/resource/quiz">Practice MCQs &amp; Quizzes</a></li>
             <li><a href="/resource/print">Printable Study Sheets &amp; PDF</a></li>
+            <li><a href="/class/10/pyq">Class 10 CBSE Previous Year Question Papers (2022–2026)</a></li>
           </ul>
         </section>
         <section>
@@ -482,6 +505,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           <h2>Core, Resource &amp; Policy Pages</h2>
           <ul>
             <li><a href="/">Home — NCERT Solutions for Class 6 to 10</a></li>
+            <li><a href="/class/10/pyq">Class 10 Previous Year Papers (CBSE 2022–2026)</a></li>
             <li><a href="/resource/solutions">NCERT Solutions Hub (Class 6 to 10)</a></li>
             <li><a href="/resource/notes">Revision Notes &amp; Summary Hub</a></li>
             <li><a href="/resource/quiz">Practice MCQs &amp; Quizzes</a></li>
@@ -624,6 +648,65 @@ function buildSsrView(cleanPath, db, medium = 'en') {
     };
   }
 
+  // Class 10 Previous Year Question Papers
+  if (parts[0] === 'class' && parts[1] === '10' && parts[2] === 'pyq' && !parts[3]) {
+    const exams = getPyqExamsForSsr();
+    const totalPapers = exams.reduce((acc, ex) => acc + (ex.papers || []).length, 0);
+    const html = `
+      <div class="container">
+        <nav class="breadcrumb"><a href="/">${homeLabel}</a> / <a href="/class/10">Class 10</a> / <span>Previous Year Papers</span></nav>
+        <h1>CBSE Class 10 Previous Year Question Papers (2022–2026) PDF</h1>
+        <p>Official CBSE Class 10 Main Board, Second Board &amp; Compartment question papers (${exams.length} exams, ${totalPapers} subject files) sourced from cbse.gov.in.</p>
+        ${exams
+          .map(
+            (ex) => `
+            <section class="note-box">
+              <h2>${escapeHtml(ex.title)} (${escapeHtml(ex.officialTitle)})</h2>
+              <ul>
+                ${(ex.papers || [])
+                  .slice(0, 25)
+                  .map(
+                    (p) =>
+                      `<li><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.name)} (${escapeHtml(p.type)}${p.size ? ` • ${escapeHtml(p.size)}` : ''})</a></li>`
+                  )
+                  .join('')}
+              </ul>
+            </section>`
+          )
+          .join('')}
+      </div>
+    `;
+    const pyqListNode = {
+      '@type': 'ItemList',
+      name: 'CBSE Class 10 Previous Year Question Papers (2022–2026)',
+      itemListElement: exams.map((ex, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: ex.title,
+        url: `${SITE_URL}/class/10/pyq`
+      }))
+    };
+    return {
+      status: 200,
+      html,
+      schemas: [
+        buildGraph({
+          path: '/class/10/pyq',
+          type: 'CollectionPage',
+          name: 'CBSE Class 10 Previous Year Question Papers (2022–2026) PDF',
+          description: 'Download official CBSE Class 10 Previous Year Question Papers (2022–2026 Main Board, Second Board & Compartment) for Maths, Science, SST, English & Hindi.',
+          inLanguage: langCode,
+          crumbs: [
+            { name: homeLabel, path: '/' },
+            { name: 'Class 10', path: '/class/10' },
+            { name: 'Previous Year Papers', path: '/class/10/pyq' }
+          ],
+          extraNodes: [pyqListNode]
+        })
+      ]
+    };
+  }
+
   // Class, Subject, Chapter (+ /notes, /quiz)
   if (parts[0] === 'class' && parts[1]) {
     const cls = catalog.classes.find((c) => c.id === String(parts[1]));
@@ -637,6 +720,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           <nav class="breadcrumb"><a href="/">${homeLabel}</a> / <span>${escapeHtml(cls.name)}</span></nav>
           <h1>${escapeHtml(cls.name)} NCERT Solutions, Notes &amp; MCQs</h1>
           <p>${escapeHtml(cls.tagline)}</p>
+          ${cls.id === '10' ? '<section class="note-box"><h2><a href="/class/10/pyq">CBSE Class 10 Previous Year Question Papers (2022–2026) PDF</a></h2><p>Official Board, Second Board &amp; Compartment question papers from cbse.gov.in.</p></section>' : ''}
           ${cls.subjects
             .map(
               (s) => `

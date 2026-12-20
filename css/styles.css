@@ -3741,3 +3741,284 @@ button {
     display: block !important;
   }
 }
+
+/* Class 10 Previous Year Question Papers (PYQs) */
+.explorer-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pyq-promo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.07), rgba(37, 99, 235, 0.06));
+  box-shadow: var(--shadow-sm);
+  margin: 18px 0 22px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.pyq-promo-banner.is-compact {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.pyq-promo-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #7c3aed;
+}
+
+.pyq-promo-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pyq-promo-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(124, 58, 237, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.pyq-promo-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.pyq-promo-left h3 {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+}
+
+.pyq-promo-left p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.pyq-promo-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.pyq-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin: 18px 0;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pyq-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pyq-search-input {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+.pyq-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.pyq-core-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pyq-exam-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 0;
+  overflow: visible;
+}
+
+.pyq-results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.pyq-exam-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pyq-exam-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pyq-exam-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pyq-exam-head h2 {
+  margin: 6px 0 4px;
+  font-size: 1.2rem;
+}
+
+.pyq-exam-head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.pyq-papers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pyq-paper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  min-width: 0;
+}
+
+.pyq-paper-row.is-core {
+  border-color: rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.pyq-paper-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pyq-paper-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  word-break: break-word;
+}
+
+.pyq-core-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.pyq-paper-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.pyq-type-pill {
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+.pyq-type-pill.is-pdf {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+.pyq-type-pill.is-zip {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+
+.pyq-download-btn {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .pyq-promo-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+  .pyq-promo-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .pyq-papers-grid {
+    grid-template-columns: 1fr;
+  }
+  .pyq-exam-card {
+    padding: 14px;
+  }
+  .pyq-paper-row {
+    padding: 12px;
+  }
+  .pyq-exam-tabs .explorer-tab {
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+}

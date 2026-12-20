@@ -7,7 +7,25 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=41';
+} from './data/loader.js?v=42';
+
+let class10PyqModule = null;
+let class10PyqPromise = null;
+
+function getCachedClass10Pyq() {
+  return class10PyqModule;
+}
+
+function ensureClass10PyqLoaded() {
+  if (class10PyqModule) return Promise.resolve(class10PyqModule);
+  if (!class10PyqPromise) {
+    class10PyqPromise = import('./data/class10-pyq.js?v=42').then((mod) => {
+      class10PyqModule = mod;
+      return mod;
+    });
+  }
+  return class10PyqPromise;
+}
 
 function getCatalogClasses() {
   return getCachedCatalog(state.medium)?.classes || [];
@@ -105,7 +123,10 @@ const state = {
   adminFilterClass: 'all',
   adminFilterType: 'all',
   adminFilterMedium: 'en',
-  adminBarExpanded: false
+  adminBarExpanded: false,
+  pyqExamId: '2026-main',
+  pyqCoreOnly: false,
+  pyqSearchQuery: ''
 };
 
 function tx(en, hi) {
@@ -225,6 +246,7 @@ function updateStaticChromeLanguage() {
             <li><a href="/class/8">कक्षा 8 NCERT समाधान</a></li>
             <li><a href="/class/9">कक्षा 9 NCERT समाधान</a></li>
             <li><a href="/class/10">कक्षा 10 NCERT समाधान</a></li>
+            <li><a href="/class/10/pyq">कक्षा 10 पिछले वर्षों के पेपर (PYQs)</a></li>
           </ul>
         </div>
         <div class="footer-links">
@@ -261,6 +283,7 @@ function updateStaticChromeLanguage() {
             <li><a href="/class/8">Class 8 NCERT Solutions</a></li>
             <li><a href="/class/9">Class 9 NCERT Solutions</a></li>
             <li><a href="/class/10">Class 10 NCERT Solutions</a></li>
+            <li><a href="/class/10/pyq">Class 10 Previous Year Papers</a></li>
           </ul>
         </div>
         <div class="footer-links">
@@ -675,6 +698,9 @@ function parseClassParts(parts) {
   const classId = parts[1];
   const subjectId = parts[2] || null;
   const chapterId = parts[3] || null;
+  if (classId === '10' && subjectId === 'pyq') {
+    return { view: 'class10-pyq', classId: '10' };
+  }
   const tab = parts[4] === 'notes' || parts[4] === 'summary' ? 'notes' : parts[4] === 'quiz' ? 'quiz' : null;
   if (chapterId) return { view: 'chapter', classId, subjectId, chapterId, tab };
   if (subjectId) return { view: 'subject', classId, subjectId };
@@ -763,6 +789,37 @@ function render() {
       ]
     });
     app.innerHTML = renderPrivacyPolicyView();
+    return;
+  }
+
+  if (route.view === 'class10-pyq') {
+    const pyqMod = getCachedClass10Pyq();
+    if (!pyqMod) {
+      renderLoadingCard(app, tx('Loading CBSE Class 10 Question Papers...', 'CBSE कक्षा 10 प्रश्न-पत्र लोड हो रहे हैं...'));
+      ensureClass10PyqLoaded()
+        .then(() => render())
+        .catch(() => renderRetryCard(app, 'Could not load Class 10 PYQs. Tap Retry.', 'कक्षा 10 प्रश्न-पत्र लोड नहीं हो पाए। पुनः प्रयास करें।'));
+      return;
+    }
+    updatePageSeo({
+      title: tx(
+        'CBSE Class 10 Previous Year Question Papers (2022–2026) PDF',
+        'CBSE कक्षा 10 पिछले वर्षों के प्रश्न पत्र (2022–2026) PDF'
+      ),
+      description: tx(
+        'Download official CBSE Class 10 Previous Year Question Papers (2022–2026 Main Board, Second Board & Compartment) for Maths, Science, SST, English & Hindi.',
+        'CBSE कक्षा 10 के पिछले वर्षों (2022–2026 मुख्य बोर्ड और कम्पार्टमेंट) के आधिकारिक प्रश्न-पत्र PDF व ZIP डाउनलोड करें।'
+      ),
+      focusKeyword: tx('CBSE Class 10 Previous Year Question Papers', 'कक्षा 10 पिछले वर्षों के प्रश्न पत्र'),
+      canonicalPath: '/class/10/pyq',
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: tx('Class 10', 'कक्षा 10'), path: '/class/10' },
+        { name: tx('Previous Year Papers', 'पिछले वर्षों के पेपर'), path: '/class/10/pyq' }
+      ]
+    });
+    app.innerHTML = renderClass10PyqView(pyqMod);
+    attachClass10PyqEvents(pyqMod);
     return;
   }
 
@@ -1401,13 +1458,14 @@ function renderHtmlSitemapView() {
       <section class="info-page-card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
           <h2 style="margin:0;">${tx('Core, Resource & Policy Pages', 'मुख्य, संसाधन व नीति पृष्ठ')}</h2>
-          <span class="pill-tag">8 ${tx('Pages', 'पृष्ठ')}</span>
+          <span class="pill-tag">9 ${tx('Pages', 'पृष्ठ')}</span>
         </div>
         <div class="sitemap-subject-grid">
           <div class="info-box">
             <h3>${tx('Main & Study Hubs', 'मुख्य व अध्ययन हब')}</h3>
             <ul class="policy-list">
               <li><a href="/">Home — NCERT Solutions for Class 6 to 10</a></li>
+              <li><a href="/class/10/pyq">${tx('Class 10 Previous Year Papers (CBSE 2022–2026)', 'कक्षा 10 पिछले वर्षों के प्रश्न पत्र (CBSE 2022–2026)')}</a></li>
               <li><a href="/resource/solutions">${tx('NCERT Solutions Hub (Class 6 to 10)', 'NCERT समाधान हब (कक्षा 6 से 10)')}</a></li>
               <li><a href="/resource/notes">${tx('Revision Notes & Summary Hub', 'रिवीजन नोट्स व सारांश हब')}</a></li>
               <li><a href="/resource/quiz">${tx('Practice MCQs & Chapter Quizzes', 'अभ्यास MCQ क्विज़')}</a></li>
@@ -1472,6 +1530,7 @@ function classifySeoRoute(routePath) {
   if (routePath === '/about' || routePath === '/contact' || routePath === '/privacy-policy') return 'static';
   const segs = routePath.split('/').filter(Boolean);
   if (segs[0] === 'class') {
+    if (segs[1] === '10' && segs[2] === 'pyq') return 'pyq';
     if (segs.length === 2) return 'class';
     if (segs.length === 3) return 'subject';
     if (segs.length === 4) return 'solutions';
@@ -1625,6 +1684,7 @@ function renderAdminSeoView(routesMap) {
           <option value="static"${state.adminFilterType === 'static' ? ' selected' : ''}>Info &amp; Policy Pages (About, Contact, Privacy)</option>
           <option value="class"${state.adminFilterType === 'class' ? ' selected' : ''}>Class Hubs</option>
           <option value="subject"${state.adminFilterType === 'subject' ? ' selected' : ''}>Subject Hubs</option>
+          <option value="pyq"${state.adminFilterType === 'pyq' ? ' selected' : ''}>Class 10 PYQs</option>
           <option value="solutions"${state.adminFilterType === 'solutions' ? ' selected' : ''}>Chapter Solutions</option>
           <option value="summary"${state.adminFilterType === 'summary' ? ' selected' : ''}>Chapter Summaries (EN/HI)</option>
           <option value="notes"${state.adminFilterType === 'notes' ? ' selected' : ''}>Chapter Notes</option>
@@ -1731,6 +1791,25 @@ function redirectHome() {
   navigateTo('/', true);
 }
 
+function renderClass10PyqPromo(compact = false) {
+  return `
+    <a href="/class/10/pyq" class="pyq-promo-banner ${compact ? 'is-compact' : ''}">
+      <div class="pyq-promo-left">
+        <span class="pyq-promo-icon" aria-hidden="true">📄</span>
+        <div>
+          <div class="pyq-promo-title-row">
+            <span class="pill-tag primary">${tx('Class 10 Only • Official CBSE', 'केवल कक्षा 10 • आधिकारिक CBSE')}</span>
+            <span class="pill-tag">${tx('2022–2026 • 565 Papers', '2022–2026 • 565 पेपर')}</span>
+          </div>
+          <h3>${tx('CBSE Class 10 Previous Year Question Papers', 'CBSE कक्षा 10 पिछले वर्षों के प्रश्न-पत्र (PYQs)')}</h3>
+          <p>${tx('Direct official Main Board, Second Board & Compartment PDF/ZIP downloads for Maths, Science, SST, English, Hindi & all CBSE subjects.', 'गणित, विज्ञान, सामाजिक विज्ञान, अंग्रेजी, हिंदी सहित सभी CBSE विषयों के आधिकारिक बोर्ड व कम्पार्टमेंट पेपर डाउनलोड करें।')}</p>
+        </div>
+      </div>
+      <span class="btn btn-primary pyq-promo-cta">${tx('Open Class 10 PYQs →', 'कक्षा 10 PYQs खोलें →')}</span>
+    </a>
+  `;
+}
+
 function renderExplorerPanel(rawCls) {
   const cls = localizeClass(rawCls, state.medium);
   const chWord = tx('Ch', 'अध्याय');
@@ -1741,7 +1820,10 @@ function renderExplorerPanel(rawCls) {
         <h3>${escapeHtml(cls.name)} ${tx('CBSE & NCERT Syllabus', 'CBSE और NCERT पाठ्यक्रम')}</h3>
         <p>${escapeHtml(cls.tagline)}</p>
       </div>
-      <a href="/class/${cls.id}" class="btn btn-primary">${tx(`Explore All ${cls.name} Subjects →`, `${cls.name} के सभी विषय देखें →`)}</a>
+      <div class="explorer-header-actions">
+        ${cls.id === '10' ? `<a href="/class/10/pyq" class="btn btn-orange">📄 ${tx('Class 10 Board PYQs (2022–26)', 'कक्षा 10 बोर्ड PYQs (2022–26)')}</a>` : ''}
+        <a href="/class/${cls.id}" class="btn btn-primary">${tx(`Explore All ${cls.name} Subjects →`, `${cls.name} के सभी विषय देखें →`)}</a>
+      </div>
     </div>
     <div class="explorer-subjects-grid">
       ${cls.subjects
@@ -1818,6 +1900,7 @@ function renderHome() {
           </div>
           <div class="hero-cta-row">
             <a href="/class/10" class="btn btn-orange">${tx('Start Class 10 Prep →', 'कक्षा 10 की तैयारी शुरू करें →')}</a>
+            <a href="/class/10/pyq" class="btn btn-primary">📄 ${tx('Class 10 CBSE PYQs', 'कक्षा 10 बोर्ड PYQs')}</a>
             <a href="#cbse-classes" class="btn" id="scrollToClassesBtn">${tx('Browse Class 6–10', 'कक्षा 6–10 देखें')}</a>
           </div>
         </div>
@@ -1906,6 +1989,7 @@ function renderHome() {
           <span class="resource-cta">${tx('Try Study Print →', 'स्टडी प्रिंट आज़माएं →')}</span>
         </a>
       </div>
+      ${renderClass10PyqPromo(true)}
     </section>
 
     <section class="section-block container" id="cbse-explorer">
@@ -2173,13 +2257,14 @@ function renderResourceView(topic) {
         <section class="info-page-card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
           <h2 style="margin:0;">${tx('Core, Resource & Policy Pages', 'मुख्य, संसाधन व नीति पृष्ठ')}</h2>
-          <span class="pill-tag">8 ${tx('Pages', 'पृष्ठ')}</span>
+          <span class="pill-tag">9 ${tx('Pages', 'पृष्ठ')}</span>
         </div>
         <div class="sitemap-subject-grid">
           <div class="info-box">
             <h3>${tx('Main & Study Hubs', 'मुख्य व अध्ययन हब')}</h3>
             <ul class="policy-list">
               <li><a href="/">Home — NCERT Solutions for Class 6 to 10</a></li>
+              <li><a href="/class/10/pyq">${tx('Class 10 Previous Year Papers (CBSE 2022–2026)', 'कक्षा 10 पिछले वर्षों के प्रश्न पत्र (CBSE 2022–2026)')}</a></li>
               <li><a href="/resource/solutions">${tx('NCERT Solutions Hub (Class 6 to 10)', 'NCERT समाधान हब (कक्षा 6 से 10)')}</a></li>
               <li><a href="/resource/notes">${tx('Revision Notes & Summary Hub', 'रिवीजन नोट्स व सारांश हब')}</a></li>
               <li><a href="/resource/quiz">${tx('Practice MCQs & Chapter Quizzes', 'अभ्यास MCQ क्विज़')}</a></li>
@@ -2247,6 +2332,229 @@ function attachResourceEvents(topic) {
   });
 }
 
+function getFilteredPyqExams(pyqMod) {
+  const exams = pyqMod.CLASS_10_PYQ_EXAMS || [];
+  const q = (state.pyqSearchQuery || '').trim().toLowerCase();
+  const coreOnly = state.pyqCoreOnly || state.pyqExamId === 'all-core';
+
+  const targetExams =
+    state.pyqExamId === 'all' || state.pyqExamId === 'all-core'
+      ? exams
+      : exams.filter((ex) => ex.id === state.pyqExamId);
+
+  return targetExams
+    .map((ex) => {
+      const filteredPapers = ex.papers.filter((p) => {
+        if (coreOnly && !p.core) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.raw.toLowerCase().includes(q) ||
+          (p.nameHi && p.nameHi.toLowerCase().includes(q)) ||
+          ex.title.toLowerCase().includes(q) ||
+          ex.year.includes(q)
+        );
+      });
+      return { ...ex, papers: filteredPapers };
+    })
+    .filter((ex) => ex.papers.length > 0);
+}
+
+function renderClass10PyqList(pyqMod) {
+  const filteredExams = getFilteredPyqExams(pyqMod);
+  const totalShown = filteredExams.reduce((acc, ex) => acc + ex.papers.length, 0);
+
+  if (totalShown === 0) {
+    return `
+      <div class="empty-state">
+        <p>${tx('No Class 10 question papers match your current filter.', 'आपके फ़िल्टर से कोई कक्षा 10 प्रश्न-पत्र नहीं मिला।')}</p>
+        <button type="button" class="btn btn-primary" id="pyqResetFiltersBtn">${tx('Reset Filters', 'फ़िल्टर रीसेट करें')}</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="pyq-results-meta">
+      <span>${tx('Showing', 'दिखाए जा रहे हैं')} <strong>${totalShown}</strong> ${totalShown === 1 ? tx('official CBSE paper', 'आधिकारिक CBSE पेपर') : tx('official CBSE papers', 'आधिकारिक CBSE पेपर')}</span>
+      <span class="pill-tag">${tx('Tip: Main Board .zip bundles contain all Set 1, 2 & 3 papers', 'नोट: .zip फ़ाइल में Set 1, 2 व 3 के सभी पेपर होते हैं')}</span>
+    </div>
+    <div class="pyq-exam-sections">
+      ${filteredExams
+        .map(
+          (ex) => `
+          <section class="pyq-exam-card">
+            <div class="pyq-exam-head">
+              <div>
+                <div class="tag-row">
+                  <span class="pill-tag primary">${escapeHtml(ex.year)}</span>
+                  <span class="pill-tag ${ex.kind === 'Main Board' ? 'success' : ''}">${escapeHtml(ex.kind)}</span>
+                </div>
+                <h2>${escapeHtml(state.medium === 'hi' ? ex.titleHi : ex.title)}</h2>
+                <p>${escapeHtml(ex.officialTitle)}</p>
+              </div>
+              <span class="pill-tag">${ex.papers.length} ${ex.papers.length === 1 ? tx('Paper', 'पेपर') : tx('Papers', 'पेपर')}</span>
+            </div>
+
+            <div class="pyq-papers-grid">
+              ${ex.papers
+                .map((p) => {
+                  const displayName = state.medium === 'hi' && p.nameHi ? `${p.nameHi} (${p.name})` : p.name;
+                  return `
+                  <div class="pyq-paper-row ${p.core ? 'is-core' : ''}">
+                    <div class="pyq-paper-info">
+                      <div class="pyq-paper-name">
+                        <span>${escapeHtml(displayName)}</span>
+                        ${p.core ? `<span class="pyq-core-badge">${tx('Core', 'मुख्य')}</span>` : ''}
+                      </div>
+                      <div class="pyq-paper-meta">
+                        <span class="pyq-type-pill ${p.type === 'PDF' ? 'is-pdf' : 'is-zip'}">${escapeHtml(p.type)}</span>
+                        ${p.size ? `<span>${escapeHtml(p.size)}</span>` : ''}
+                      </div>
+                    </div>
+                    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary pyq-download-btn">
+                      ${tx('Download', 'डाउनलोड')} ↗
+                    </a>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </section>
+        `
+        )
+        .join('')}
+    </div>
+  `;
+}
+
+function renderClass10PyqView(pyqMod) {
+  const stats = pyqMod.getClass10PyqStats();
+  const exams = pyqMod.CLASS_10_PYQ_EXAMS || [];
+
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <a href="/class/10">${tx('Class 10', 'कक्षा 10')}</a>
+        <span>/</span>
+        <span class="crumb-current">${tx('Previous Year Papers', 'पिछले वर्षों के पेपर')}</span>
+      </nav>
+
+      <section class="class-hero-banner" style="border-top: 4px solid #7c3aed">
+        <div>
+          <span class="pill-tag primary">CBSE Class 10 Board Archive • ${stats.years[stats.years.length - 1]}–${stats.years[0]}</span>
+          <h1>📄 ${tx('Class 10 Previous Year Question Papers', 'कक्षा 10 पिछले वर्षों के प्रश्न-पत्र (CBSE)')}</h1>
+          <p>${tx(
+            `Official CBSE Class 10 Main Board, Second Board & Compartment question papers (${stats.examCount} exams • ${stats.totalPapers} official subject downloads) sourced directly from cbse.gov.in.`,
+            `cbse.gov.in से सीधे प्राप्त आधिकारिक CBSE कक्षा 10 मुख्य बोर्ड, द्वितीय बोर्ड और कम्पार्टमेंट प्रश्न-पत्र (${stats.examCount} परीक्षाएँ • ${stats.totalPapers} विषय फ़ाइलें)।`
+          )}</p>
+          <div class="tag-row" style="margin-top: 10px;">
+            <a href="${escapeHtml(pyqMod.CBSE_PYQ_SOURCE_URL)}" target="_blank" rel="noopener noreferrer" class="pill-tag">
+              ${tx('Official Source: cbse.gov.in ↗', 'आधिकारिक स्रोत: cbse.gov.in ↗')}
+            </a>
+            <span class="pill-tag">${stats.corePapers} ${tx('Core Board Downloads', 'मुख्य विषय पेपर')}</span>
+          </div>
+        </div>
+        <a href="/class/10" class="btn">${tx('← Back to Class 10', '← कक्षा 10 पर वापस जाएं')}</a>
+      </section>
+
+      <div class="pyq-toolbar">
+        <div class="pyq-search-wrap">
+          <input
+            type="search"
+            id="pyqSearchInput"
+            class="pyq-search-input"
+            placeholder="${tx('Search Class 10 subject (e.g. Maths, Science, Social, English, Hindi, IT, Sanskrit)...', 'कक्षा 10 का विषय खोजें (जैसे Maths, Science, SST, English, Hindi, Sanskrit)...')}"
+            value="${escapeHtml(state.pyqSearchQuery)}"
+          />
+          <div class="pyq-core-toggle-wrap">
+            <button type="button" class="btn ${!state.pyqCoreOnly ? 'btn-primary' : ''}" data-pyq-core="0">
+              ${tx('All Subjects', 'सभी विषय')}
+            </button>
+            <button type="button" class="btn ${state.pyqCoreOnly ? 'btn-primary' : ''}" data-pyq-core="1">
+              ★ ${tx('Core Subjects Only', 'केवल मुख्य विषय')}
+            </button>
+          </div>
+        </div>
+
+        <div class="explorer-tabs pyq-exam-tabs" role="tablist" aria-label="${tx('Select CBSE Class 10 Examination', 'CBSE कक्षा 10 परीक्षा चुनें')}">
+          <button type="button" class="explorer-tab ${state.pyqExamId === 'all-core' ? 'active' : ''}" data-pyq-exam="all-core">
+            ★ ${tx('All Years: Core (2022–26)', 'सभी वर्ष: मुख्य विषय')}
+          </button>
+          ${exams
+            .map(
+              (ex) => `
+              <button type="button" class="explorer-tab ${state.pyqExamId === ex.id ? 'active' : ''}" data-pyq-exam="${escapeHtml(ex.id)}">
+                ${escapeHtml(ex.year)} ${escapeHtml(ex.kind === 'Main Board' ? tx('Board', 'बोर्ड') : ex.kind)} (${ex.papers.length})
+              </button>
+            `
+            )
+            .join('')}
+          <button type="button" class="explorer-tab ${state.pyqExamId === 'all' ? 'active' : ''}" data-pyq-exam="all">
+            ${tx('All 10 Exams', 'सभी 10 परीक्षाएँ')} (${stats.totalPapers})
+          </button>
+        </div>
+      </div>
+
+      <div id="pyqListContainer">
+        ${renderClass10PyqList(pyqMod)}
+      </div>
+    </div>
+  `;
+}
+
+function attachClass10PyqEvents(pyqMod) {
+  const refreshPyqList = () => {
+    const container = document.getElementById('pyqListContainer');
+    if (container) {
+      container.innerHTML = renderClass10PyqList(pyqMod);
+    }
+    document.getElementById('pyqResetFiltersBtn')?.addEventListener('click', () => {
+      state.pyqSearchQuery = '';
+      state.pyqCoreOnly = false;
+      state.pyqExamId = '2026-main';
+      render();
+    });
+  };
+
+  const searchInput = document.getElementById('pyqSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      state.pyqSearchQuery = e.target.value;
+      refreshPyqList();
+    });
+  }
+
+  document.querySelectorAll('[data-pyq-exam]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.pyqExamId = btn.dataset.pyqExam || '2026-main';
+      document.querySelectorAll('[data-pyq-exam]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.pyqExam === state.pyqExamId);
+      });
+      refreshPyqList();
+    });
+  });
+
+  document.querySelectorAll('[data-pyq-core]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.pyqCoreOnly = btn.dataset.pyqCore === '1';
+      document.querySelectorAll('[data-pyq-core]').forEach((b) => {
+        const active = (b.dataset.pyqCore === '1') === state.pyqCoreOnly;
+        b.classList.toggle('btn-primary', active);
+      });
+      refreshPyqList();
+    });
+  });
+
+  document.getElementById('pyqResetFiltersBtn')?.addEventListener('click', () => {
+    state.pyqSearchQuery = '';
+    state.pyqCoreOnly = false;
+    state.pyqExamId = '2026-main';
+    render();
+  });
+}
+
 function renderClassView(cls) {
   const chWord = tx('Ch', 'अध्याय');
   return `
@@ -2265,6 +2573,8 @@ function renderClassView(cls) {
         </div>
         <a href="/" class="btn">${tx('← All Classes', '← सभी कक्षाएं')}</a>
       </section>
+
+      ${cls.id === '10' ? renderClass10PyqPromo(false) : ''}
 
       <div class="subjects-grid">
         ${cls.subjects

@@ -267,6 +267,25 @@ for (const cls of CLASSES) {
     priority: '0.9'
   });
 
+  if (cls.id === '10') {
+    addRoute('/class/10/pyq', {
+      title: 'CBSE Class 10 Previous Year Question Papers (2022–2026) PDF',
+      description:
+        'Download official CBSE Class 10 Previous Year Question Papers (2022–2026 Main Board, Second Board & Compartment) for Maths, Science, SST, English & Hindi.',
+      focusKeyword: 'CBSE Class 10 Previous Year Question Papers',
+      keywords:
+        'CBSE Class 10 Previous Year Question Papers, Class 10 Board Question Paper PDF, CBSE 2026 2025 2024 2023 Class 10 PYQs',
+      hi: {
+        title: 'CBSE कक्षा 10 पिछले वर्षों के प्रश्न पत्र (2022–2026) PDF',
+        description:
+          'CBSE कक्षा 10 के पिछले वर्षों (2022–2026 मुख्य बोर्ड और कम्पार्टमेंट) के आधिकारिक प्रश्न-पत्र PDF व ZIP डाउनलोड करें।',
+        focusKeyword: 'कक्षा 10 पिछले वर्षों के प्रश्न पत्र'
+      },
+      changefreq: 'weekly',
+      priority: '0.9'
+    });
+  }
+
   for (const subj of cls.subjects) {
     const hiSubj = localizeSubject(cls.id, subj, 'hi');
     const bookShort = cleanBookName(subj.book);
