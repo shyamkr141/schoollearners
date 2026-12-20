@@ -200,6 +200,18 @@ addRoute('/sitemap', {
 
 const staticPages = [
   {
+    path: '/doubts',
+    title: 'Ask a Doubt — Class 6 to 10 CBSE Student Q&A | School Learners',
+    description:
+      'Ask your Class 6 to 10 NCERT homework doubts and read verified student & teacher Q&A answers in English and Hindi Medium.',
+    focusKeyword: 'Ask a Doubt Class 6 to 10 CBSE',
+    hi: {
+      title: 'अपना प्रश्न पूछें — कक्षा 6 से 10 छात्र Q&A | School Learners',
+      description: 'कक्षा 6 से 10 के NCERT प्रश्न और डाउट्स पूछें तथा छात्रों और शिक्षकों के सटीक उत्तर हिंदी व अंग्रेज़ी में पढ़ें।',
+      focusKeyword: 'कक्षा 6 से 10 छात्र प्रश्न उत्तर Q&A'
+    }
+  },
+  {
     path: '/about',
     title: 'About School Learners — Free CBSE & NCERT Portal',
     description:

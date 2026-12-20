@@ -40,8 +40,60 @@ const store = {
   hiClassMeta: {},
   hiSubjectMeta: {},
   hiSubjectOverrides: {},
-  searchEntries: { en: [], hi: [] }
+  searchEntries: { en: [], hi: [] },
+  doubts: []
 };
+
+const LOCAL_DOUBTS_PATH = path.join(ROOT, 'data', 'student-doubts.json');
+
+function makeDoubtSlug(id, title) {
+  const ascii = String(title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .slice(0, 72)
+    .replace(/-+$/, '');
+  return `${id}-${ascii || 'student-question'}`;
+}
+
+function enrichDoubtRecord(item) {
+  const cls = item.classId ? store.classes.find((c) => c.id === String(item.classId)) : null;
+  const subj = cls && item.subjectId ? cls.subjects.find((s) => s.id === String(item.subjectId)) : null;
+  const ch = subj && item.chapterId ? subj.chapters.find((c) => c.id === String(item.chapterId)) : null;
+  const answers = Array.isArray(item.answers) ? item.answers : [];
+  const acceptedAnswer = answers.find((a) => a.isAccepted) || answers[0] || null;
+  return {
+    ...item,
+    className: cls?.name || null,
+    subjectName: subj?.name || null,
+    chapterNumber: ch?.number || null,
+    chapterTitle: ch?.title || null,
+    answers,
+    answerCount: answers.length,
+    acceptedAnswer
+  };
+}
+
+function readLocalDoubtsFile() {
+  try {
+    if (!fs.existsSync(LOCAL_DOUBTS_PATH)) return [];
+    const parsed = JSON.parse(fs.readFileSync(LOCAL_DOUBTS_PATH, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalDoubtsFile(list) {
+  try {
+    fs.mkdirSync(path.dirname(LOCAL_DOUBTS_PATH), { recursive: true });
+    fs.writeFileSync(LOCAL_DOUBTS_PATH, JSON.stringify(list, null, 2), 'utf8');
+  } catch (err) {
+    console.warn('Could not persist local doubts file:', err.message);
+  }
+}
 
 let initPromise = null;
 
@@ -307,6 +359,39 @@ async function seedMySqlSchemaAndData(connPool) {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
+  await connPool.query(`
+    CREATE TABLE IF NOT EXISTS student_questions (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      slug VARCHAR(180) NOT NULL,
+      class_id VARCHAR(16) NULL,
+      subject_id VARCHAR(32) NULL,
+      chapter_id VARCHAR(32) NULL,
+      medium VARCHAR(8) NOT NULL DEFAULT 'en',
+      student_name VARCHAR(80) NOT NULL,
+      title VARCHAR(255) NOT NULL,
+      details TEXT NULL,
+      upvotes INT NOT NULL DEFAULT 0,
+      status VARCHAR(24) NOT NULL DEFAULT 'published',
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_sq_chapter (class_id, subject_id, chapter_id),
+      INDEX idx_sq_slug (slug)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
+  await connPool.query(`
+    CREATE TABLE IF NOT EXISTS student_answers (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      question_id INT NOT NULL,
+      author_name VARCHAR(80) NOT NULL,
+      author_role VARCHAR(24) NOT NULL DEFAULT 'student',
+      answer_text TEXT NOT NULL,
+      is_accepted TINYINT(1) NOT NULL DEFAULT 0,
+      upvotes INT NOT NULL DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_sa_qid (question_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
   const [notesCols] = await connPool.query("SHOW COLUMNS FROM chapters LIKE 'notes_json'");
   if (!notesCols.length) {
     await connPool.query('ALTER TABLE chapters ADD COLUMN notes_json LONGTEXT NULL AFTER formulas_json');
@@ -425,6 +510,49 @@ async function seedMySqlSchemaAndData(connPool) {
 
     store.classes = loadedClasses;
   }
+
+  await reloadDoubtsFromMySql(connPool);
+}
+
+async function reloadDoubtsFromMySql(connPool) {
+  const [qRows] = await connPool.query(
+    `SELECT * FROM student_questions WHERE status = 'published' ORDER BY created_at DESC, id DESC LIMIT 500`
+  );
+  const [aRows] = await connPool.query(
+    `SELECT * FROM student_answers ORDER BY is_accepted DESC, upvotes DESC, created_at ASC, id ASC`
+  );
+  const ansByQid = new Map();
+  for (const a of aRows) {
+    const list = ansByQid.get(a.question_id) || [];
+    list.push({
+      id: a.id,
+      questionId: a.question_id,
+      authorName: a.author_name,
+      authorRole: a.author_role || 'student',
+      answerText: a.answer_text,
+      isAccepted: Boolean(a.is_accepted),
+      upvotes: Number(a.upvotes || 0),
+      createdAt: a.created_at ? new Date(a.created_at).toISOString() : new Date().toISOString()
+    });
+    ansByQid.set(a.question_id, list);
+  }
+  store.doubts = qRows.map((q) =>
+    enrichDoubtRecord({
+      id: q.id,
+      slug: q.slug,
+      classId: q.class_id || null,
+      subjectId: q.subject_id || null,
+      chapterId: q.chapter_id || null,
+      medium: q.medium || 'en',
+      studentName: q.student_name,
+      title: q.title,
+      details: q.details || '',
+      upvotes: Number(q.upvotes || 0),
+      status: q.status || 'published',
+      createdAt: q.created_at ? new Date(q.created_at).toISOString() : new Date().toISOString(),
+      answers: ansByQid.get(q.id) || []
+    })
+  );
 }
 
 async function initDataStore() {
@@ -477,6 +605,10 @@ async function initDataStore() {
         dbState.error = err.message;
         console.warn('MySQL unavailable, running from in-memory fallback:', err.message);
       }
+    }
+
+    if (!dbState.connected) {
+      store.doubts = readLocalDoubtsFile().map(enrichDoubtRecord);
     }
 
     rebuildDerivedCache();
@@ -593,12 +725,145 @@ async function saveContactMessage({ name, subject, message }) {
   return { ok: true, savedToDb: true };
 }
 
+function getDoubts({ classId = '', subjectId = '', chapterId = '', q = '', limit = 100 } = {}) {
+  const cleanQ = String(q || '').trim().toLowerCase();
+  return store.doubts
+    .filter((d) => {
+      if (classId && classId !== 'all' && String(d.classId || '') !== String(classId)) return false;
+      if (subjectId && subjectId !== 'all' && String(d.subjectId || '') !== String(subjectId)) return false;
+      if (chapterId && chapterId !== 'all' && String(d.chapterId || '') !== String(chapterId)) return false;
+      if (cleanQ) {
+        const hay = `${d.title} ${d.details} ${d.studentName} ${(d.answers || []).map((a) => a.answerText).join(' ')}`.toLowerCase();
+        if (!hay.includes(cleanQ)) return false;
+      }
+      return true;
+    })
+    .slice(0, limit);
+}
+
+function getDoubtByIdOrSlug(idOrSlug) {
+  const raw = String(idOrSlug || '').trim();
+  if (!raw) return null;
+  const bySlug = store.doubts.find((d) => d.slug === raw);
+  if (bySlug) return bySlug;
+  const leadingId = Number(raw.split('-')[0]);
+  if (Number.isInteger(leadingId) && leadingId > 0) {
+    return store.doubts.find((d) => d.id === leadingId) || null;
+  }
+  return null;
+}
+
+async function createDoubt({ studentName, title, details = '', classId = null, subjectId = null, chapterId = null, medium = 'en' }) {
+  const cleanName = String(studentName || '').trim().slice(0, 80);
+  const cleanTitle = String(title || '').trim().slice(0, 255);
+  const cleanDetails = String(details || '').trim().slice(0, 2000);
+  const cleanClassId = classId ? String(classId).trim().slice(0, 16) : null;
+  const cleanSubjectId = subjectId ? String(subjectId).trim().slice(0, 32) : null;
+  const cleanChapterId = chapterId ? String(chapterId).trim().slice(0, 32) : null;
+  const cleanMed = medium === 'hi' ? 'hi' : 'en';
+
+  if (pool && dbState.connected) {
+    const [res] = await pool.query(
+      `INSERT INTO student_questions (slug, class_id, subject_id, chapter_id, medium, student_name, title, details)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      ['pending', cleanClassId, cleanSubjectId, cleanChapterId, cleanMed, cleanName, cleanTitle, cleanDetails]
+    );
+    const id = res.insertId;
+    const slug = makeDoubtSlug(id, cleanTitle);
+    await pool.query('UPDATE student_questions SET slug = ? WHERE id = ?', [slug, id]);
+    await reloadDoubtsFromMySql(pool);
+    return getDoubtByIdOrSlug(id);
+  }
+
+  const nextId = store.doubts.reduce((max, d) => Math.max(max, Number(d.id || 0)), 0) + 1;
+  const slug = makeDoubtSlug(nextId, cleanTitle);
+  const created = enrichDoubtRecord({
+    id: nextId,
+    slug,
+    classId: cleanClassId,
+    subjectId: cleanSubjectId,
+    chapterId: cleanChapterId,
+    medium: cleanMed,
+    studentName: cleanName,
+    title: cleanTitle,
+    details: cleanDetails,
+    upvotes: 0,
+    status: 'published',
+    createdAt: new Date().toISOString(),
+    answers: []
+  });
+  store.doubts.unshift(created);
+  writeLocalDoubtsFile(store.doubts);
+  return created;
+}
+
+async function addDoubtAnswer(questionId, { authorName, authorRole = 'student', answerText, isAccepted = false }) {
+  const qid = Number(questionId);
+  const doubt = getDoubtByIdOrSlug(qid);
+  if (!doubt) return null;
+
+  const cleanAuthor = String(authorName || '').trim().slice(0, 80);
+  const cleanRole = authorRole === 'teacher' ? 'teacher' : 'student';
+  const cleanText = String(answerText || '').trim().slice(0, 4000);
+  const acceptedFlag = Boolean(isAccepted || cleanRole === 'teacher' || doubt.answers.length === 0);
+
+  if (pool && dbState.connected) {
+    await pool.query(
+      `INSERT INTO student_answers (question_id, author_name, author_role, answer_text, is_accepted)
+       VALUES (?, ?, ?, ?, ?)`,
+      [doubt.id, cleanAuthor, cleanRole, cleanText, acceptedFlag ? 1 : 0]
+    );
+    await reloadDoubtsFromMySql(pool);
+    return getDoubtByIdOrSlug(doubt.id);
+  }
+
+  const nextAnsId = doubt.answers.reduce((max, a) => Math.max(max, Number(a.id || 0)), 0) + 1;
+  doubt.answers.push({
+    id: nextAnsId,
+    questionId: doubt.id,
+    authorName: cleanAuthor,
+    authorRole: cleanRole,
+    answerText: cleanText,
+    isAccepted: acceptedFlag,
+    upvotes: 0,
+    createdAt: new Date().toISOString()
+  });
+  const updated = enrichDoubtRecord(doubt);
+  const idx = store.doubts.findIndex((d) => d.id === doubt.id);
+  if (idx >= 0) store.doubts[idx] = updated;
+  writeLocalDoubtsFile(store.doubts);
+  return updated;
+}
+
+async function upvoteDoubt(questionId) {
+  const doubt = getDoubtByIdOrSlug(questionId);
+  if (!doubt) return null;
+
+  if (pool && dbState.connected) {
+    await pool.query('UPDATE student_questions SET upvotes = upvotes + 1 WHERE id = ?', [doubt.id]);
+    await reloadDoubtsFromMySql(pool);
+    return getDoubtByIdOrSlug(doubt.id);
+  }
+
+  doubt.upvotes = Number(doubt.upvotes || 0) + 1;
+  writeLocalDoubtsFile(store.doubts);
+  return doubt;
+}
+
+function getDynamicDoubtSitemapEntries() {
+  return store.doubts.map((d) => ({
+    loc: `/doubts/${d.slug}`,
+    lastmod: (d.createdAt || new Date().toISOString()).slice(0, 10)
+  }));
+}
+
 function getStatus() {
   return {
     ok: true,
     dbConfigured: dbState.configured,
     dbConnected: dbState.connected,
     dbError: dbState.error,
+    doubtsCount: store.doubts.length,
     ...store.stats
   };
 }
@@ -609,5 +874,11 @@ module.exports = {
   getChapterPayload,
   searchContent,
   saveContactMessage,
+  getDoubts,
+  getDoubtByIdOrSlug,
+  createDoubt,
+  addDoubtAnswer,
+  upvoteDoubt,
+  getDynamicDoubtSitemapEntries,
   getStatus
 };

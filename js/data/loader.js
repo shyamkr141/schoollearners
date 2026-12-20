@@ -24,10 +24,14 @@ let latestStats = initial?.stats || initial?.data?.stats || {
   questionsCount: 337
 };
 
-if (initial?.type === 'catalog' && initial.data) {
+if ((initial?.type === 'catalog' || initial?.type === 'doubts' || initial?.type === 'doubt-detail') && initial.data) {
   catalogCache.set(initial.medium || 'en', initial.data);
 } else if (initial?.type === 'chapter' && initial.data && initial.key) {
   chapterCache.set(initial.key, initial.data);
+}
+
+export function getInitialDoubtsPayload() {
+  return initial || null;
 }
 
 export function getDatasetStats() {
@@ -42,7 +46,7 @@ export async function ensureCatalogLoaded(medium = 'en') {
   const m = medium === 'hi' ? 'hi' : 'en';
   if (catalogCache.has(m)) return catalogCache.get(m);
 
-  const res = await fetch(`/api/catalog?medium=${m}&v=43`, { cache: 'no-cache' });
+  const res = await fetch(`/api/catalog?medium=${m}&v=44`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);
   const data = await res.json();
   if (data.stats) latestStats = data.stats;

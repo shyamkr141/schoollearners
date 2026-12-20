@@ -4,10 +4,11 @@ import {
   ensureCatalogLoaded,
   getCachedChapter,
   ensureChapterLoaded,
+  getInitialDoubtsPayload,
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=43';
+} from './data/loader.js?v=44';
 
 let class10PyqModule = null;
 let class10PyqPromise = null;
@@ -126,8 +127,27 @@ const state = {
   adminBarExpanded: false,
   pyqExamId: '2026-main',
   pyqCoreOnly: false,
-  pyqSearchQuery: ''
+  pyqSearchQuery: '',
+  doubtsList: null,
+  doubtDetailsMap: new Map(),
+  chapterDoubtsMap: new Map(),
+  doubtFilterClass: 'all',
+  doubtSearchQuery: ''
 };
+
+(function hydrateInitialDoubts() {
+  const init = getInitialDoubtsPayload();
+  if (!init) return;
+  if (init.type === 'doubts' && Array.isArray(init.doubts)) {
+    state.doubtsList = init.doubts;
+  } else if (init.type === 'doubt-detail' && init.doubt) {
+    state.doubtDetailsMap.set(init.doubt.slug, init.doubt);
+    state.doubtDetailsMap.set(String(init.doubt.id), init.doubt);
+  } else if (init.type === 'chapter' && Array.isArray(init.chapterDoubts) && init.key) {
+    const chKey = init.key.split(':').slice(1).join(':');
+    if (chKey) state.chapterDoubtsMap.set(chKey, init.chapterDoubts);
+  }
+})();
 
 function tx(en, hi) {
   return state.medium === 'hi' ? hi : en;
@@ -262,6 +282,7 @@ function updateStaticChromeLanguage() {
         <div class="footer-links">
           <h3>जानकारी व सहायता</h3>
           <ul>
+            <li><a href="/doubts">अपना प्रश्न पूछें (Q&amp;A)</a></li>
             <li><a href="/about">हमारे बारे में (About Us)</a></li>
             <li><a href="/contact">संपर्क करें (Contact Us)</a></li>
             <li><a href="/privacy-policy">गोपनीयता नीति (Privacy Policy)</a></li>
@@ -299,6 +320,7 @@ function updateStaticChromeLanguage() {
         <div class="footer-links">
           <h3>About &amp; Support</h3>
           <ul>
+            <li><a href="/doubts">Ask a Doubt (Q&amp;A)</a></li>
             <li><a href="/about">About Us</a></li>
             <li><a href="/contact">Contact Us</a></li>
             <li><a href="/privacy-policy">Privacy Policy</a></li>
@@ -655,6 +677,44 @@ function makeFaqNode(pageUrl, qaList, inLanguage = 'en-IN') {
   };
 }
 
+function makeQaPageNode(pageUrl, doubt) {
+  if (!doubt) return null;
+  const answers = Array.isArray(doubt.answers) ? doubt.answers : [];
+  const bestAnswer = answers.find((a) => a.isAccepted) || answers[0] || null;
+  const otherAnswers = bestAnswer ? answers.filter((a) => a.id !== bestAnswer.id) : [];
+  const createdIso = doubt.createdAt || '2026-01-15T00:00:00.000Z';
+  const lang = doubt.medium === 'hi' ? 'hi-IN' : 'en-IN';
+  const toAnswerSchema = (ans) => ({
+    '@type': 'Answer',
+    '@id': `${pageUrl}#ans-${ans.id}`,
+    url: `${pageUrl}#ans-${ans.id}`,
+    text: cleanSchemaText(ans.answerText),
+    datePublished: ans.createdAt || createdIso,
+    dateCreated: ans.createdAt || createdIso,
+    upvoteCount: Number(ans.upvotes || 0),
+    author: { '@type': 'Person', name: cleanSchemaText(ans.authorName || 'School Learners') }
+  });
+  return {
+    '@type': 'QAPage',
+    '@id': `${pageUrl}#qapage`,
+    inLanguage: lang,
+    mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+    mainEntity: {
+      '@type': 'Question',
+      '@id': `${pageUrl}#question`,
+      name: cleanSchemaText(doubt.title),
+      text: cleanSchemaText(doubt.details || doubt.title),
+      answerCount: answers.length,
+      upvoteCount: Number(doubt.upvotes || 0),
+      datePublished: createdIso,
+      dateCreated: createdIso,
+      author: { '@type': 'Person', name: cleanSchemaText(doubt.studentName || 'Student') },
+      ...(bestAnswer ? { acceptedAnswer: toAnswerSchema(bestAnswer) } : {}),
+      ...(otherAnswers.length ? { suggestedAnswer: otherAnswers.map(toAnswerSchema) } : {})
+    }
+  };
+}
+
 function updatePageSeo({ title, description, focusKeyword = '', keywords, canonicalPath = '/', breadcrumbs = [], extraNodes = [], noindex = false }) {
   const safeDesc = description ? trimSeoText(description, 158) : '';
   if (title) document.title = title;
@@ -757,6 +817,9 @@ function navigateTo(target, replace = false) {
 function parseRoute() {
   const hash = (window.location.hash || '').replace(/^#/, '');
   const hashParts = hash.split('/').filter(Boolean);
+  if (hashParts[0] === 'doubts') {
+    return hashParts[1] ? { view: 'doubt-detail', slug: hashParts[1] } : { view: 'doubts' };
+  }
   if (hashParts[0] === 'about') return { view: 'about' };
   if (hashParts[0] === 'contact') return { view: 'contact' };
   if (hashParts[0] === 'privacy-policy') return { view: 'privacy' };
@@ -773,6 +836,11 @@ function parseRoute() {
 
   const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   if (pathname === '/' || pathname === '/index.html') return { view: 'home' };
+  if (pathname === '/doubts') return { view: 'doubts' };
+  if (pathname.startsWith('/doubts/')) {
+    const slug = pathname.slice('/doubts/'.length).replace(/\/+$/, '');
+    if (slug) return { view: 'doubt-detail', slug };
+  }
   if (pathname === '/about') return { view: 'about' };
   if (pathname === '/contact') return { view: 'contact' };
   if (pathname === '/privacy-policy') return { view: 'privacy' };
@@ -831,6 +899,82 @@ function render() {
   if (!app) return;
 
   updateHeaderNavActive(route.classId || null);
+
+  if (route.view === 'doubts') {
+    if (!getCachedCatalog(state.medium) || state.doubtsList === null) {
+      renderLoadingCard(app, tx('Loading Student Q&A...', 'छात्र प्रश्न-उत्तर लोड हो रहे हैं...'));
+      Promise.all([
+        getCachedCatalog(state.medium) ? Promise.resolve() : ensureCatalogLoaded(state.medium),
+        state.doubtsList !== null ? Promise.resolve() : fetchDoubtsList({})
+      ])
+        .then(([ , list ]) => {
+          if (Array.isArray(list)) state.doubtsList = list;
+          if (parseRoute().view === 'doubts') render();
+        })
+        .catch(() => renderRetryCard(app, 'Could not load doubts.', 'प्रश्न लोड नहीं हो सके।'));
+      return;
+    }
+    const doubts = state.doubtsList || [];
+    const answered = doubts.filter((d) => d.acceptedAnswer?.answerText);
+    const faqNode = makeFaqNode(
+      `${SITE_ORIGIN}/doubts`,
+      answered.map((d) => ({ id: `doubt-${d.id}`, question: d.title, answer: d.acceptedAnswer.answerText })),
+      state.medium === 'hi' ? 'hi-IN' : 'en-IN'
+    );
+    updatePageSeo({
+      title: tx('Ask a Doubt — Class 6 to 10 CBSE Student Q&A | School Learners', 'अपना प्रश्न पूछें — कक्षा 6 से 10 छात्र Q&A | School Learners'),
+      description: tx(
+        'Ask your Class 6 to 10 NCERT homework doubts and read verified student & teacher Q&A answers in English and Hindi Medium.',
+        'कक्षा 6 से 10 के NCERT प्रश्न और डाउट्स पूछें तथा छात्रों और शिक्षकों के सटीक उत्तर हिंदी व अंग्रेज़ी में पढ़ें।'
+      ),
+      focusKeyword: tx('Ask a Doubt Class 6 to 10 CBSE', 'कक्षा 6 से 10 छात्र प्रश्न उत्तर Q&A'),
+      canonicalPath: '/doubts',
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: tx('Ask a Doubt (Q&A)', 'प्रश्न पूछें (Q&A)'), path: '/doubts' }
+      ],
+      extraNodes: faqNode ? [faqNode] : []
+    });
+    app.innerHTML = renderDoubtsHubView();
+    attachDoubtsHubEvents();
+    return;
+  }
+
+  if (route.view === 'doubt-detail') {
+    const cachedDoubt = state.doubtDetailsMap.get(route.slug);
+    if (!cachedDoubt) {
+      renderLoadingCard(app, tx('Loading question & answers...', 'प्रश्न और उत्तर लोड हो रहे हैं...'));
+      fetchSingleDoubt(route.slug)
+        .then((d) => {
+          if (!d) return navigateTo('/doubts', true);
+          state.doubtDetailsMap.set(route.slug, d);
+          state.doubtDetailsMap.set(d.slug, d);
+          state.doubtDetailsMap.set(String(d.id), d);
+          if (parseRoute().view === 'doubt-detail') render();
+        })
+        .catch(() => renderRetryCard(app, 'Could not load question.', 'प्रश्न लोड नहीं हो सका।'));
+      return;
+    }
+    const doubtPath = `/doubts/${cachedDoubt.slug}`;
+    const doubtUrl = `${SITE_ORIGIN}${doubtPath}`;
+    const scopeLabel = [cachedDoubt.className, cachedDoubt.subjectName].filter(Boolean).join(' ') || 'CBSE Class 6–10';
+    const qaNode = makeQaPageNode(doubtUrl, cachedDoubt);
+    updatePageSeo({
+      title: trimSeoText(`${cachedDoubt.title} | ${scopeLabel} Q&A`, 64),
+      description: cachedDoubt.acceptedAnswer?.answerText || cachedDoubt.details || `Student doubt & answer: ${cachedDoubt.title}`,
+      focusKeyword: cachedDoubt.title.slice(0, 60),
+      canonicalPath: doubtPath,
+      breadcrumbs: [
+        { name: tx('Home', 'होम'), path: '/' },
+        { name: tx('Student Q&A', 'छात्र Q&A'), path: '/doubts' },
+        { name: `Q#${cachedDoubt.id}`, path: doubtPath }
+      ],
+      extraNodes: qaNode ? [qaNode] : []
+    });
+    app.innerHTML = renderDoubtDetailView(cachedDoubt);
+    attachDoubtDetailEvents(cachedDoubt);
+    return;
+  }
 
   if (route.view === 'about') {
     updatePageSeo({
@@ -1070,14 +1214,27 @@ function render() {
         publisher: { '@id': `${SITE_ORIGIN}/#organization` }
       }
     ];
-    if (state.activeTab === 'solutions' && (ch.questions || []).length) {
-      const qaItems = ch.questions
-        .map((q) => ({
-          id: q.id,
-          question: q.question,
-          answer: buildQuestionAnswerSchemaText(q)
-        }))
-        .filter((item) => item.question && item.answer);
+    const chDoubtKey = `${cls.id}/${subj.id}/${ch.id}`;
+    const cachedChapterDoubts = state.chapterDoubtsMap.get(chDoubtKey) || [];
+    const answeredChDoubts = cachedChapterDoubts
+      .filter((d) => d.acceptedAnswer?.answerText)
+      .map((d) => ({
+        id: `doubt-${d.id}`,
+        question: d.title,
+        answer: d.acceptedAnswer.answerText
+      }));
+
+    if (state.activeTab === 'solutions' && ((ch.questions || []).length || answeredChDoubts.length)) {
+      const qaItems = [
+        ...(ch.questions || [])
+          .map((q) => ({
+            id: q.id,
+            question: q.question,
+            answer: buildQuestionAnswerSchemaText(q)
+          }))
+          .filter((item) => item.question && item.answer),
+        ...answeredChDoubts
+      ];
       const faq = makeFaqNode(chapterUrl, qaItems, langCode);
       if (faq) chapterExtraNodes.push(faq);
     } else if (state.activeTab === 'notes') {
@@ -2020,6 +2177,7 @@ function renderHome() {
           <div class="hero-cta-row">
             <a href="/class/10" class="btn btn-orange">${tx('Start Class 10 Prep →', 'कक्षा 10 की तैयारी शुरू करें →')}</a>
             <a href="/class/10/pyq" class="btn btn-primary">📄 ${tx('Class 10 CBSE PYQs', 'कक्षा 10 बोर्ड PYQs')}</a>
+            <a href="/doubts" class="btn">💬 ${tx('Ask a Doubt (Q&A)', 'अपना प्रश्न पूछें (Q&A)')}</a>
             <a href="#cbse-classes" class="btn" id="scrollToClassesBtn">${tx('Browse Class 6–10', 'कक्षा 6–10 देखें')}</a>
           </div>
         </div>
@@ -2972,6 +3130,8 @@ function renderChapterView(cls, subj, ch) {
             }
           </div>
 
+          ${renderChapterDoubtsSection(cls, subj, ch)}
+
           <div class="chapter-pager">
             ${
               prevCh
@@ -3729,6 +3889,584 @@ function attachChapterEvents(cls, subj, ch) {
       render();
     });
   });
+
+  attachChapterDoubtsEvents(cls, subj, ch);
+}
+
+/* Student Doubts & Q&A System */
+async function fetchDoubtsList({ classId = '', subjectId = '', chapterId = '', q = '' } = {}) {
+  const params = new URLSearchParams();
+  if (classId && classId !== 'all') params.set('classId', classId);
+  if (subjectId && subjectId !== 'all') params.set('subjectId', subjectId);
+  if (chapterId && chapterId !== 'all') params.set('chapterId', chapterId);
+  if (q) params.set('q', q);
+  const res = await fetch(`/api/doubts?${params.toString()}`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error('Failed to load doubts');
+  const data = await res.json();
+  return Array.isArray(data.doubts) ? data.doubts : [];
+}
+
+async function fetchSingleDoubt(idOrSlug) {
+  const res = await fetch(`/api/doubts/${encodeURIComponent(idOrSlug)}`, { cache: 'no-cache' });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error('Failed to load doubt');
+  const data = await res.json();
+  return data.doubt || null;
+}
+
+async function submitDoubtQuestion(payload) {
+  const res = await fetch('/api/doubts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Could not post question');
+  return data.doubt;
+}
+
+async function submitDoubtAnswer(questionId, payload) {
+  const res = await fetch(`/api/doubts/${encodeURIComponent(questionId)}/answers`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Could not post answer');
+  return data.doubt;
+}
+
+async function sendDoubtUpvote(questionId) {
+  const res = await fetch(`/api/doubts/${encodeURIComponent(questionId)}/upvote`, { method: 'POST' });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Could not upvote');
+  return data.doubt;
+}
+
+function storeUpdatedDoubt(doubt, chKey = null) {
+  if (!doubt) return;
+  state.doubtDetailsMap.set(doubt.slug, doubt);
+  state.doubtDetailsMap.set(String(doubt.id), doubt);
+  if (Array.isArray(state.doubtsList)) {
+    const idx = state.doubtsList.findIndex((d) => d.id === doubt.id);
+    if (idx >= 0) state.doubtsList[idx] = doubt;
+    else state.doubtsList.unshift(doubt);
+  }
+  const targetKey = chKey || (doubt.classId && doubt.subjectId && doubt.chapterId ? `${doubt.classId}/${doubt.subjectId}/${doubt.chapterId}` : null);
+  if (targetKey && state.chapterDoubtsMap.has(targetKey)) {
+    const list = state.chapterDoubtsMap.get(targetKey).slice();
+    const idx = list.findIndex((d) => d.id === doubt.id);
+    if (idx >= 0) list[idx] = doubt;
+    else list.unshift(doubt);
+    state.chapterDoubtsMap.set(targetKey, list);
+  }
+}
+
+function renderDoubtAskFormHtml({ idPrefix = 'chapter', fixedContext = null } = {}) {
+  const classes = getCatalogClasses();
+  return `
+    <form class="doubt-ask-form" id="${idPrefix}AskDoubtForm">
+      <div class="doubt-form-grid">
+        <div class="doubt-field">
+          <label for="${idPrefix}StudentName">${tx('Your Name', 'आपका नाम')} *</label>
+          <input type="text" id="${idPrefix}StudentName" name="studentName" required minlength="2" maxlength="80" placeholder="${tx('e.g., Aarav Sharma', 'जैसे: आरव शर्मा')}" />
+        </div>
+        ${
+          fixedContext
+            ? `<div class="doubt-field">
+                <label>${tx('Chapter Topic', 'अध्याय विषय')}</label>
+                <input type="text" readonly value="${escapeHtml(`${fixedContext.clsName} • ${fixedContext.subjName} • Ch ${fixedContext.chNum}`)}" />
+              </div>`
+            : `<div class="doubt-field">
+                <label for="${idPrefix}DoubtClass">${tx('Class & Subject (Optional)', 'कक्षा व विषय (वैकल्पिक)')}</label>
+                <div class="doubt-select-pair">
+                  <select id="${idPrefix}DoubtClass" name="classId">
+                    <option value="">${tx('Select Class', 'कक्षा चुनें')}</option>
+                    ${classes.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(localizeClass(c, state.medium).name)}</option>`).join('')}
+                  </select>
+                  <select id="${idPrefix}DoubtSubject" name="subjectId">
+                    <option value="">${tx('Select Subject', 'विषय चुनें')}</option>
+                  </select>
+                </div>
+              </div>`
+        }
+      </div>
+      <div class="doubt-field">
+        <label for="${idPrefix}DoubtTitle">${tx('Write Your Question / Doubt', 'अपना प्रश्न / डाउट लिखें')} *</label>
+        <input type="text" id="${idPrefix}DoubtTitle" name="title" required minlength="8" maxlength="250" placeholder="${tx('e.g., Why does Euclid Division Lemma use r < b?', 'जैसे: प्रकाश संश्लेषण में क्लोरोफिल की क्या भूमिका है?')}" />
+      </div>
+      <div class="doubt-field">
+        <label for="${idPrefix}DoubtDetails">${tx('More Details / What You Tried (Optional)', 'अतिरिक्त विवरण (वैकल्पिक)')}</label>
+        <textarea id="${idPrefix}DoubtDetails" name="details" rows="2" maxlength="2000" placeholder="${tx('Share the exact step or concept where you got stuck...', 'वह स्टेप या बिंदु लिखें जहाँ आपको समझने में कठिनाई हो रही है...')}"></textarea>
+      </div>
+      <div class="doubt-form-footer">
+        <button type="submit" class="btn btn-primary">${tx('Post Question to Q&A →', 'प्रश्न पोस्ट करें →')}</button>
+        <span class="doubt-form-note">${tx('Published publicly with Google Q&A schema so students & teachers can answer.', 'सार्वजनिक रूप से Google Q&A स्कीमा के साथ प्रकाशित होगा।')}</span>
+      </div>
+      <div class="doubt-form-status" id="${idPrefix}DoubtStatus" aria-live="polite"></div>
+    </form>
+  `;
+}
+
+function renderDoubtItemCard(d, { showChapterTag = true, inlineReply = true } = {}) {
+  const answers = d.answers || [];
+  const isAnswered = answers.length > 0;
+  const scope = [d.className, d.subjectName, d.chapterTitle ? `${tx('Ch', 'अध्याय')} ${d.chapterNumber}` : ''].filter(Boolean).join(' • ');
+  return `
+    <article id="doubt-${d.id}" class="doubt-card">
+      <div class="doubt-card-head">
+        <div class="doubt-card-badges">
+          <span class="doubt-status-pill ${isAnswered ? 'answered' : 'open'}">
+            ${isAnswered ? tx(`✓ ${answers.length} Answer${answers.length > 1 ? 's' : ''}`, `✓ ${answers.length} उत्तर`) : tx('Awaiting Answer', 'उत्तर प्रतीक्षित')}
+          </span>
+          ${showChapterTag && scope ? `<span class="pill-tag">${escapeHtml(scope)}</span>` : ''}
+        </div>
+        <button type="button" class="doubt-upvote-btn" data-upvote-doubt="${d.id}" title="${tx('Helpful Question', 'उपयोगी प्रश्न')}">
+          👍 <span>${Number(d.upvotes || 0)}</span>
+        </button>
+      </div>
+      <h3 class="doubt-card-title">
+        <a href="/doubts/${escapeHtml(d.slug)}">${escapeMultiline(d.title)}</a>
+      </h3>
+      <div class="doubt-card-meta">
+        ${tx('Asked by', 'पूछा गया:')} <strong>${escapeHtml(d.studentName)}</strong> • ${escapeHtml((d.createdAt || '').slice(0, 10))}
+      </div>
+      ${d.details ? `<p class="doubt-card-details">${escapeMultiline(d.details)}</p>` : ''}
+      ${
+        isAnswered
+          ? `<div class="doubt-answer-preview">
+              <div class="doubt-ans-head">
+                <strong>${escapeHtml(answers[0].authorName)}</strong>
+                <span class="pill-tag ${answers[0].authorRole === 'teacher' ? 'success' : ''}">${answers[0].authorRole === 'teacher' ? tx('Teacher', 'शिक्षक') : tx('Student', 'छात्र')}</span>
+              </div>
+              <p>${escapeMultiline(answers[0].answerText)}</p>
+            </div>`
+          : ''
+      }
+      <div class="doubt-card-actions">
+        <a href="/doubts/${escapeHtml(d.slug)}" class="btn btn-sm">${tx('View Full Q&A Page →', 'पूरा Q&A पेज देखें →')}</a>
+        ${
+          inlineReply
+            ? `<button type="button" class="btn btn-sm" data-open-reply="${d.id}">${tx('✍️ Write an Answer', '✍️ उत्तर लिखें')}</button>`
+            : ''
+        }
+      </div>
+      ${
+        inlineReply
+          ? `<form class="doubt-inline-reply-form" data-reply-form="${d.id}" hidden>
+              <div class="doubt-reply-row">
+                <input type="text" name="authorName" required minlength="2" maxlength="80" placeholder="${tx('Your Name', 'आपका नाम')}" />
+                <select name="authorRole" aria-label="${tx('Role', 'भूमिका')}">
+                  <option value="student">${tx('Student', 'छात्र / छात्रा')}</option>
+                  <option value="teacher">${tx('Teacher / Tutor', 'शिक्षक')}</option>
+                </select>
+              </div>
+              <textarea name="answerText" rows="2" required minlength="5" maxlength="4000" placeholder="${tx('Write a clear, helpful answer...', 'स्पष्ट और सटीक उत्तर लिखें...')}"></textarea>
+              <button type="submit" class="btn btn-primary btn-sm">${tx('Submit Answer', 'उत्तर सबमिट करें')}</button>
+            </form>`
+          : ''
+      }
+    </article>
+  `;
+}
+
+function renderChapterDoubtsSection(cls, subj, ch) {
+  const chKey = `${cls.id}/${subj.id}/${ch.id}`;
+  const doubts = state.chapterDoubtsMap.get(chKey);
+  const list = Array.isArray(doubts) ? doubts : [];
+  return `
+    <section class="doubt-chapter-section" id="chapterDoubtsSection">
+      <div class="doubt-section-header">
+        <div>
+          <span class="pill-tag primary">${tx('Student Q&A • Google Indexed', 'छात्र प्रश्न-उत्तर (Q&A)')}</span>
+          <h2>${tx(`Ask a Doubt on Chapter ${ch.number}`, `अध्याय ${ch.number} से जुड़ा अपना प्रश्न पूछें`)}</h2>
+          <p>${tx('Stuck on a concept or homework question? Ask here — every question gets a shareable Q&A page so teachers & peers can solve it.', 'किसी प्रश्न या अवधारणा में कठिनाई है? यहाँ पूछें — आपका प्रश्न सीधे Q&A पेज पर प्रकाशित होगा।')}</p>
+        </div>
+        <a href="/doubts" class="btn">${tx('All Student Q&As →', 'सभी छात्र प्रश्न →')}</a>
+      </div>
+
+      <div class="doubt-form-card">
+        ${renderDoubtAskFormHtml({
+          idPrefix: 'chapter',
+          fixedContext: { clsName: cls.name, subjName: subj.name, chNum: ch.number }
+        })}
+      </div>
+
+      <div class="doubt-list-wrap" id="chapterDoubtsList">
+        ${
+          doubts === undefined
+            ? `<p class="doubt-loading-note">${tx('Loading student doubts for this chapter...', 'इस अध्याय के प्रश्न लोड हो रहे हैं...')}</p>`
+            : list.length
+            ? list.map((d) => renderDoubtItemCard(d, { showChapterTag: false, inlineReply: true })).join('')
+            : `<div class="empty-state">${tx('No doubts asked on this chapter yet. Be the first to ask above!', 'इस अध्याय में अभी कोई प्रश्न नहीं पूछा गया है। ऊपर अपना पहला प्रश्न पूछें!')}</div>`
+        }
+      </div>
+    </section>
+  `;
+}
+
+function bindDoubtListEvents(rootEl, { onReload, chContext = null } = {}) {
+  if (!rootEl) return;
+
+  rootEl.querySelectorAll('[data-upvote-doubt]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const qid = btn.dataset.upvoteDoubt;
+      btn.disabled = true;
+      try {
+        const updated = await sendDoubtUpvote(qid);
+        storeUpdatedDoubt(updated, chContext ? `${chContext.cls.id}/${chContext.subj.id}/${chContext.ch.id}` : null);
+        if (onReload) onReload();
+      } catch {
+        btn.disabled = false;
+      }
+    });
+  });
+
+  rootEl.querySelectorAll('[data-open-reply]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.openReply;
+      const form = rootEl.querySelector(`[data-reply-form="${qid}"]`);
+      if (form) form.hidden = !form.hidden;
+    });
+  });
+
+  rootEl.querySelectorAll('[data-reply-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const qid = form.dataset.replyForm;
+      const fd = new FormData(form);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const updated = await submitDoubtAnswer(qid, {
+          authorName: fd.get('authorName'),
+          authorRole: fd.get('authorRole'),
+          answerText: fd.get('answerText')
+        });
+        storeUpdatedDoubt(updated, chContext ? `${chContext.cls.id}/${chContext.subj.id}/${chContext.ch.id}` : null);
+        if (onReload) onReload();
+        else render();
+      } catch (err) {
+        alert(err.message);
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  });
+}
+
+function attachChapterDoubtsEvents(cls, subj, ch) {
+  const chKey = `${cls.id}/${subj.id}/${ch.id}`;
+  if (!state.chapterDoubtsMap.has(chKey)) {
+    fetchDoubtsList({ classId: cls.id, subjectId: subj.id, chapterId: ch.id })
+      .then((list) => {
+        state.chapterDoubtsMap.set(chKey, list);
+        if (parseRoute().view === 'chapter') {
+          const wrap = document.getElementById('chapterDoubtsList');
+          if (wrap) {
+            wrap.innerHTML = list.length
+              ? list.map((d) => renderDoubtItemCard(d, { showChapterTag: false, inlineReply: true })).join('')
+              : `<div class="empty-state">${tx('No doubts asked on this chapter yet. Be the first to ask above!', 'इस अध्याय में अभी कोई प्रश्न नहीं पूछा गया है। ऊपर अपना पहला प्रश्न पूछें!')}</div>`;
+            bindDoubtListEvents(wrap, {
+              chContext: { cls, subj, ch },
+              onReload: () => render()
+            });
+          }
+        }
+      })
+      .catch(() => {});
+  }
+
+  const form = document.getElementById('chapterAskDoubtForm');
+  const statusEl = document.getElementById('chapterDoubtStatus');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = tx('Posting your question...', 'आपका प्रश्न पोस्ट किया जा रहा है...');
+      try {
+        const created = await submitDoubtQuestion({
+          studentName: fd.get('studentName'),
+          title: fd.get('title'),
+          details: fd.get('details'),
+          classId: cls.id,
+          subjectId: subj.id,
+          chapterId: ch.id,
+          medium: state.medium
+        });
+        if (!state.chapterDoubtsMap.has(chKey)) state.chapterDoubtsMap.set(chKey, []);
+        storeUpdatedDoubt(created, chKey);
+        render();
+        const freshStatus = document.getElementById('chapterDoubtStatus');
+        if (freshStatus && created) {
+          freshStatus.innerHTML = `✅ ${tx('Question published!', 'प्रश्न प्रकाशित हो गया!')} <a href="/doubts/${escapeHtml(created.slug)}">${tx('Open Q&A Page →', 'Q&A पेज खोलें →')}</a>`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `⚠️ ${err.message}`;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  bindDoubtListEvents(document.getElementById('chapterDoubtsList'), {
+    chContext: { cls, subj, ch },
+    onReload: () => render()
+  });
+}
+
+function renderDoubtsHubView() {
+  const allDoubts = state.doubtsList || [];
+  const filtered = allDoubts.filter((d) => {
+    if (state.doubtFilterClass !== 'all' && String(d.classId || '') !== state.doubtFilterClass) return false;
+    const q = state.doubtSearchQuery.trim().toLowerCase();
+    if (q) {
+      const hay = `${d.title} ${d.details} ${d.studentName} ${(d.answers || []).map((a) => a.answerText).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <span class="crumb-current">${tx('Ask a Doubt (Q&A)', 'प्रश्न पूछें (Q&A)')}</span>
+      </nav>
+
+      <section class="class-hero-banner">
+        <div>
+          <span class="pill-tag primary">${tx('Free CBSE Student Q&A • Class 6 to 10', 'निःशुल्क CBSE छात्र Q&A • कक्षा 6 से 10')}</span>
+          <h1>${tx('Ask a Doubt & Community Q&A', 'अपना डाउट पूछें — छात्र प्रश्न-उत्तर मंच')}</h1>
+          <p>${tx(
+            'Ask any CBSE / NCERT homework question across Class 6–10. Answered questions are added to Google Q&A schema so other students can also find solutions.',
+            'कक्षा 6 से 10 का कोई भी NCERT प्रश्न या डाउट पूछें। उत्तर मिलते ही यह प्रश्न Google Q&A सर्च में दिखने योग्य बनता है।'
+          )}</p>
+        </div>
+        <a href="/" class="btn">${tx('← Back to Home', '← होम पर जाएं')}</a>
+      </section>
+
+      <section class="doubt-form-card" style="margin-bottom:24px;">
+        <h2 style="margin-bottom:12px;">${tx('Ask Your Question', 'नया प्रश्न पूछें')}</h2>
+        ${renderDoubtAskFormHtml({ idPrefix: 'hub' })}
+      </section>
+
+      <section class="doubt-hub-controls">
+        <input type="search" id="doubtHubSearchInput" placeholder="${tx('Search asked questions...', 'पूछे गए प्रश्न खोजें...')}" value="${escapeHtml(state.doubtSearchQuery)}" />
+        <div class="search-filters" id="doubtClassFilterChips">
+          <button type="button" class="filter-chip ${state.doubtFilterClass === 'all' ? 'active' : ''}" data-doubt-cls="all">${tx('All Classes', 'सभी कक्षाएं')}</button>
+          ${['6', '7', '8', '9', '10']
+            .map((cid) => `<button type="button" class="filter-chip ${state.doubtFilterClass === cid ? 'active' : ''}" data-doubt-cls="${cid}">${tx(`Class ${cid}`, `कक्षा ${cid}`)}</button>`)
+            .join('')}
+        </div>
+      </section>
+
+      <div class="doubt-list-wrap" id="hubDoubtsList">
+        ${
+          filtered.length
+            ? filtered.map((d) => renderDoubtItemCard(d, { showChapterTag: true, inlineReply: true })).join('')
+            : `<div class="empty-state">${tx('No questions match your filter yet. Ask the first question above!', 'अभी कोई प्रश्न नहीं मिला। ऊपर अपना पहला प्रश्न पूछें!')}</div>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function attachDoubtsHubEvents() {
+  const classSel = document.getElementById('hubDoubtClass');
+  const subjSel = document.getElementById('hubDoubtSubject');
+  if (classSel && subjSel) {
+    classSel.addEventListener('change', () => {
+      const cls = getCatalogClassById(classSel.value);
+      subjSel.innerHTML = `<option value="">${tx('Select Subject', 'विषय चुनें')}</option>` +
+        (cls ? cls.subjects.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(localizeSubject(cls.id, s, state.medium).name)}</option>`).join('') : '');
+    });
+  }
+
+  const form = document.getElementById('hubAskDoubtForm');
+  const statusEl = document.getElementById('hubDoubtStatus');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = tx('Publishing question...', 'प्रश्न प्रकाशित किया जा रहा है...');
+      try {
+        const created = await submitDoubtQuestion({
+          studentName: fd.get('studentName'),
+          classId: fd.get('classId') || null,
+          subjectId: fd.get('subjectId') || null,
+          title: fd.get('title'),
+          details: fd.get('details'),
+          medium: state.medium
+        });
+        if (!Array.isArray(state.doubtsList)) state.doubtsList = [];
+        storeUpdatedDoubt(created);
+        navigateTo(`/doubts/${created.slug}`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `⚠️ ${err.message}`;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  document.getElementById('doubtHubSearchInput')?.addEventListener('input', (e) => {
+    state.doubtSearchQuery = e.target.value;
+    const listWrap = document.getElementById('hubDoubtsList');
+    if (listWrap) {
+      render();
+      const inp = document.getElementById('doubtHubSearchInput');
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    }
+  });
+
+  document.querySelectorAll('[data-doubt-cls]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.doubtFilterClass = btn.dataset.doubtCls;
+      render();
+    });
+  });
+
+  bindDoubtListEvents(document.getElementById('hubDoubtsList'), { onReload: () => render() });
+}
+
+function renderDoubtDetailView(doubt) {
+  const answers = doubt.answers || [];
+  const scope = [doubt.className, doubt.subjectName, doubt.chapterTitle ? `${tx('Chapter', 'अध्याय')} ${doubt.chapterNumber}: ${doubt.chapterTitle}` : '']
+    .filter(Boolean)
+    .join(' • ');
+  const chapterHref =
+    doubt.classId && doubt.subjectId && doubt.chapterId
+      ? `/class/${doubt.classId}/${doubt.subjectId}/${doubt.chapterId}`
+      : null;
+
+  return `
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">${tx('Home', 'होम')}</a>
+        <span>/</span>
+        <a href="/doubts">${tx('Student Q&A', 'छात्र Q&A')}</a>
+        <span>/</span>
+        <span class="crumb-current">${tx(`Question #${doubt.id}`, `प्रश्न #${doubt.id}`)}</span>
+      </nav>
+
+      <article class="chapter-content-card doubt-detail-card">
+        <div class="doubt-card-head">
+          <div class="tag-row">
+            ${scope ? `<span class="pill-tag primary">${escapeHtml(scope)}</span>` : `<span class="pill-tag primary">${tx('CBSE Class 6–10 Q&A', 'CBSE कक्षा 6–10 Q&A')}</span>`}
+            <span class="doubt-status-pill ${answers.length ? 'answered' : 'open'}">
+              ${answers.length ? tx(`✓ ${answers.length} Answer${answers.length > 1 ? 's' : ''}`, `✓ ${answers.length} उत्तर`) : tx('Awaiting Answer', 'उत्तर प्रतीक्षित')}
+            </span>
+          </div>
+          <button type="button" class="doubt-upvote-btn" id="detailDoubtUpvoteBtn">
+            👍 <span>${Number(doubt.upvotes || 0)}</span>
+          </button>
+        </div>
+
+        <h1>${escapeMultiline(doubt.title)}</h1>
+        <p class="doubt-card-meta">${tx('Asked by', 'पूछा गया:')} <strong>${escapeHtml(doubt.studentName)}</strong> • ${escapeHtml((doubt.createdAt || '').slice(0, 10))}</p>
+        ${doubt.details ? `<div class="note-box" style="margin:14px 0;"><p>${escapeMultiline(doubt.details)}</p></div>` : ''}
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 22px;">
+          ${chapterHref ? `<a href="${chapterHref}" class="btn">${tx('Open Related NCERT Chapter →', 'संबंधित NCERT अध्याय खोलें →')}</a>` : ''}
+          <a href="/doubts" class="btn">${tx('← All Student Doubts', '← सभी प्रश्न देखें')}</a>
+        </div>
+
+        <section class="doubt-answers-list">
+          <h2>${tx(`Answers (${answers.length})`, `उत्तर (${answers.length})`)}</h2>
+          ${
+            answers.length
+              ? answers
+                  .map(
+                    (a) => `
+                    <article id="ans-${a.id}" class="doubt-answer-card ${a.isAccepted ? 'accepted' : ''}">
+                      <div class="doubt-ans-head">
+                        <div>
+                          <strong>${escapeHtml(a.authorName)}</strong>
+                          <span class="pill-tag ${a.authorRole === 'teacher' ? 'success' : ''}">${a.authorRole === 'teacher' ? tx('Teacher', 'शिक्षक') : tx('Student', 'छात्र')}</span>
+                          ${a.isAccepted ? `<span class="pill-tag primary">✓ ${tx('Accepted Answer', 'मान्य उत्तर')}</span>` : ''}
+                        </div>
+                        <span class="doubt-card-meta">${escapeHtml((a.createdAt || '').slice(0, 10))}</span>
+                      </div>
+                      <p class="doubt-answer-body">${escapeMultiline(a.answerText)}</p>
+                    </article>`
+                  )
+                  .join('')
+              : `<div class="empty-state">${tx('No answers yet. Know the solution? Write an answer below to help!', 'अभी तक कोई उत्तर नहीं है। यदि आप उत्तर जानते हैं तो नीचे लिखें!')}</div>`
+          }
+        </section>
+
+        <section class="doubt-form-card" style="margin-top:24px;">
+          <h3>${tx('Post Your Answer', 'अपना उत्तर लिखें')}</h3>
+          <form id="detailAnswerForm" class="doubt-ask-form" style="margin-top:12px;">
+            <div class="doubt-form-grid">
+              <div class="doubt-field">
+                <label for="ansAuthorName">${tx('Your Name', 'आपका नाम')} *</label>
+                <input type="text" id="ansAuthorName" name="authorName" required minlength="2" maxlength="80" placeholder="${tx('e.g., Priya Verma', 'जैसे: प्रिया वर्मा')}" />
+              </div>
+              <div class="doubt-field">
+                <label for="ansAuthorRole">${tx('Your Role', 'आपकी भूमिका')}</label>
+                <select id="ansAuthorRole" name="authorRole">
+                  <option value="student">${tx('Student / Classmate', 'छात्र / सहपाठी')}</option>
+                  <option value="teacher">${tx('Teacher / Subject Expert', 'शिक्षक / विषय विशेषज्ञ')}</option>
+                </select>
+              </div>
+            </div>
+            <div class="doubt-field">
+              <label for="ansBody">${tx('Write Complete Step-by-Step Answer', 'संपूर्ण उत्तर लिखें')} *</label>
+              <textarea id="ansBody" name="answerText" rows="4" required minlength="5" maxlength="4000" placeholder="${tx('Explain clearly step by step so students can understand easily...', 'सरल और स्पष्ट शब्दों में समझाएं...')}"></textarea>
+            </div>
+            <div class="doubt-form-footer">
+              <button type="submit" class="btn btn-primary">${tx('Submit Answer to Q&A →', 'उत्तर सबमिट करें →')}</button>
+            </div>
+            <div class="doubt-form-status" id="detailAnswerStatus" aria-live="polite"></div>
+          </form>
+        </section>
+      </article>
+    </div>
+  `;
+}
+
+function attachDoubtDetailEvents(doubt) {
+  document.getElementById('detailDoubtUpvoteBtn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const updated = await sendDoubtUpvote(doubt.id);
+      storeUpdatedDoubt(updated);
+      render();
+    } catch {
+      btn.disabled = false;
+    }
+  });
+
+  const form = document.getElementById('detailAnswerForm');
+  const statusEl = document.getElementById('detailAnswerStatus');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = tx('Saving your answer...', 'उत्तर सहेजा जा रहा है...');
+      try {
+        const updated = await submitDoubtAnswer(doubt.id, {
+          authorName: fd.get('authorName'),
+          authorRole: fd.get('authorRole'),
+          answerText: fd.get('answerText')
+        });
+        storeUpdatedDoubt(updated);
+        render();
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `⚠️ ${err.message}`;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
 }
 
 /* Search Modal Logic */
@@ -3926,6 +4664,8 @@ function init() {
     const href = link.getAttribute('href') || '';
     if (
       href === '/' ||
+      href === '/doubts' ||
+      href.startsWith('/doubts/') ||
       href === '/about' ||
       href === '/contact' ||
       href === '/privacy-policy' ||

@@ -69,8 +69,46 @@ function getMediumFromReq(req, queryParams) {
   return cookies.sl_medium === 'hi' ? 'hi' : 'en';
 }
 
+function trimMeta(str, max = 158) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max - 1).trimEnd() + '…';
+}
+
+const rateHits = new Map();
+function allowWriteRequest(req, maxPerMin = 15) {
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon').split(',')[0].trim();
+  const now = Date.now();
+  const rec = rateHits.get(ip) || [];
+  const recent = rec.filter((t) => now - t < 60000);
+  if (recent.length >= maxPerMin) {
+    rateHits.set(ip, recent);
+    return false;
+  }
+  recent.push(now);
+  rateHits.set(ip, recent);
+  return true;
+}
+
 function injectSeoAndPayload(html, cleanPath, medium, queryMedium = null) {
-  const meta = seoRoutes[cleanPath] || (cleanPath === '/' || cleanPath === '/index.html' ? seoRoutes['/'] : null);
+  let meta = seoRoutes[cleanPath] || (cleanPath === '/' || cleanPath === '/index.html' ? seoRoutes['/'] : null);
+  const doubtDetailMatch = cleanPath.match(/^\/doubts\/([^/]+)$/);
+  const matchedDoubt = doubtDetailMatch ? db.getDoubtByIdOrSlug(doubtDetailMatch[1]) : null;
+  if (matchedDoubt) {
+    const scopeLabel = [matchedDoubt.className, matchedDoubt.subjectName].filter(Boolean).join(' ') || 'CBSE Class 6–10';
+    meta = {
+      title: trimMeta(`${matchedDoubt.title} | ${scopeLabel} Q&A`, 64),
+      description: trimMeta(
+        matchedDoubt.acceptedAnswer?.answerText ||
+          matchedDoubt.details ||
+          `Student doubt & verified answer for ${scopeLabel}: ${matchedDoubt.title}`,
+        158
+      ),
+      keywords: `${matchedDoubt.title}, ${scopeLabel} Doubt, NCERT Q&A, School Learners`,
+      ogImage: `${SITE_URL}/images/og-banner.jpg`
+    };
+  }
+
   const ssr = buildSsrView(cleanPath, db, medium);
   let out = html;
 
@@ -150,7 +188,21 @@ function injectSeoAndPayload(html, cleanPath, medium, queryMedium = null) {
   // Embed initial route data directly in HTML so zero secondary loading spinner is needed
   const parts = cleanPath.split('/').filter(Boolean);
   let initialPayload = { medium, stats: db.getStatus() };
-  if (parts[0] === 'class' && parts[1] && parts[2] && parts[3]) {
+  if (cleanPath === '/doubts') {
+    initialPayload = {
+      medium,
+      type: 'doubts',
+      doubts: db.getDoubts({ limit: 120 }),
+      data: db.getCatalogPayload(medium)
+    };
+  } else if (matchedDoubt) {
+    initialPayload = {
+      medium,
+      type: 'doubt-detail',
+      doubt: matchedDoubt,
+      data: db.getCatalogPayload(medium)
+    };
+  } else if (parts[0] === 'class' && parts[1] && parts[2] && parts[3]) {
     const chapterData = db.getChapterPayload(parts[1], parts[2], parts[3], medium);
     if (chapterData) {
       initialPayload = {
@@ -158,7 +210,8 @@ function injectSeoAndPayload(html, cleanPath, medium, queryMedium = null) {
         type: 'chapter',
         key: `${medium}:${parts[1]}/${parts[2]}/${parts[3]}`,
         stats: db.getStatus(),
-        data: chapterData
+        data: chapterData,
+        chapterDoubts: db.getDoubts({ classId: parts[1], subjectId: parts[2], chapterId: parts[3] })
       };
     }
   } else {
@@ -290,6 +343,124 @@ async function handleRequest(req, res) {
     const classId = urlObj.searchParams.get('classId') || 'all';
     const results = db.searchContent(q, classId, medium);
     return sendJson(req, res, 200, { results });
+  }
+
+  if (cleanPath === '/sitemap.xml') {
+    let baseXml = '';
+    try {
+      baseXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    } catch {
+      baseXml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>';
+    }
+    const entries = db.getDynamicDoubtSitemapEntries();
+    if (entries.length) {
+      const extraXml = entries
+        .filter((e) => !baseXml.includes(`${SITE_URL}${e.loc}<`))
+        .map(
+          (e) =>
+            `  <url>\n    <loc>${SITE_URL}${escapeHtmlAttr(e.loc)}</loc>\n    <lastmod>${escapeHtmlAttr(e.lastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`
+        )
+        .join('\n');
+      if (extraXml) {
+        baseXml = baseXml.replace('</urlset>', `${extraXml}\n</urlset>`);
+      }
+    }
+    const buf = Buffer.from(baseXml, 'utf8');
+    return sendCompressedOrRaw(
+      req,
+      res,
+      200,
+      {
+        'Content-Type': MIME_TYPES['.xml'],
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'no-cache, must-revalidate'
+      },
+      buf,
+      '.xml'
+    );
+  }
+
+  if (cleanPath === '/api/doubts' && req.method === 'GET') {
+    const classId = urlObj.searchParams.get('classId') || '';
+    const subjectId = urlObj.searchParams.get('subjectId') || '';
+    const chapterId = urlObj.searchParams.get('chapterId') || '';
+    const q = urlObj.searchParams.get('q') || '';
+    return sendJson(req, res, 200, { doubts: db.getDoubts({ classId, subjectId, chapterId, q }) }, 'no-cache, must-revalidate');
+  }
+
+  if (cleanPath === '/api/doubts' && req.method === 'POST') {
+    if (!allowWriteRequest(req, 12)) {
+      return sendJson(req, res, 429, { error: 'Too many requests. Please wait a minute before asking another question.' });
+    }
+    try {
+      const data = await readJsonBody(req);
+      const studentName = String(data.studentName || '').trim();
+      const title = String(data.title || '').trim();
+      const details = String(data.details || '').trim();
+      if (studentName.length < 2) {
+        return sendJson(req, res, 400, { error: 'Please enter your name (at least 2 characters).' });
+      }
+      if (title.length < 8) {
+        return sendJson(req, res, 400, { error: 'Please write a clear question (at least 8 characters).' });
+      }
+      const created = await db.createDoubt({
+        studentName,
+        title,
+        details,
+        classId: data.classId || null,
+        subjectId: data.subjectId || null,
+        chapterId: data.chapterId || null,
+        medium: data.medium === 'hi' ? 'hi' : 'en'
+      });
+      return sendJson(req, res, 201, { ok: true, doubt: created });
+    } catch (err) {
+      return sendJson(req, res, 400, { error: err.message });
+    }
+  }
+
+  const doubtAnsMatch = cleanPath.match(/^\/api\/doubts\/([^/]+)\/answers$/);
+  if (doubtAnsMatch && req.method === 'POST') {
+    if (!allowWriteRequest(req, 20)) {
+      return sendJson(req, res, 429, { error: 'Too many requests. Please wait a moment.' });
+    }
+    try {
+      const data = await readJsonBody(req);
+      const authorName = String(data.authorName || '').trim();
+      const answerText = String(data.answerText || '').trim();
+      if (authorName.length < 2) {
+        return sendJson(req, res, 400, { error: 'Please enter your name.' });
+      }
+      if (answerText.length < 5) {
+        return sendJson(req, res, 400, { error: 'Please write a helpful answer (at least 5 characters).' });
+      }
+      const updated = await db.addDoubtAnswer(doubtAnsMatch[1], {
+        authorName,
+        authorRole: data.authorRole === 'teacher' ? 'teacher' : 'student',
+        answerText,
+        isAccepted: Boolean(data.isAccepted)
+      });
+      if (!updated) return sendJson(req, res, 404, { error: 'Question not found.' });
+      return sendJson(req, res, 201, { ok: true, doubt: updated });
+    } catch (err) {
+      return sendJson(req, res, 400, { error: err.message });
+    }
+  }
+
+  const doubtVoteMatch = cleanPath.match(/^\/api\/doubts\/([^/]+)\/upvote$/);
+  if (doubtVoteMatch && req.method === 'POST') {
+    if (!allowWriteRequest(req, 40)) {
+      return sendJson(req, res, 429, { error: 'Too many votes in a short time.' });
+    }
+    const updated = await db.upvoteDoubt(doubtVoteMatch[1]);
+    if (!updated) return sendJson(req, res, 404, { error: 'Question not found.' });
+    return sendJson(req, res, 200, { ok: true, doubt: updated });
+  }
+
+  const doubtGetMatch = cleanPath.match(/^\/api\/doubts\/([^/]+)$/);
+  if (doubtGetMatch && req.method === 'GET') {
+    const found = db.getDoubtByIdOrSlug(doubtGetMatch[1]);
+    if (!found) return sendJson(req, res, 404, { error: 'Question not found.' });
+    return sendJson(req, res, 200, { doubt: found }, 'no-cache, must-revalidate');
   }
 
   if (cleanPath === '/api/contact' && req.method === 'POST') {

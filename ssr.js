@@ -156,6 +156,84 @@ function makeFaqNode(pageUrl, qaList, inLanguage = 'en-IN') {
   };
 }
 
+function makeQaPageNode(pageUrl, doubt) {
+  if (!doubt) return null;
+  const answers = Array.isArray(doubt.answers) ? doubt.answers : [];
+  const bestAnswer = answers.find((a) => a.isAccepted) || answers[0] || null;
+  const otherAnswers = bestAnswer ? answers.filter((a) => a.id !== bestAnswer.id) : [];
+  const createdIso = doubt.createdAt || '2026-01-15T00:00:00.000Z';
+  const lang = doubt.medium === 'hi' ? 'hi-IN' : 'en-IN';
+
+  const toAnswerSchema = (ans) => ({
+    '@type': 'Answer',
+    '@id': `${pageUrl}#ans-${ans.id}`,
+    url: `${pageUrl}#ans-${ans.id}`,
+    text: cleanSchemaText(ans.answerText),
+    datePublished: ans.createdAt || createdIso,
+    dateCreated: ans.createdAt || createdIso,
+    upvoteCount: Number(ans.upvotes || 0),
+    author: {
+      '@type': 'Person',
+      name: cleanSchemaText(ans.authorName || 'School Learners')
+    }
+  });
+
+  return {
+    '@type': 'QAPage',
+    '@id': `${pageUrl}#qapage`,
+    inLanguage: lang,
+    mainEntity: {
+      '@type': 'Question',
+      '@id': `${pageUrl}#question`,
+      name: cleanSchemaText(doubt.title),
+      text: cleanSchemaText(doubt.details || doubt.title),
+      answerCount: answers.length,
+      upvoteCount: Number(doubt.upvotes || 0),
+      datePublished: createdIso,
+      dateCreated: createdIso,
+      author: {
+        '@type': 'Person',
+        name: cleanSchemaText(doubt.studentName || 'Student')
+      },
+      ...(bestAnswer ? { acceptedAnswer: toAnswerSchema(bestAnswer) } : {}),
+      ...(otherAnswers.length ? { suggestedAnswer: otherAnswers.map(toAnswerSchema) } : {})
+    }
+  };
+}
+
+function renderSsrDoubtsListSection(doubts = [], heading = 'Student Doubts &amp; Q&amp;A') {
+  if (!doubts.length) {
+    return `
+      <section class="doubt-ssr-section note-box">
+        <h2>${heading}</h2>
+        <p>Have a doubt? <a href="/doubts">Ask your question</a> to get answers from peers and teachers.</p>
+      </section>
+    `;
+  }
+  return `
+    <section class="doubt-ssr-section note-box">
+      <h2>${heading} (${doubts.length})</h2>
+      <div class="doubt-list">
+        ${doubts
+          .map(
+            (d) => `
+            <article id="doubt-${d.id}" class="doubt-card">
+              <h3><a href="/doubts/${escapeHtml(d.slug)}">${escapeMultiline(d.title)}</a></h3>
+              <p class="doubt-meta">Asked by ${escapeHtml(d.studentName)} • ${d.answerCount} Answer${d.answerCount === 1 ? '' : 's'}</p>
+              ${d.details ? `<p>${escapeMultiline(d.details)}</p>` : ''}
+              ${
+                d.acceptedAnswer
+                  ? `<div class="final-answer-box"><strong>Answer (${escapeHtml(d.acceptedAnswer.authorName)}):</strong> ${escapeMultiline(d.acceptedAnswer.answerText)}</div>`
+                  : `<p><a href="/doubts/${escapeHtml(d.slug)}">Answer this question &rarr;</a></p>`
+              }
+            </article>`
+          )
+          .join('')}
+      </div>
+    </section>
+  `;
+}
+
 function buildGraph({ path, type = 'WebPage', name, description, inLanguage = 'en-IN', image = DEFAULT_OG_IMAGE, crumbs, extraNodes = [] }) {
   const cleanUrl = `${SITE_URL}${path === '/' ? '/' : path}`;
   const lastMod = getLastMod();
@@ -589,6 +667,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           <h2>Core, Resource &amp; Policy Pages</h2>
           <ul>
             <li><a href="/">Home — NCERT Solutions for Class 6 to 10</a></li>
+            <li><a href="/doubts">Ask a Doubt &amp; Student Q&amp;A Forum</a></li>
             <li><a href="/class/10/pyq">Class 10 Previous Year Papers (CBSE 2022–2026)</a></li>
             <li><a href="/resource/solutions">NCERT Solutions Hub (Class 6 to 10)</a></li>
             <li><a href="/resource/notes">Revision Notes &amp; Summary Hub</a></li>
@@ -636,6 +715,141 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           description: 'Complete directory of all Class 6 to 10 NCERT Solutions, summaries, notes, and quizzes.',
           inLanguage: langCode,
           crumbs: [{ name: homeLabel, path: '/' }, { name: 'HTML Sitemap', path: '/sitemap' }]
+        })
+      ]
+    };
+  }
+
+  // Student Doubts Hub (/doubts)
+  if (cleanPath === '/doubts') {
+    const doubts = db.getDoubts({ limit: 120 });
+    const answeredDoubts = doubts.filter((d) => d.acceptedAnswer);
+    const html = `
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">${homeLabel}</a> / <span>Ask a Doubt &amp; Q&amp;A</span>
+        </nav>
+        <section class="hero-section">
+          <h1>Ask a Doubt — Class 6 to 10 CBSE Student Q&amp;A</h1>
+          <p>Post your NCERT homework doubts, Maths questions, Science concepts, or Social Science queries and read community &amp; teacher answers.</p>
+        </section>
+        ${renderSsrDoubtsListSection(doubts, 'Recent Student Doubts &amp; Q&amp;A')}
+      </div>
+    `;
+    const listNode = doubts.length
+      ? {
+          '@type': 'ItemList',
+          name: 'Student Questions & Doubts',
+          itemListElement: doubts.slice(0, 50).map((d, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: d.title,
+            url: `${SITE_URL}/doubts/${d.slug}`
+          }))
+        }
+      : null;
+    const faqNode = makeFaqNode(
+      `${SITE_URL}/doubts`,
+      answeredDoubts.map((d) => ({
+        id: `doubt-${d.id}`,
+        question: d.title,
+        answer: d.acceptedAnswer.answerText
+      })),
+      langCode
+    );
+    return {
+      status: 200,
+      html,
+      schemas: [
+        buildGraph({
+          path: '/doubts',
+          type: 'CollectionPage',
+          name: 'Ask a Doubt — Class 6 to 10 CBSE Student Q&A | School Learners',
+          description: 'Ask CBSE Class 6 to 10 NCERT doubts and read verified student & teacher answers on School Learners.',
+          inLanguage: langCode,
+          crumbs: [
+            { name: homeLabel, path: '/' },
+            { name: 'Student Q&A', path: '/doubts' }
+          ],
+          extraNodes: [listNode, faqNode]
+        })
+      ]
+    };
+  }
+
+  // Individual Student Doubt Page (/doubts/:idOrSlug)
+  if (cleanPath.startsWith('/doubts/')) {
+    const slugOrId = cleanPath.replace('/doubts/', '');
+    const doubt = db.getDoubtByIdOrSlug(slugOrId);
+    if (!doubt) {
+      return {
+        status: 404,
+        html: '<div class="container"><h1>Question Not Found</h1><p><a href="/doubts">Back to Student Q&amp;A</a></p></div>',
+        schemas: []
+      };
+    }
+    const doubtPath = `/doubts/${doubt.slug}`;
+    const doubtUrl = `${SITE_URL}${doubtPath}`;
+    const answers = doubt.answers || [];
+    const scopeText = [doubt.className, doubt.subjectName, doubt.chapterTitle ? `Ch ${doubt.chapterNumber}: ${doubt.chapterTitle}` : '']
+      .filter(Boolean)
+      .join(' • ');
+    const chapterLink =
+      doubt.classId && doubt.subjectId && doubt.chapterId
+        ? `/class/${escapeHtml(doubt.classId)}/${escapeHtml(doubt.subjectId)}/${escapeHtml(doubt.chapterId)}`
+        : null;
+
+    const html = `
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">${homeLabel}</a> / <a href="/doubts">Student Q&amp;A</a> / <span>Question #${doubt.id}</span>
+        </nav>
+        <article class="chapter-content-card">
+          <div class="tag-row">
+            ${scopeText ? `<span class="pill-tag primary">${escapeHtml(scopeText)}</span>` : '<span class="pill-tag primary">CBSE Class 6–10 Q&amp;A</span>'}
+            <span class="pill-tag">${answers.length} Answer${answers.length === 1 ? '' : 's'}</span>
+          </div>
+          <h1>${escapeMultiline(doubt.title)}</h1>
+          <p class="doubt-meta">Asked by <strong>${escapeHtml(doubt.studentName)}</strong> • ${(doubt.createdAt || '').slice(0, 10)}</p>
+          ${doubt.details ? `<div class="note-box"><p>${escapeMultiline(doubt.details)}</p></div>` : ''}
+          ${chapterLink ? `<p><a href="${chapterLink}" class="btn">View Related NCERT Chapter &rarr;</a></p>` : ''}
+          <section class="doubt-answers-list">
+            <h2>Answers (${answers.length})</h2>
+            ${
+              answers.length
+                ? answers
+                    .map(
+                      (a) => `
+                      <article id="ans-${a.id}" class="final-answer-box">
+                        <p><strong>${escapeHtml(a.authorName)}</strong> (${a.authorRole === 'teacher' ? 'Teacher' : 'Student'})${a.isAccepted ? ' • Accepted Answer' : ''}</p>
+                        <p>${escapeMultiline(a.answerText)}</p>
+                      </article>`
+                    )
+                    .join('')
+                : '<p>No answers posted yet. Be the first to help solve this question!</p>'
+            }
+          </section>
+        </article>
+      </div>
+    `;
+    const qaNode = makeQaPageNode(doubtUrl, doubt);
+    if (qaNode) qaNode.mainEntityOfPage = { '@id': `${doubtUrl}#webpage` };
+    return {
+      status: 200,
+      html,
+      schemas: [
+        buildGraph({
+          path: doubtPath,
+          type: 'WebPage',
+          name: `${doubt.title} — Student Q&A`,
+          description: doubt.acceptedAnswer?.answerText || doubt.details || doubt.title,
+          inLanguage: doubt.medium === 'hi' ? 'hi-IN' : 'en-IN',
+          crumbs: [
+            { name: homeLabel, path: '/' },
+            { name: 'Student Q&A', path: '/doubts' },
+            { name: doubt.title, path: doubtPath }
+          ],
+          extraNodes: [qaNode]
         })
       ]
     };
@@ -990,6 +1204,9 @@ function buildSsrView(cleanPath, db, medium = 'en') {
         ? renderSsrQuiz(ch)
         : renderSsrSolutions(ch);
 
+    const chapterDoubts = db.getDoubts({ classId: cls.id, subjectId: subj.id, chapterId: ch.id });
+    const doubtsSsrHtml = renderSsrDoubtsListSection(chapterDoubts, `Student Doubts on Chapter ${ch.number}`);
+
     const html = `
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -1011,6 +1228,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
             </div>
           </div>
           <div id="chapterTabPanel">${bodyHtml}</div>
+          ${doubtsSsrHtml}
           <nav class="chapter-pager" aria-label="Chapter Navigation">
             ${prevCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(prevCh.id)}${pagerSuffix}" class="pager-btn">&larr; Ch ${prevCh.number}: ${escapeHtml(prevCh.title)}</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">All ${escapeHtml(subj.name)} Chapters</a>`}
             ${nextCh ? `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}/${escapeHtml(nextCh.id)}${pagerSuffix}" class="pager-btn">Ch ${nextCh.number}: ${escapeHtml(nextCh.title)} &rarr;</a>` : `<a href="/class/${escapeHtml(cls.id)}/${escapeHtml(subj.id)}" class="pager-btn">Back to ${escapeHtml(cls.name)} ${escapeHtml(subj.name)}</a>`}
@@ -1050,14 +1268,25 @@ function buildSsrView(cleanPath, db, medium = 'en') {
     };
 
     const extraNodes = [learningResourceNode];
-    if (subTab === 'solutions' && (ch.questions || []).length) {
-      const qaItems = ch.questions
-        .map((q) => ({
-          id: q.id,
-          question: q.question,
-          answer: buildQuestionAnswerSchemaText(q)
-        }))
-        .filter((item) => item.question && item.answer);
+    const answeredChapterDoubts = chapterDoubts
+      .filter((d) => d.acceptedAnswer && d.acceptedAnswer.answerText)
+      .map((d) => ({
+        id: `doubt-${d.id}`,
+        question: d.title,
+        answer: d.acceptedAnswer.answerText
+      }));
+
+    if (subTab === 'solutions' && ((ch.questions || []).length || answeredChapterDoubts.length)) {
+      const qaItems = [
+        ...(ch.questions || [])
+          .map((q) => ({
+            id: q.id,
+            question: q.question,
+            answer: buildQuestionAnswerSchemaText(q)
+          }))
+          .filter((item) => item.question && item.answer),
+        ...answeredChapterDoubts
+      ];
       const faq = makeFaqNode(`${SITE_URL}${currentPath}`, qaItems, langCode);
       if (faq) extraNodes.push(faq);
     } else if (subTab === 'notes') {
