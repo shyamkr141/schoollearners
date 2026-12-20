@@ -83,7 +83,7 @@ function extractNotesText(notes) {
   for (const h of notes.heroGallery || []) parts.push(h.caption);
   for (const v of notes.visualTimeline || []) parts.push(v.era, v.event);
   for (const s of notes.sections || []) {
-    parts.push(s.title, s.intro, s.definition?.term, s.definition?.text, s.dontMiss?.text, ...(s.points || []));
+    parts.push(s.title, s.intro, ...(s.paragraphs || []), s.definition?.term, s.definition?.text, s.dontMiss?.text, ...(s.points || []));
     for (const m of s.marginTerms || []) parts.push(m.term, m.meaning);
     for (const g of s.gallery || []) parts.push(g.caption);
     if (s.reviseBox) parts.push(s.reviseBox.question, s.reviseBox.answer);
@@ -312,133 +312,118 @@ async function seedMySqlSchemaAndData(connPool) {
     await connPool.query('ALTER TABLE chapters ADD COLUMN notes_json LONGTEXT NULL AFTER formulas_json');
   }
 
-  const [countRows] = await connPool.query('SELECT COUNT(*) AS cnt FROM chapters');
-  const existingCount = Number(countRows[0]?.cnt || 0);
+  const validChapterKeys = new Set();
 
-  if (existingCount === 0) {
-    console.log('Seeding Hostinger MySQL database with School Learners NCERT curriculum...');
-    for (let cIdx = 0; cIdx < store.classes.length; cIdx++) {
-      const cls = store.classes[cIdx];
+  // Always upsert classes, subjects, and chapters from JS modules so newly added or updated chapters sync to MySQL on every deploy
+  for (let cIdx = 0; cIdx < store.classes.length; cIdx++) {
+    const cls = store.classes[cIdx];
+    await connPool.query(
+      `INSERT INTO classes (id, name, short_label, tagline, accent, soft, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE name=VALUES(name), short_label=VALUES(short_label), tagline=VALUES(tagline), accent=VALUES(accent), soft=VALUES(soft), sort_order=VALUES(sort_order)`,
+      [cls.id, cls.name, cls.shortLabel || `${cls.id}th`, cls.tagline, cls.accent, cls.soft, cIdx]
+    );
+
+    for (let sIdx = 0; sIdx < cls.subjects.length; sIdx++) {
+      const subj = cls.subjects[sIdx];
       await connPool.query(
-        `INSERT INTO classes (id, name, short_label, tagline, accent, soft, sort_order)
+        `INSERT INTO subjects (class_id, id, name, book, icon, description, sort_order)
          VALUES (?, ?, ?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE name=VALUES(name), short_label=VALUES(short_label), tagline=VALUES(tagline), accent=VALUES(accent), soft=VALUES(soft), sort_order=VALUES(sort_order)`,
-        [cls.id, cls.name, cls.shortLabel || `${cls.id}th`, cls.tagline, cls.accent, cls.soft, cIdx]
+         ON DUPLICATE KEY UPDATE name=VALUES(name), book=VALUES(book), icon=VALUES(icon), description=VALUES(description), sort_order=VALUES(sort_order)`,
+        [cls.id, subj.id, subj.name, subj.book, subj.icon, subj.description, sIdx]
       );
 
-      for (let sIdx = 0; sIdx < cls.subjects.length; sIdx++) {
-        const subj = cls.subjects[sIdx];
+      for (const ch of subj.chapters) {
+        validChapterKeys.add(`${cls.id}/${subj.id}/${ch.id}`);
         await connPool.query(
-          `INSERT INTO subjects (class_id, id, name, book, icon, description, sort_order)
-           VALUES (?, ?, ?, ?, ?, ?, ?)
-           ON DUPLICATE KEY UPDATE name=VALUES(name), book=VALUES(book), icon=VALUES(icon), description=VALUES(description), sort_order=VALUES(sort_order)`,
-          [cls.id, subj.id, subj.name, subj.book, subj.icon, subj.description, sIdx]
+          `INSERT INTO chapters (class_id, subject_id, id, number, title, summary, formulas_json, notes_json, questions_json, quiz_json, hi_json)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON DUPLICATE KEY UPDATE number=VALUES(number), title=VALUES(title), summary=VALUES(summary), formulas_json=VALUES(formulas_json), notes_json=VALUES(notes_json), questions_json=VALUES(questions_json), quiz_json=VALUES(quiz_json), hi_json=VALUES(hi_json)`,
+          [
+            cls.id,
+            subj.id,
+            ch.id,
+            ch.number,
+            ch.title,
+            ch.summary,
+            JSON.stringify(ch.formulas || []),
+            ch.notes ? JSON.stringify(ch.notes) : null,
+            JSON.stringify(ch.questions || []),
+            JSON.stringify(ch.quiz || []),
+            ch.hiData ? JSON.stringify(ch.hiData) : null
+          ]
         );
-
-        for (const ch of subj.chapters) {
-          await connPool.query(
-            `INSERT INTO chapters (class_id, subject_id, id, number, title, summary, formulas_json, notes_json, questions_json, quiz_json, hi_json)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-             ON DUPLICATE KEY UPDATE number=VALUES(number), title=VALUES(title), summary=VALUES(summary), formulas_json=VALUES(formulas_json), notes_json=VALUES(notes_json), questions_json=VALUES(questions_json), quiz_json=VALUES(quiz_json), hi_json=VALUES(hi_json)`,
-            [
-              cls.id,
-              subj.id,
-              ch.id,
-              ch.number,
-              ch.title,
-              ch.summary,
-              JSON.stringify(ch.formulas || []),
-              ch.notes ? JSON.stringify(ch.notes) : null,
-              JSON.stringify(ch.questions || []),
-              JSON.stringify(ch.quiz || []),
-              ch.hiData ? JSON.stringify(ch.hiData) : null
-            ]
-          );
-        }
       }
     }
-    console.log('MySQL seed complete!');
-  } else {
-    // Sync title, summary, questions, structured notes, quiz, and Hindi translations from JS modules into existing DB rows
-    for (const cls of store.classes) {
-      for (const subj of cls.subjects) {
-        for (const ch of subj.chapters) {
-          if (ch.notes) {
-            const notesJson = JSON.stringify(ch.notes);
-            const formulasJson = JSON.stringify(ch.formulas || []);
-            const questionsJson = JSON.stringify(ch.questions || []);
-            const quizJson = JSON.stringify(ch.quiz || []);
-            await connPool.query(
-              'UPDATE chapters SET title = ?, summary = ?, formulas_json = ?, notes_json = ?, questions_json = ?, quiz_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (notes_json IS NULL OR notes_json != ? OR questions_json != ? OR quiz_json != ? OR summary != ?)',
-              [ch.title, ch.summary, formulasJson, notesJson, questionsJson, quizJson, cls.id, subj.id, ch.id, notesJson, questionsJson, quizJson, ch.summary]
-            );
-          }
-          if (ch.hiData) {
-            const hiJson = JSON.stringify(ch.hiData);
-            await connPool.query(
-              'UPDATE chapters SET hi_json = ? WHERE class_id = ? AND subject_id = ? AND id = ? AND (hi_json IS NULL OR hi_json != ?)',
-              [hiJson, cls.id, subj.id, ch.id, hiJson]
-            );
-          }
-        }
-      }
+  }
+
+  // Remove stale chapter rows no longer present in the JS curriculum
+  const [existingRows] = await connPool.query('SELECT class_id, subject_id, id FROM chapters');
+  for (const row of existingRows) {
+    const key = `${row.class_id}/${row.subject_id}/${row.id}`;
+    if (!validChapterKeys.has(key)) {
+      await connPool.query('DELETE FROM chapters WHERE class_id = ? AND subject_id = ? AND id = ?', [
+        row.class_id,
+        row.subject_id,
+        row.id
+      ]);
+    }
+  }
+
+  // Load classes, subjects, chapters directly from MySQL into RAM cache
+  const [clsRows] = await connPool.query('SELECT * FROM classes ORDER BY sort_order ASC, CAST(id AS UNSIGNED) ASC');
+  const [subjRows] = await connPool.query('SELECT * FROM subjects ORDER BY sort_order ASC');
+  const [chRows] = await connPool.query('SELECT * FROM chapters ORDER BY number ASC');
+
+  if (clsRows.length && chRows.length) {
+    const clsMap = new Map();
+    const loadedClasses = clsRows.map((r) => {
+      const obj = {
+        id: r.id,
+        name: r.name,
+        shortLabel: r.short_label,
+        tagline: r.tagline,
+        accent: r.accent,
+        soft: r.soft,
+        subjects: []
+      };
+      clsMap.set(r.id, obj);
+      return obj;
+    });
+
+    const subjMap = new Map();
+    for (const s of subjRows) {
+      const parent = clsMap.get(s.class_id);
+      if (!parent) continue;
+      const sObj = {
+        id: s.id,
+        name: s.name,
+        book: s.book,
+        icon: s.icon,
+        description: s.description,
+        chapters: []
+      };
+      parent.subjects.push(sObj);
+      subjMap.set(`${s.class_id}/${s.id}`, sObj);
     }
 
-    // Load classes, subjects, chapters directly from MySQL into RAM cache
-    const [clsRows] = await connPool.query('SELECT * FROM classes ORDER BY sort_order ASC, CAST(id AS UNSIGNED) ASC');
-    const [subjRows] = await connPool.query('SELECT * FROM subjects ORDER BY sort_order ASC');
-    const [chRows] = await connPool.query('SELECT * FROM chapters ORDER BY number ASC');
-
-    if (clsRows.length && chRows.length) {
-      const clsMap = new Map();
-      const loadedClasses = clsRows.map((r) => {
-        const obj = {
-          id: r.id,
-          name: r.name,
-          shortLabel: r.short_label,
-          tagline: r.tagline,
-          accent: r.accent,
-          soft: r.soft,
-          subjects: []
-        };
-        clsMap.set(r.id, obj);
-        return obj;
+    for (const ch of chRows) {
+      const parentSubj = subjMap.get(`${ch.class_id}/${ch.subject_id}`);
+      if (!parentSubj) continue;
+      parentSubj.chapters.push({
+        id: ch.id,
+        number: ch.number,
+        title: ch.title,
+        summary: ch.summary,
+        formulas: JSON.parse(ch.formulas_json || '[]'),
+        notes: ch.notes_json ? JSON.parse(ch.notes_json) : null,
+        questions: JSON.parse(ch.questions_json || '[]'),
+        quiz: JSON.parse(ch.quiz_json || '[]'),
+        hiData: ch.hi_json ? JSON.parse(ch.hi_json) : null
       });
-
-      const subjMap = new Map();
-      for (const s of subjRows) {
-        const parent = clsMap.get(s.class_id);
-        if (!parent) continue;
-        const sObj = {
-          id: s.id,
-          name: s.name,
-          book: s.book,
-          icon: s.icon,
-          description: s.description,
-          chapters: []
-        };
-        parent.subjects.push(sObj);
-        subjMap.set(`${s.class_id}/${s.id}`, sObj);
-      }
-
-      for (const ch of chRows) {
-        const parentSubj = subjMap.get(`${ch.class_id}/${ch.subject_id}`);
-        if (!parentSubj) continue;
-        parentSubj.chapters.push({
-          id: ch.id,
-          number: ch.number,
-          title: ch.title,
-          summary: ch.summary,
-          formulas: JSON.parse(ch.formulas_json || '[]'),
-          notes: ch.notes_json ? JSON.parse(ch.notes_json) : null,
-          questions: JSON.parse(ch.questions_json || '[]'),
-          quiz: JSON.parse(ch.quiz_json || '[]'),
-          hiData: ch.hi_json ? JSON.parse(ch.hi_json) : null
-        });
-      }
-
-      store.classes = loadedClasses;
     }
+
+    store.classes = loadedClasses;
   }
 }
 
