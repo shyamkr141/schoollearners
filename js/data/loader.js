@@ -46,7 +46,7 @@ export async function ensureCatalogLoaded(medium = 'en') {
   const m = medium === 'hi' ? 'hi' : 'en';
   if (catalogCache.has(m)) return catalogCache.get(m);
 
-  const res = await fetch(`/api/catalog?medium=${m}&v=45`, { cache: 'no-cache' });
+  const res = await fetch(`/api/catalog?medium=${m}&v=46`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);
   const data = await res.json();
   if (data.stats) latestStats = data.stats;

@@ -352,9 +352,128 @@ function renderMarkdownView(cleanPath, db, medium = 'en') {
   return { status: 404, markdown: '# 404 Page Not Found\n\nReturn to [School Learners](https://schoollearners.in/).\n' };
 }
 
+const INDEXNOW_KEY = 'sl2026schoollearnersindexnow';
+
+function xmlEsc(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function buildRssFeedXml(db) {
+  const catalog = db.getCatalogPayload('en');
+  const doubts = db.getDoubts({ limit: 30 });
+  const nowRfc = new Date().toUTCString();
+  const items = [];
+
+  items.push({
+    title: 'NCERT Solutions for Class 6 to 10 (All Subjects 2026-27)',
+    link: `${SITE_URL}/`,
+    desc: 'Free step-by-step NCERT Solutions, illustrated revision notes, summaries, and practice MCQs in English and Hindi Medium.',
+    pubDate: nowRfc
+  });
+
+  items.push({
+    title: 'CBSE Class 10 Previous Year Question Papers (2022-2026) PDF',
+    link: `${SITE_URL}/class/10/pyq`,
+    desc: 'Download official CBSE Class 10 Main Board, Second Board and Compartment question papers from cbse.gov.in.',
+    pubDate: nowRfc
+  });
+
+  items.push({
+    title: 'Ask a Doubt — Class 6 to 10 CBSE Student Q&A',
+    link: `${SITE_URL}/doubts`,
+    desc: 'Ask CBSE NCERT homework doubts by text or photo upload and read peer & teacher answers.',
+    pubDate: nowRfc
+  });
+
+  for (const d of doubts) {
+    items.push({
+      title: d.title,
+      link: `${SITE_URL}/doubts/${d.slug}`,
+      desc: d.acceptedAnswer?.answerText || d.details || `Student doubt asked by ${d.studentName}`,
+      pubDate: d.createdAt ? new Date(d.createdAt).toUTCString() : nowRfc
+    });
+  }
+
+  for (const c of catalog.classes) {
+    items.push({
+      title: `${c.name} NCERT Solutions, Notes & Quizzes`,
+      link: `${SITE_URL}/class/${c.id}`,
+      desc: c.tagline,
+      pubDate: nowRfc
+    });
+    for (const s of c.subjects) {
+      items.push({
+        title: `NCERT Solutions for ${c.name} ${s.name} (${s.book})`,
+        link: `${SITE_URL}/class/${c.id}/${s.id}`,
+        desc: s.description,
+        pubDate: nowRfc
+      });
+    }
+  }
+
+  for (const f of catalog.featured || []) {
+    items.push({
+      title: `${f.cls.name} ${f.subj.name} Chapter ${f.ch.number}: ${f.ch.title}`,
+      link: `${SITE_URL}/class/${f.cls.id}/${f.subj.id}/${f.ch.id}`,
+      desc: f.ch.summary,
+      pubDate: nowRfc
+    });
+  }
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    '    <title>School Learners — CBSE Class 6 to 10 NCERT Solutions &amp; Q&amp;A</title>',
+    `    <link>${SITE_URL}/</link>`,
+    `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />`,
+    '    <description>Latest CBSE Class 6 to 10 NCERT Solutions, revision notes, summaries, PYQs, and student doubts.</description>',
+    '    <language>en-in</language>',
+    `    <lastBuildDate>${nowRfc}</lastBuildDate>`,
+    ...items.slice(0, 100).map(
+      (it) =>
+        `    <item>\n      <title>${xmlEsc(it.title)}</title>\n      <link>${xmlEsc(it.link)}</link>\n      <guid isPermaLink="true">${xmlEsc(it.link)}</guid>\n      <pubDate>${xmlEsc(it.pubDate)}</pubDate>\n      <description>${xmlEsc(it.desc)}</description>\n    </item>`
+    ),
+    '  </channel>',
+    '</rss>',
+    ''
+  ].join('\n');
+}
+
+async function submitUrlsToIndexNow(urlList = []) {
+  const cleanUrls = [...new Set(urlList.filter((u) => typeof u === 'string' && u.startsWith(SITE_URL)))];
+  if (!cleanUrls.length) return { ok: false, submitted: 0, status: 0, message: 'No valid URLs' };
+  const body = JSON.stringify({
+    host: 'schoollearners.in',
+    key: INDEXNOW_KEY,
+    keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`,
+    urlList: cleanUrls.slice(0, 10000)
+  });
+  const res = await fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body
+  });
+  const text = await res.text().catch(() => '');
+  return {
+    ok: res.status === 200 || res.status === 202,
+    status: res.status,
+    submitted: Math.min(cleanUrls.length, 10000),
+    message: text || (res.ok ? 'Accepted by IndexNow (Bing, Yandex, ChatGPT Search)' : `HTTP ${res.status}`)
+  };
+}
+
 module.exports = {
+  INDEXNOW_KEY,
   buildMcpServerCard,
   handleMcpRpcRequest,
   buildLlmsTxt,
-  renderMarkdownView
+  renderMarkdownView,
+  buildRssFeedXml,
+  submitUrlsToIndexNow
 };

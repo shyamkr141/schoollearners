@@ -689,6 +689,8 @@ function buildSsrView(cleanPath, db, medium = 'en') {
             <li><a href="/about">About School Learners</a></li>
             <li><a href="/contact">Contact School Learners</a></li>
             <li><a href="/privacy-policy">Privacy Policy — School Learners</a></li>
+            <li><a href="/feed.xml">RSS Feed (Latest CBSE Chapters &amp; Q&amp;A)</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap (Search Engines)</a></li>
           </ul>
         </section>
         ${catalog.classes

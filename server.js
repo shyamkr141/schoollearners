@@ -4,7 +4,15 @@ const path = require('path');
 const zlib = require('zlib');
 const db = require('./db');
 const { buildSsrView } = require('./ssr');
-const { buildMcpServerCard, handleMcpRpcRequest, buildLlmsTxt, renderMarkdownView } = require('./ai-ready');
+const {
+  INDEXNOW_KEY,
+  buildMcpServerCard,
+  handleMcpRpcRequest,
+  buildLlmsTxt,
+  renderMarkdownView,
+  buildRssFeedXml,
+  submitUrlsToIndexNow
+} = require('./ai-ready');
 
 const PORT = process.env.PORT || 4173;
 const ROOT = __dirname;
@@ -425,6 +433,55 @@ async function handleRequest(req, res) {
     }
   }
 
+  if (cleanPath === `/${INDEXNOW_KEY}.txt`) {
+    const buf = Buffer.from(INDEXNOW_KEY, 'utf8');
+    return sendCompressedOrRaw(
+      req,
+      res,
+      200,
+      {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'public, max-age=86400'
+      },
+      buf,
+      '.txt'
+    );
+  }
+
+  if (cleanPath === '/feed.xml' || cleanPath === '/rss.xml') {
+    const rss = buildRssFeedXml(db);
+    const buf = Buffer.from(rss, 'utf8');
+    return sendCompressedOrRaw(
+      req,
+      res,
+      200,
+      {
+        'Content-Type': 'application/rss+xml; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'no-cache, must-revalidate'
+      },
+      buf,
+      '.xml'
+    );
+  }
+
+  if (cleanPath === '/api/indexnow/ping' && req.method === 'POST') {
+    if (!allowWriteRequest(req, 3)) {
+      return sendJson(req, res, 429, { error: 'IndexNow ping rate-limited. Please wait a minute before retrying.' });
+    }
+    try {
+      const staticUrls = Object.keys(seoRoutes)
+        .filter((p) => !seoRoutes[p]?.noindex)
+        .map((p) => `${SITE_URL}${p === '/' ? '/' : p}`);
+      const doubtUrls = db.getDynamicDoubtSitemapEntries().map((e) => `${SITE_URL}${e.loc}`);
+      const result = await submitUrlsToIndexNow([...staticUrls, ...doubtUrls]);
+      return sendJson(req, res, result.ok ? 200 : 502, result);
+    } catch (err) {
+      return sendJson(req, res, 500, { ok: false, error: err.message });
+    }
+  }
+
   if (cleanPath === '/llms.txt' || cleanPath === '/llms-full.txt') {
     const txt = buildLlmsTxt(db);
     const buf = Buffer.from(txt, 'utf8');
@@ -534,6 +591,9 @@ async function handleRequest(req, res) {
         imageBuffer: parsedImg?.buffer || null,
         imageMime: parsedImg?.mime || null
       });
+      if (String(req.headers.host || '').includes('schoollearners.in') && created?.slug) {
+        submitUrlsToIndexNow([`${SITE_URL}/doubts/${created.slug}`, `${SITE_URL}/doubts`]).catch(() => {});
+      }
       return sendJson(req, res, 201, { ok: true, doubt: created });
     } catch (err) {
       return sendJson(req, res, 400, { error: err.message });
@@ -562,6 +622,9 @@ async function handleRequest(req, res) {
         isAccepted: Boolean(data.isAccepted)
       });
       if (!updated) return sendJson(req, res, 404, { error: 'Question not found.' });
+      if (String(req.headers.host || '').includes('schoollearners.in') && updated?.slug) {
+        submitUrlsToIndexNow([`${SITE_URL}/doubts/${updated.slug}`, `${SITE_URL}/doubts`]).catch(() => {});
+      }
       return sendJson(req, res, 201, { ok: true, doubt: updated });
     } catch (err) {
       return sendJson(req, res, 400, { error: err.message });

@@ -8,7 +8,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=45';
+} from './data/loader.js?v=46';
 
 let class10PyqModule = null;
 let class10PyqPromise = null;
@@ -1931,9 +1931,12 @@ function renderAdminSeoView(routesMap) {
           <button type="button" class="btn ${state.adminSeoEnabled ? 'btn-success' : 'btn-primary'}" id="toggleLiveInspectorBtn">
             ${state.adminSeoEnabled ? '✓ Live Page SEO Bar: ON' : 'Enable Live SEO Bar on All Pages'}
           </button>
+          <button type="button" class="btn btn-orange" id="pingIndexNowBtn">⚡ Ping IndexNow</button>
+          <button type="button" class="btn" id="copyPriorityUrlsBtn">Copy Top 12 GSC URLs</button>
           <button type="button" class="btn" id="exportSeoCsvBtn">Export All SEO CSV</button>
         </div>
       </section>
+      <div id="adminIndexNowStatus" style="margin-bottom:12px; font-size:0.88rem; font-weight:600; color:var(--primary);" aria-live="polite"></div>
 
       <div class="admin-seo-stats-grid">
         <div class="admin-seo-stat-card"><strong>${totalPages}</strong><span>Total SEO Pages</span></div>
@@ -2046,6 +2049,49 @@ function attachAdminSeoEvents(routesMap) {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('pingIndexNowBtn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const statusEl = document.getElementById('adminIndexNowStatus');
+    btn.disabled = true;
+    if (statusEl) statusEl.textContent = 'Submitting URLs to IndexNow (Bing, Yandex, ChatGPT Search)...';
+    try {
+      const res = await fetch('/api/indexnow/ping', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        if (statusEl) statusEl.textContent = `✅ IndexNow HTTP ${data.status}: Submitted ${data.submitted} URLs cleanly.`;
+      } else {
+        if (statusEl) statusEl.textContent = `⚠️ IndexNow: ${data.error || data.message || `HTTP ${res.status}`}`;
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `⚠️ IndexNow error: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('copyPriorityUrlsBtn')?.addEventListener('click', () => {
+    const priorityUrls = [
+      'https://schoollearners.in/',
+      'https://schoollearners.in/class/10',
+      'https://schoollearners.in/class/9',
+      'https://schoollearners.in/class/8',
+      'https://schoollearners.in/class/7',
+      'https://schoollearners.in/class/6',
+      'https://schoollearners.in/class/10/pyq',
+      'https://schoollearners.in/doubts',
+      'https://schoollearners.in/sitemap',
+      'https://schoollearners.in/class/10/maths',
+      'https://schoollearners.in/class/10/science',
+      'https://schoollearners.in/class/6/english'
+    ].join('\n');
+    const statusEl = document.getElementById('adminIndexNowStatus');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(priorityUrls).then(() => {
+        if (statusEl) statusEl.textContent = '✅ Top 12 priority URLs copied! Inspect each in Google Search Console -> Request Indexing.';
+      });
+    }
   });
 
   document.getElementById('adminSeoList')?.addEventListener('click', (e) => {
