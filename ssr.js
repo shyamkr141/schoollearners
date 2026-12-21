@@ -187,6 +187,7 @@ function makeQaPageNode(pageUrl, doubt) {
       '@id': `${pageUrl}#question`,
       name: cleanSchemaText(doubt.title),
       text: cleanSchemaText(doubt.details || doubt.title),
+      ...(doubt.imageUrl ? { image: `${SITE_URL}${doubt.imageUrl}` } : {}),
       answerCount: answers.length,
       upvoteCount: Number(doubt.upvotes || 0),
       datePublished: createdIso,
@@ -221,6 +222,7 @@ function renderSsrDoubtsListSection(doubts = [], heading = 'Student Doubts &amp;
               <h3><a href="/doubts/${escapeHtml(d.slug)}">${escapeMultiline(d.title)}</a></h3>
               <p class="doubt-meta">Asked by ${escapeHtml(d.studentName)} • ${d.answerCount} Answer${d.answerCount === 1 ? '' : 's'}</p>
               ${d.details ? `<p>${escapeMultiline(d.details)}</p>` : ''}
+              ${d.imageUrl ? `<figure class="doubt-photo-wrap"><img src="${escapeHtml(d.imageUrl)}" alt="${escapeHtml(d.title)}" loading="lazy" /></figure>` : ''}
               ${
                 d.acceptedAnswer
                   ? `<div class="final-answer-box"><strong>Answer (${escapeHtml(d.acceptedAnswer.authorName)}):</strong> ${escapeMultiline(d.acceptedAnswer.answerText)}</div>`
@@ -823,6 +825,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           <h1>${escapeMultiline(doubt.title)}</h1>
           <p class="doubt-meta">Asked by <strong>${escapeHtml(doubt.studentName)}</strong> • ${(doubt.createdAt || '').slice(0, 10)}</p>
           ${doubt.details ? `<div class="note-box"><p>${escapeMultiline(doubt.details)}</p></div>` : ''}
+          ${doubt.imageUrl ? `<figure class="doubt-photo-wrap detail"><img src="${escapeHtml(doubt.imageUrl)}" alt="${escapeHtml(doubt.title)}" /></figure>` : ''}
           ${chapterLink ? `<p><a href="${chapterLink}" class="btn">View Related NCERT Chapter &rarr;</a></p>` : ''}
           <section class="doubt-answers-list">
             <h2>Answers (${answers.length})</h2>

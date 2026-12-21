@@ -41,7 +41,8 @@ const store = {
   hiSubjectMeta: {},
   hiSubjectOverrides: {},
   searchEntries: { en: [], hi: [] },
-  doubts: []
+  doubts: [],
+  doubtImages: new Map()
 };
 
 const LOCAL_DOUBTS_PATH = path.join(ROOT, 'data', 'student-doubts.json');
@@ -64,8 +65,12 @@ function enrichDoubtRecord(item) {
   const ch = subj && item.chapterId ? subj.chapters.find((c) => c.id === String(item.chapterId)) : null;
   const answers = Array.isArray(item.answers) ? item.answers : [];
   const acceptedAnswer = answers.find((a) => a.isAccepted) || answers[0] || null;
+  const { imageData: _rawImgData, imageMime: _rawImgMime, hasImage, ...safeRest } = item;
+  const hasPhoto = Boolean(hasImage || _rawImgData || store.doubtImages.has(item.id));
+  const imgExt = (_rawImgMime || '').includes('png') ? 'png' : (_rawImgMime || '').includes('webp') ? 'webp' : 'jpg';
   return {
-    ...item,
+    ...safeRest,
+    imageUrl: hasPhoto ? `/doubts/image/${item.id}.${imgExt}` : null,
     className: cls?.name || null,
     subjectName: subj?.name || null,
     chapterNumber: ch?.number || null,
@@ -370,6 +375,8 @@ async function seedMySqlSchemaAndData(connPool) {
       student_name VARCHAR(80) NOT NULL,
       title VARCHAR(255) NOT NULL,
       details TEXT NULL,
+      image_data MEDIUMTEXT NULL,
+      image_mime VARCHAR(32) NULL,
       upvotes INT NOT NULL DEFAULT 0,
       status VARCHAR(24) NOT NULL DEFAULT 'published',
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -395,6 +402,11 @@ async function seedMySqlSchemaAndData(connPool) {
   const [notesCols] = await connPool.query("SHOW COLUMNS FROM chapters LIKE 'notes_json'");
   if (!notesCols.length) {
     await connPool.query('ALTER TABLE chapters ADD COLUMN notes_json LONGTEXT NULL AFTER formulas_json');
+  }
+
+  const [sqImgCols] = await connPool.query("SHOW COLUMNS FROM student_questions LIKE 'image_data'");
+  if (!sqImgCols.length) {
+    await connPool.query('ALTER TABLE student_questions ADD COLUMN image_data MEDIUMTEXT NULL AFTER details, ADD COLUMN image_mime VARCHAR(32) NULL AFTER image_data');
   }
 
   const validChapterKeys = new Set();
@@ -516,7 +528,7 @@ async function seedMySqlSchemaAndData(connPool) {
 
 async function reloadDoubtsFromMySql(connPool) {
   const [qRows] = await connPool.query(
-    `SELECT * FROM student_questions WHERE status = 'published' ORDER BY created_at DESC, id DESC LIMIT 500`
+    `SELECT id, slug, class_id, subject_id, chapter_id, medium, student_name, title, details, upvotes, status, created_at, image_mime, (image_data IS NOT NULL) AS has_image FROM student_questions WHERE status = 'published' ORDER BY created_at DESC, id DESC LIMIT 500`
   );
   const [aRows] = await connPool.query(
     `SELECT * FROM student_answers ORDER BY is_accepted DESC, upvotes DESC, created_at ASC, id ASC`
@@ -547,6 +559,8 @@ async function reloadDoubtsFromMySql(connPool) {
       studentName: q.student_name,
       title: q.title,
       details: q.details || '',
+      hasImage: Boolean(q.has_image),
+      imageMime: q.image_mime || null,
       upvotes: Number(q.upvotes || 0),
       status: q.status || 'published',
       createdAt: q.created_at ? new Date(q.created_at).toISOString() : new Date().toISOString(),
@@ -608,7 +622,16 @@ async function initDataStore() {
     }
 
     if (!dbState.connected) {
-      store.doubts = readLocalDoubtsFile().map(enrichDoubtRecord);
+      const localList = readLocalDoubtsFile();
+      for (const item of localList) {
+        if (item.imageData && item.imageMime) {
+          store.doubtImages.set(Number(item.id), {
+            buffer: Buffer.from(item.imageData, 'base64'),
+            mime: item.imageMime
+          });
+        }
+      }
+      store.doubts = localList.map(enrichDoubtRecord);
     }
 
     rebuildDerivedCache();
@@ -753,7 +776,25 @@ function getDoubtByIdOrSlug(idOrSlug) {
   return null;
 }
 
-async function createDoubt({ studentName, title, details = '', classId = null, subjectId = null, chapterId = null, medium = 'en' }) {
+function persistLocalDoubts() {
+  const localToWrite = store.doubts.map((d) => {
+    const cachedImg = store.doubtImages.get(d.id);
+    return cachedImg ? { ...d, imageData: cachedImg.buffer.toString('base64'), imageMime: cachedImg.mime } : d;
+  });
+  writeLocalDoubtsFile(localToWrite);
+}
+
+async function createDoubt({
+  studentName,
+  title,
+  details = '',
+  classId = null,
+  subjectId = null,
+  chapterId = null,
+  medium = 'en',
+  imageBuffer = null,
+  imageMime = null
+}) {
   const cleanName = String(studentName || '').trim().slice(0, 80);
   const cleanTitle = String(title || '').trim().slice(0, 255);
   const cleanDetails = String(details || '').trim().slice(0, 2000);
@@ -761,14 +802,19 @@ async function createDoubt({ studentName, title, details = '', classId = null, s
   const cleanSubjectId = subjectId ? String(subjectId).trim().slice(0, 32) : null;
   const cleanChapterId = chapterId ? String(chapterId).trim().slice(0, 32) : null;
   const cleanMed = medium === 'hi' ? 'hi' : 'en';
+  const imgB64 = imageBuffer ? imageBuffer.toString('base64') : null;
+  const imgMime = imgB64 && imageMime ? String(imageMime).slice(0, 32) : null;
 
   if (pool && dbState.connected) {
     const [res] = await pool.query(
-      `INSERT INTO student_questions (slug, class_id, subject_id, chapter_id, medium, student_name, title, details)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      ['pending', cleanClassId, cleanSubjectId, cleanChapterId, cleanMed, cleanName, cleanTitle, cleanDetails]
+      `INSERT INTO student_questions (slug, class_id, subject_id, chapter_id, medium, student_name, title, details, image_data, image_mime)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ['pending', cleanClassId, cleanSubjectId, cleanChapterId, cleanMed, cleanName, cleanTitle, cleanDetails, imgB64, imgMime]
     );
     const id = res.insertId;
+    if (imageBuffer && imgMime) {
+      store.doubtImages.set(id, { buffer: imageBuffer, mime: imgMime });
+    }
     const slug = makeDoubtSlug(id, cleanTitle);
     await pool.query('UPDATE student_questions SET slug = ? WHERE id = ?', [slug, id]);
     await reloadDoubtsFromMySql(pool);
@@ -777,6 +823,9 @@ async function createDoubt({ studentName, title, details = '', classId = null, s
 
   const nextId = store.doubts.reduce((max, d) => Math.max(max, Number(d.id || 0)), 0) + 1;
   const slug = makeDoubtSlug(nextId, cleanTitle);
+  if (imageBuffer && imgMime) {
+    store.doubtImages.set(nextId, { buffer: imageBuffer, mime: imgMime });
+  }
   const created = enrichDoubtRecord({
     id: nextId,
     slug,
@@ -787,14 +836,34 @@ async function createDoubt({ studentName, title, details = '', classId = null, s
     studentName: cleanName,
     title: cleanTitle,
     details: cleanDetails,
+    hasImage: Boolean(imgB64),
+    imageMime: imgMime,
     upvotes: 0,
     status: 'published',
     createdAt: new Date().toISOString(),
     answers: []
   });
   store.doubts.unshift(created);
-  writeLocalDoubtsFile(store.doubts);
+  persistLocalDoubts();
   return created;
+}
+
+async function getDoubtImage(questionId) {
+  const id = Number(questionId);
+  if (!Number.isInteger(id) || id <= 0) return null;
+  if (store.doubtImages.has(id)) return store.doubtImages.get(id);
+  if (pool && dbState.connected) {
+    const [rows] = await pool.query('SELECT image_data, image_mime FROM student_questions WHERE id = ? LIMIT 1', [id]);
+    if (rows.length && rows[0].image_data && rows[0].image_mime) {
+      const entry = {
+        buffer: Buffer.from(rows[0].image_data, 'base64'),
+        mime: rows[0].image_mime
+      };
+      store.doubtImages.set(id, entry);
+      return entry;
+    }
+  }
+  return null;
 }
 
 async function addDoubtAnswer(questionId, { authorName, authorRole = 'student', answerText, isAccepted = false }) {
@@ -831,7 +900,7 @@ async function addDoubtAnswer(questionId, { authorName, authorRole = 'student', 
   const updated = enrichDoubtRecord(doubt);
   const idx = store.doubts.findIndex((d) => d.id === doubt.id);
   if (idx >= 0) store.doubts[idx] = updated;
-  writeLocalDoubtsFile(store.doubts);
+  persistLocalDoubts();
   return updated;
 }
 
@@ -846,7 +915,7 @@ async function upvoteDoubt(questionId) {
   }
 
   doubt.upvotes = Number(doubt.upvotes || 0) + 1;
-  writeLocalDoubtsFile(store.doubts);
+  persistLocalDoubts();
   return doubt;
 }
 
@@ -877,6 +946,7 @@ module.exports = {
   getDoubts,
   getDoubtByIdOrSlug,
   createDoubt,
+  getDoubtImage,
   addDoubtAnswer,
   upvoteDoubt,
   getDynamicDoubtSitemapEntries,

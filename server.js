@@ -78,6 +78,28 @@ function trimMeta(str, max = 158) {
 }
 
 const rateHits = new Map();
+function parseValidatedImageDataUrl(raw) {
+  if (!raw) return null;
+  const str = String(raw).trim();
+  const m = str.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/i);
+  if (!m) throw new Error('Invalid image format. Please upload a JPEG, PNG, or WebP photo.');
+  const mime = m[1].toLowerCase();
+  const buf = Buffer.from(m[2], 'base64');
+  if (!buf.length || buf.length > 750 * 1024) {
+    throw new Error('Photo must be under 750 KB.');
+  }
+  const isJpeg = mime === 'image/jpeg' && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  const isPng = mime === 'image/png' && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  const isWebp =
+    mime === 'image/webp' &&
+    buf.slice(0, 4).toString('ascii') === 'RIFF' &&
+    buf.slice(8, 12).toString('ascii') === 'WEBP';
+  if (!isJpeg && !isPng && !isWebp) {
+    throw new Error('Invalid image data.');
+  }
+  return { buffer: buf, mime };
+}
+
 function allowWriteRequest(req, maxPerMin = 15) {
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon').split(',')[0].trim();
   const now = Date.now();
@@ -107,7 +129,7 @@ function injectSeoAndPayload(html, cleanPath, medium, queryMedium = null) {
         158
       ),
       keywords: `${matchedDoubt.title}, ${scopeLabel} Doubt, NCERT Q&A, School Learners`,
-      ogImage: `${SITE_URL}/images/og-banner.jpg`
+      ogImage: matchedDoubt.imageUrl ? `${SITE_URL}${matchedDoubt.imageUrl}` : `${SITE_URL}/images/og-banner.jpg`
     };
   }
 
@@ -456,6 +478,24 @@ async function handleRequest(req, res) {
     );
   }
 
+  const doubtImgMatch = cleanPath.match(/^\/doubts\/image\/(\d+)(?:\.[a-z0-9]+)?$/i);
+  if (doubtImgMatch && (req.method === 'GET' || req.method === 'HEAD')) {
+    const img = await db.getDoubtImage(doubtImgMatch[1]);
+    if (!img || !img.buffer) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Image Not Found');
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': img.mime,
+      'Content-Length': img.buffer.length,
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'public, max-age=604800'
+    });
+    res.end(req.method === 'HEAD' ? undefined : img.buffer);
+    return;
+  }
+
   if (cleanPath === '/api/doubts' && req.method === 'GET') {
     const classId = urlObj.searchParams.get('classId') || '';
     const subjectId = urlObj.searchParams.get('subjectId') || '';
@@ -469,15 +509,19 @@ async function handleRequest(req, res) {
       return sendJson(req, res, 429, { error: 'Too many requests. Please wait a minute before asking another question.' });
     }
     try {
-      const data = await readJsonBody(req);
+      const data = await readJsonBody(req, 1250000);
       const studentName = String(data.studentName || '').trim();
-      const title = String(data.title || '').trim();
+      let title = String(data.title || '').trim();
       const details = String(data.details || '').trim();
+      const parsedImg = parseValidatedImageDataUrl(data.imageData);
       if (studentName.length < 2) {
         return sendJson(req, res, 400, { error: 'Please enter your name (at least 2 characters).' });
       }
-      if (title.length < 8) {
-        return sendJson(req, res, 400, { error: 'Please write a clear question (at least 8 characters).' });
+      if (!parsedImg && title.length < 8) {
+        return sendJson(req, res, 400, { error: 'Please write a clear question (at least 8 characters) or attach a photo.' });
+      }
+      if (parsedImg && title.length < 3) {
+        title = data.medium === 'hi' ? 'फोटो से पूछा गया प्रश्न' : 'Question from uploaded photo';
       }
       const created = await db.createDoubt({
         studentName,
@@ -486,7 +530,9 @@ async function handleRequest(req, res) {
         classId: data.classId || null,
         subjectId: data.subjectId || null,
         chapterId: data.chapterId || null,
-        medium: data.medium === 'hi' ? 'hi' : 'en'
+        medium: data.medium === 'hi' ? 'hi' : 'en',
+        imageBuffer: parsedImg?.buffer || null,
+        imageMime: parsedImg?.mime || null
       });
       return sendJson(req, res, 201, { ok: true, doubt: created });
     } catch (err) {

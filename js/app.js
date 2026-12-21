@@ -8,7 +8,7 @@ import {
   searchRemote,
   localizeClass,
   localizeSubject
-} from './data/loader.js?v=44';
+} from './data/loader.js?v=45';
 
 let class10PyqModule = null;
 let class10PyqPromise = null;
@@ -3943,6 +3943,85 @@ async function sendDoubtUpvote(questionId) {
   return data.doubt;
 }
 
+function compressDoubtPhoto(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) {
+      reject(new Error(tx('Please select an image file.', 'कृपया एक इमेज चुनें।')));
+      return;
+    }
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxDim = 1200;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.max(1, Math.round(width * ratio));
+          height = Math.max(1, Math.round(height * ratio));
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        URL.revokeObjectURL(objUrl);
+        resolve(dataUrl);
+      } catch (err) {
+        URL.revokeObjectURL(objUrl);
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      reject(new Error(tx('Could not read photo.', 'फोटो पढ़ा नहीं जा सका।')));
+    };
+    img.src = objUrl;
+  });
+}
+
+function bindDoubtPhotoPicker(idPrefix) {
+  const cameraInput = document.getElementById(`${idPrefix}CameraInput`);
+  const fileInput = document.getElementById(`${idPrefix}FileInput`);
+  const hiddenInput = document.getElementById(`${idPrefix}ImageData`);
+  const previewWrap = document.getElementById(`${idPrefix}PhotoPreviewWrap`);
+  const previewImg = document.getElementById(`${idPrefix}PhotoPreviewImg`);
+  const removeBtn = document.getElementById(`${idPrefix}RemovePhotoBtn`);
+  const statusEl = document.getElementById(`${idPrefix}DoubtStatus`);
+  const titleInput = document.getElementById(`${idPrefix}DoubtTitle`);
+  if (!hiddenInput || !previewWrap || !previewImg) return;
+
+  const handleFile = async (file) => {
+    if (!file) return;
+    if (statusEl) statusEl.textContent = tx('Preparing photo...', 'फोटो तैयार किया जा रहा है...');
+    try {
+      const dataUrl = await compressDoubtPhoto(file);
+      hiddenInput.value = dataUrl;
+      previewImg.src = dataUrl;
+      previewWrap.hidden = false;
+      if (titleInput) titleInput.required = false;
+      if (statusEl) statusEl.textContent = tx('Photo attached! Add your question or post directly.', 'फोटो जुड़ गया है! प्रश्न लिखें या सीधे पोस्ट करें।');
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `⚠️ ${err.message}`;
+    }
+  };
+
+  cameraInput?.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+  fileInput?.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+  removeBtn?.addEventListener('click', () => {
+    hiddenInput.value = '';
+    previewImg.src = '';
+    previewWrap.hidden = true;
+    if (cameraInput) cameraInput.value = '';
+    if (fileInput) fileInput.value = '';
+    if (titleInput) titleInput.required = true;
+    if (statusEl) statusEl.textContent = '';
+  });
+}
+
 function storeUpdatedDoubt(doubt, chKey = null) {
   if (!doubt) return;
   state.doubtDetailsMap.set(doubt.slug, doubt);
@@ -3993,7 +4072,25 @@ function renderDoubtAskFormHtml({ idPrefix = 'chapter', fixedContext = null } = 
       </div>
       <div class="doubt-field">
         <label for="${idPrefix}DoubtTitle">${tx('Write Your Question / Doubt', 'अपना प्रश्न / डाउट लिखें')} *</label>
-        <input type="text" id="${idPrefix}DoubtTitle" name="title" required minlength="8" maxlength="250" placeholder="${tx('e.g., Why does Euclid Division Lemma use r < b?', 'जैसे: प्रकाश संश्लेषण में क्लोरोफिल की क्या भूमिका है?')}" />
+        <input type="text" id="${idPrefix}DoubtTitle" name="title" required minlength="3" maxlength="250" placeholder="${tx('e.g., Why does Euclid Division Lemma use r < b? (or attach a photo below)', 'जैसे: प्रश्न लिखें या नीचे फोटो खींचकर अपलोड करें')}" />
+      </div>
+      <div class="doubt-field">
+        <label>${tx('Or Click / Upload Question Photo (Optional)', 'या प्रश्न की फोटो खींचें / अपलोड करें (वैकल्पिक)')}</label>
+        <div class="doubt-photo-actions">
+          <label class="btn doubt-photo-btn">
+            📷 ${tx('Take Photo', 'फोटो खींचें')}
+            <input type="file" id="${idPrefix}CameraInput" accept="image/*" capture="environment" hidden />
+          </label>
+          <label class="btn doubt-photo-btn">
+            🖼️ ${tx('Upload Image', 'गैलरी से चुनें')}
+            <input type="file" id="${idPrefix}FileInput" accept="image/jpeg,image/png,image/webp,image/*" hidden />
+          </label>
+        </div>
+        <input type="hidden" id="${idPrefix}ImageData" name="imageData" value="" />
+        <div class="doubt-photo-preview-wrap" id="${idPrefix}PhotoPreviewWrap" hidden>
+          <img id="${idPrefix}PhotoPreviewImg" alt="${tx('Attached doubt preview', 'संलग्न फोटो')}" />
+          <button type="button" class="btn btn-sm" id="${idPrefix}RemovePhotoBtn">✕ ${tx('Remove Photo', 'फोटो हटाएं')}</button>
+        </div>
       </div>
       <div class="doubt-field">
         <label for="${idPrefix}DoubtDetails">${tx('More Details / What You Tried (Optional)', 'अतिरिक्त विवरण (वैकल्पिक)')}</label>
@@ -4001,7 +4098,7 @@ function renderDoubtAskFormHtml({ idPrefix = 'chapter', fixedContext = null } = 
       </div>
       <div class="doubt-form-footer">
         <button type="submit" class="btn btn-primary">${tx('Post Question to Q&A →', 'प्रश्न पोस्ट करें →')}</button>
-        <span class="doubt-form-note">${tx('Published publicly with Google Q&A schema so students & teachers can answer.', 'सार्वजनिक रूप से Google Q&A स्कीमा के साथ प्रकाशित होगा।')}</span>
+        <span class="doubt-form-note">${tx('Teachers and fellow students can answer your question here.', 'यहाँ शिक्षक और अन्य विद्यार्थी आपके प्रश्न का उत्तर दे सकते हैं।')}</span>
       </div>
       <div class="doubt-form-status" id="${idPrefix}DoubtStatus" aria-live="polite"></div>
     </form>
@@ -4032,6 +4129,7 @@ function renderDoubtItemCard(d, { showChapterTag = true, inlineReply = true } = 
         ${tx('Asked by', 'पूछा गया:')} <strong>${escapeHtml(d.studentName)}</strong> • ${escapeHtml((d.createdAt || '').slice(0, 10))}
       </div>
       ${d.details ? `<p class="doubt-card-details">${escapeMultiline(d.details)}</p>` : ''}
+      ${d.imageUrl ? `<a href="${escapeHtml(d.imageUrl)}" target="_blank" rel="noopener" class="doubt-photo-link"><figure class="doubt-photo-wrap"><img src="${escapeHtml(d.imageUrl)}" alt="${escapeHtml(d.title)}" loading="lazy" /></figure></a>` : ''}
       ${
         isAnswered
           ? `<div class="doubt-answer-preview">
@@ -4078,9 +4176,9 @@ function renderChapterDoubtsSection(cls, subj, ch) {
     <section class="doubt-chapter-section" id="chapterDoubtsSection">
       <div class="doubt-section-header">
         <div>
-          <span class="pill-tag primary">${tx('Student Q&A • Google Indexed', 'छात्र प्रश्न-उत्तर (Q&A)')}</span>
+          <span class="pill-tag primary">${tx('Student Q&A', 'छात्र प्रश्न-उत्तर (Q&A)')}</span>
           <h2>${tx(`Ask a Doubt on Chapter ${ch.number}`, `अध्याय ${ch.number} से जुड़ा अपना प्रश्न पूछें`)}</h2>
-          <p>${tx('Stuck on a concept or homework question? Ask here — every question gets a shareable Q&A page so teachers & peers can solve it.', 'किसी प्रश्न या अवधारणा में कठिनाई है? यहाँ पूछें — आपका प्रश्न सीधे Q&A पेज पर प्रकाशित होगा।')}</p>
+          <p>${tx('Stuck on a concept or homework question? Type your doubt or snap a photo to get answers from teachers & peers.', 'किसी प्रश्न या होमवर्क में कठिनाई है? प्रश्न लिखें या फोटो खींचकर पूछें — शिक्षक व सहपाठी यहाँ उत्तर देंगे।')}</p>
         </div>
         <a href="/doubts" class="btn">${tx('All Student Q&As →', 'सभी छात्र प्रश्न →')}</a>
       </div>
@@ -4176,6 +4274,7 @@ function attachChapterDoubtsEvents(cls, subj, ch) {
       .catch(() => {});
   }
 
+  bindDoubtPhotoPicker('chapter');
   const form = document.getElementById('chapterAskDoubtForm');
   const statusEl = document.getElementById('chapterDoubtStatus');
   if (form) {
@@ -4190,6 +4289,7 @@ function attachChapterDoubtsEvents(cls, subj, ch) {
           studentName: fd.get('studentName'),
           title: fd.get('title'),
           details: fd.get('details'),
+          imageData: fd.get('imageData') || null,
           classId: cls.id,
           subjectId: subj.id,
           chapterId: ch.id,
@@ -4240,8 +4340,8 @@ function renderDoubtsHubView() {
           <span class="pill-tag primary">${tx('Free CBSE Student Q&A • Class 6 to 10', 'निःशुल्क CBSE छात्र Q&A • कक्षा 6 से 10')}</span>
           <h1>${tx('Ask a Doubt & Community Q&A', 'अपना डाउट पूछें — छात्र प्रश्न-उत्तर मंच')}</h1>
           <p>${tx(
-            'Ask any CBSE / NCERT homework question across Class 6–10. Answered questions are added to Google Q&A schema so other students can also find solutions.',
-            'कक्षा 6 से 10 का कोई भी NCERT प्रश्न या डाउट पूछें। उत्तर मिलते ही यह प्रश्न Google Q&A सर्च में दिखने योग्य बनता है।'
+            'Ask any CBSE / NCERT homework question across Class 6–10 by typing or uploading a question photo. Get clear step-by-step answers from teachers & peers.',
+            'कक्षा 6 से 10 का कोई भी NCERT प्रश्न लिखकर या फोटो खींचकर पूछें और शिक्षकों व छात्रों से स्पष्ट हल प्राप्त करें।'
           )}</p>
         </div>
         <a href="/" class="btn">${tx('← Back to Home', '← होम पर जाएं')}</a>
@@ -4284,6 +4384,7 @@ function attachDoubtsHubEvents() {
     });
   }
 
+  bindDoubtPhotoPicker('hub');
   const form = document.getElementById('hubAskDoubtForm');
   const statusEl = document.getElementById('hubDoubtStatus');
   if (form) {
@@ -4300,6 +4401,7 @@ function attachDoubtsHubEvents() {
           subjectId: fd.get('subjectId') || null,
           title: fd.get('title'),
           details: fd.get('details'),
+          imageData: fd.get('imageData') || null,
           medium: state.medium
         });
         if (!Array.isArray(state.doubtsList)) state.doubtsList = [];
@@ -4371,6 +4473,7 @@ function renderDoubtDetailView(doubt) {
         <h1>${escapeMultiline(doubt.title)}</h1>
         <p class="doubt-card-meta">${tx('Asked by', 'पूछा गया:')} <strong>${escapeHtml(doubt.studentName)}</strong> • ${escapeHtml((doubt.createdAt || '').slice(0, 10))}</p>
         ${doubt.details ? `<div class="note-box" style="margin:14px 0;"><p>${escapeMultiline(doubt.details)}</p></div>` : ''}
+        ${doubt.imageUrl ? `<a href="${escapeHtml(doubt.imageUrl)}" target="_blank" rel="noopener" class="doubt-photo-link"><figure class="doubt-photo-wrap detail"><img src="${escapeHtml(doubt.imageUrl)}" alt="${escapeHtml(doubt.title)}" /></figure></a>` : ''}
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 22px;">
           ${chapterHref ? `<a href="${chapterHref}" class="btn">${tx('Open Related NCERT Chapter →', 'संबंधित NCERT अध्याय खोलें →')}</a>` : ''}
           <a href="/doubts" class="btn">${tx('← All Student Doubts', '← सभी प्रश्न देखें')}</a>
