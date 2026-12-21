@@ -1027,6 +1027,7 @@ button {
   color: var(--success);
 }
 
+.chapter-preview-card h2,
 .chapter-preview-card h3 {
   font-family: var(--font-display);
   font-size: 1.02rem;
@@ -1163,6 +1164,7 @@ button {
   font-size: 1.3rem;
 }
 
+.subject-card h2,
 .subject-card h3 {
   font-family: var(--font-display);
   font-size: 1.15rem;
@@ -1498,6 +1500,7 @@ button {
   padding: 18px 20px;
 }
 
+.note-box h2,
 .note-box h3 {
   font-family: var(--font-display);
   font-size: 1.05rem;
@@ -1710,6 +1713,7 @@ button {
   margin-top: 12px;
 }
 
+.note-subsec h3,
 .note-subsec h4 {
   font-family: var(--font-display);
   font-size: 0.98rem;

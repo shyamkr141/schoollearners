@@ -344,11 +344,11 @@ function renderSsrNotes(ch, subj = null) {
     return `
       <div class="notes-grid">
         <div class="note-box">
-          <h3>${isSumm ? 'Chapter Summary' : 'Chapter Overview'}</h3>
+          <h2>${isSumm ? 'Chapter Summary' : 'Chapter Overview'}</h2>
           <p>${escapeHtml(ch.summary)}</p>
         </div>
         <div class="note-box">
-          <h3>${isSumm ? 'Key Themes, Characters &amp; Facts' : 'Key Formulas, Concepts &amp; Facts'}</h3>
+          <h2>${isSumm ? 'Key Themes, Characters &amp; Facts' : 'Key Formulas, Concepts &amp; Facts'}</h2>
           <ul class="formula-list">
             ${(ch.formulas || []).map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`).join('')}
           </ul>
@@ -366,14 +366,14 @@ function renderSsrNotes(ch, subj = null) {
       }
       ${(n.heroGallery || []).length ? `<div class="note-hero-strip">${renderSsrGallery(n.heroGallery, n.heroGallery.length === 2 ? 2 : 3)}</div>` : ''}
       <div class="note-box">
-        <h3>${isSumm ? 'Chapter Summary' : 'Chapter Overview'}</h3>
+        <h2>${isSumm ? 'Chapter Summary' : 'Chapter Overview'}</h2>
         <p>${escapeHtml(ch.summary)}</p>
       </div>
       ${(n.sections || [])
         .map(
           (sec) => `
           <section class="note-box note-section-box">
-            <h3>${escapeHtml(sec.title)}</h3>
+            <h2>${escapeHtml(sec.title)}</h2>
             ${sec.intro ? `<p class="note-intro">${formatNoteInline(sec.intro)}</p>` : ''}
             ${
               (sec.paragraphs || []).length
@@ -411,7 +411,7 @@ function renderSsrNotes(ch, subj = null) {
               .map(
                 (sub) => `
                 <div class="note-subsec">
-                  ${sub.heading ? `<h4>${escapeHtml(sub.heading)}</h4>` : ''}
+                  ${sub.heading ? `<h3>${escapeHtml(sub.heading)}</h3>` : ''}
                   ${(sub.points || []).length ? `<ul class="note-bullets">${sub.points.map((pt) => `<li>${formatNoteInline(pt)}</li>`).join('')}</ul>` : ''}
                   ${
                     sub.table?.rows?.length
@@ -434,24 +434,24 @@ function renderSsrNotes(ch, subj = null) {
         .join('')}
       ${
         n.comparisonTable?.rows?.length
-          ? `<div class="note-box"><h3>${escapeHtml(n.comparisonTable.title || 'Quick Comparison')}</h3><div class="table-scroll-wrap"><table class="note-table"><thead><tr>${(n.comparisonTable.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${n.comparisonTable.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${escapeHtml(c)}</th>` : `<td>${escapeHtml(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div></div>`
+          ? `<div class="note-box"><h2>${escapeHtml(n.comparisonTable.title || 'Quick Comparison')}</h2><div class="table-scroll-wrap"><table class="note-table"><thead><tr>${(n.comparisonTable.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${n.comparisonTable.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${escapeHtml(c)}</th>` : `<td>${escapeHtml(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div></div>`
           : ''
       }
       ${
         (n.visualTimeline || []).length
-          ? `<div class="note-box"><h3>Historical Timeline</h3><div class="note-timeline-track">${n.visualTimeline.map((item) => `<div class="note-timeline-step"><span class="note-timeline-era">${escapeHtml(item.era)}</span><p class="note-timeline-event">${formatNoteInline(item.event)}</p></div>`).join('')}</div></div>`
+          ? `<div class="note-box"><h2>Historical Timeline</h2><div class="note-timeline-track">${n.visualTimeline.map((item) => `<div class="note-timeline-step"><span class="note-timeline-era">${escapeHtml(item.era)}</span><p class="note-timeline-event">${formatNoteInline(item.event)}</p></div>`).join('')}</div></div>`
           : (n.timeline || []).length
-          ? `<div class="note-box"><h3>Important Dates &amp; Milestones</h3><ul class="formula-list">${n.timeline.map((item) => `<li class="formula-item"><span class="formula-code">${escapeHtml(item)}</span></li>`).join('')}</ul></div>`
+          ? `<div class="note-box"><h2>Important Dates &amp; Milestones</h2><ul class="formula-list">${n.timeline.map((item) => `<li class="formula-item"><span class="formula-code">${escapeHtml(item)}</span></li>`).join('')}</ul></div>`
           : ''
       }
       ${
         (n.glossary || []).length
-          ? `<div class="note-box"><h3>Key Terms &amp; Glossary</h3><div class="glossary-grid">${n.glossary.map((g) => `<div class="glossary-item"><strong>${escapeHtml(g.term)}</strong><p>${escapeHtml(g.meaning)}</p></div>`).join('')}</div></div>`
+          ? `<div class="note-box"><h2>Key Terms &amp; Glossary</h2><div class="glossary-grid">${n.glossary.map((g) => `<div class="glossary-item"><strong>${escapeHtml(g.term)}</strong><p>${escapeHtml(g.meaning)}</p></div>`).join('')}</div></div>`
           : ''
       }
       ${
         (n.takeaways || []).length
-          ? `<div class="note-box note-takeaways-box"><h3>Quick Revision Recap</h3><ul class="note-bullets">${n.takeaways.map((t) => `<li>${formatNoteInline(t)}</li>`).join('')}</ul></div>`
+          ? `<div class="note-box note-takeaways-box"><h2>Quick Revision Recap</h2><ul class="note-bullets">${n.takeaways.map((t) => `<li>${formatNoteInline(t)}</li>`).join('')}</ul></div>`
           : ''
       }
     </div>
@@ -640,6 +640,16 @@ function buildSsrView(cleanPath, db, medium = 'en') {
         url: `${SITE_URL}/class/${c.id}`
       }))
     };
+    const homeCourse = {
+      '@type': 'Course',
+      '@id': `${SITE_URL}/#course`,
+      name: 'CBSE & NCERT Class 6 to 10 Complete Syllabus',
+      description: 'Free step-by-step NCERT Solutions, chapter summaries, revision notes, formulas, and practice MCQs for CBSE Class 6, 7, 8, 9, and 10.',
+      educationalLevel: 'Class 6 to Class 10',
+      inLanguage: ['en-IN', 'hi-IN'],
+      isAccessibleForFree: true,
+      provider: { '@id': `${SITE_URL}/#organization` }
+    };
     return {
       status: 200,
       html,
@@ -651,7 +661,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
           description: 'NCERT Solutions for Class 6, 7, 8, 9 & 10 offer clear, step-by-step textbook answers, revision notes, summaries & MCQs in English and Hindi Medium.',
           inLanguage: langCode,
           crumbs: [{ name: homeLabel, path: '/' }],
-          extraNodes: [classItemList, makeFaqNode(`${SITE_URL}/`, homeFaqs)]
+          extraNodes: [homeCourse, classItemList, makeFaqNode(`${SITE_URL}/`, homeFaqs, langCode)]
         })
       ]
     };

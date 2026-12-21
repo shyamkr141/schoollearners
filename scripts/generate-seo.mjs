@@ -472,6 +472,7 @@ const sitemapXml = [
 
 const robotsTxt = [
   'User-agent: *',
+  'Content-Signal: search=yes, ai-input=yes, ai-train=no',
   'Allow: /',
   'Disallow: /api/',
   '',

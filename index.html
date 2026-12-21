@@ -34,17 +34,30 @@
   <link rel="stylesheet" href="/css/styles.css?v=44" />
   <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
   <link rel="apple-touch-icon" href="/images/logo.jpg" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Guide (llms.txt)" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A8A'/%3E%3Cpath d='M16 20c6-3 12-3 16 0v26c-4-3-10-3-16 0V20zm32 0c-6-3-12-3-16 0v26c4-3 10-3 16 0V20z' fill='%23FFFDF9'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23F59E0B'/%3E%3C/svg%3E" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "EducationalOrganization",
+        "@type": ["Organization", "EducationalOrganization"],
         "@id": "https://schoollearners.in/#organization",
         "name": "School Learners",
+        "alternateName": "School Learners CBSE",
         "url": "https://schoollearners.in/",
         "email": "schoollearners07@gmail.com",
+        "image": "https://schoollearners.in/images/og-banner.jpg",
+        "sameAs": [
+          "https://github.com/shyamkr141/schoollearners"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "schoollearners07@gmail.com",
+          "url": "https://schoollearners.in/contact",
+          "availableLanguage": ["English", "Hindi"]
+        },
         "logo": {
           "@type": "ImageObject",
           "@id": "https://schoollearners.in/#logo",

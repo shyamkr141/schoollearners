@@ -2866,7 +2866,7 @@ function renderClassView(cls) {
                   <span class="subject-icon" aria-hidden="true">${subj.icon}</span>
                   <span class="pill-tag">${subj.chapters.length} ${subj.chapters.length === 1 ? tx('Chapter', 'अध्याय') : tx('Chapters', 'अध्याय')}${doneCount ? ` • ${doneCount} ${tx('Done', 'पूर्ण')}` : ''}</span>
                 </div>
-                <h3>${escapeHtml(subj.name)}</h3>
+                <h2>${escapeHtml(subj.name)}</h2>
                 <div class="subject-book-name">${escapeHtml(subj.book)}</div>
                 <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">${escapeHtml(subj.description)}</p>
                 <ul class="subject-chapters-preview">
@@ -2934,7 +2934,7 @@ function renderSubjectView(cls, subj) {
                     <span class="pill-tag">${ch.questionsCount ?? ch.questions?.length ?? 0} ${tx('Q&As', 'प्रश्न-उत्तर')}</span>
                     ${done ? `<span class="pill-tag success">${tx('✓ Completed', '✓ पूर्ण')}</span>` : ''}
                   </div>
-                  <h3>${escapeHtml(ch.title)}</h3>
+                  <h2>${escapeHtml(ch.title)}</h2>
                   <p>${escapeHtml(ch.summary)}</p>
                 </a>
                 <div class="chapter-card-links">
@@ -3022,7 +3022,7 @@ function renderChapterView(cls, subj, ch) {
             exerciseGroups.length
               ? `
             <div class="sidebar-exercises-wrap">
-              <h2 class="sidebar-heading">${tx('Exercises &amp; Questions', 'अभ्यास और प्रश्न')}</h2>
+              <div class="sidebar-heading">${tx('Exercises &amp; Questions', 'अभ्यास और प्रश्न')}</div>
               ${exerciseGroups
                 .map(
                   (grp) => `
@@ -3051,7 +3051,7 @@ function renderChapterView(cls, subj, ch) {
           `
               : ''
           }
-          <h2 class="sidebar-heading">${escapeHtml(cls.name)} • ${escapeHtml(subj.name)}</h2>
+          <div class="sidebar-heading">${escapeHtml(cls.name)} • ${escapeHtml(subj.name)}</div>
           <div class="sidebar-chapter-list">
             ${subj.chapters
               .map((rawItem) => {
@@ -3330,7 +3330,7 @@ function renderSolutionsTab(cls, subj, ch) {
                         ${isSaved ? tx('★ Saved', '★ सहेजा गया') : tx('☆ Save', '☆ सहेजें')}
                       </button>
                     </div>
-                    <h3 class="qa-question-text">${escapeHtml(label)}. ${escapeMultiline(q.question)}</h3>
+                    <h2 class="qa-question-text">${escapeHtml(label)}. ${escapeMultiline(q.question)}</h2>
                     ${
                       isSocial
                         ? ''
@@ -3386,11 +3386,11 @@ function renderNotesTab(ch, subj = null) {
     return `
       <div class="notes-grid">
         <div class="note-box">
-          <h3>${isSumm ? tx('Chapter Summary', 'पाठ का सारांश') : tx('Chapter Overview', 'अध्याय सारांश')}</h3>
+          <h2>${isSumm ? tx('Chapter Summary', 'पाठ का सारांश') : tx('Chapter Overview', 'अध्याय सारांश')}</h2>
           <p style="margin:0;">${escapeHtml(ch.summary)}</p>
         </div>
         <div class="note-box">
-          <h3>${isSumm ? tx('Key Themes, Characters & Facts', 'प्रमुख विषय, पात्र और मुख्य तथ्य') : tx('Key Formulas, Concepts & Facts', 'प्रमुख सूत्र, अवधारणाएं और तथ्य')}</h3>
+          <h2>${isSumm ? tx('Key Themes, Characters & Facts', 'प्रमुख विषय, पात्र और मुख्य तथ्य') : tx('Key Formulas, Concepts & Facts', 'प्रमुख सूत्र, अवधारणाएं और तथ्य')}</h2>
           <ul class="formula-list">
             ${(ch.formulas || [])
               .map((f) => `<li class="formula-item"><span class="formula-code">${escapeHtml(f)}</span></li>`)
@@ -3421,7 +3421,7 @@ function renderNotesTab(ch, subj = null) {
       }
 
       <div class="note-box">
-        <h3>${isSumm ? tx('Chapter Summary', 'पाठ का सारांश') : tx('Chapter Overview', 'अध्याय सारांश')}</h3>
+        <h2>${isSumm ? tx('Chapter Summary', 'पाठ का सारांश') : tx('Chapter Overview', 'अध्याय सारांश')}</h2>
         <p style="margin:0;">${escapeHtml(ch.summary)}</p>
       </div>
 
@@ -3429,7 +3429,7 @@ function renderNotesTab(ch, subj = null) {
         .map(
           (sec) => `
           <section class="note-box note-section-box">
-            <h3>${escapeHtml(sec.title)}</h3>
+            <h2>${escapeHtml(sec.title)}</h2>
             ${sec.intro ? `<p class="note-intro">${formatNoteInline(sec.intro)}</p>` : ''}
             ${
               (sec.paragraphs || []).length
@@ -3512,7 +3512,7 @@ function renderNotesTab(ch, subj = null) {
               .map(
                 (sub) => `
                 <div class="note-subsec">
-                  ${sub.heading ? `<h4>${escapeHtml(sub.heading)}</h4>` : ''}
+                  ${sub.heading ? `<h3>${escapeHtml(sub.heading)}</h3>` : ''}
                   ${
                     (sub.points || []).length
                       ? `<ul class="note-bullets">
@@ -3598,7 +3598,7 @@ function renderNotesTab(ch, subj = null) {
       ${
         n.comparisonTable?.rows?.length
           ? `<div class="note-box">
-              <h3>${escapeHtml(n.comparisonTable.title || tx('Quick Comparison', 'त्वरित तुलना'))}</h3>
+              <h2>${escapeHtml(n.comparisonTable.title || tx('Quick Comparison', 'त्वरित तुलना'))}</h2>
               <div class="table-scroll-wrap">
                 <table class="note-table">
                   <thead>
@@ -3626,7 +3626,7 @@ function renderNotesTab(ch, subj = null) {
       ${
         (n.visualTimeline || []).length
           ? `<div class="note-box">
-              <h3>${tx('Historical Timeline', 'ऐतिहासिक समयरेखा')}</h3>
+              <h2>${tx('Historical Timeline', 'ऐतिहासिक समयरेखा')}</h2>
               <div class="note-timeline-track">
                 ${n.visualTimeline
                   .map(
@@ -3643,7 +3643,7 @@ function renderNotesTab(ch, subj = null) {
             </div>`
           : (n.timeline || []).length
           ? `<div class="note-box">
-              <h3>${tx('Important Dates & Milestones', 'महत्वपूर्ण तिथियाँ और पड़ाव')}</h3>
+              <h2>${tx('Important Dates & Milestones', 'महत्वपूर्ण तिथियाँ और पड़ाव')}</h2>
               <ul class="formula-list">
                 ${n.timeline
                   .map((item) => `<li class="formula-item"><span class="formula-code">${escapeHtml(item)}</span></li>`)
@@ -3656,7 +3656,7 @@ function renderNotesTab(ch, subj = null) {
       ${
         (n.glossary || []).length
           ? `<div class="note-box">
-              <h3>${tx('Key Terms & Glossary', 'प्रमुख शब्द और शब्दावली')}</h3>
+              <h2>${tx('Key Terms & Glossary', 'प्रमुख शब्द और शब्दावली')}</h2>
               <div class="glossary-grid">
                 ${n.glossary
                   .map(
@@ -3676,7 +3676,7 @@ function renderNotesTab(ch, subj = null) {
       ${
         (n.takeaways || []).length
           ? `<div class="note-box note-takeaways-box">
-              <h3>${tx('Quick Revision Recap (Before We Move On…)', 'आगे बढ़ने से पहले… (त्वरित पुनरावृत्ति)')}</h3>
+              <h2>${tx('Quick Revision Recap (Before We Move On…)', 'आगे बढ़ने से पहले… (त्वरित पुनरावृत्ति)')}</h2>
               <ul class="note-bullets">
                 ${n.takeaways.map((t) => `<li>${formatNoteInline(t)}</li>`).join('')}
               </ul>

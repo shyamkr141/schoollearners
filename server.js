@@ -4,6 +4,7 @@ const path = require('path');
 const zlib = require('zlib');
 const db = require('./db');
 const { buildSsrView } = require('./ssr');
+const { buildMcpServerCard, handleMcpRpcRequest, buildLlmsTxt, renderMarkdownView } = require('./ai-ready');
 
 const PORT = process.env.PORT || 4173;
 const ROOT = __dirname;
@@ -16,6 +17,7 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -25,7 +27,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.md', '.svg', '.webmanifest']);
 
 let seoRoutes = {};
 try {
@@ -177,12 +179,33 @@ function injectSeoAndPayload(html, cleanPath, medium, queryMedium = null) {
     `$1\n${ssr.html}\n  $2`
   );
 
-  // Inject route-specific Schema.org JSON-LD (Breadcrumbs, FAQPage, Article)
+  // Inject unified Schema.org JSON-LD (@graph combining Organization, WebSite, and route schemas)
   if (ssr.schemas && ssr.schemas.length) {
-    const schemaTags = ssr.schemas
-      .map((s) => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`)
-      .join('\n  ');
-    out = out.replace('</head>', `  ${schemaTags}\n</head>`);
+    const ldMatch = out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let baseGraph = [];
+    if (ldMatch) {
+      try {
+        const parsedBase = JSON.parse(ldMatch[1]);
+        baseGraph = Array.isArray(parsedBase['@graph']) ? parsedBase['@graph'] : [parsedBase];
+      } catch {
+        baseGraph = [];
+      }
+    }
+    const routeNodes = [];
+    for (const s of ssr.schemas) {
+      if (s && Array.isArray(s['@graph'])) routeNodes.push(...s['@graph']);
+      else if (s) routeNodes.push(s);
+    }
+    const unified = {
+      '@context': 'https://schema.org',
+      '@graph': [...baseGraph, ...routeNodes]
+    };
+    const unifiedTag = `<script type="application/ld+json">${JSON.stringify(unified).replace(/</g, '\\u003c')}</script>`;
+    if (ldMatch) {
+      out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => unifiedTag);
+    } else {
+      out = out.replace('</head>', `  ${unifiedTag}\n</head>`);
+    }
   }
 
   // Embed initial route data directly in HTML so zero secondary loading spinner is needed
@@ -354,6 +377,48 @@ async function handleRequest(req, res) {
     const classId = urlObj.searchParams.get('classId') || 'all';
     const results = db.searchContent(q, classId, medium);
     return sendJson(req, res, 200, { results });
+  }
+
+  // Agent & AI Readiness Endpoints (SEP-1649 MCP Server Card, MCP JSON-RPC, llms.txt, Markdown negotiation)
+  if ((cleanPath === '/.well-known/mcp/server-card.json' || cleanPath === '/.well-known/mcp.json') && (req.method === 'GET' || req.method === 'HEAD')) {
+    return sendJson(req, res, 200, buildMcpServerCard(), 'public, max-age=3600');
+  }
+
+  if (cleanPath === '/mcp') {
+    if (req.method === 'GET') {
+      return sendJson(req, res, 200, buildMcpServerCard(), 'no-cache');
+    }
+    if (req.method === 'POST') {
+      try {
+        const rpc = await readJsonBody(req);
+        const rpcOut = handleMcpRpcRequest(rpc, db);
+        return sendJson(req, res, rpcOut.statusCode, rpcOut.payload, 'no-store');
+      } catch (err) {
+        return sendJson(req, res, 400, {
+          jsonrpc: '2.0',
+          id: null,
+          error: { code: -32700, message: err.message || 'Parse error' }
+        });
+      }
+    }
+  }
+
+  if (cleanPath === '/llms.txt' || cleanPath === '/llms-full.txt') {
+    const txt = buildLlmsTxt(db);
+    const buf = Buffer.from(txt, 'utf8');
+    return sendCompressedOrRaw(
+      req,
+      res,
+      200,
+      {
+        'Content-Type': MIME_TYPES['.md'],
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+        'Cache-Control': 'no-cache, must-revalidate'
+      },
+      buf,
+      '.md'
+    );
   }
 
   if (cleanPath === '/sitemap.xml') {
@@ -538,6 +603,38 @@ async function handleRequest(req, res) {
       return;
     }
 
+    const mdRequested =
+      urlObj.searchParams.get('format') === 'md' ||
+      String(req.headers.accept || '').toLowerCase().includes('text/markdown');
+    const mdHref = cleanPath === '/' ? '/?format=md' : `${cleanPath}?format=md`;
+    const linkHeader = [
+      '</llms.txt>; rel="alternate"; type="text/markdown"; title="llms.txt"',
+      `<${mdHref}>; rel="alternate"; type="text/markdown"`,
+      '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+    ].join(', ');
+
+    if (mdRequested) {
+      const mdRes = renderMarkdownView(cleanPath, db, medium);
+      const mdBuf = Buffer.from(mdRes.markdown, 'utf8');
+      const approxTokens = Math.max(1, Math.ceil(mdRes.markdown.length / 4));
+      return sendCompressedOrRaw(
+        req,
+        res,
+        mdRes.status,
+        {
+          'Content-Type': MIME_TYPES['.md'],
+          'X-Content-Type-Options': 'nosniff',
+          'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+          'Link': linkHeader,
+          'Vary': 'Accept, Accept-Encoding',
+          'x-markdown-tokens': String(approxTokens),
+          'Cache-Control': 'no-cache, must-revalidate'
+        },
+        mdBuf,
+        '.md'
+      );
+    }
+
     try {
       const html = getIndexTemplate();
       const rendered = injectSeoAndPayload(html, cleanPath, medium, urlObj.searchParams.get('medium'));
@@ -549,6 +646,9 @@ async function handleRequest(req, res) {
         {
           'Content-Type': MIME_TYPES['.html'],
           'X-Content-Type-Options': 'nosniff',
+          'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+          'Link': linkHeader,
+          'Vary': 'Accept, Accept-Encoding',
           'Cache-Control': 'no-cache, must-revalidate'
         },
         out,
