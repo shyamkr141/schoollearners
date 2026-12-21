@@ -295,6 +295,17 @@ function readJsonBody(req, limitBytes = 32768) {
 async function handleRequest(req, res) {
   await db.initDataStore();
 
+  const reqHost = String(req.headers.host || '').toLowerCase();
+  if (reqHost.startsWith('www.')) {
+    const cleanHost = reqHost.replace(/^www\./, '');
+    res.writeHead(301, {
+      Location: `https://${cleanHost}${req.url || '/'}`,
+      'Cache-Control': 'public, max-age=86400'
+    });
+    res.end();
+    return;
+  }
+
   const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const rawUrl = urlObj.pathname;
   const rawQuery = urlObj.search ? urlObj.search.slice(1) : '';

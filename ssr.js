@@ -585,6 +585,7 @@ function buildSsrView(cleanPath, db, medium = 'en') {
             <li><a href="/resource/quiz">Practice MCQs &amp; Quizzes</a></li>
             <li><a href="/resource/print">Printable Study Sheets &amp; PDF</a></li>
             <li><a href="/class/10/pyq">Class 10 CBSE Previous Year Question Papers (2022–2026)</a></li>
+            <li><a href="/doubts">Ask a Doubt &amp; CBSE Student Q&amp;A (Class 6 to 10)</a></li>
           </ul>
         </section>
         <section>
